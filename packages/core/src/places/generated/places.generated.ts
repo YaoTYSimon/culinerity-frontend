@@ -3068,6 +3068,54 @@ export const placeData: PlaceData = {
       "url": "https://fresscafe.com.au/",
       "licence": "Operator page, rights not stated; facts only (Fress Cafe: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "macleod-village-fish-and-chips-macleod-src",
+      "publisher": "Macleod Village Fish and Chips",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (40 Aberdeen Rd, Macleod VIC 3085; dishes named on the page: Flake, Barramundi, Fish Burger, potato cake, dim sim; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 40 ABERDEEN ROAD MACLEOD 3085, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.macleodvillagefishchips.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Macleod Village Fish and Chips: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "monty-cafe-restaurant-montmorency-src",
+      "publisher": "Monty Cafe & Restaurant",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (14 Were St, Montmorency VIC 3094; dishes named on the page: Schnitzel Bagel, Chicken and Avo Bagel, Brekky Bagel, Eggs Benedict, Club Sandwich; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 14 WERE STREET MONTMORENCY 3094, 47 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://montycafe.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Monty Cafe & Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "toyama-japanese-restaurant-ivanhoe-src",
+      "publisher": "Toyama Japanese Restaurant",
+      "title": "Operator page (the venue's own website) (201 Upper Heidelberg Rd, Ivanhoe VIC 3079; dishes named on the page: Ebi Tempura, Tuna and Salmon Sashimi, Teriyaki Chicken, Seafood Bento, Wafu Steak). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 201 UPPER HEIDELBERG ROAD IVANHOE 3079, 20 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://toyamajapanese.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Toyama Japanese Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "oreganos-pizza-pasta-fish-and-chips-ivanhoe-src",
+      "publisher": "Oreganos Pizza, Pasta, Fish and Chips",
+      "title": "Operator page (the venue's own website) (235 Banksia St, Ivanhoe VIC 3079; dishes named on the page: Americana Pizza, Vegetarian Pizza, Meat Lovers Pizza, Bolognese, Garlic Bread). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 235 BANKSIA STREET IVANHOE 3079, 18 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.oreganospastapizza.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Oreganos Pizza, Pasta, Fish and Chips: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "taken-away-fish-and-chippery-ivanhoe-east-src",
+      "publisher": "Taken Away Fish and Chippery",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (265 Lower Heidelberg Rd, Ivanhoe East VIC 3079; dishes named on the page: Local Flake, Calamari, Taken Away Pack, Plain Burger, Chicken or Lamb Souvlaki; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 265 LOWER HEIDELBERG ROAD IVANHOE EAST 3079, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://eastivanhoefishnchipstakeaway.com.au/ivanhoeeast/",
+      "licence": "Operator page, rights not stated; facts only (Taken Away Fish and Chippery: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "dama-rose-ivanhoe-src",
+      "publisher": "Dama Rose",
+      "title": "Operator page (the venue's own website) (221 Upper Heidelberg Rd, Ivanhoe VIC 3079; dishes named on the page: Cutlets BBQ, Lamb BBQ Skewer, Dama Rose BBQ Lovers, Lentil Soup, Shish Tawook; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 221 UPPER HEIDELBERG ROAD IVANHOE 3079, 5 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.damarose.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Dama Rose: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -11467,6 +11515,180 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "fress-cafe-caulfield-south-src",
       "verification": "primary"
+    },
+    {
+      "id": "macleod-village-fish-and-chips-macleod",
+      "name": "Macleod Village Fish and Chips",
+      "kind": "takeaway",
+      "lat": -37.727231706149,
+      "lng": 145.07037821067544,
+      "address": "40 Aberdeen Rd, Macleod VIC 3085",
+      "suburb": "Macleod",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Flake, Barramundi, Fish Burger, potato cake, dim sim. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Flake",
+            "price": "$10.60"
+          },
+          {
+            "name": "Barramundi",
+            "price": "$11.10"
+          },
+          {
+            "name": "Fish Burger",
+            "price": "$12.20"
+          }
+        ],
+        "sourceId": "macleod-village-fish-and-chips-macleod-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "macleod-village-fish-and-chips-macleod-src",
+      "verification": "primary"
+    },
+    {
+      "id": "monty-cafe-restaurant-montmorency",
+      "name": "Monty Cafe & Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.71710849905191,
+      "lng": 145.1213708792508,
+      "address": "14 Were St, Montmorency VIC 3094",
+      "suburb": "Montmorency",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Schnitzel Bagel, Chicken and Avo Bagel, Brekky Bagel, Eggs Benedict, Club Sandwich. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Schnitzel Bagel",
+            "price": "$15"
+          },
+          {
+            "name": "Chicken & Avo Bagel",
+            "price": "$15"
+          },
+          {
+            "name": "Brekky Bagel",
+            "price": "$14"
+          }
+        ],
+        "sourceId": "monty-cafe-restaurant-montmorency-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "monty-cafe-restaurant-montmorency-src",
+      "verification": "primary"
+    },
+    {
+      "id": "toyama-japanese-restaurant-ivanhoe",
+      "name": "Toyama Japanese Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.767198667820566,
+      "lng": 145.04407899317866,
+      "address": "201 Upper Heidelberg Rd, Ivanhoe VIC 3079",
+      "suburb": "Ivanhoe",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Ebi Tempura, Tuna and Salmon Sashimi, Teriyaki Chicken, Seafood Bento, Wafu Steak. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "toyama-japanese-restaurant-ivanhoe-src",
+      "verification": "primary"
+    },
+    {
+      "id": "oreganos-pizza-pasta-fish-and-chips-ivanhoe",
+      "name": "Oreganos Pizza, Pasta, Fish and Chips",
+      "kind": "cafe-restaurant",
+      "lat": -37.7566756556641,
+      "lng": 145.038249130004,
+      "address": "235 Banksia St, Ivanhoe VIC 3079",
+      "suburb": "Ivanhoe",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Americana Pizza, Vegetarian Pizza, Meat Lovers Pizza, Bolognese, Garlic Bread. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "oreganos-pizza-pasta-fish-and-chips-ivanhoe-src",
+      "verification": "primary"
+    },
+    {
+      "id": "taken-away-fish-and-chippery-ivanhoe-east",
+      "name": "Taken Away Fish and Chippery",
+      "kind": "takeaway",
+      "lat": -37.77272076830485,
+      "lng": 145.05997903806204,
+      "address": "265 Lower Heidelberg Rd, Ivanhoe East VIC 3079",
+      "suburb": "Ivanhoe East",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Local Flake, Calamari, Taken Away Pack, Plain Burger, Chicken or Lamb Souvlaki. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Fish Pack",
+            "price": "$15.90"
+          },
+          {
+            "name": "The Lot",
+            "price": "$15.90"
+          },
+          {
+            "name": "Meat Skewers",
+            "price": "$13.90"
+          }
+        ],
+        "sourceId": "taken-away-fish-and-chippery-ivanhoe-east-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "taken-away-fish-and-chippery-ivanhoe-east-src",
+      "verification": "primary"
+    },
+    {
+      "id": "dama-rose-ivanhoe",
+      "name": "Dama Rose",
+      "kind": "cafe-restaurant",
+      "lat": -37.76684776518476,
+      "lng": 145.0445112858496,
+      "address": "221 Upper Heidelberg Rd, Ivanhoe VIC 3079",
+      "suburb": "Ivanhoe",
+      "priceBand": "pricier",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Cutlets BBQ, Lamb BBQ Skewer, Dama Rose BBQ Lovers, Lentil Soup, Shish Tawook. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Cutlets Bbq",
+            "price": "$39"
+          },
+          {
+            "name": "Lamb Bbq Skewer",
+            "price": "$36"
+          },
+          {
+            "name": "Dama Rose Bbq Lovers",
+            "price": "$35"
+          }
+        ],
+        "sourceId": "dama-rose-ivanhoe-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "dama-rose-ivanhoe-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -11559,6 +11781,7 @@ export const placeData: PlaceData = {
     "Pass 43, cafes in the CBD, North Melbourne, Footscray, Collingwood and Cremorne (read 2026-12-02): about 20 cafe candidates left out because the own domain did not resolve, returned 404, or was a hijacked page (Encanto, Wanderer Thai, Thai Asia Unique, Black Drum, 1983 Espresso, Bubas, Reverie, The 2 Men, Penny Farthing (TLS error)), or printed no street address, no dish names, only drinks or categories, or dishes only from reviews (Volume Cafe, Undercover Roasters, Binary 101, Ten Square, No22, Barkly's Kitchen, Jour, Two Birds One Stone, Delilah, La Roche, Hello Sparrow). Denis the Menace prints prices without a dollar sign.",
     "Canto Caffe e Pizzeria (Building 14, RMIT University City Campus, 124 La Trobe St, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
     "Karomi Cafe (19 MacKenzie St, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 499 m), read 2026-12-02.",
-    "Pass 44, cafes in Hawthorn, Blackburn, Rosanna, Glen Waverley and Caulfield South (read 2026-12-02): about 20 cafe candidates left out because the own domain did not resolve, redirected to an unrelated site, had a certificate error or placeholder page (Bek Cafe, Mr Miller, Hangar Cafe, Sycamore Tree, Foodstore Cafe, Little Birdie, Cafe on Miles, Uni Park, Garden State Diner, Dandelion Lounge, Suburban Cafe, Cafe n Addictions), or printed no street address, no dish names or only drinks and retail products (3L, Riviera, Dragonfly, Moon Rabbit, Be Good, Matta, Pettah Road, Soul Sisters, Little Things, Cafe Latte, Tonic and Grace, 57 Cafe, Code Five, Tara's (family pack prices only), Bikaner)."
+    "Pass 44, cafes in Hawthorn, Blackburn, Rosanna, Glen Waverley and Caulfield South (read 2026-12-02): about 20 cafe candidates left out because the own domain did not resolve, redirected to an unrelated site, had a certificate error or placeholder page (Bek Cafe, Mr Miller, Hangar Cafe, Sycamore Tree, Foodstore Cafe, Little Birdie, Cafe on Miles, Uni Park, Garden State Diner, Dandelion Lounge, Suburban Cafe, Cafe n Addictions), or printed no street address, no dish names or only drinks and retail products (3L, Riviera, Dragonfly, Moon Rabbit, Be Good, Matta, Pettah Road, Soul Sisters, Little Things, Cafe Latte, Tonic and Grace, 57 Cafe, Code Five, Tara's (family pack prices only), Bikaner).",
+    "Pass 45, Heidelberg, Ivanhoe, Fairfield, Macleod and Montmorency (read 2026-12-02): about 16 candidates left out because the own domain did not resolve or returned 404 or 402 (Avtar, Doey's, Seafood Station, Allegria, Amonthai, Pinkie), or printed no street address, no dish names, only dishes from reviews or categories (Rosanna Fish and Chippery, Tarin Thai, Heritage Indian, Little Naples, Woodfire Pizzeria, Akamaru, Docasa, Narai Classic, Matsuya)."
   ]
 };
