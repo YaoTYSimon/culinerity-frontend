@@ -3172,6 +3172,54 @@ export const placeData: PlaceData = {
       "url": "https://www.woksndumplings-online.com.au/hurstbridge",
       "licence": "Operator page, rights not stated; facts only (Woks N Dumplings Hurstbridge: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "annam-melbourne-src",
+      "publisher": "Annam",
+      "title": "Operator page (the venue's own website) (56 Little Bourke St, Melbourne VIC 3000; dishes named on the page: fried cuttlefish, coconut sorbet, coconut jelly). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 56 LITTLE BOURKE STREET MELBOURNE 3000, 42 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://annamdotcomdotau.wordpress.com/",
+      "licence": "Operator page, rights not stated; facts only (Annam: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "tomo-s-little-collins-melbourne-src",
+      "publisher": "Tomo's Little Collins",
+      "title": "Operator page (the venue's own website) (382 Little Collins St, Melbourne VIC 3000; dishes named on the page: French toast breakfasts, donburi bowls). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 382 LITTLE COLLINS STREET MELBOURNE 3000, 7 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://tomoslittlecollins.com/",
+      "licence": "Operator page, rights not stated; facts only (Tomo's Little Collins: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "bali-hai-melbourne-src",
+      "publisher": "Bali Hai",
+      "title": "Operator page (the venue's own website) (2/32 Bourke St, Melbourne VIC 3000; dishes named on the page: Pad See Ew, seared Hokkaido scallops, charcoal calamari, bottomless fried chicken). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/32 BOURKE STREET MELBOURNE 3000, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://balihaimelbourne.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Bali Hai: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "curry-vault-melbourne-src",
+      "publisher": "Curry Vault",
+      "title": "Operator page (the venue's own website) (18-20 Bank Pl, Melbourne VIC 3000; dishes named on the page: Tandoori Mix Platter, Lamb Vindaloo, Butter Chicken, Chicken Tikka Masala, Dal Makhani; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 18 BANK PLACE MELBOURNE 3000, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.curryvault.com.au",
+      "licence": "Operator page, rights not stated; facts only (Curry Vault: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "buza-chicken-queen-street-melbourne-src",
+      "publisher": "Buza Chicken Queen Street",
+      "title": "Operator page (the venue's own website) (Shop 3/365 Queen St, Melbourne VIC 3000; dishes named on the page: Korean fried chicken, Snow Cheese Chicken, Buza Burgers, tteokbokki, sizzling beef bulgogi). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/365 QUEEN STREET MELBOURNE 3000, 16 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.buzachicken.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Buza Chicken Queen Street: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "claypots-barbarossa-melbourne-src",
+      "publisher": "Claypots Barbarossa",
+      "title": "Operator page (the venue's own website) (79 Hardware Ln, Melbourne VIC 3000; dishes named on the page: Seafood Paella, Grilled Seafood Platter, Stingray Baked In Sambal Sauce and Rice, Moroccan Claypot). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/79 HARDWARE LANE MELBOURNE 3000, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://claypotsbarbarossa.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Claypots Barbarossa: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -11906,6 +11954,126 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "woks-n-dumplings-hurstbridge-hurstbridge-src",
       "verification": "primary"
+    },
+    {
+      "id": "annam-melbourne",
+      "name": "Annam",
+      "kind": "cafe-restaurant",
+      "lat": -37.810711893191126,
+      "lng": 144.97024240767664,
+      "address": "56 Little Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names fried cuttlefish, coconut sorbet, coconut jelly. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "annam-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "tomo-s-little-collins-melbourne",
+      "name": "Tomo's Little Collins",
+      "kind": "cafe-restaurant",
+      "lat": -37.81558286278151,
+      "lng": 144.96196445838467,
+      "address": "382 Little Collins St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names French toast breakfasts, donburi bowls. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "tomo-s-little-collins-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "bali-hai-melbourne",
+      "name": "Bali Hai",
+      "kind": "cafe-restaurant",
+      "lat": -37.811427758178446,
+      "lng": 144.97201680404334,
+      "address": "2/32 Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Pad See Ew, seared Hokkaido scallops, charcoal calamari, bottomless fried chicken. Prices and opening hours are not recorded here: check the venue before you go. The page prints set-menu prices only, so none are recorded.",
+      "checked": "2026-12-02",
+      "sourceId": "bali-hai-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "curry-vault-melbourne",
+      "name": "Curry Vault",
+      "kind": "cafe-restaurant",
+      "lat": -37.81641787070093,
+      "lng": 144.96045491321155,
+      "address": "18-20 Bank Pl, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Tandoori Mix Platter, Lamb Vindaloo, Butter Chicken, Chicken Tikka Masala, Dal Makhani. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Tandoori Mix Platter",
+            "price": "$34.90"
+          },
+          {
+            "name": "Lamb Vindaloo",
+            "price": "$27.90"
+          },
+          {
+            "name": "Butter Chicken",
+            "price": "$25.90"
+          }
+        ],
+        "sourceId": "curry-vault-melbourne-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "curry-vault-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "buza-chicken-queen-street-melbourne",
+      "name": "Buza Chicken Queen Street",
+      "kind": "cafe-restaurant",
+      "lat": -37.80984755427785,
+      "lng": 144.9580729179463,
+      "address": "Shop 3/365 Queen St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Korean fried chicken, Snow Cheese Chicken, Buza Burgers, tteokbokki, sizzling beef bulgogi. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "buza-chicken-queen-street-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "claypots-barbarossa-melbourne",
+      "name": "Claypots Barbarossa",
+      "kind": "cafe-restaurant",
+      "lat": -37.812959231195215,
+      "lng": 144.96065793336405,
+      "address": "79 Hardware Ln, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Seafood Paella, Grilled Seafood Platter, Stingray Baked In Sambal Sauce and Rice, Moroccan Claypot. Prices and opening hours are not recorded here: check the venue before you go. The page prints prices without a dollar sign, so none are recorded.",
+      "checked": "2026-12-02",
+      "sourceId": "claypots-barbarossa-melbourne-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -12004,6 +12172,10 @@ export const placeData: PlaceData = {
     "Noodle Sushi House (1 Sanctuary Rd, Hillside VIC 3037): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
     "Burger Temptation (1 Kraft Ct, Broadmeadows VIC 3047): left out, no Vicmap Address point within 50 m of the candidate position (nearest 2768 m), read 2026-12-02.",
     "Eastern Red Asian Cuisine (109 Manningham Rd, Bulleen VIC 3105): left out, no Vicmap Address point within 50 m of the candidate position (nearest 153 m), read 2026-12-02.",
-    "Angie's Kitchen Watergardens (Shop 192, Watergardens Town Centre, 399 Melton Hwy, Taylors Lakes VIC 3038): left out, no Vicmap Address point within 50 m of the candidate position (nearest 235 m), read 2026-12-02."
+    "Angie's Kitchen Watergardens (Shop 192, Watergardens Town Centre, 399 Melton Hwy, Taylors Lakes VIC 3038): left out, no Vicmap Address point within 50 m of the candidate position (nearest 235 m), read 2026-12-02.",
+    "Pass 47, Melbourne CBD third look (read 2026-12-02): left out because the own domain did not resolve, redirected to an unrelated or casino page, returned 403 or 503, or was a placeholder (Goldie Canteen, Lollo, Pachanga, Portello Rosso (certificate), Guksu, Ikijime, Pazzi per la Pizza, Seven Star, Rice Paper Scissors (redirect not followed)), or printed no street number, no dish names, only menu PDFs or only set-menu prices (David's Master Pot, Fortune Alley, Disuko, Supernormal, Aagaman, Fishpot, Hanbaobao (two CBD stores), Musashi, Thai Social, China Red, Bowltiful, Straight Outta Saigon, Poked, Maison Batard, Elchi, Akaiito, Di Stasio, Famil-Lee, Sachi, ALT Pasta Bar).",
+    "Old Beijing (31-37 Artemis Ln, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 76 m), read 2026-12-02.",
+    "Cha Ching (348 Flinders Ln, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 79 m), read 2026-12-02.",
+    "Gyoza Gyoza Emporium (115-117 Little Bourke St, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 478 m), read 2026-12-02."
   ]
 };
