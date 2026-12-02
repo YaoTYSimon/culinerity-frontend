@@ -1748,6 +1748,70 @@ export const placeData: PlaceData = {
       "url": "https://www.maroondah.vic.gov.au/Community-support-business/Community-Directory/Food-is-Free-Ringwood-East-1",
       "licence": "Maroondah City Council community directory entry (council page), rights not stated; facts only (name, address, hours). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-11-25"
+    },
+    {
+      "id": "mas-thai-restaurant-sunbury-src",
+      "publisher": "Mas Thai Restaurant",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (95A Evans St, Sunbury VIC 3429; dishes named on the page: Pad Thai, Pad See Ew, Chicken Satay). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 95 EVANS STREET SUNBURY 3429, 17 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://masthairestaurant-sunbury.tuckerfox.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Mas Thai Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "the-springs-fish-chips-caroline-springs-src",
+      "publisher": "The Springs Fish & Chips",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (Shop 4/9 Federation Way, Caroline Springs VIC 3023; dishes named on the page: potato cakes, dim sims, hot chips, flake, calamari rings, chicken nuggets). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 5O/9-12 FEDERATION WAY CAROLINE SPRINGS 3023, 16 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://thespringsfishandchips.tuckerfox.com.au/",
+      "licence": "Operator page, rights not stated; facts only (The Springs Fish & Chips: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "lincoln-food-store-essendon-src",
+      "publisher": "Lincoln Food Store",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (105 Lincoln Rd, Essendon VIC 3040; dishes named on the page: crispy chicken burger). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 105 LINCOLN ROAD ESSENDON 3040, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://lincoln-food-store.yumbojumbo.com.au",
+      "licence": "Operator page, rights not stated; facts only (Lincoln Food Store: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "the-pizza-bar-strathmore-strathmore-src",
+      "publisher": "The Pizza Bar Strathmore",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (150 Mascoma St, Strathmore VIC 3041; dishes named on the page: margherita, Bolognese Pasta, Aussie Parma; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 150 MASCOMA STREET STRATHMORE 3041, 5 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://thepizzabarstrathmore.bitebusiness.com/",
+      "licence": "Operator page, rights not stated; facts only (The Pizza Bar Strathmore: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "il-villaggio-coburg-src",
+      "publisher": "Il Villaggio",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (99 Gaffney St, Coburg VIC 3058; dishes named on the page: Margherita pizza, Vegetarian pizza, Hawaiian pizza, Capricciosa pizza, Prosciutto pizza). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 99 GAFFNEY STREET COBURG 3058, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://il-villagio.tuckerfox.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Il Villaggio: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "plenty-pizza-and-co-preston-src",
+      "publisher": "Plenty Pizza and Co",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (220 Plenty Rd, Preston VIC 3072; dishes named on the page: Margherita, Hawaiian, Pepperoni, garlic bread, Vegetarian, Capricciosa). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 220 PLENTY ROAD PRESTON 3072, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://plentypizzaandco.tuckerfox.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Plenty Pizza and Co: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "sabaidee-lao-thai-restaurant-mckinnon-src",
+      "publisher": "Sabaidee Lao & Thai Restaurant",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (161 McKinnon Rd, McKinnon VIC 3204; dishes named on the page: Pad Thai, Massaman Beef Curry, Whole Barramundi; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 161A MCKINNON ROAD MCKINNON 3204, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://sabaidee.tuckerfox.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Sabaidee Lao & Thai Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "chubby-buddies-edithvale-src",
+      "publisher": "Chubby Buddies",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (245 Nepean Hwy, Edithvale VIC 3196; dishes named on the page: Special Fried Rice, Honey Chicken, Pan-Fried Pork Dumplings). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 245 NEPEAN HIGHWAY EDITHVALE 3196, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://chubbybuddies.yumbojumbo.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Chubby Buddies: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -6280,6 +6344,174 @@ export const placeData: PlaceData = {
       "checked": "2026-11-25",
       "sourceId": "food-is-free-ringwood-east-src",
       "verification": "secondary"
+    },
+    {
+      "id": "mas-thai-restaurant-sunbury",
+      "name": "Mas Thai Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.581023729125164,
+      "lng": 144.7287475804148,
+      "address": "95A Evans St, Sunbury VIC 3429",
+      "suburb": "Sunbury",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Pad Thai, Pad See Ew, Chicken Satay. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "mas-thai-restaurant-sunbury-src",
+      "verification": "primary"
+    },
+    {
+      "id": "the-springs-fish-chips-caroline-springs",
+      "name": "The Springs Fish & Chips",
+      "kind": "takeaway",
+      "lat": -37.74604401300605,
+      "lng": 144.7365228207957,
+      "address": "Shop 4/9 Federation Way, Caroline Springs VIC 3023",
+      "suburb": "Caroline Springs",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names potato cakes, dim sims, hot chips, flake, calamari rings, chicken nuggets. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "the-springs-fish-chips-caroline-springs-src",
+      "verification": "primary"
+    },
+    {
+      "id": "lincoln-food-store-essendon",
+      "name": "Lincoln Food Store",
+      "kind": "cafe-restaurant",
+      "lat": -37.7477711787282,
+      "lng": 144.90925098872913,
+      "address": "105 Lincoln Rd, Essendon VIC 3040",
+      "suburb": "Essendon",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names crispy chicken burger. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "lincoln-food-store-essendon-src",
+      "verification": "primary"
+    },
+    {
+      "id": "the-pizza-bar-strathmore-strathmore",
+      "name": "The Pizza Bar Strathmore",
+      "kind": "cafe-restaurant",
+      "lat": -37.719154725727165,
+      "lng": 144.90733315117453,
+      "address": "150 Mascoma St, Strathmore VIC 3041",
+      "suburb": "Strathmore",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names margherita, Bolognese Pasta, Aussie Parma. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Bolognese Pasta",
+            "price": "$23.50"
+          },
+          {
+            "name": "Aussie Parma",
+            "price": "$32.00"
+          }
+        ],
+        "sourceId": "the-pizza-bar-strathmore-strathmore-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "the-pizza-bar-strathmore-strathmore-src",
+      "verification": "primary"
+    },
+    {
+      "id": "il-villaggio-coburg",
+      "name": "Il Villaggio",
+      "kind": "cafe-restaurant",
+      "lat": -37.73355040676163,
+      "lng": 144.95907102977029,
+      "address": "99 Gaffney St, Coburg VIC 3058",
+      "suburb": "Coburg",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita pizza, Vegetarian pizza, Hawaiian pizza, Capricciosa pizza, Prosciutto pizza. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "il-villaggio-coburg-src",
+      "verification": "primary"
+    },
+    {
+      "id": "plenty-pizza-and-co-preston",
+      "name": "Plenty Pizza and Co",
+      "kind": "cafe-restaurant",
+      "lat": -37.7461020658371,
+      "lng": 145.00609848437585,
+      "address": "220 Plenty Rd, Preston VIC 3072",
+      "suburb": "Preston",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita, Hawaiian, Pepperoni, garlic bread, Vegetarian, Capricciosa. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "plenty-pizza-and-co-preston-src",
+      "verification": "primary"
+    },
+    {
+      "id": "sabaidee-lao-thai-restaurant-mckinnon",
+      "name": "Sabaidee Lao & Thai Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.91079495027075,
+      "lng": 145.0376994086608,
+      "address": "161 McKinnon Rd, McKinnon VIC 3204",
+      "suburb": "McKinnon",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Pad Thai, Massaman Beef Curry, Whole Barramundi. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Pad Thai",
+            "price": "$23.35"
+          },
+          {
+            "name": "Massaman Beef Curry",
+            "price": "$28.95"
+          },
+          {
+            "name": "Whole Barramundi",
+            "price": "$41.25"
+          }
+        ],
+        "sourceId": "sabaidee-lao-thai-restaurant-mckinnon-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "sabaidee-lao-thai-restaurant-mckinnon-src",
+      "verification": "primary"
+    },
+    {
+      "id": "chubby-buddies-edithvale",
+      "name": "Chubby Buddies",
+      "kind": "cafe-restaurant",
+      "lat": -38.037187662135224,
+      "lng": 145.10749113106846,
+      "address": "245 Nepean Hwy, Edithvale VIC 3196",
+      "suburb": "Edithvale",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Special Fried Rice, Honey Chicken, Pan-Fried Pork Dumplings. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "chubby-buddies-edithvale-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -6329,6 +6561,8 @@ export const placeData: PlaceData = {
     "Twenty-third pass, eased source rule (read 2026-11-21; the user chose to accept council and operator pages with no date if two independent sources agree on address, days and times; 2023-or-earlier sources, conflicts and social, news or aggregator pages still excluded), 2 places added: Repurpose And Serve (South Morang) now has its own operator page (Get Food Relief, copyright 2026, modified 2026-10-24), so it is `primary`, re-added after the twelfth-pass removal, and Whitehorse Farmers' Market (Nunawading), re-added after the nineteenth-pass skip as `secondary` from the undated operator page plus the undated Whitehorse council directory entry. Left out, with reasons: Northpoint Centre Tullamarine (its operator Locations and Contact pages agree on Tuesday to Thursday 9am to 11:30am and 12pm to 2pm at 3 Trade Park Drive, but both footers say 2019 and the 2026 Brimbank list gives Monday to Thursday 9am to 4pm and Friday 9am to 1pm, a conflict, and the 2026 Merri-bek list confirms only the address) and its Craigieburn and Goonawarra satellites (the operator Locations page is the only source; no council or other listing carries them); Salvation Army Altona (the Hobsons Bay Corps location page gives only the address and phone, no hours, so there is no second source); Hope Centre Bundoora (its own page, modified 2026-10-31, says 5/19 Enterprise Drive with a main entrance at 30 Graduate Road and a map pin near 20 Graduate Road, while the Whittlesea list says 5/17 Enterprise Drive; the sources conflict on address and the pin is about 160 m from the nearest Enterprise Drive point); Warrandyte Riverside Market (the operator site and Warrandyte Community Association agree on the first Saturday 8am to 1pm at Stiggants Reserve, Yarra Street, but neither gives a street number, the market runs along a riverbank strip from Anderson's Creek Bridge to Police Road and its map link is a view centre, not a pin; Manningham's council page is on the do-not-retry list); Lilydale Rotary market (the Yarra Ranges event page returned 404 and the Rotary club site returned a 403 challenge, not worked around); Sikh Volunteers Langwarrin tiffin (no map, no second source); Watsonia Neighbourhood House lunch and Open Table pantry (no second source with a time and venue found); Noble Park Community Centre (the operator pages give no street number, the council PDFs do not count alone); Compass Community Care Bentleigh East, Gethsemane Church Cranbourne and Shepherd's Table Narre Warren (still no hours or time on any page); Helping Hands Mission Sunshine pantry (the conflict between the Brimbank list's $5 and the operator's no-cost wording is unresolved, and no pantry address); Whittlesea Community Connections food boxes (no pick-up address in either source).",
     "Craving restaurants pass (operator pages read 2026-11-23, research file 2026-11-23-craving-restaurants.md), 12 of 17 venues added as checked places, sources undated (operator page only). Left out, with reasons: Sahar Takeaway (252-254 Thomas St, Dandenong): Vicmap Address has no point for 252 or 254 Thomas Street Dandenong, so no coordinate within 50 m could be confirmed; Broadway Fish and Chips (232 Broadway, Reservoir): Vicmap Address has no point for 232 Broadway Reservoir (242 exists, 10 numbers away, not used); Hoa Tran (246A Springvale Road, at the rear, Springvale): no Vicmap point for 246A (a point exists for 246, but the rear unit is not it); Saigon Rex (1/17 Balmoral Avenue, Springvale): no Vicmap point for 17 Balmoral Avenue; Gabbies Pizza-Pasta-Kitchen (Glenroy): the printed address '796m Pascoe Vale Rd' is incomplete, so it was skipped. Hours are not stated for any added venue (the research file recorded only whether hours were present).",
     "Craving restaurants pass 2 (operator pages read 2026-11-25, research file 2026-11-25-craving-restaurants-2.md), 24 of 28 venues added as checked places, sources undated (operator page only). Left out, with reasons: Off The Boat Fish & Chippery & Kebab (2-10 William Thwaites Blvd, Cranbourne): Vicmap Address has a point only for number 2 (in Cranbourne North), none for 4, 6, 8 or 10, so a coordinate within 50 m of the whole printed 2-10 range could not be confirmed; St Albans Pizza Point (171 Main Rd W, St Albans): Vicmap Address has no point for 171 Main Road West (171 Main Road East is a different road, not used); Hola Mexico (Karingal Hub, S205/197 Karingal Dr, Frankston): the printed address has no street number of its own and the page names a branch elsewhere, so it was skipped; Dakao Hoang Restaurant (6/17 Balmoral Avenue, Springvale): the page shows only (c) 2022, marked weak in the research file, and Vicmap Address has no point for 17 Balmoral Avenue (seen in pass 1). Hours are not stated for any added venue (the research file recorded only whether hours were present).",
-    "Twenty-sixth pass (operator and council pages read 2026-11-25), 8 places added: Boroondara Farmers Market (Hawthorn), Regional Farmers Market at Abbotsford Convent (Abbotsford), Alphington and Coburg farmers markets (Melbourne Farmers Markets), St John's Diamond Creek Food Support Pantry, Millgrove Baptist Church Friday food (LinC), Eltham Lions Club community pantry and Food is Free Ringwood East. Left out, with reasons: Rosanna Fire Station Community House pantry (232 Lower Plenty Road; operator page, Banyule guide and Diamond Valley Community Support list agree, but Vicmap Address has no point for 232, only 230, 231, 233 and 236); LCIS Community Cafe Friday session at Altona Meadows Community Centre (28-36 Trafalgar Avenue; no Vicmap point for 28-36); Discovery Community Care food relief, Mount Evelyn (87 Monbulk Road, Wednesdays 3pm to 6pm on the operator page; no Vicmap point for 87, only 81-85 and 89); Dandenong Ranges Emergency Relief Service, Belgrave (1616-1624 Burwood Highway; no Vicmap point in that range); Montrose Church of Christ (7 Leith Road) and Hope on Friday, Tecoma (3 Clifford Grove): no Vicmap point, and the Tecoma church page does not mention the program; Koha Community Cafe, Warburton (25A Dammans Road has a Vicmap point, but only a news report and an events listing give the meal and pantry times, no operator page was found); LinC Yarra Valley sites other than Millgrove: Wandin North (LinC says Fridays 10:30am, Yarra Ranges Council lists the Wandin Senior Citizens' site at 11am, a conflict), Woori Yallock, Yarra Junction (Wednesday at Zac's Place; Friday at the Yarraburn Centre until February 2027) have only the undated LinC page; Hurstbridge Hub pantry (Vines Baptist Church, 50 Graysharps Road) and Eltham LinC pantry (conflicting street numbers 29-31 and 79-81 Pitt Street, dropped earlier for that reason): one undated list only; Rotary Diamond Creek Pantry (the Diamond Creek Traders page gives Diamond Creek Community Centre, Main Hurstbridge Road, Saturdays from 9am, no street number; the Rotary page returned HTTP 500); Foothills Community Care Upwey meal (operator page now says the Foothills Hub, 62-64 Main Street, above the IGA, while the council page and Feed One Feed All say Upwey Baptist Church, 21 Darling Avenue; its footer says 2019); ADRA Community Pantry, Upper Ferntree Gully (operator Monday 1pm to 4pm against Knox council Monday 1pm to 3pm by appointment); Compass Community Care Pantry, Bentleigh East (footer 2021, no hours); Banksia Gardens pantry at Kenley Court, Meadow Heights (footer 2021); Kingsbury Drive Community Market, Bundoora (footer 2021, Carpark 3 with no street number); Carlton Farmers Market (Melbourne Farmers Markets; no street number); Essendon Farmers Market (no operator page found); Fitzroy Market (mixed craft and vintage market, not added); Magpie Nest Cafe (the Collingwood Football Club page gives no address or hours); Port Phillip free food directory and South Melbourne Market visit page (HTTP 429, not retried); Yarra City Council food relief page (HTTP 403, not worked around); Lentil as Anything (the old domain redirects to an unrelated site); Darebin Food Guide May 2026 and Merri-bek community meals PDFs (text could not be read by the fetch tool); Local 2 Community, Frankston North (its site has no pantry details) and Project Fresh Start community fridges (conflicting restock days, Frankston already has four places)."
+    "Twenty-sixth pass (operator and council pages read 2026-11-25), 8 places added: Boroondara Farmers Market (Hawthorn), Regional Farmers Market at Abbotsford Convent (Abbotsford), Alphington and Coburg farmers markets (Melbourne Farmers Markets), St John's Diamond Creek Food Support Pantry, Millgrove Baptist Church Friday food (LinC), Eltham Lions Club community pantry and Food is Free Ringwood East. Left out, with reasons: Rosanna Fire Station Community House pantry (232 Lower Plenty Road; operator page, Banyule guide and Diamond Valley Community Support list agree, but Vicmap Address has no point for 232, only 230, 231, 233 and 236); LCIS Community Cafe Friday session at Altona Meadows Community Centre (28-36 Trafalgar Avenue; no Vicmap point for 28-36); Discovery Community Care food relief, Mount Evelyn (87 Monbulk Road, Wednesdays 3pm to 6pm on the operator page; no Vicmap point for 87, only 81-85 and 89); Dandenong Ranges Emergency Relief Service, Belgrave (1616-1624 Burwood Highway; no Vicmap point in that range); Montrose Church of Christ (7 Leith Road) and Hope on Friday, Tecoma (3 Clifford Grove): no Vicmap point, and the Tecoma church page does not mention the program; Koha Community Cafe, Warburton (25A Dammans Road has a Vicmap point, but only a news report and an events listing give the meal and pantry times, no operator page was found); LinC Yarra Valley sites other than Millgrove: Wandin North (LinC says Fridays 10:30am, Yarra Ranges Council lists the Wandin Senior Citizens' site at 11am, a conflict), Woori Yallock, Yarra Junction (Wednesday at Zac's Place; Friday at the Yarraburn Centre until February 2027) have only the undated LinC page; Hurstbridge Hub pantry (Vines Baptist Church, 50 Graysharps Road) and Eltham LinC pantry (conflicting street numbers 29-31 and 79-81 Pitt Street, dropped earlier for that reason): one undated list only; Rotary Diamond Creek Pantry (the Diamond Creek Traders page gives Diamond Creek Community Centre, Main Hurstbridge Road, Saturdays from 9am, no street number; the Rotary page returned HTTP 500); Foothills Community Care Upwey meal (operator page now says the Foothills Hub, 62-64 Main Street, above the IGA, while the council page and Feed One Feed All say Upwey Baptist Church, 21 Darling Avenue; its footer says 2019); ADRA Community Pantry, Upper Ferntree Gully (operator Monday 1pm to 4pm against Knox council Monday 1pm to 3pm by appointment); Compass Community Care Pantry, Bentleigh East (footer 2021, no hours); Banksia Gardens pantry at Kenley Court, Meadow Heights (footer 2021); Kingsbury Drive Community Market, Bundoora (footer 2021, Carpark 3 with no street number); Carlton Farmers Market (Melbourne Farmers Markets; no street number); Essendon Farmers Market (no operator page found); Fitzroy Market (mixed craft and vintage market, not added); Magpie Nest Cafe (the Collingwood Football Club page gives no address or hours); Port Phillip free food directory and South Melbourne Market visit page (HTTP 429, not retried); Yarra City Council food relief page (HTTP 403, not worked around); Lentil as Anything (the old domain redirects to an unrelated site); Darebin Food Guide May 2026 and Merri-bek community meals PDFs (text could not be read by the fetch tool); Local 2 Community, Frankston North (its site has no pantry details) and Project Fresh Start community fridges (conflicting restock days, Frankston already has four places).",
+    "Punjab Grill Restaurant (Shop 8-9 Glengala Village, 475 Fitzgerald Rd, Sunshine West VIC 3020): left out, no Vicmap Address point within 50 m of the candidate position (nearest 60 m), read 2026-12-02.",
+    "Bombay Cafe and Takeaway (2 Garden Dr, Tullamarine VIC 3043): left out, no Vicmap Address point within 50 m of the candidate position (nearest 97 m), read 2026-12-02."
   ]
 };
