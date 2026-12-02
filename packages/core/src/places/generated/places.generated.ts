@@ -3116,6 +3116,62 @@ export const placeData: PlaceData = {
       "url": "https://www.damarose.com.au/",
       "licence": "Operator page, rights not stated; facts only (Dama Rose: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "coburger-co-coburg-src",
+      "publisher": "Coburger & Co",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (67 Moreland Rd, Coburg VIC 3058; dishes named on the page: Coburger with cheese, Makin Bacon Duplex Burger, Laid-Back Burger, Just Fries; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 67 MORELAND ROAD COBURG 3058, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.coburgerandco-online.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Coburger & Co: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "coburg-pizza-coburg-src",
+      "publisher": "Coburg Pizza",
+      "title": "Operator page (the venue's own website) (254 Sydney Rd, Coburg VIC 3058; dishes named on the page: Mexicana, Chicken Parmigiana, Carbonara, garlic bread). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 254 SYDNEY ROAD COBURG 3058, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.coburg-pizza.com.au",
+      "licence": "Operator page, rights not stated; facts only (Coburg Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "bluestone-american-bbq-coburg-src",
+      "publisher": "Bluestone American BBQ",
+      "title": "Operator page (the venue's own website) (470 Sydney Rd, Coburg VIC 3058; dishes named on the page: wings, BBQ, Graze n' Feast). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 470 SYDNEY ROAD COBURG 3058, 9 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.bluestoneamericanbbq.com/",
+      "licence": "Operator page, rights not stated; facts only (Bluestone American BBQ: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "pizza-pasta-house-fawkner-src",
+      "publisher": "Pizza Pasta House",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (32 Argyle St, Fawkner VIC 3060; dishes named on the page: Margherita, Garlic Bread, Chicken Wings, Chicken Parma; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 32 ARGYLE STREET FAWKNER 3060, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://pizzapastahouse.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Pizza Pasta House: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "cheezious-fawkner-fawkner-src",
+      "publisher": "Cheezious Fawkner",
+      "title": "Operator page (the venue's own website) (95 Anderson Rd, Fawkner VIC 3060; dishes named on the page: Cheezious Peri Peri Pizza, Crown Crust Pizza, Stuffed Crust Pizza, Mix Grill Pratha Roll, Pasta Alfredo; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 95 ANDERSON ROAD FAWKNER 3060, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.cheezious.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Cheezious Fawkner: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "branded-burgers-and-bar-seville-src",
+      "publisher": "Branded Burgers and Bar",
+      "title": "Operator page (the venue's own website) (Shop 11, 567 Warburton Hwy, Seville VIC 3139; dishes named on the page: Smokey and the Branded, Our Drummond Burger, zucchini and corn fritters, pancakes). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 567 WARBURTON HIGHWAY SEVILLE 3139, 24 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.brandedburgersandbar.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Branded Burgers and Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "woks-n-dumplings-hurstbridge-hurstbridge-src",
+      "publisher": "Woks N Dumplings Hurstbridge",
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (927 Heidelberg-Kinglake Rd, Hurstbridge VIC 3099; dishes named on the page: special fried rice, pork dumplings, homemade spring roll, fried rice, homemade dim sim). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 927 HEIDELBERG-KINGLAKE ROAD HURSTBRIDGE 3099, 18 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.woksndumplings-online.com.au/hurstbridge",
+      "licence": "Operator page, rights not stated; facts only (Woks N Dumplings Hurstbridge: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -11689,6 +11745,167 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "dama-rose-ivanhoe-src",
       "verification": "primary"
+    },
+    {
+      "id": "coburger-co-coburg",
+      "name": "Coburger & Co",
+      "kind": "cafe-restaurant",
+      "lat": -37.7563991171851,
+      "lng": 144.97431049581445,
+      "address": "67 Moreland Rd, Coburg VIC 3058",
+      "suburb": "Coburg",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Coburger with cheese, Makin Bacon Duplex Burger, Laid-Back Burger, Just Fries. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Coburger w/cheese Burger",
+            "price": "$21.35"
+          },
+          {
+            "name": "Makin Bacon Duplex Burger",
+            "price": "$28.95"
+          },
+          {
+            "name": "Laid-Back Burger",
+            "price": "$25.90"
+          }
+        ],
+        "sourceId": "coburger-co-coburg-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "coburger-co-coburg-src",
+      "verification": "primary"
+    },
+    {
+      "id": "coburg-pizza-coburg",
+      "name": "Coburg Pizza",
+      "kind": "cafe-restaurant",
+      "lat": -37.74837014798748,
+      "lng": 144.96558220310416,
+      "address": "254 Sydney Rd, Coburg VIC 3058",
+      "suburb": "Coburg",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Mexicana, Chicken Parmigiana, Carbonara, garlic bread. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "coburg-pizza-coburg-src",
+      "verification": "primary"
+    },
+    {
+      "id": "bluestone-american-bbq-coburg",
+      "name": "Bluestone American BBQ",
+      "kind": "cafe-restaurant",
+      "lat": -37.74228889391055,
+      "lng": 144.9666498121918,
+      "address": "470 Sydney Rd, Coburg VIC 3058",
+      "suburb": "Coburg",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names wings, BBQ, Graze n' Feast. Prices and opening hours are not recorded here: check the venue before you go. The page prints promotions, not a full menu, so no prices are recorded.",
+      "checked": "2026-12-02",
+      "sourceId": "bluestone-american-bbq-coburg-src",
+      "verification": "primary"
+    },
+    {
+      "id": "pizza-pasta-house-fawkner",
+      "name": "Pizza Pasta House",
+      "kind": "cafe-restaurant",
+      "lat": -37.71766041895806,
+      "lng": 144.97216863100442,
+      "address": "32 Argyle St, Fawkner VIC 3060",
+      "suburb": "Fawkner",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita, Garlic Bread, Chicken Wings, Chicken Parma. Opening hours are not recorded here: check the venue before you go. The page said online orders were not being accepted when read.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (large)",
+            "price": "$13.99"
+          },
+          {
+            "name": "Chicken Parma",
+            "price": "$15.99"
+          }
+        ],
+        "sourceId": "pizza-pasta-house-fawkner-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "pizza-pasta-house-fawkner-src",
+      "verification": "primary"
+    },
+    {
+      "id": "cheezious-fawkner-fawkner",
+      "name": "Cheezious Fawkner",
+      "kind": "cafe-restaurant",
+      "lat": -37.69594818687428,
+      "lng": 144.9682410052411,
+      "address": "95 Anderson Rd, Fawkner VIC 3060",
+      "suburb": "Fawkner",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Cheezious Peri Peri Pizza, Crown Crust Pizza, Stuffed Crust Pizza, Mix Grill Pratha Roll, Pasta Alfredo. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Mix Grill Pratha Roll",
+            "price": "$15"
+          }
+        ],
+        "sourceId": "cheezious-fawkner-fawkner-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "cheezious-fawkner-fawkner-src",
+      "verification": "primary"
+    },
+    {
+      "id": "branded-burgers-and-bar-seville",
+      "name": "Branded Burgers and Bar",
+      "kind": "cafe-restaurant",
+      "lat": -37.777661706074184,
+      "lng": 145.45912211519408,
+      "address": "Shop 11, 567 Warburton Hwy, Seville VIC 3139",
+      "suburb": "Seville",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Smokey and the Branded, Our Drummond Burger, zucchini and corn fritters, pancakes. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "branded-burgers-and-bar-seville-src",
+      "verification": "primary"
+    },
+    {
+      "id": "woks-n-dumplings-hurstbridge-hurstbridge",
+      "name": "Woks N Dumplings Hurstbridge",
+      "kind": "takeaway",
+      "lat": -37.63691673220091,
+      "lng": 145.19565562616322,
+      "address": "927 Heidelberg-Kinglake Rd, Hurstbridge VIC 3099",
+      "suburb": "Hurstbridge",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names special fried rice, pork dumplings, homemade spring roll, fried rice, homemade dim sim. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "woks-n-dumplings-hurstbridge-hurstbridge-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -11782,6 +11999,11 @@ export const placeData: PlaceData = {
     "Canto Caffe e Pizzeria (Building 14, RMIT University City Campus, 124 La Trobe St, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
     "Karomi Cafe (19 MacKenzie St, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 499 m), read 2026-12-02.",
     "Pass 44, cafes in Hawthorn, Blackburn, Rosanna, Glen Waverley and Caulfield South (read 2026-12-02): about 20 cafe candidates left out because the own domain did not resolve, redirected to an unrelated site, had a certificate error or placeholder page (Bek Cafe, Mr Miller, Hangar Cafe, Sycamore Tree, Foodstore Cafe, Little Birdie, Cafe on Miles, Uni Park, Garden State Diner, Dandelion Lounge, Suburban Cafe, Cafe n Addictions), or printed no street address, no dish names or only drinks and retail products (3L, Riviera, Dragonfly, Moon Rabbit, Be Good, Matta, Pettah Road, Soul Sisters, Little Things, Cafe Latte, Tonic and Grace, 57 Cafe, Code Five, Tara's (family pack prices only), Bikaner).",
-    "Pass 45, Heidelberg, Ivanhoe, Fairfield, Macleod and Montmorency (read 2026-12-02): about 16 candidates left out because the own domain did not resolve or returned 404 or 402 (Avtar, Doey's, Seafood Station, Allegria, Amonthai, Pinkie), or printed no street address, no dish names, only dishes from reviews or categories (Rosanna Fish and Chippery, Tarin Thai, Heritage Indian, Little Naples, Woodfire Pizzeria, Akamaru, Docasa, Narai Classic, Matsuya)."
+    "Pass 45, Heidelberg, Ivanhoe, Fairfield, Macleod and Montmorency (read 2026-12-02): about 16 candidates left out because the own domain did not resolve or returned 404 or 402 (Avtar, Doey's, Seafood Station, Allegria, Amonthai, Pinkie), or printed no street address, no dish names, only dishes from reviews or categories (Rosanna Fish and Chippery, Tarin Thai, Heritage Indian, Little Naples, Woodfire Pizzeria, Akamaru, Docasa, Narai Classic, Matsuya).",
+    "Pass 46, Hillside, Keilor, Coburg, Fawkner, Campbellfield, Heidelberg Heights, Watsonia, Montmorency, Bulleen, Seville, Hurstbridge and Taylors Lakes (read 2026-12-02): about 30 candidates left out because the own domain did not resolve, returned 403 or 500, or had a certificate error (Funky Thai, Patiala House, Wat The Pho, Charcoal Hub, Keilor Seafood, Chalita's Kitchen, Segafredo, Pisces, Ghalji, Ummah Thai, Corianders Leaf, Lime N Chilli, Makan District, Ming Chu, Bulleen Kebab, Goodfellas, Gully Boys, Boonpun, Mishou's (a casino page)), or printed no street address, no dish names or only a single dish (Pizza Workshop, Pinolo's, Craft Burger Co (prices but no address), Hometown Pizza, The Curry Story, Crossroads Diner, TISIRI (one price, no address), Eatalian Made, Afghan Kebab, UGO, Unico, Amore). Cheezious 'From' prices were not used.",
+    "Noodle Sushi House (1 Sanctuary Rd, Hillside VIC 3037): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
+    "Burger Temptation (1 Kraft Ct, Broadmeadows VIC 3047): left out, no Vicmap Address point within 50 m of the candidate position (nearest 2768 m), read 2026-12-02.",
+    "Eastern Red Asian Cuisine (109 Manningham Rd, Bulleen VIC 3105): left out, no Vicmap Address point within 50 m of the candidate position (nearest 153 m), read 2026-12-02.",
+    "Angie's Kitchen Watergardens (Shop 192, Watergardens Town Centre, 399 Melton Hwy, Taylors Lakes VIC 3038): left out, no Vicmap Address point within 50 m of the candidate position (nearest 235 m), read 2026-12-02."
   ]
 };
