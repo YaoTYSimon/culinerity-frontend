@@ -3622,27 +3622,11 @@ export const placeData: PlaceData = {
       "accessed": "2026-12-02"
     },
     {
-      "id": "paper-plate-restaurant-richmond-src",
-      "publisher": "Paper Plate Restaurant",
-      "title": "Operator page (the venue's own website) (318 Bridge Rd, Richmond VIC 3121; dishes named on the page: Vegetarian Phở, Five Spiced Duck Salad, Classic Spring Rolls; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 318 BRIDGE ROAD RICHMOND 3121, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
-      "url": "https://www.paperplate.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Paper Plate Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
-    },
-    {
       "id": "south-of-the-wall-cremorne-src",
       "publisher": "South of the Wall",
       "title": "Operator page (the venue's own website) (2/4 Cremorne St, Cremorne VIC 3121; dishes named on the page: Cactus Taco, Steak Taco, Mexican Chargrilled Chicken Skewers; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2-4 CREMORNE STREET CREMORNE 3121, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
       "url": "https://www.southofthewall.com.au/menu",
       "licence": "Operator page, rights not stated; facts only (South of the Wall: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
-    },
-    {
-      "id": "sublime-cafe-and-caterers-richmond-src",
-      "publisher": "Sublime Cafe and Caterers",
-      "title": "Operator page (the venue's own website) (436 Church St, Richmond VIC 3121; dishes named on the page: Ham & Cheese Toastie, Egg & Bacon Brioche, Bircher Muesli Cups; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 436 CHURCH STREET RICHMOND 3121, 17 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
-      "url": "https://www.sublimecaterers.com.au/fresh-deli-foods",
-      "licence": "Operator page, rights not stated; facts only (Sublime Cafe and Caterers: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
     },
     {
@@ -3670,14 +3654,6 @@ export const placeData: PlaceData = {
       "accessed": "2026-12-02"
     },
     {
-      "id": "snow-monkey-ramen-south-yarra-src",
-      "publisher": "Snow Monkey Ramen",
-      "title": "Operator page (the venue's own website) (Unit 2/180 Toorak Rd, South Yarra VIC 3141; dishes named on the page: Tonkotsu Ramen, Black Garlic Ramen, Veggie Ramen; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 180 TOORAK ROAD SOUTH YARRA 3141, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
-      "url": "https://snowmonkeyramen.com/menu-snow-monkey-ramen/",
-      "licence": "Operator page, rights not stated; facts only (Snow Monkey Ramen: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
-    },
-    {
       "id": "dumpling-table-south-yarra-src",
       "publisher": "Dumpling Table",
       "title": "Operator page (the venue's own website) (shop 6/210 Toorak Rd, South Yarra VIC 3141; dishes named on the page: Signature Fried Peking Pork Dumplings (15 Pcs), Signature Steamed Pork Dumplings (15 Pcs), Steamed Veg Dumplings (15 Pcs); prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 7/210 TOORAK ROAD SOUTH YARRA 3141, 24 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
@@ -3699,6 +3675,158 @@ export const placeData: PlaceData = {
       "title": "Operator page (the venue's own website) (308 Toorak Rd, South Yarra VIC 3141; dishes named on the page: Hall of Flames Chicken, Peppered Lamb, Smoked Kumb; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 308 TOORAK ROAD SOUTH YARRA 3141, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
       "url": "https://dhallofflames.com.au/dinner/",
       "licence": "Operator page, rights not stated; facts only (D Hall of Flames: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "chancery-lane-melbourne-src",
+      "publisher": "Chancery Lane",
+      "title": "Operator page (the venue's own website) (430 Little Collins St, Melbourne VIC 3000; dishes named on the page: Hand rolled gnocchi, Brisbane Valley quail, Passionfruit sorbet). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 430 LITTLE COLLINS STREET MELBOURNE 3000, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://chancerylane.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (Chancery Lane: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "bottega-restaurant-melbourne-src",
+      "publisher": "Bottega Restaurant",
+      "title": "Operator page (the venue's own website) (74 Bourke St, Melbourne VIC 3000; dishes named on the page: Half shell baked scallops, Short rib ragù, Coconut panna cotta). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 72-74 BOURKE STREET MELBOURNE 3000, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.bottega.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Bottega Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "caffe-e-torta-melbourne-src",
+      "publisher": "Caffe E Torta",
+      "title": "Operator page (the venue's own website) (314 Little Collins St, Melbourne VIC 3000; dishes named on the page: Classic Porridge, Avocado on Sourdough, Double Baked Chocolate Cake). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 314 LITTLE COLLINS STREET MELBOURNE 3000, 9 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.caffeetorta.com/caffe-e-torta-menu",
+      "licence": "Operator page, rights not stated; facts only (Caffe E Torta: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "classic-curry-melbourne-src",
+      "publisher": "Classic Curry",
+      "title": "Operator page (the venue's own website) (597 Elizabeth St, Melbourne VIC 3000; dishes named on the page: Paneer Pakora, Lamb Biryani, Mixed Vegetables). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 597 ELIZABETH STREET MELBOURNE 3000, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://classiccurry.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Classic Curry: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "khaosan-lane-melbourne-src",
+      "publisher": "Khaosan Lane",
+      "title": "Operator page (the venue's own website) (350 Bourke St Shop G25 Melbourne GPO, Melbourne VIC 3000; dishes named on the page: Khao Mun Kai Tod, Khao Kha Moo, Gai Yang Don). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for S8A/350 BOURKE STREET MELBOURNE 3000, 44 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.khaosanlane.com/",
+      "licence": "Operator page, rights not stated; facts only (Khaosan Lane: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "liminal-melbourne-src",
+      "publisher": "Liminal",
+      "title": "Operator page (the venue's own website) (161 Collins St, Melbourne VIC 3000; dishes named on the page: Liminal Granola, Corn Fritters, LFC Burger). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 161 COLLINS STREET MELBOURNE 3000, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.liminalmelbourne.com/menu",
+      "licence": "Operator page, rights not stated; facts only (Liminal: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "il-solito-posto-melbourne-src",
+      "publisher": "Il Solito Posto",
+      "title": "Operator page (the venue's own website) (113 Collins St, Melbourne VIC 3000; dishes named on the page: Insalata Caprese, Farfalle al Salmone, Agnello al Forno). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 107-113 COLLINS STREET MELBOURNE 3000, 33 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://ilsolitoposto.com.au/menus/trattoria-and-cafe-menu/",
+      "licence": "Operator page, rights not stated; facts only (Il Solito Posto: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "delhi-rocks-melbourne-src",
+      "publisher": "Delhi Rocks",
+      "title": "Operator page (the venue's own website) (205 King St, Melbourne VIC 3000; dishes named on the page: Bread Pakora, Black Channa Masala, Afghani Chicken Curry). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 205 KING STREET MELBOURNE 3000, 22 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.delhirocks.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (Delhi Rocks: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "robomao-melbourne-src",
+      "publisher": "RoboMao",
+      "title": "Operator page (the venue's own website) (214 Little Bourke St, Melbourne VIC 3000; dishes named on the page: Beef Guotie, Chili Oil Wontons, Yuxiang Eggplant). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 214-216 LITTLE BOURKE STREET MELBOURNE 3000, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.robomao.com.au/traditionalmenu",
+      "licence": "Operator page, rights not stated; facts only (RoboMao: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "denmark-house-melbourne-src",
+      "publisher": "Denmark House",
+      "title": "Operator page (the venue's own website) (428 Little Bourke St, Melbourne VIC 3000; dishes named on the page: Chicken Salad, Sourdough Bread). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 201/428 LITTLE BOURKE STREET MELBOURNE 3000, 12 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://denmarkhouse.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (Denmark House: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "delhi-streets-melbourne-src",
+      "publisher": "Delhi Streets",
+      "title": "Operator page (the venue's own website) (22 Katherine Pl, Melbourne VIC 3000; dishes named on the page: Paneer Pizza, Chicken Curry Thali, Ras Malai). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 22 KATHERINE PLACE MELBOURNE 3000, 18 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.delhistreets.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Delhi Streets: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "basil-with-thyme-melbourne-src",
+      "publisher": "Basil with Thyme",
+      "title": "Operator page (the venue's own website) (271 William St, Melbourne VIC 3000; dishes named on the page: Chicken Parmigiana, Beef Burger, Lasagna). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 271 WILLIAM STREET MELBOURNE 3000, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.basilwiththyme.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Basil with Thyme: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "the-bank-on-collins-melbourne-src",
+      "publisher": "The Bank on Collins",
+      "title": "Operator page (the venue's own website) (394 Collins St, Melbourne VIC 3000; dishes named on the page: Crispy Fried Loligo Calamari, Slow Cooked Beef Cheek, 400g Rump Steak). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 206/394 COLLINS STREET MELBOURNE 3000, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://thebankoncollins.au/modern-australian-pub-menu/",
+      "licence": "Operator page, rights not stated; facts only (The Bank on Collins: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "tazio-melbourne-src",
+      "publisher": "Tazio",
+      "title": "Operator page (the venue's own website) (91 Flinders Ln, Melbourne VIC 3000; dishes named on the page: Burrata, Stone Baked Pizza). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 91 FLINDERS LANE MELBOURNE 3000, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://tazio.com.au/dinner-menu/",
+      "licence": "Operator page, rights not stated; facts only (Tazio: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "shou-sumiyaki-melbourne-src",
+      "publisher": "Shou Sumiyaki",
+      "title": "Operator page (the venue's own website) (160 Little Bourke St, Melbourne VIC 3000; dishes named on the page: Tori no Karaage, Wagyu Beef Tataki Salad, A5 Kagoshima Steak). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 160 LITTLE BOURKE STREET MELBOURNE 3000, 17 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://shousumiyaki.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Shou Sumiyaki: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "lunar-by-hikari-brunswick-src",
+      "publisher": "Lunar by Hikari",
+      "title": "Operator page (the venue's own website) (458 Sydney Rd, Brunswick VIC 3056; dishes named on the page: chicken katsu sando, tofu salad, chicken katsu caesar salad). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3/458 SYDNEY ROAD BRUNSWICK 3056, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.lunarbyhikari.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Lunar by Hikari: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "le-bon-ton-collingwood-src",
+      "publisher": "Le Bon Ton",
+      "title": "Operator page (the venue's own website) (51 Gipps St, Collingwood VIC 3066; dishes named on the page: Cheesy Mac & Jalapeño Bites, Burnt Ends, Chicken Parma). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 47-51 GIPPS STREET COLLINGWOOD 3066, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.lebonton.com.au/eat-drink",
+      "licence": "Operator page, rights not stated; facts only (Le Bon Ton: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "mister-coppin-richmond-src",
+      "publisher": "Mister Coppin",
+      "title": "Operator page (the venue's own website) (Unit 10/53 Coppin St, Richmond VIC 3121; dishes named on the page: Smoked Salmon Rosti Benedict, Steak Sandwich, Super Green). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 12/53 COPPIN STREET RICHMOND 3121, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://mistercoppin.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Mister Coppin: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "longrain-melbourne-melbourne-src",
+      "publisher": "Longrain Melbourne",
+      "title": "Operator page (the venue's own website) (44 Little Bourke St, Melbourne VIC 3000; dishes named on the page: Chicken satay skewer, Gaeng Rawang, Stir fried Asian greens). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 40-44 LITTLE BOURKE STREET MELBOURNE 3000, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://longrainmelbourne.com/food/",
+      "licence": "Operator page, rights not stated; facts only (Longrain Melbourne: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
     }
   ],
@@ -14798,41 +14926,6 @@ export const placeData: PlaceData = {
       "verification": "primary"
     },
     {
-      "id": "paper-plate-restaurant-richmond",
-      "name": "Paper Plate Restaurant",
-      "kind": "cafe-restaurant",
-      "lat": -37.8190556321964,
-      "lng": 145.00193712416214,
-      "address": "318 Bridge Rd, Richmond VIC 3121",
-      "suburb": "Richmond",
-      "priceBand": "mid",
-      "priceBasis": "stated",
-      "fit": [],
-      "access": "open",
-      "note": "Sources undated: operator page only. Menu names Vegetarian Phở, Five Spiced Duck Salad, Classic Spring Rolls. Opening hours are not recorded here: check the venue before you go.",
-      "prices": {
-        "items": [
-          {
-            "name": "Vegetarian Phở",
-            "price": "$20.50"
-          },
-          {
-            "name": "Five Spiced Duck Salad",
-            "price": "$28.50"
-          },
-          {
-            "name": "Classic Spring Rolls",
-            "price": "$17.50"
-          }
-        ],
-        "sourceId": "paper-plate-restaurant-richmond-src",
-        "checked": "2026-12-02"
-      },
-      "checked": "2026-12-02",
-      "sourceId": "paper-plate-restaurant-richmond-src",
-      "verification": "primary"
-    },
-    {
       "id": "south-of-the-wall-cremorne",
       "name": "South of the Wall",
       "kind": "cafe-restaurant",
@@ -14865,41 +14958,6 @@ export const placeData: PlaceData = {
       },
       "checked": "2026-12-02",
       "sourceId": "south-of-the-wall-cremorne-src",
-      "verification": "primary"
-    },
-    {
-      "id": "sublime-cafe-and-caterers-richmond",
-      "name": "Sublime Cafe and Caterers",
-      "kind": "cafe-restaurant",
-      "lat": -37.82517826903432,
-      "lng": 144.99773758734548,
-      "address": "436 Church St, Richmond VIC 3121",
-      "suburb": "Richmond",
-      "priceBand": "budget",
-      "priceBasis": "stated",
-      "fit": [],
-      "access": "open",
-      "note": "Sources undated: operator page only. Menu names Ham & Cheese Toastie, Egg & Bacon Brioche, Bircher Muesli Cups. Opening hours are not recorded here: check the venue before you go.",
-      "prices": {
-        "items": [
-          {
-            "name": "Ham & Cheese Toastie",
-            "price": "$9.95"
-          },
-          {
-            "name": "Egg & Bacon Brioche",
-            "price": "$9.50"
-          },
-          {
-            "name": "Bircher Muesli Cups",
-            "price": "$9.50"
-          }
-        ],
-        "sourceId": "sublime-cafe-and-caterers-richmond-src",
-        "checked": "2026-12-02"
-      },
-      "checked": "2026-12-02",
-      "sourceId": "sublime-cafe-and-caterers-richmond-src",
       "verification": "primary"
     },
     {
@@ -15008,41 +15066,6 @@ export const placeData: PlaceData = {
       "verification": "primary"
     },
     {
-      "id": "snow-monkey-ramen-south-yarra",
-      "name": "Snow Monkey Ramen",
-      "kind": "cafe-restaurant",
-      "lat": -37.839342064689994,
-      "lng": 144.9931280540432,
-      "address": "Unit 2/180 Toorak Rd, South Yarra VIC 3141",
-      "suburb": "South Yarra",
-      "priceBand": "mid",
-      "priceBasis": "stated",
-      "fit": [],
-      "access": "open",
-      "note": "Sources undated: operator page only. Menu names Tonkotsu Ramen, Black Garlic Ramen, Veggie Ramen. Opening hours are not recorded here: check the venue before you go.",
-      "prices": {
-        "items": [
-          {
-            "name": "Tonkotsu Ramen",
-            "price": "$21.80"
-          },
-          {
-            "name": "Black Garlic Ramen",
-            "price": "$25.80"
-          },
-          {
-            "name": "Veggie Ramen",
-            "price": "$18.90"
-          }
-        ],
-        "sourceId": "snow-monkey-ramen-south-yarra-src",
-        "checked": "2026-12-02"
-      },
-      "checked": "2026-12-02",
-      "sourceId": "snow-monkey-ramen-south-yarra-src",
-      "verification": "primary"
-    },
-    {
       "id": "dumpling-table-south-yarra",
       "name": "Dumpling Table",
       "kind": "cafe-restaurant",
@@ -15145,6 +15168,329 @@ export const placeData: PlaceData = {
       },
       "checked": "2026-12-02",
       "sourceId": "d-hall-of-flames-south-yarra-src",
+      "verification": "primary"
+    },
+    {
+      "id": "chancery-lane-melbourne",
+      "name": "Chancery Lane",
+      "kind": "cafe-restaurant",
+      "lat": -37.81608438174618,
+      "lng": 144.96020396075207,
+      "address": "430 Little Collins St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Hand rolled gnocchi, Brisbane Valley quail, Passionfruit sorbet. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "chancery-lane-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "bottega-restaurant-melbourne",
+      "name": "Bottega Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.811728326944284,
+      "lng": 144.9710358500413,
+      "address": "74 Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Half shell baked scallops, Short rib ragù, Coconut panna cotta. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "bottega-restaurant-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "caffe-e-torta-melbourne",
+      "name": "Caffe E Torta",
+      "kind": "cafe-restaurant",
+      "lat": -37.81490775299569,
+      "lng": 144.96426682428816,
+      "address": "314 Little Collins St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Classic Porridge, Avocado on Sourdough, Double Baked Chocolate Cake. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "caffe-e-torta-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "classic-curry-melbourne",
+      "name": "Classic Curry",
+      "kind": "cafe-restaurant",
+      "lat": -37.8043844340233,
+      "lng": 144.9581646970222,
+      "address": "597 Elizabeth St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Paneer Pakora, Lamb Biryani, Mixed Vegetables. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "classic-curry-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "khaosan-lane-melbourne",
+      "name": "Khaosan Lane",
+      "kind": "cafe-restaurant",
+      "lat": -37.813914790794335,
+      "lng": 144.96350917978765,
+      "address": "350 Bourke St Shop G25 Melbourne GPO, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Khao Mun Kai Tod, Khao Kha Moo, Gai Yang Don. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "khaosan-lane-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "liminal-melbourne",
+      "name": "Liminal",
+      "kind": "cafe-restaurant",
+      "lat": -37.815086307343584,
+      "lng": 144.96863169064295,
+      "address": "161 Collins St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Liminal Granola, Corn Fritters, LFC Burger. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "liminal-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "il-solito-posto-melbourne",
+      "name": "Il Solito Posto",
+      "kind": "cafe-restaurant",
+      "lat": -37.81461919268941,
+      "lng": 144.97023812989926,
+      "address": "113 Collins St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Insalata Caprese, Farfalle al Salmone, Agnello al Forno. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "il-solito-posto-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "delhi-rocks-melbourne",
+      "name": "Delhi Rocks",
+      "kind": "cafe-restaurant",
+      "lat": -37.8153610018942,
+      "lng": 144.9549845773731,
+      "address": "205 King St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Bread Pakora, Black Channa Masala, Afghani Chicken Curry. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "delhi-rocks-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "robomao-melbourne",
+      "name": "RoboMao",
+      "kind": "cafe-restaurant",
+      "lat": -37.81210342708777,
+      "lng": 144.96626434330676,
+      "address": "214 Little Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Beef Guotie, Chili Oil Wontons, Yuxiang Eggplant. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "robomao-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "denmark-house-melbourne",
+      "name": "Denmark House",
+      "kind": "cafe-restaurant",
+      "lat": -37.813971185773696,
+      "lng": 144.9597932087834,
+      "address": "428 Little Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Salad, Sourdough Bread. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "denmark-house-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "delhi-streets-melbourne",
+      "name": "Delhi Streets",
+      "kind": "cafe-restaurant",
+      "lat": -37.81993046001817,
+      "lng": 144.95662256905544,
+      "address": "22 Katherine Pl, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Paneer Pizza, Chicken Curry Thali, Ras Malai. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "delhi-streets-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "basil-with-thyme-melbourne",
+      "name": "Basil with Thyme",
+      "kind": "cafe-restaurant",
+      "lat": -37.81265597205029,
+      "lng": 144.95655913542,
+      "address": "271 William St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Parmigiana, Beef Burger, Lasagna. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "basil-with-thyme-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "the-bank-on-collins-melbourne",
+      "name": "The Bank on Collins",
+      "kind": "cafe-restaurant",
+      "lat": -37.81680516926665,
+      "lng": 144.96119144820122,
+      "address": "394 Collins St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Crispy Fried Loligo Calamari, Slow Cooked Beef Cheek, 400g Rump Steak. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "the-bank-on-collins-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "tazio-melbourne",
+      "name": "Tazio",
+      "kind": "cafe-restaurant",
+      "lat": -37.81536181871365,
+      "lng": 144.97119532525866,
+      "address": "91 Flinders Ln, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Burrata, Stone Baked Pizza. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "tazio-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "shou-sumiyaki-melbourne",
+      "name": "Shou Sumiyaki",
+      "kind": "cafe-restaurant",
+      "lat": -37.811628310184446,
+      "lng": 144.96796874204816,
+      "address": "160 Little Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Tori no Karaage, Wagyu Beef Tataki Salad, A5 Kagoshima Steak. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "shou-sumiyaki-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "lunar-by-hikari-brunswick",
+      "name": "Lunar by Hikari",
+      "kind": "cafe-restaurant",
+      "lat": -37.76727748934695,
+      "lng": 144.96230302533039,
+      "address": "458 Sydney Rd, Brunswick VIC 3056",
+      "suburb": "Brunswick",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names chicken katsu sando, tofu salad, chicken katsu caesar salad. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "lunar-by-hikari-brunswick-src",
+      "verification": "primary"
+    },
+    {
+      "id": "le-bon-ton-collingwood",
+      "name": "Le Bon Ton",
+      "kind": "cafe-restaurant",
+      "lat": -37.80479551313196,
+      "lng": 144.98858208373383,
+      "address": "51 Gipps St, Collingwood VIC 3066",
+      "suburb": "Collingwood",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Cheesy Mac & Jalapeño Bites, Burnt Ends, Chicken Parma. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "le-bon-ton-collingwood-src",
+      "verification": "primary"
+    },
+    {
+      "id": "mister-coppin-richmond",
+      "name": "Mister Coppin",
+      "kind": "cafe-restaurant",
+      "lat": -37.820079749750754,
+      "lng": 145.0038186248635,
+      "address": "Unit 10/53 Coppin St, Richmond VIC 3121",
+      "suburb": "Richmond",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Smoked Salmon Rosti Benedict, Steak Sandwich, Super Green. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "mister-coppin-richmond-src",
+      "verification": "primary"
+    },
+    {
+      "id": "longrain-melbourne-melbourne",
+      "name": "Longrain Melbourne",
+      "kind": "cafe-restaurant",
+      "lat": -37.81063466301169,
+      "lng": 144.97121718126957,
+      "address": "44 Little Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken satay skewer, Gaeng Rawang, Stir fried Asian greens. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "longrain-melbourne-melbourne-src",
       "verification": "primary"
     }
   ],
@@ -15255,6 +15601,7 @@ export const placeData: PlaceData = {
     "Pass 51, outer ring and takeaways (read 2026-12-02): the remaining own-domain candidates from the bulk shards in Geelong, the Bellarine, the Mornington Peninsula, Phillip Island, Berwick, Pakenham, Cranbourne, Sunbury, Melton and the south-east, and about 240 takeaway and bakery candidates, were fetched as text (about 190 left out: unresolved or erroring domains, JS-only or booking shells, address not printed on the page, prices only as ranges, 'From' prices, one-decimal prices such as $31.9, A$-prefixed ordering pages, catering or cake prices, or chains). Left out for no Vicmap Address point within 50 m: Kefco Cafe (1090 Centre Rd, Oakleigh South).",
     "Pass 52, second look at candidates whose home page showed no prices (read 2026-12-02): about 1000 own-domain candidates were re-fetched at /menu, /menus, /our-menu, /menu.html, /food, /food-menu, /online-menu and /dine-in-menu (text only, one request per path until a page printed at least 6 dollar prices); about 28 pages did, and 9 were added. Left out: template placeholder menus (Khaomai Eatery, Aladdin's Kebabs and Pizza), combo-deal-only pages (Dingley Kebab House), pages where dish names could not be tied to prices (Angkor Cafe, Peach Orchard Grove, Fork N Flower, Kolapasi's neighbours), a chain outlet (Johnny Boys Langwarrin), and Kolapasi Indian Kitchen (no Vicmap Address point within 50 m). O'Town (92 Kingsway, Glen Waverley) was found via a web search for the operator's own ordering page.",
     "Pass 53 (read 2026-12-02): about 100 existing places without printed prices had their own site tried again at the usual menu paths; 7 now print exact dollar prices. Left unrecorded: combo and deal-only pages (Papa Joes, Dingley-style deals), placeholder template menus (Khaomai Eatery, Aladhins Kebabs & Pizza), pages where only some dishes could be tied to a price (Peking Duck Dynasty, Wagyu Bowl). About 260 candidates whose domain did not resolve were retried once with and without www: none resolved.",
-    "Pass 54a (read 2026-12-02), Overture candidates with no website in the CBD, Southbank, Docklands, South Yarra, Prahran, Richmond, Collingwood, Brunswick, Footscray, Box Hill and Glen Waverley (about 1,860 names): the venue's own domain was found by trying name-based .com.au and .com addresses (4 web searches were also tried and returned only aggregators), and accepted only where that site's own page printed the same street address. About 280 sites matched; those with printed dollar prices for dishes were added. Left out: pages with no dish prices in text, menus only as images or PDFs, prices with one decimal place (such as $14.9), a Vicmap point more than 50 m from the candidate or none for the address (My Goodness 637 Lonsdale Street, 10 Hoff Cafe, Baci Restaurant, Saffron Delights), and chain shops whose page gave no outlet address."
+    "Pass 54a (read 2026-12-02), Overture candidates with no website in the CBD, Southbank, Docklands, South Yarra, Prahran, Richmond, Collingwood, Brunswick, Footscray, Box Hill and Glen Waverley (about 1,860 names): the venue's own domain was found by trying name-based .com.au and .com addresses (4 web searches were also tried and returned only aggregators), and accepted only where that site's own page printed the same street address. About 280 sites matched; those with printed dollar prices for dishes were added. Left out: pages with no dish prices in text, menus only as images or PDFs, prices with one decimal place (such as $14.9), a Vicmap point more than 50 m from the candidate or none for the address (My Goodness 637 Lonsdale Street, 10 Hoff Cafe, Baci Restaurant, Saffron Delights), and chain shops whose page gave no outlet address.",
+    "Pass 54b (read 2026-12-02), the 20 unpriced CBD, Brunswick, Collingwood and Richmond venues with a menu page of dish names but no dollar prices: 19 added (dish names checked against the page text). Xinjiang Lamian left out (its gallery page does not print the street address). Also removed three pass 54a venues (Paper Plate Restaurant, Sublime Cafe and Caterers, Snow Monkey Ramen) because the menu page cited for their prices does not itself print the street address. Not added from the same sweep: pages with only gallery images or PDFs, a hijacked domain (Restaurant 1903 now serves casino spam), prices written without a dollar sign (Pizze Societe, Workshop Bros), and menus behind a single-page app."
   ]
 };
