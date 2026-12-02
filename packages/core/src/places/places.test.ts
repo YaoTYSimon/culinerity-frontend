@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { placeData } from './source';
 import { StaticPlaceSource, activeNotices, coverage, placeSourceFor, runningPlaces } from './source';
 import { MockPlaceSource } from '../sources/mock/mockPlaceSource';
+import { bandFromPrices } from './prices';
 import type { Place, PlaceKind, PriceBand } from './types';
 
 /** The estimate used when a source states no price. */
@@ -25,8 +26,9 @@ const DEFAULT_BAND: Record<PlaceKind, PriceBand[]> = {
   'co-op': ['budget'],
   market: ['budget', 'mid', 'pricier'],
   grocer: ['budget', 'mid'],
-  takeaway: ['mid'],
-  'cafe-restaurant': ['mid'],
+  // Printed menu prices (2 or more) derive the band, so these two kinds may sit at any of the three.
+  takeaway: ['budget', 'mid', 'pricier'],
+  'cafe-restaurant': ['budget', 'mid', 'pricier'],
 };
 
 describe('PlaceSource.sources', () => {
@@ -101,6 +103,14 @@ describe('runningPlaces', () => {
 });
 
 describe('committed places', () => {
+  it('derive the band from printed prices, and print them only from the venue own page', () => {
+    for (const p of placeData.places.filter((x) => x.prices)) {
+      expect(p.verification, p.id).toBe('primary');
+      expect(p.prices!.items.length, p.id).toBeLessThanOrEqual(3);
+      const band = bandFromPrices(p.prices!.items);
+      if (band) expect([p.priceBand, p.priceBasis], p.id).toEqual([band, 'stated']);
+    }
+  });
   it('give every place whose hours name an end date an endsOn that matches', () => {
     const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
     for (const p of placeData.places) {

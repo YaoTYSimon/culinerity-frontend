@@ -2,14 +2,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  MockPlaceSource, StaticPlaceSource, formatDistance, haversineMetres, placeData, rankSentence, roundOrigin,
+  MockPlaceSource, StaticPlaceSource, formatDistance, haversineMetres, placeData, rankSentence, roundOrigin, runningPlaces,
   type LocationProvider, type LocationResult, type Place, type PlaceSource,
 } from '@culinerity/core';
 import { LocationProviderContext } from '../location/LocationContext';
 import { createServices } from '../services/container';
 import { ServicesProvider } from '../services/ServicesContext';
 import { Nearby } from './Nearby';
-import { NearbyPlaceRow } from './NearbyPlaceRow';
+import { NearbyPlaceRow, melbourneToday } from './NearbyPlaceRow';
 import type { View } from './views';
 
 /** The filter groups live behind the Filters pill; open it (once) before reaching for a pill. */
@@ -411,7 +411,7 @@ describe('Nearby', () => {
 
   it('renders the generated coverage statement and the licence text of the sources', async () => {
     renderNearby(fake(OK), {}, new StaticPlaceSource());
-    const n = placeData.places.length;
+    const n = runningPlaces(placeData.places, melbourneToday()).length;
     expect(await screen.findByText(new RegExp(`${n} places`))).toBeInTheDocument();
     expect(screen.getByText('Where this comes from')).toBeInTheDocument();
     expect(screen.getByText(placeData.sources[0].licence)).toBeInTheDocument();
@@ -533,6 +533,20 @@ describe('NearbyPlaceRow', () => {
     expect(screen.getByRole('link', { name: /Row Charity/ })).toHaveAttribute('href', 'https://row.example/help');
     expect(screen.getByText('Closed for renovation')).toBeVisible();
     expect(screen.queryByText('Old news')).not.toBeInTheDocument();
+  });
+
+  it('shows printed menu prices in Details with the date and own-page words, flags them after 6 months and hides them after 12', () => {
+    const priced: Place = { ...base, kind: 'takeaway', priceBand: 'mid', priceBasis: 'stated', prices: { items: [{ name: 'Burger', price: '$16.50' }, { name: 'Fries', price: '$6' }], sourceId: 's', checked: '2026-12-02' } };
+    const { unmount } = row(priced, '2026-12-03');
+    fireEvent.click(toggle());
+    expect(screen.getByText(/Burger \$16\.50 · Fries \$6/).closest('p')).toHaveTextContent("Menu: Burger $16.50 · Fries $6 (checked 2 Dec 2026, venue's own page)");
+    unmount();
+    row(priced, '2027-06-03');
+    fireEvent.click(toggle());
+    expect(screen.getByText(/Burger \$16\.50/).closest('p')).toHaveTextContent("venue's own page; may be out of date)");
+    document.body.innerHTML = '';
+    row(priced, '2027-12-03');
+    expect(screen.queryByText(/Burger/)).not.toBeInTheDocument();
   });
 
   it('Details is a button whose aria-controls points at the details region', () => {

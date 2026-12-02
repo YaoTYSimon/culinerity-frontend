@@ -5473,10 +5473,28 @@ export const placeData: PlaceData = {
       "address": "52 Outlook Dr, Dandenong North Vic 3175",
       "suburb": "Dandenong North",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names fish and chips, chicken nuggets and milkshake. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names fish and chips, chicken nuggets and milkshake. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Souvlaki",
+            "price": "$15.25"
+          },
+          {
+            "name": "Regular HSP",
+            "price": "$19.30"
+          },
+          {
+            "name": "Cheese Burger",
+            "price": "$10.70"
+          }
+        ],
+        "sourceId": "outlook-drive-fish-and-chips-dandenong-north-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-11-23",
       "sourceId": "outlook-drive-fish-and-chips-dandenong-north-src",
       "verification": "primary"
@@ -5523,11 +5541,25 @@ export const placeData: PlaceData = {
       "lng": 145.00995641973773,
       "address": "242 Broadway RESERVOIR VIC 3073",
       "suburb": "Reservoir",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names fish and chips and chicken nuggets. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names fish and chips and chicken nuggets. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Flake",
+            "price": "$9.55"
+          },
+          {
+            "name": "Fish Souvlaki",
+            "price": "$12.30"
+          }
+        ],
+        "sourceId": "d-and-s-fish-and-chips-reservoir-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-11-23",
       "sourceId": "d-and-s-fish-and-chips-reservoir-src",
       "verification": "primary"
@@ -5677,10 +5709,24 @@ export const placeData: PlaceData = {
       "address": "215 Beach St, Frankston Vic 3199",
       "suburb": "Frankston",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names flake, chicken nugget, nugget pack, potato cake, dim sim, Chiko Roll and chicken souvlaki. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names flake, chicken nugget, nugget pack, potato cake, dim sim, Chiko Roll and chicken souvlaki. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Veggie Burger",
+            "price": "$14.05"
+          },
+          {
+            "name": "Steak with the Lot Sandwich",
+            "price": "$19.10"
+          }
+        ],
+        "sourceId": "pacific-fish-and-chips-frankston-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-11-25",
       "sourceId": "pacific-fish-and-chips-frankston-src",
       "verification": "primary"
@@ -5711,10 +5757,28 @@ export const placeData: PlaceData = {
       "address": "78 Cranbourne Rd FRANKSTON VIC 3199",
       "suburb": "Frankston",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Old School Burger, Southern Fried Chicken Burger, crispy tenders, wings, American dogs (Wall Street, LA Galaxy, Kansas, Nashville, Chicago) and milkshakes. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Old School Burger, Southern Fried Chicken Burger, crispy tenders, wings, American dogs (Wall Street, LA Galaxy, Kansas, Nashville, Chicago) and milkshakes. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Old School Burger",
+            "price": "$10.15"
+          },
+          {
+            "name": "Hangover Burger",
+            "price": "$16.25"
+          },
+          {
+            "name": "Burger Days Burger",
+            "price": "$19.30"
+          }
+        ],
+        "sourceId": "burger-days-frankston-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-11-25",
       "sourceId": "burger-days-frankston-src",
       "verification": "primary"
@@ -5846,11 +5910,25 @@ export const placeData: PlaceData = {
       "lng": 144.818,
       "address": "2/4 Talintyre Rd SUNSHINE WEST VIC 3020",
       "suburb": "Sunshine West",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names hot dog, hot dog special, chicken nuggets, hamburger, flake, potato cakes and milkshakes. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names hot dog, hot dog special, chicken nuggets, hamburger, flake, potato cakes and milkshakes. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Flake",
+            "price": "$12.20"
+          },
+          {
+            "name": "Mix Souvlaki",
+            "price": "$15.95"
+          }
+        ],
+        "sourceId": "goodfellas-fish-and-chip-sunshine-west-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-11-25",
       "sourceId": "goodfellas-fish-and-chip-sunshine-west-src",
       "verification": "primary"
@@ -5864,10 +5942,28 @@ export const placeData: PlaceData = {
       "address": "543 High St, Epping Vic 3076",
       "suburb": "Epping",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names lamb kebab, chicken kebab, Adana kebab, falafel, chicken HSP, flake, Chiko Rolls and dim sim. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names lamb kebab, chicken kebab, Adana kebab, falafel, chicken HSP, flake, Chiko Rolls and dim sim. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Flake",
+            "price": "$10.15"
+          },
+          {
+            "name": "Lamb HSP",
+            "price": "$17.30"
+          },
+          {
+            "name": "Lamb Shish Meal",
+            "price": "$24.40"
+          }
+        ],
+        "sourceId": "epping-kebab-fish-and-chips-epping-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-11-25",
       "sourceId": "epping-kebab-fish-and-chips-epping-src",
       "verification": "primary"
@@ -5897,11 +5993,25 @@ export const placeData: PlaceData = {
       "lng": 145.00642203598161,
       "address": "Shop 13, 315A Harvest Home Rd EPPING VIC 3076",
       "suburb": "Epping",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names chicken nugget, chicken wing, chicken tender, battered hotdog, cheeseburger, chicken souvlaki and potato cake. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names chicken nugget, chicken wing, chicken tender, battered hotdog, cheeseburger, chicken souvlaki and potato cake. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Plain Burger",
+            "price": "$10.80"
+          },
+          {
+            "name": "Mixed Souvlaki",
+            "price": "$17.50"
+          }
+        ],
+        "sourceId": "catch-20two-epping-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-11-25",
       "sourceId": "catch-20two-epping-src",
       "verification": "primary"

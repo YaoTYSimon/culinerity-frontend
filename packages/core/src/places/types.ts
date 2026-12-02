@@ -18,6 +18,15 @@ export interface PlaceNotice {
   until: string;
 }
 
+/** Up to 3 menu items with the dollar price exactly as the venue's own page prints it. */
+export interface PlacePrices {
+  items: { name: string; price: string }[];
+  /** The venue's own menu or ordering page (never a delivery app, aggregator, review site or map). */
+  sourceId: string;
+  /** ISO date (YYYY-MM-DD) the prices were read. */
+  checked: string;
+}
+
 export interface Place {
   id: string;
   name: string;
@@ -33,6 +42,8 @@ export interface Place {
   access: PlaceAccess;
   /** The source's own words; absent when the source states none. */
   hours?: string;
+  /** Printed menu prices from the venue's own page; with 2 or more, `priceBand` is derived from them (`bandFromPrices`). */
+  prices?: PlacePrices;
   /** Plain, user-facing remark (eligibility, what to confirm). */
   note?: string;
   /** Dated notices from the source; show only while `until` (YYYY-MM-DD, inclusive) has not passed. */
