@@ -2060,6 +2060,78 @@ export const placeData: PlaceData = {
       "url": "https://laziopizzeria.com.au/oakleigheast/",
       "licence": "Operator page, rights not stated; facts only (Lazio Pizzeria Oakleigh East: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "laajwab-indian-restaurant-st-albans-src",
+      "publisher": "Laajwab Indian Restaurant",
+      "title": "Operator page (the venue's own website) (177A Main Rd W, St Albans VIC 3021; dishes named on the page: Chicken Vindaloo, Garlic Naan, Lamb Korma, Paneer Tikka Masala, Butter Chicken). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 177A MAIN ROAD W ST ALBANS 3021, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://laajwabindianstalbans.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Laajwab Indian Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "st-albans-pizza-point-st-albans-src",
+      "publisher": "St Albans Pizza Point",
+      "title": "Operator page (the venue's own website) (171 Main Rd W, St Albans VIC 3021; dishes named on the page: Cheesy Garlic Pizza, Margherita, Napolitana, Ham and Cheese, Capricciosa). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3S/171S MAIN ROAD W ST ALBANS 3021, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://stalbanspizzapoint.com.au/",
+      "licence": "Operator page, rights not stated; facts only (St Albans Pizza Point: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "st-albans-thai-restaurant-st-albans-src",
+      "publisher": "St Albans Thai Restaurant",
+      "title": "Operator page (the venue's own website) (Shop 26/1-3 Princess St, St Albans VIC 3021; dishes named on the page: Pad Thai, Thai Mixed Entree, Som Tam Thai Salad, Panang Curry, Pad See Ew). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 23/1-3 PRINCESS STREET ST ALBANS 3021, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.stalbansthai.com/",
+      "licence": "Operator page, rights not stated; facts only (St Albans Thai Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "rick-s-place-kensington-src",
+      "publisher": "Rick's Place",
+      "title": "Operator page (the venue's own website) (507 Macaulay Rd, Kensington VIC 3031; dishes named on the page: slow-cooked lamb shank, gluten-free pasta). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 507 MACAULAY ROAD KENSINGTON 3031, 18 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.ricksplace.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Rick's Place: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "marhaba-biryani-flemington-src",
+      "publisher": "Marhaba Biryani",
+      "title": "Operator page (the venue's own website) (332 Racecourse Rd, Flemington VIC 3031; dishes named on the page: Hyderabadi Chicken Dum Biryani, Hyderabadi Lamb Dum Biryani, Hyderabadi Goat Dum Biryani, Egg Biryani, Vegetable Biryani; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 332 RACECOURSE ROAD FLEMINGTON 3031, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://marhababiryanii.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Marhaba Biryani: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "hon-s-kitchen-ascot-vale-src",
+      "publisher": "Hon's Kitchen",
+      "title": "Operator page (the venue's own website) (218 Union Rd, Ascot Vale VIC 3032; dishes named on the page: dim sim, Tom Yum spicy noodles, beef with vegetables, chicken fried rice, lemon chicken). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 218 UNION ROAD ASCOT VALE 3032, 5 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://hons-kitchen.com.au",
+      "licence": "Operator page, rights not stated; facts only (Hon's Kitchen: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "glenroy-star-restaurant-glenroy-src",
+      "publisher": "Glenroy Star Restaurant",
+      "title": "Operator page (the venue's own website) (6 Ash Ct, Glenroy VIC 3046; dishes named on the page: pho, stir fried vermicelli noodles, rice paper rolls). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3/6 ASH COURT GLENROY 3046, 40 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://glenroystarrestaurant.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Glenroy Star Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "chew-burger-preston-src",
+      "publisher": "Chew Burger",
+      "title": "Operator page (the venue's own website) (147 Plenty Rd, Preston VIC 3072; dishes named on the page: Commando, Veggie Patch, Chicklette, Falafel Burger, Vegan Burger). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 147 PLENTY ROAD PRESTON 3072, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://chewburger.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Chew Burger: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "silk-thai-restaurant-preston-src",
+      "publisher": "Silk Thai Restaurant",
+      "title": "Operator page (the venue's own website) (495 Plenty Rd, Preston VIC 3072; dishes named on the page: Basil Seafood, Chilli Beef, Duck Wraps, Massaman Beef, Pad Thai Chicken). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 495 PLENTY ROAD PRESTON 3072, 7 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://silkthairestaurant.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Silk Thai Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -7527,6 +7599,177 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "lazio-pizzeria-oakleigh-east-oakleigh-east-src",
       "verification": "primary"
+    },
+    {
+      "id": "laajwab-indian-restaurant-st-albans",
+      "name": "Laajwab Indian Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.743587166674224,
+      "lng": 144.79277913903235,
+      "address": "177A Main Rd W, St Albans VIC 3021",
+      "suburb": "St Albans",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Vindaloo, Garlic Naan, Lamb Korma, Paneer Tikka Masala, Butter Chicken. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "laajwab-indian-restaurant-st-albans-src",
+      "verification": "primary"
+    },
+    {
+      "id": "st-albans-pizza-point-st-albans",
+      "name": "St Albans Pizza Point",
+      "kind": "cafe-restaurant",
+      "lat": -37.74360274820156,
+      "lng": 144.79309717408393,
+      "address": "171 Main Rd W, St Albans VIC 3021",
+      "suburb": "St Albans",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Cheesy Garlic Pizza, Margherita, Napolitana, Ham and Cheese, Capricciosa. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "st-albans-pizza-point-st-albans-src",
+      "verification": "primary"
+    },
+    {
+      "id": "st-albans-thai-restaurant-st-albans",
+      "name": "St Albans Thai Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.74514897986698,
+      "lng": 144.80084983441182,
+      "address": "Shop 26/1-3 Princess St, St Albans VIC 3021",
+      "suburb": "St Albans",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Pad Thai, Thai Mixed Entree, Som Tam Thai Salad, Panang Curry, Pad See Ew. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "st-albans-thai-restaurant-st-albans-src",
+      "verification": "primary"
+    },
+    {
+      "id": "rick-s-place-kensington",
+      "name": "Rick's Place",
+      "kind": "cafe-restaurant",
+      "lat": -37.79455637101192,
+      "lng": 144.92928677297596,
+      "address": "507 Macaulay Rd, Kensington VIC 3031",
+      "suburb": "Kensington",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names slow-cooked lamb shank, gluten-free pasta. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "rick-s-place-kensington-src",
+      "verification": "primary"
+    },
+    {
+      "id": "marhaba-biryani-flemington",
+      "name": "Marhaba Biryani",
+      "kind": "cafe-restaurant",
+      "lat": -37.78796737586446,
+      "lng": 144.92970570410534,
+      "address": "332 Racecourse Rd, Flemington VIC 3031",
+      "suburb": "Flemington",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Hyderabadi Chicken Dum Biryani, Hyderabadi Lamb Dum Biryani, Hyderabadi Goat Dum Biryani, Egg Biryani, Vegetable Biryani. Opening hours are not recorded here: check the venue before you go. The page shows $16.00 as a reduced price against $20.00.",
+      "prices": {
+        "items": [
+          {
+            "name": "Hyderabadi Chicken Dum Biryani",
+            "price": "$16.00"
+          },
+          {
+            "name": "Hyderabadi Lamb Dum Biryani",
+            "price": "$16.00"
+          },
+          {
+            "name": "Hyderabadi Goat Dum Biryani",
+            "price": "$16.00"
+          }
+        ],
+        "sourceId": "marhaba-biryani-flemington-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "marhaba-biryani-flemington-src",
+      "verification": "primary"
+    },
+    {
+      "id": "hon-s-kitchen-ascot-vale",
+      "name": "Hon's Kitchen",
+      "kind": "cafe-restaurant",
+      "lat": -37.773091955246116,
+      "lng": 144.91615982378144,
+      "address": "218 Union Rd, Ascot Vale VIC 3032",
+      "suburb": "Ascot Vale",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names dim sim, Tom Yum spicy noodles, beef with vegetables, chicken fried rice, lemon chicken. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "hon-s-kitchen-ascot-vale-src",
+      "verification": "primary"
+    },
+    {
+      "id": "glenroy-star-restaurant-glenroy",
+      "name": "Glenroy Star Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.69705785000394,
+      "lng": 144.9237385999148,
+      "address": "6 Ash Ct, Glenroy VIC 3046",
+      "suburb": "Glenroy",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names pho, stir fried vermicelli noodles, rice paper rolls. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "glenroy-star-restaurant-glenroy-src",
+      "verification": "primary"
+    },
+    {
+      "id": "chew-burger-preston",
+      "name": "Chew Burger",
+      "kind": "cafe-restaurant",
+      "lat": -37.74710759569998,
+      "lng": 145.00495662593676,
+      "address": "147 Plenty Rd, Preston VIC 3072",
+      "suburb": "Preston",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Commando, Veggie Patch, Chicklette, Falafel Burger, Vegan Burger. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "chew-burger-preston-src",
+      "verification": "primary"
+    },
+    {
+      "id": "silk-thai-restaurant-preston",
+      "name": "Silk Thai Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.736025812116445,
+      "lng": 145.0126644423657,
+      "address": "495 Plenty Rd, Preston VIC 3072",
+      "suburb": "Preston",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Basil Seafood, Chilli Beef, Duck Wraps, Massaman Beef, Pad Thai Chicken. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "silk-thai-restaurant-preston-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -7584,6 +7827,8 @@ export const placeData: PlaceData = {
     "Pass 30, Carlton, Brunswick, Northcote, Thornbury and Richmond (read 2026-12-02): left out because the own page gave no street address, no dish names, a different address from the candidate (AL Nawab lists St Kilda and NSW only; Jalwa says only Brunswick; Degani and Ollie's Pizza Parlour no dishes; Southern United Seafood is an online abalone shop) or did not load: Okra Sri Lankan Cuisine (page is a different venue), Criniti's, Scales Fish N Chippery, Sydney Road Kebabs and Pizza, Nawab Sahab, Best Turkish Bakery, Athens Voice, Ka-Chin, Bridge Kebab House, I Spicy, Royal Eatery, Sandwich Parlour (domains did not resolve), Egglab, Kale Mary (404 or expired certificate), Sal's Pizza, Jerry Joy, Korya (dishes only from reviews), La Casareccia, A Slice of Rome, Jamu, Sonny's other pages. Hechoenmexico and Hungry Hungry pages: HTTP 403 or script-rendered, not worked around.",
     "RST Seafood Restaurant (5 Rae St, Fitzroy North VIC 3068): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
     "Pass 31, Footscray, Yarraville, North Melbourne, Abbotsford, South Yarra, Windsor, St Kilda and Balaclava (read 2026-12-02): about 40 candidates left out because the venue's own domain did not resolve (Yetenbi, Luuq Food Cafe, Rizq, Hyderabadi Bahar, Papillon's, Twin Brothers, Elounge, Beluga Fish and Chippery, Meal Bay Halal, RnB's Grill, Tequila, Grillo Grill Kebab, California Burgers, Paradice Biryani, Gyoza King, Noodles Hut), returned an error, a domain-for-sale page, or a page with no street address or no dish names in text (Miss An'am, AT43, Moroccan Soup Bar, Curry Corner is a grocer, AB's Street Bites, The Yarra Indian, Yan Melbourne, Oushou, Nora Thai, Otakoi, Carlisle Pizza, Derby Thai, Kwan's Table, Ozzy Thai, Si Senor, Benny's American Burger, Singa Pura (HTTP 401)).",
-    "Pass 32, Hawthorn, Camberwell, Box Hill, Malvern, Caulfield and Oakleigh (read 2026-12-02): about 28 candidates left out because the venue's own domain did not resolve or was for sale (Hawthorn Grill House, The Art of Fried Chicken, L'Burger, DooBoo, Dumplings Delish, Dosa Grill Caulfield, Big Belly Burgers, Taboon, Kebab Hub, Peter Cat), redirected to an unrelated site (Petrino Woodfire Pizza), or showed no street address or no dish names in text (Nini's, Meat Me Now, Laung Laachi, Auburn Road Pizza, Tenkyu, Afghan Village (dishes only from reviews), Dale Lapau, Hon Food, Il Birrificio, Katori, Simon's Peiking Duck, Pizza 888, Amici, Sala Thai, Woodfired Piatto, Caffe Greco, Il Maestro, Trono, Mr Korean, Taste Of Home)."
+    "Pass 32, Hawthorn, Camberwell, Box Hill, Malvern, Caulfield and Oakleigh (read 2026-12-02): about 28 candidates left out because the venue's own domain did not resolve or was for sale (Hawthorn Grill House, The Art of Fried Chicken, L'Burger, DooBoo, Dumplings Delish, Dosa Grill Caulfield, Big Belly Burgers, Taboon, Kebab Hub, Peter Cat), redirected to an unrelated site (Petrino Woodfire Pizza), or showed no street address or no dish names in text (Nini's, Meat Me Now, Laung Laachi, Auburn Road Pizza, Tenkyu, Afghan Village (dishes only from reviews), Dale Lapau, Hon Food, Il Birrificio, Katori, Simon's Peiking Duck, Pizza 888, Amici, Sala Thai, Woodfired Piatto, Caffe Greco, Il Maestro, Trono, Mr Korean, Taste Of Home).",
+    "Trombar Restaurant (492 Mt Alexander Rd, Ascot Vale VIC 3032): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
+    "Pass 33, St Albans, Kensington, Flemington, Ascot Vale, Moonee Ponds, Pascoe Vale, Glenroy, Preston and Sunshine West (read 2026-12-02): left out because the own domain did not resolve, had a certificate error, returned 403 or 404, or the page printed no street address or no dish names in text (Stretched Pizza, Henny Penny, Al Amin, Country Fried Chicken, Piatto Pizza, Salcha, Saigon Rose, Masala Magic, Godfather's, Maryam, Saina, Moon Palace, Preston Fish Bar, Pho Oak Park, Ciccio Pizza, La Primera, A Simple Sandwich, Ben Ben Dumpling Kitchen, Pad Cha, Sahara Pizza, Chili Pepper, Naga Moon (street not printed), Panini e Pizzeria, Rollin Dough, Local Folk, SmashBite, Bubba Pizza, Junbo Chinese, Yim Yam, Northern Soul Chip Shop (page address is St Kilda), Mitch's Pizza and Pasta (address '475/515 Fitzgerald Rd' is a range), Trombar (no Vicmap point for 492 Mt Alexander Rd))."
   ]
 };
