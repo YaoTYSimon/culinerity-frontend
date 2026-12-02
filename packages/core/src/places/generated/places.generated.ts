@@ -3828,6 +3828,62 @@ export const placeData: PlaceData = {
       "url": "https://longrainmelbourne.com/food/",
       "licence": "Operator page, rights not stated; facts only (Longrain Melbourne: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "french-fix-melbourne-src",
+      "publisher": "French Fix",
+      "title": "Operator page (the venue's own website) (3/221 Queen St, Melbourne VIC 3000; dishes named on the page: Le Parisien, Le Lyonnais, Le Normand; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 706/221 QUEEN STREET MELBOURNE 3000, 9 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://frenchfix.com.au/",
+      "licence": "Operator page, rights not stated; facts only (French Fix: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "roselle-collingwood-src",
+      "publisher": "Roselle",
+      "title": "Operator page (the venue's own website) (3/29 Cromwell St, Collingwood VIC 3066; dishes named on the page: Avocado, Egg & Hashbrown Wrap, Salami & Cheese Toastie, Chicken Schnitzel Pasta Salad; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3A/29 CROMWELL STREET COLLINGWOOD 3066, 26 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://rosellecafe.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (Roselle: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "la-majestic-windsor-src",
+      "publisher": "La Majestic",
+      "title": "Operator page (the venue's own website) (412 High St, Windsor VIC 3181; dishes named on the page: Lobster Bisque, Brochette de Boeuf, Pan seared Calamari; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 412 HIGH STREET WINDSOR 3181, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://lamajestic.com.au/",
+      "licence": "Operator page, rights not stated; facts only (La Majestic: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "thirty-eight-chairs-south-yarra-src",
+      "publisher": "Thirty Eight Chairs",
+      "title": "Operator page (the venue's own website) (4 Bond St, South Yarra VIC 3141; dishes named on the page: Gnocchi Alla Sorrentina, Spaghetti Marinara, Fettuccine Sausage; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 4A BOND STREET SOUTH YARRA 3141, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://thirtyeightchairs.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Thirty Eight Chairs: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "palermo-melbourne-src",
+      "publisher": "Palermo",
+      "title": "Operator page (the venue's own website) (401 Little Bourke St, Melbourne VIC 3000; dishes named on the page: Sourdough focaccia, Pollo Piccata, Espárragos). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 9/401-405 LITTLE BOURKE STREET MELBOURNE 3000, 5 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.palermo.melbourne/menu",
+      "licence": "Operator page, rights not stated; facts only (Palermo: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "xeom-collingwood-src",
+      "publisher": "Xeom",
+      "title": "Operator page (the venue's own website) (194 Smith St, Collingwood VIC 3066; dishes named on the page: Chicken Phở, Bún Bò Huế). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 194 SMITH STREET COLLINGWOOD 3066, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://xeomrestaurant.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Xeom: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "fifty-acres-richmond-src",
+      "publisher": "Fifty Acres",
+      "title": "Operator page (the venue's own website) (65 Bridge Rd, Richmond VIC 3121; dishes named on the page: Free range eggs on toast, Egg & bacon sandwich). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 65 BRIDGE ROAD RICHMOND 3121, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://fiftyacres.net.au/",
+      "licence": "Operator page, rights not stated; facts only (Fifty Acres: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -15492,6 +15548,197 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "longrain-melbourne-melbourne-src",
       "verification": "primary"
+    },
+    {
+      "id": "french-fix-melbourne",
+      "name": "French Fix",
+      "kind": "cafe-restaurant",
+      "lat": -37.8135346973316,
+      "lng": 144.9597558550372,
+      "address": "3/221 Queen St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Le Parisien, Le Lyonnais, Le Normand. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Le Parisien",
+            "price": "$17"
+          },
+          {
+            "name": "Le Lyonnais",
+            "price": "$17"
+          },
+          {
+            "name": "Le Normand",
+            "price": "$17"
+          }
+        ],
+        "sourceId": "french-fix-melbourne-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "french-fix-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "roselle-collingwood",
+      "name": "Roselle",
+      "kind": "cafe-restaurant",
+      "lat": -37.808021270892446,
+      "lng": 144.98957160856204,
+      "address": "3/29 Cromwell St, Collingwood VIC 3066",
+      "suburb": "Collingwood",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Avocado, Egg & Hashbrown Wrap, Salami & Cheese Toastie, Chicken Schnitzel Pasta Salad. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Avocado, Egg & Hashbrown Wrap",
+            "price": "$14.00"
+          },
+          {
+            "name": "Salami & Cheese Toastie",
+            "price": "$10.50"
+          },
+          {
+            "name": "Chicken Schnitzel Pasta Salad",
+            "price": "$16.50"
+          }
+        ],
+        "sourceId": "roselle-collingwood-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "roselle-collingwood-src",
+      "verification": "primary"
+    },
+    {
+      "id": "la-majestic-windsor",
+      "name": "La Majestic",
+      "kind": "cafe-restaurant",
+      "lat": -37.85318586970226,
+      "lng": 145.00205102784517,
+      "address": "412 High St, Windsor VIC 3181",
+      "suburb": "Windsor",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Lobster Bisque, Brochette de Boeuf, Pan seared Calamari. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Lobster Bisque",
+            "price": "$24"
+          },
+          {
+            "name": "Brochette de Boeuf",
+            "price": "$22"
+          },
+          {
+            "name": "Pan seared Calamari",
+            "price": "$22"
+          }
+        ],
+        "sourceId": "la-majestic-windsor-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "la-majestic-windsor-src",
+      "verification": "primary"
+    },
+    {
+      "id": "thirty-eight-chairs-south-yarra",
+      "name": "Thirty Eight Chairs",
+      "kind": "cafe-restaurant",
+      "lat": -37.84110566696919,
+      "lng": 144.99474421217258,
+      "address": "4 Bond St, South Yarra VIC 3141",
+      "suburb": "South Yarra",
+      "priceBand": "pricier",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Gnocchi Alla Sorrentina, Spaghetti Marinara, Fettuccine Sausage. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Gnocchi Alla Sorrentina",
+            "price": "$40"
+          },
+          {
+            "name": "Spaghetti Marinara",
+            "price": "$47"
+          },
+          {
+            "name": "Fettuccine Sausage",
+            "price": "$43"
+          }
+        ],
+        "sourceId": "thirty-eight-chairs-south-yarra-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "thirty-eight-chairs-south-yarra-src",
+      "verification": "primary"
+    },
+    {
+      "id": "palermo-melbourne",
+      "name": "Palermo",
+      "kind": "cafe-restaurant",
+      "lat": -37.81388766702653,
+      "lng": 144.96099949080136,
+      "address": "401 Little Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Sourdough focaccia, Pollo Piccata, Espárragos. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "palermo-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "xeom-collingwood",
+      "name": "Xeom",
+      "kind": "cafe-restaurant",
+      "lat": -37.80302222115422,
+      "lng": 144.98377968303842,
+      "address": "194 Smith St, Collingwood VIC 3066",
+      "suburb": "Collingwood",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Phở, Bún Bò Huế. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "xeom-collingwood-src",
+      "verification": "primary"
+    },
+    {
+      "id": "fifty-acres-richmond",
+      "name": "Fifty Acres",
+      "kind": "cafe-restaurant",
+      "lat": -37.817619021798926,
+      "lng": 144.99221241474888,
+      "address": "65 Bridge Rd, Richmond VIC 3121",
+      "suburb": "Richmond",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Free range eggs on toast, Egg & bacon sandwich. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "fifty-acres-richmond-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -15602,6 +15849,7 @@ export const placeData: PlaceData = {
     "Pass 52, second look at candidates whose home page showed no prices (read 2026-12-02): about 1000 own-domain candidates were re-fetched at /menu, /menus, /our-menu, /menu.html, /food, /food-menu, /online-menu and /dine-in-menu (text only, one request per path until a page printed at least 6 dollar prices); about 28 pages did, and 9 were added. Left out: template placeholder menus (Khaomai Eatery, Aladdin's Kebabs and Pizza), combo-deal-only pages (Dingley Kebab House), pages where dish names could not be tied to prices (Angkor Cafe, Peach Orchard Grove, Fork N Flower, Kolapasi's neighbours), a chain outlet (Johnny Boys Langwarrin), and Kolapasi Indian Kitchen (no Vicmap Address point within 50 m). O'Town (92 Kingsway, Glen Waverley) was found via a web search for the operator's own ordering page.",
     "Pass 53 (read 2026-12-02): about 100 existing places without printed prices had their own site tried again at the usual menu paths; 7 now print exact dollar prices. Left unrecorded: combo and deal-only pages (Papa Joes, Dingley-style deals), placeholder template menus (Khaomai Eatery, Aladhins Kebabs & Pizza), pages where only some dishes could be tied to a price (Peking Duck Dynasty, Wagyu Bowl). About 260 candidates whose domain did not resolve were retried once with and without www: none resolved.",
     "Pass 54a (read 2026-12-02), Overture candidates with no website in the CBD, Southbank, Docklands, South Yarra, Prahran, Richmond, Collingwood, Brunswick, Footscray, Box Hill and Glen Waverley (about 1,860 names): the venue's own domain was found by trying name-based .com.au and .com addresses (4 web searches were also tried and returned only aggregators), and accepted only where that site's own page printed the same street address. About 280 sites matched; those with printed dollar prices for dishes were added. Left out: pages with no dish prices in text, menus only as images or PDFs, prices with one decimal place (such as $14.9), a Vicmap point more than 50 m from the candidate or none for the address (My Goodness 637 Lonsdale Street, 10 Hoff Cafe, Baci Restaurant, Saffron Delights), and chain shops whose page gave no outlet address.",
-    "Pass 54b (read 2026-12-02), the 20 unpriced CBD, Brunswick, Collingwood and Richmond venues with a menu page of dish names but no dollar prices: 19 added (dish names checked against the page text). Xinjiang Lamian left out (its gallery page does not print the street address). Also removed three pass 54a venues (Paper Plate Restaurant, Sublime Cafe and Caterers, Snow Monkey Ramen) because the menu page cited for their prices does not itself print the street address. Not added from the same sweep: pages with only gallery images or PDFs, a hijacked domain (Restaurant 1903 now serves casino spam), prices written without a dollar sign (Pizze Societe, Workshop Bros), and menus behind a single-page app."
+    "Pass 54b (read 2026-12-02), the 20 unpriced CBD, Brunswick, Collingwood and Richmond venues with a menu page of dish names but no dollar prices: 19 added (dish names checked against the page text). Xinjiang Lamian left out (its gallery page does not print the street address). Also removed three pass 54a venues (Paper Plate Restaurant, Sublime Cafe and Caterers, Snow Monkey Ramen) because the menu page cited for their prices does not itself print the street address. Not added from the same sweep: pages with only gallery images or PDFs, a hijacked domain (Restaurant 1903 now serves casino spam), prices written without a dollar sign (Pizze Societe, Workshop Bros), and menus behind a single-page app.",
+    "Pass 54c (read 2026-12-02), widened own-domain guesses (bare and www hosts, .com, .com.au, .net.au, .melbourne, name plus cafe, restaurant or cbd) for the same suburbs: 26 more sites matched an address; 7 added (printed prices for French Fix, Roselle, La Majestic and Thirty Eight Chairs). Left out: Coda and Tonka (price lines not tied to a dish name), Philippe (Christmas pre-order page only), pages with no menu text."
   ]
 };
