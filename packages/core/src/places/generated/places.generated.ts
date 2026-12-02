@@ -3516,6 +3516,46 @@ export const placeData: PlaceData = {
       "url": "https://luvakebab.com.au/",
       "licence": "Operator page, rights not stated; facts only (Luv A Kebab Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "otown-glen-waverley-src",
+      "publisher": "O'Town",
+      "title": "Operator page (the venue's own website) (92 Kingsway, Glen Waverley VIC 3150; dishes named on the page: O'Town Char Kuey Teow, O'Town Hainanese Chicken Rice, Salted Fish Fried Rice; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/92 KINGSWAY GLEN WAVERLEY 3150, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.otown-online.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (O'Town: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "chatora-the-hydrabadi-paradise-geelong-west-src",
+      "publisher": "Chatora - The Hydrabadi Paradise",
+      "title": "Operator page (the venue's own website) (118 Shannon Ave, Geelong West VIC 3218; dishes named on the page: Butter Chicken, Chicken Tikka Masala, Prawn Masala; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 118A SHANNON AVENUE GEELONG WEST 3218, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://chatora.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (Chatora - The Hydrabadi Paradise: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "2-fat-greeks-essendon-src",
+      "publisher": "2 Fat Greeks",
+      "title": "Operator page (the venue's own website) (8-10 Napier St, Essendon VIC 3040; dishes named on the page: Chicken Marylands From The Spit, Australian Lamb Shoulder From The Spit, Seafood Grill; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 8-10 NAPIER STREET ESSENDON 3040, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://2fatgreeks.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (2 Fat Greeks: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "smiths-gully-cafe-smiths-gully-src",
+      "publisher": "Smiths Gully Cafe",
+      "title": "Operator page (the venue's own website) (914 Kangaroo Ground-st Andrews Rd, Smiths Gully VIC 3760; dishes named on the page: Big Breaky, Eggs Benedict, Eggs Salmon; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 914 KANGAROO GROUND-ST ANDREWS ROAD SMITHS GULLY 3760, 20 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.smithsgullycafe.au/menus",
+      "licence": "Operator page, rights not stated; facts only (Smiths Gully Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "coffee-espress-pakenham-src",
+      "publisher": "Coffee Espress",
+      "title": "Operator page (the venue's own website) (8 Southeast Blvd, Pakenham VIC 3810; dishes named on the page: Big Brekky, Loaded Hash Brown, Chilli Scrambled Eggs; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 6/8 SOUTHEAST BOULEVARD PAKENHAM 3810, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://coffeeespress.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Coffee Espress: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -14039,6 +14079,181 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "luv-a-kebab-pizza-melton-south-src",
       "verification": "primary"
+    },
+    {
+      "id": "otown-glen-waverley",
+      "name": "O'Town",
+      "kind": "cafe-restaurant",
+      "lat": -37.88131201976293,
+      "lng": 145.16386278939422,
+      "address": "92 Kingsway, Glen Waverley VIC 3150",
+      "suburb": "Glen Waverley",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names O'Town Char Kuey Teow, O'Town Hainanese Chicken Rice, Salted Fish Fried Rice. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "O'Town Char Kuey Teow",
+            "price": "$18.50"
+          },
+          {
+            "name": "O'Town Hainanese Chicken Rice",
+            "price": "$17.40"
+          },
+          {
+            "name": "Salted Fish Fried Rice",
+            "price": "$18.50"
+          }
+        ],
+        "sourceId": "otown-glen-waverley-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "otown-glen-waverley-src",
+      "verification": "primary"
+    },
+    {
+      "id": "chatora-the-hydrabadi-paradise-geelong-west",
+      "name": "Chatora - The Hydrabadi Paradise",
+      "kind": "cafe-restaurant",
+      "lat": -38.137046726851445,
+      "lng": 144.3373034722045,
+      "address": "118 Shannon Ave, Geelong West VIC 3218",
+      "suburb": "Geelong West",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Butter Chicken, Chicken Tikka Masala, Prawn Masala. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Butter Chicken",
+            "price": "$19.99"
+          },
+          {
+            "name": "Chicken Tikka Masala",
+            "price": "$19.99"
+          },
+          {
+            "name": "Prawn Masala",
+            "price": "$21.99"
+          }
+        ],
+        "sourceId": "chatora-the-hydrabadi-paradise-geelong-west-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "chatora-the-hydrabadi-paradise-geelong-west-src",
+      "verification": "primary"
+    },
+    {
+      "id": "2-fat-greeks-essendon",
+      "name": "2 Fat Greeks",
+      "kind": "cafe-restaurant",
+      "lat": -37.7546752942509,
+      "lng": 144.91809167595278,
+      "address": "8-10 Napier St, Essendon VIC 3040",
+      "suburb": "Essendon",
+      "priceBand": "pricier",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Marylands From The Spit, Australian Lamb Shoulder From The Spit, Seafood Grill. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Marylands From The Spit",
+            "price": "$44"
+          },
+          {
+            "name": "Australian Lamb Shoulder From The Spit",
+            "price": "$46"
+          },
+          {
+            "name": "Seafood Grill",
+            "price": "$54"
+          }
+        ],
+        "sourceId": "2-fat-greeks-essendon-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "2-fat-greeks-essendon-src",
+      "verification": "primary"
+    },
+    {
+      "id": "smiths-gully-cafe-smiths-gully",
+      "name": "Smiths Gully Cafe",
+      "kind": "cafe-restaurant",
+      "lat": -37.62061373507154,
+      "lng": 145.26242472784554,
+      "address": "914 Kangaroo Ground-st Andrews Rd, Smiths Gully VIC 3760",
+      "suburb": "Smiths Gully",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Big Breaky, Eggs Benedict, Eggs Salmon. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Big Breaky",
+            "price": "$28"
+          },
+          {
+            "name": "Eggs Benedict",
+            "price": "$19"
+          },
+          {
+            "name": "Eggs Salmon",
+            "price": "$22"
+          }
+        ],
+        "sourceId": "smiths-gully-cafe-smiths-gully-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "smiths-gully-cafe-smiths-gully-src",
+      "verification": "primary"
+    },
+    {
+      "id": "coffee-espress-pakenham",
+      "name": "Coffee Espress",
+      "kind": "cafe-restaurant",
+      "lat": -38.097348204684565,
+      "lng": 145.4841673761823,
+      "address": "8 Southeast Blvd, Pakenham VIC 3810",
+      "suburb": "Pakenham",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Big Brekky, Loaded Hash Brown, Chilli Scrambled Eggs. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Big Brekky",
+            "price": "$25.00"
+          },
+          {
+            "name": "Loaded Hash Brown",
+            "price": "$18.00"
+          },
+          {
+            "name": "Chilli Scrambled Eggs",
+            "price": "$15.50"
+          }
+        ],
+        "sourceId": "coffee-espress-pakenham-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "coffee-espress-pakenham-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -14145,6 +14360,7 @@ export const placeData: PlaceData = {
     "Pass 48, St Kilda, Prahran, Balaclava, South Yarra, Collingwood, Fitzroy and Carlton restaurants (read 2026-12-02): about 30 candidates left out because the own domain did not resolve, redirected to an unrelated or gambling page, returned 403 or 404 (Na He Bistro, Beyond the Palms, Local Owl, Tickle Fish, Pink Ginger, Chez Olivier (promotion prices only), Capitano, Parco, Firebird and Officina Gastronomica (redirects not followed), Okami), or printed no street number, no dish names, dishes only from image names, or only menu PDFs or set-menu prices (Hawker Hall, Juana Taco, Charlong, Dispensary, Bang Bang, Three Elephants, Chez Misty, Bounty of the Sun, All Things Equal, Future Canteen, Nogga, Aoi Tsuki, Omnia, Nobi, Kumo Sushi, Orlo, Alimentari, 102 Uniq, Isme, Norma, Kahaani, Good Measure, St Charly). Blu Oyster Co's page address is in Beaumaris, not the candidate's St Kilda address.",
     "Pass 49, CBD, Southbank, Docklands, East Melbourne, Flemington to Essendon, Preston to Greensborough, Box Hill to Oakleigh, Malvern to Moorabbin, Deer Park, St Albans, Tarneit and the eastern and north-eastern suburbs (read 2026-12-02): about 580 own-domain candidates from the bulk shards were fetched as text, with the menu page tried when the home page named no dishes; about 480 were left out because the domain did not resolve or errored (about 100), returned 403 or 404 or a redirect to an unrelated or gambling page (Boots & Barley), were JS-only, booking-widget, Square or Wix shells with no readable menu, printed no dollar prices or no dish names, or were chains and franchises (Axil, Roll'd, Smokin Joe's, Ferguson Plarre, Bowltiful's other outlets, Master Roll Vietnam, Taco Bill). Printed menus left out because the name could not be tied to the price unambiguously: No22 Cafe, Saki Japanese, San Lorenzo Pizzeria, Monty Cafe, My Thai on Keilor (two different price lists on the page). Left out for having no Vicmap Address point within 50 m: Saporito Cafe (12-16 Kavanagh St), Rumour Has It (2 Monteath Ave), Vakna Blossom Garden (Caroline Springs).",
     "Pass 50, whole-city sweep of own-domain candidates from the bulk shards in Melbourne's north, west, east and bayside (read 2026-12-02): about 330 candidates fetched as text; about 270 left out because the domain did not resolve, errored, returned 403 or 404, redirected to a page that is not the venue (gambling or fundraising pages, a newspaper article), was a JS-only, booking-form or Linktree-style shell, printed no dollar prices or only drinks, retail or catering prices, or was a chain (Smokin Joe's, Ferguson Plarre, Market Lane, Taco Bill, Hello Harry, Jo's Grill, Mascalzone). Left out for no Vicmap Address point within 50 m: Vicky's Pizza Restaurant (5/7 Strathalbyn St), Noodle Sushi House (1 Sanctuary Rd), Yassas Greek Way is at 340 Craigieburn Rd (nearest point 74 m). Left out because the page printed a different outlet address (Punjabi Zaika, Craigieburn) or no address (Littorio's) or prices with one decimal only (Cafe Kahvila).",
-    "Pass 51, outer ring and takeaways (read 2026-12-02): the remaining own-domain candidates from the bulk shards in Geelong, the Bellarine, the Mornington Peninsula, Phillip Island, Berwick, Pakenham, Cranbourne, Sunbury, Melton and the south-east, and about 240 takeaway and bakery candidates, were fetched as text (about 190 left out: unresolved or erroring domains, JS-only or booking shells, address not printed on the page, prices only as ranges, 'From' prices, one-decimal prices such as $31.9, A$-prefixed ordering pages, catering or cake prices, or chains). Left out for no Vicmap Address point within 50 m: Kefco Cafe (1090 Centre Rd, Oakleigh South)."
+    "Pass 51, outer ring and takeaways (read 2026-12-02): the remaining own-domain candidates from the bulk shards in Geelong, the Bellarine, the Mornington Peninsula, Phillip Island, Berwick, Pakenham, Cranbourne, Sunbury, Melton and the south-east, and about 240 takeaway and bakery candidates, were fetched as text (about 190 left out: unresolved or erroring domains, JS-only or booking shells, address not printed on the page, prices only as ranges, 'From' prices, one-decimal prices such as $31.9, A$-prefixed ordering pages, catering or cake prices, or chains). Left out for no Vicmap Address point within 50 m: Kefco Cafe (1090 Centre Rd, Oakleigh South).",
+    "Pass 52, second look at candidates whose home page showed no prices (read 2026-12-02): about 1000 own-domain candidates were re-fetched at /menu, /menus, /our-menu, /menu.html, /food, /food-menu, /online-menu and /dine-in-menu (text only, one request per path until a page printed at least 6 dollar prices); about 28 pages did, and 9 were added. Left out: template placeholder menus (Khaomai Eatery, Aladdin's Kebabs and Pizza), combo-deal-only pages (Dingley Kebab House), pages where dish names could not be tied to prices (Angkor Cafe, Peach Orchard Grove, Fork N Flower, Kolapasi's neighbours), a chain outlet (Johnny Boys Langwarrin), and Kolapasi Indian Kitchen (no Vicmap Address point within 50 m). O'Town (92 Kingsway, Glen Waverley) was found via a web search for the operator's own ordering page."
   ]
 };
