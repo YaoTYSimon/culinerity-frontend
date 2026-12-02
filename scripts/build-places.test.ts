@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildPlaces, findDuplicatePairs, melbourneToday, validatePlaces, DATA_PATH, OUT_PATH } from './build-places.mjs';
+import { bandFromPrices, buildPlaces, findDuplicatePairs, melbourneToday, validatePlaces, DATA_PATH, OUT_PATH } from './build-places.mjs';
 
 const data = () => JSON.parse(readFileSync(DATA_PATH, 'utf8'));
 const errorsFor = (mut: (d: any) => void) => {
@@ -72,6 +72,34 @@ describe('build-places', () => {
   });
 });
 
+describe('prices', () => {
+  const ok = (d: any) => {
+    const p = d.places.find((x: any) => x.kind === 'cafe-restaurant');
+    p.prices = { items: [{ name: 'Burger', price: '$16.50' }, { name: 'Salad', price: '$14' }], sourceId: p.sourceId, checked: '2026-12-02' };
+    p.priceBand = 'mid';
+    p.priceBasis = 'stated';
+    return p;
+  };
+  it('derives the band from the median printed price, and none from fewer than 2 prices', () => {
+    expect(bandFromPrices([{ price: '$12' }, { price: '$15' }])).toBe('budget');
+    expect(bandFromPrices([{ price: '$16.50' }, { price: '$14' }])).toBe('mid');
+    expect(bandFromPrices([{ price: '$38' }, { price: '$40' }, { price: '$9' }])).toBe('pricier');
+    expect(bandFromPrices([{ price: '$12' }])).toBeNull();
+  });
+  it('accepts prices that match the derived band and rejects a mismatch, a bad price or a bad source', () => {
+    expect(errorsFor((d) => ok(d))).toBe('');
+    expect(errorsFor((d) => (ok(d).priceBand = 'budget'))).toMatch(/printed prices give band mid/);
+    expect(errorsFor((d) => (ok(d).priceBasis = 'typical'))).toMatch(/printed prices/);
+    expect(errorsFor((d) => (ok(d).prices.items[0].price = '16.50'))).toMatch(/dollar price/);
+    expect(errorsFor((d) => (ok(d).prices.items = []))).toMatch(/1 to 3 items/);
+    expect(errorsFor((d) => (ok(d).prices.sourceId = 'nope'))).toMatch(/unknown source/);
+    expect(errorsFor((d) => (ok(d).prices.checked = '2999-01-01'))).toMatch(/prices.checked/);
+  });
+  it('leaves the band alone with a single printed price', () => {
+    expect(errorsFor((d) => (ok(d).prices.items = [{ name: 'Burger', price: '$16.50' }]))).toBe('');
+  });
+});
+
 describe('endsOn', () => {
   it('accepts a real YYYY-MM-DD date and rejects anything else', () => {
     expect(errorsFor((d) => (d.places[0].endsOn = '2999-01-01'))).toBe('');
@@ -91,9 +119,9 @@ describe('melbourneToday', () => {
   });
   it('is the default basis for the future-date check', () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-11-25T15:00:00Z'));
-    expect(errorsFor((d) => (d.places[0].checked = '2026-11-26'))).toBe('');
-    expect(errorsFor((d) => (d.places[0].checked = '2026-11-27'))).toMatch(/checked/);
+    vi.setSystemTime(new Date('2026-12-01T15:00:00Z'));
+    expect(errorsFor((d) => (d.places[0].checked = '2026-12-02'))).toBe('');
+    expect(errorsFor((d) => (d.places[0].checked = '2026-12-03'))).toMatch(/checked/);
   });
 });
 

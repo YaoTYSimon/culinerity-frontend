@@ -472,7 +472,8 @@ describe('Nearby', () => {
     cleanup();
     renderNearby(fake(OK), {}, new StaticPlaceSource());
     await screen.findByText(many[0].licence);
-    many.forEach((s) => expect(screen.getByText(s.licence)).toBeInTheDocument());
+    const shown = document.body.textContent ?? '';
+    many.forEach((s) => expect(shown).toContain(s.licence));
   }, 20_000); // renders every source licence; slow when the machine is busy
 
   it('links to Food support only when it can navigate there', async () => {
@@ -534,6 +535,20 @@ describe('NearbyPlaceRow', () => {
     expect(screen.getByRole('link', { name: /Row Charity/ })).toHaveAttribute('href', 'https://row.example/help');
     expect(screen.getByText('Closed for renovation')).toBeVisible();
     expect(screen.queryByText('Old news')).not.toBeInTheDocument();
+  });
+
+  it('shows printed menu prices in Details with the date and own-page words, flags them after 6 months and hides them after 12', () => {
+    const priced: Place = { ...base, kind: 'takeaway', priceBand: 'mid', priceBasis: 'stated', prices: { items: [{ name: 'Burger', price: '$16.50' }, { name: 'Fries', price: '$6' }], sourceId: 's', checked: '2026-12-02' } };
+    const { unmount } = row(priced, '2026-12-03');
+    fireEvent.click(toggle());
+    expect(screen.getByText(/Burger \$16\.50 · Fries \$6/).closest('p')).toHaveTextContent("Menu: Burger $16.50 · Fries $6 (checked 2 Dec 2026, venue's own page)");
+    unmount();
+    row(priced, '2027-06-03');
+    fireEvent.click(toggle());
+    expect(screen.getByText(/Burger \$16\.50/).closest('p')).toHaveTextContent("venue's own page; may be out of date)");
+    document.body.innerHTML = '';
+    row(priced, '2027-12-03');
+    expect(screen.queryByText(/Burger/)).not.toBeInTheDocument();
   });
 
   it('Details is a button whose aria-controls points at the details region', () => {

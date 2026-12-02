@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { activeNotices, endsSoon, formatDistance, hoursSummary, noticeHeadline, priceLabel, type PlaceFit, type PlaceKind, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { activeNotices, endsSoon, formatDistance, hoursSummary, noticeHeadline, priceLabel, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
 import { ExternalLink } from './ExternalLink';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { AccessGlyph, Chevron, ClockGlyph, FitGlyph, KindGlyph, PriceDots, WarnGlyph } from './placeIcons';
@@ -52,6 +52,7 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
   const { place: p, metres } = item;
   const now = today ?? melbourneToday();
   const notices = activeNotices(p, now);
+  const priceState = p.prices ? pricesState(p.prices, now) : 'hidden';
   const soon = notices.find((n) => endsSoon(n, now));
   const [open, setOpen] = useState(false);
   const detailsId = useId();
@@ -96,6 +97,12 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
       <div id={detailsId} hidden={!open}>
         <div className="grid justify-items-start gap-2 pb-2 text-sm text-pretty">
           {p.note && <p>{p.note}</p>}
+          {p.prices && priceState !== 'hidden' && (
+            <p>
+              <span className="font-semibold">Menu: </span>{pricesText(p.prices)}{' '}
+              <span className="text-muted">(checked {checkedOn(p.prices.checked)}, venue&apos;s own page{priceState === 'old' ? '; may be out of date' : ''})</span>
+            </p>
+          )}
           {notices.map((n) => (
             <p key={n.text}>
               <span className="font-bold">Until {checkedOn(n.until)}: </span>

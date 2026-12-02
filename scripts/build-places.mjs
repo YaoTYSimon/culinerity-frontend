@@ -24,6 +24,17 @@ const LNG = [144.3, 145.8];
 const nonEmpty = (v) => typeof v === 'string' && v.trim() !== '';
 const inRange = (v, [lo, hi]) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi;
 
+/** A price exactly as printed: "$16.50" or "$6". */
+const dollars = (s) => { const m = /^\$(\d{1,4})(?:\.(\d{2}))?$/.exec(s ?? ''); return m ? Number(m[1]) + (m[2] ? Number(m[2]) / 100 : 0) : NaN; };
+
+/** Band from printed main-dish prices (README rule): median at most $15 budget, up to $35 mid, above pricier; under 2 prices: null. */
+export function bandFromPrices(items) {
+  const v = items.map((i) => dollars(i.price)).sort((a, b) => a - b);
+  if (v.length < 2 || v.some(Number.isNaN)) return null;
+  const median = v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+  return median <= 15 ? 'budget' : median <= 35 ? 'mid' : 'pricier';
+}
+
 /** Today's calendar date in Melbourne (YYYY-MM-DD), so a place checked this morning is never "in the future". */
 export function melbourneToday(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
@@ -105,6 +116,15 @@ export function validatePlaces(d, today = melbourneToday()) {
     if (p.notices !== undefined) {
       if (!Array.isArray(p.notices)) errs.push(`place ${p.id} notices must be a list`);
       else if (p.notices.some((n) => !n || !nonEmpty(n.text) || !isIsoDate(n.until))) errs.push(`place ${p.id} has a bad notice (needs text and an until date YYYY-MM-DD)`);
+    }
+    if (p.prices !== undefined) {
+      const pr = p.prices;
+      if (!Array.isArray(pr.items) || pr.items.length < 1 || pr.items.length > 3 || pr.items.some((i) => !nonEmpty(i?.name) || Number.isNaN(dollars(i?.price)))) errs.push(`place ${p.id} prices needs 1 to 3 items, each with a name and a dollar price like "$16.50"`);
+      if (!sourceIds.has(pr.sourceId)) errs.push(`place ${p.id} prices references unknown source ${pr.sourceId}`);
+      if (p.verification !== 'primary') errs.push(`place ${p.id} has prices, so its verification must be primary (the venue's own page)`);
+      if (!isPastIsoDate(pr.checked, today)) errs.push(`place ${p.id} prices.checked must be a past YYYY-MM-DD date`);
+      const band = Array.isArray(pr.items) ? bandFromPrices(pr.items) : null;
+      if (band && (p.priceBand !== band || p.priceBasis !== 'stated')) errs.push(`place ${p.id} printed prices give band ${band} with basis stated, but the record says ${p.priceBand} (${p.priceBasis})`);
     }
     if (p.endsOn !== undefined && !isIsoDate(p.endsOn)) errs.push(`place ${p.id} has a bad endsOn (needs a date YYYY-MM-DD)`);
     if (!Array.isArray(p.fit) || p.fit.some((f) => !FITS.includes(f))) errs.push(`place ${p.id} has bad fit`);
