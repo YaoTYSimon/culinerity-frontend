@@ -12715,7 +12715,7 @@ export const recipesData: RecipesData = {
       "name": "Banana and berry smoothie bowl",
       "blurb": "Banana, spinach, yoghurt and berries blended thick and topped with oats and almonds.",
       "traditions": [],
-      "serves": 1,
+      "serves": 2,
       "minutes": 5,
       "needs": [
         "blender"
@@ -12723,27 +12723,27 @@ export const recipesData: RecipesData = {
       "ingredients": [
         {
           "ingredient": "spinach",
-          "grams": 15
+          "grams": 30
         },
         {
           "ingredient": "banana",
-          "grams": 118
+          "grams": 236
         },
         {
           "ingredient": "yoghurt",
-          "grams": 122.5
+          "grams": 245
         },
         {
           "ingredient": "blueberries-frozen",
-          "grams": 77.5
+          "grams": 155
         },
         {
           "ingredient": "oats-rolled",
-          "grams": 20
+          "grams": 40
         },
         {
           "ingredient": "almonds",
-          "grams": 6.8
+          "grams": 13.6
         }
       ],
       "seasonings": [],
@@ -12753,7 +12753,7 @@ export const recipesData: RecipesData = {
         "Pour into a bowl and top with the rest of the oats and the almonds. Eat straight away."
       ],
       "safety": [],
-      "basis": "Author's own simple recipe method, written by us. Ingredient weights are the swap food's per-serve weights times 1 serves and nutrition per serve is the swap food's, computed from every ingredient it lists (raw or dry unless the food-table row says boiled or canned), including any not counted here; cooking changes are not modelled. Salt, pepper and uncounted extras are to taste, so sodium is not modelled.",
+      "basis": "Author's own simple recipe method, written by us. Ingredient weights are the swap food's per-serve weights times 2 serves and nutrition per serve is the swap food's, computed from every ingredient it lists (raw or dry unless the food-table row says boiled or canned), including any not counted here; cooking changes are not modelled. Salt, pepper and uncounted extras are to taste, so sodium is not modelled.",
       "credit": "Ingredient list from \"Smoothie Bowl\", Health and Wellbeing Queensland, https://hw.qld.gov.au/healthy-recipes/smoothie-bowl/. Health and Wellbeing Queensland, licence assumed CC BY 4.0 from qld.gov.au/legal/copyright, page not confirmed. Only the ingredient list (facts) is used; the method wording is our own. Method written by us.",
       "nutrition": {
         "perServe": {
