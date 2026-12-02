@@ -1956,6 +1956,62 @@ export const placeData: PlaceData = {
       "url": "https://www.misterminh.com.au/",
       "licence": "Operator page, rights not stated; facts only (Mister Minh: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "encore-pizza-footscray-footscray-src",
+      "publisher": "Encore Pizza Footscray",
+      "title": "Operator page (the venue's own website with its ordering menu) (206 Barkly St, Footscray VIC 3011; dishes named on the page: Chicken Parmagiana, Supreme, Bolognese, Margherita, Hawaiian; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 206 BARKLY STREET FOOTSCRAY 3011, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://encorepizzafootscray.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Encore Pizza Footscray: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "reynolds-st-sandwich-bar-north-melbourne-src",
+      "publisher": "Reynolds St Sandwich Bar",
+      "title": "Operator page (the venue's own website) (19 Reynolds St, North Melbourne VIC 3051; dishes named on the page: chicken schnitzel, plain burger, egg bacon and cheese toasted sandwich, dim sim, homemade sausage roll; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 19 REYNOLDS STREET NORTH MELBOURNE 3051, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.reynoldsstsandwichbar.com",
+      "licence": "Operator page, rights not stated; facts only (Reynolds St Sandwich Bar: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "pizza-del-sole-yarraville-src",
+      "publisher": "Pizza Del Sole",
+      "title": "Operator page (the venue's own website) (343 Somerville Rd, Yarraville VIC 3013; dishes named on the page: Capricciosa, Meat Lovers, Prosciutto, Calamari and Prawn, Tandoori Chicken). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 343 SOMERVILLE ROAD YARRAVILLE 3013, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://pizzadelsole.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Pizza Del Sole: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "ume-izakaya-south-yarra-src",
+      "publisher": "UME Izakaya",
+      "title": "Operator page (the venue's own website) (306 Toorak Rd, South Yarra VIC 3141; dishes named on the page: Wagyu steak, Black Angus beef ribs, Black cod, Spider Roll, Kingfish Ceviche; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 306 TOORAK ROAD SOUTH YARRA 3141, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://mrtam.com.au/",
+      "licence": "Operator page, rights not stated; facts only (UME Izakaya: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "marmara-restaurant-windsor-src",
+      "publisher": "Marmara Restaurant",
+      "title": "Operator page (the venue's own website) (68 Chapel St, Windsor VIC 3181; dishes named on the page: Iskender, Lahmacun, char-grilled calamari, seafood claypot, salmon claypot). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 68 CHAPEL STREET WINDSOR 3181, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://marmara.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Marmara Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "pizza-high-windsor-src",
+      "publisher": "Pizza High",
+      "title": "Operator page (the venue's own website with its ordering menu) (392 High St, Windsor VIC 3181; dishes named on the page: Margherita, Aussie, Satay Chicken, BBQ Chicken, Seafood; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 392 HIGH STREET WINDSOR 3181, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.pizza-high.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Pizza High: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "gold-burger-balaclava-src",
+      "publisher": "Gold Burger",
+      "title": "Operator page (the venue's own website) (13 William St, Balaclava VIC 3183; dishes named on the page: The Original Gold Burger, Fully Loaded Gold Burger, Chick-a-Fill Chicken Burger, Gold Crusted Burger, Shawarma Wrap; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3-13 WILLIAM STREET BALACLAVA 3183, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://gold-burger.com/",
+      "licence": "Operator page, rights not stated; facts only (Gold Burger: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -7058,6 +7114,215 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "mister-minh-richmond-src",
       "verification": "primary"
+    },
+    {
+      "id": "encore-pizza-footscray-footscray",
+      "name": "Encore Pizza Footscray",
+      "kind": "cafe-restaurant",
+      "lat": -37.79934222769192,
+      "lng": 144.89746056918403,
+      "address": "206 Barkly St, Footscray VIC 3011",
+      "suburb": "Footscray",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Parmagiana, Supreme, Bolognese, Margherita, Hawaiian. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Parmagiana",
+            "price": "$25.90"
+          },
+          {
+            "name": "Supreme",
+            "price": "$18.90"
+          },
+          {
+            "name": "Bolognese",
+            "price": "$18.90"
+          }
+        ],
+        "sourceId": "encore-pizza-footscray-footscray-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "encore-pizza-footscray-footscray-src",
+      "verification": "primary"
+    },
+    {
+      "id": "reynolds-st-sandwich-bar-north-melbourne",
+      "name": "Reynolds St Sandwich Bar",
+      "kind": "takeaway",
+      "lat": -37.797250281325205,
+      "lng": 144.93763138444854,
+      "address": "19 Reynolds St, North Melbourne VIC 3051",
+      "suburb": "North Melbourne",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names chicken schnitzel, plain burger, egg bacon and cheese toasted sandwich, dim sim, homemade sausage roll. Opening hours are not recorded here: check the venue before you go. Prices are printed to one decimal place on the page and written here to two.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Schnitzel (full)",
+            "price": "$7.50"
+          },
+          {
+            "name": "Plain Burger",
+            "price": "$9.20"
+          },
+          {
+            "name": "Egg, Bacon & Cheese (toasted)",
+            "price": "$8.50"
+          }
+        ],
+        "sourceId": "reynolds-st-sandwich-bar-north-melbourne-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "reynolds-st-sandwich-bar-north-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "pizza-del-sole-yarraville",
+      "name": "Pizza Del Sole",
+      "kind": "cafe-restaurant",
+      "lat": -37.811516373918145,
+      "lng": 144.87061754215696,
+      "address": "343 Somerville Rd, Yarraville VIC 3013",
+      "suburb": "Yarraville",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Capricciosa, Meat Lovers, Prosciutto, Calamari and Prawn, Tandoori Chicken. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "pizza-del-sole-yarraville-src",
+      "verification": "primary"
+    },
+    {
+      "id": "ume-izakaya-south-yarra",
+      "name": "UME Izakaya",
+      "kind": "cafe-restaurant",
+      "lat": -37.8398937920904,
+      "lng": 144.99762068508593,
+      "address": "306 Toorak Rd, South Yarra VIC 3141",
+      "suburb": "South Yarra",
+      "priceBand": "pricier",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Wagyu steak, Black Angus beef ribs, Black cod, Spider Roll, Kingfish Ceviche. Opening hours are not recorded here: check the venue before you go. The page at this address names the venue UME Izakaya.",
+      "prices": {
+        "items": [
+          {
+            "name": "MB9+ Wagyu Steak (200g)",
+            "price": "$55"
+          },
+          {
+            "name": "Black Angus Beef Ribs",
+            "price": "$48"
+          },
+          {
+            "name": "Black Cod",
+            "price": "$42"
+          }
+        ],
+        "sourceId": "ume-izakaya-south-yarra-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "ume-izakaya-south-yarra-src",
+      "verification": "primary"
+    },
+    {
+      "id": "marmara-restaurant-windsor",
+      "name": "Marmara Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.85534917799093,
+      "lng": 144.99288683393155,
+      "address": "68 Chapel St, Windsor VIC 3181",
+      "suburb": "Windsor",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Iskender, Lahmacun, char-grilled calamari, seafood claypot, salmon claypot. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "marmara-restaurant-windsor-src",
+      "verification": "primary"
+    },
+    {
+      "id": "pizza-high-windsor",
+      "name": "Pizza High",
+      "kind": "cafe-restaurant",
+      "lat": -37.85310866623757,
+      "lng": 145.00147426002545,
+      "address": "392 High St, Windsor VIC 3181",
+      "suburb": "Windsor",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita, Aussie, Satay Chicken, BBQ Chicken, Seafood. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita pizza (large)",
+            "price": "$14"
+          },
+          {
+            "name": "Aussie (large)",
+            "price": "$17"
+          },
+          {
+            "name": "Satay Chicken (large)",
+            "price": "$19"
+          }
+        ],
+        "sourceId": "pizza-high-windsor-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "pizza-high-windsor-src",
+      "verification": "primary"
+    },
+    {
+      "id": "gold-burger-balaclava",
+      "name": "Gold Burger",
+      "kind": "cafe-restaurant",
+      "lat": -37.8695776296529,
+      "lng": 144.99409381394054,
+      "address": "13 William St, Balaclava VIC 3183",
+      "suburb": "Balaclava",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names The Original Gold Burger, Fully Loaded Gold Burger, Chick-a-Fill Chicken Burger, Gold Crusted Burger, Shawarma Wrap. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "The Original Gold Burger",
+            "price": "$20"
+          },
+          {
+            "name": "Fully Loaded Gold Burger",
+            "price": "$24"
+          },
+          {
+            "name": "Chick-a-Fill Chicken Burger",
+            "price": "$20"
+          }
+        ],
+        "sourceId": "gold-burger-balaclava-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "gold-burger-balaclava-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -7113,6 +7378,7 @@ export const placeData: PlaceData = {
     "Pass 28, Fitzroy and Fitzroy North (read 2026-12-02): candidates from our own Overture shards whose own page gave no street address, dishes or prices in text, or whose domain did not resolve, were left out (Tora Dumplings, Rue de Thanh, Yeshi Ethiopian, Just Falafs, Pillar of Pepper, Crop, Burger Lords And co, Addict Food And Coffee, Al Metro, Marigold Indian, La Sera Pizza, Angelos Pizza E Cucina). RST Seafood Restaurant (5 Rae St) has no Vicmap Address point for that street number.",
     "Pass 28, Melbourne CBD first look (read 2026-12-02): BBQ King, Master Lanzhou, Burgers n Babes (page says 585 Lonsdale St, candidate 583 Little Lonsdale St), Tahini Lebanese Diner (page lists Docklands only), Shanghai Street, Dragon Hot Pot, SamSam Chicken (page says 207-209 Swanston St), Kenangan, Mensho Tokyo (no dishes on the page), I Love Chicken (page address 617 Lonsdale St), Luci, Brick Lane, Superhiro and many Square Online, Hungry Hungry (HTTP 403, not worked around) and script-rendered ordering pages gave no usable text or address, so none were added. Korean Table and Royale Pizza returned HTTP 403 or an empty table.",
     "Pass 30, Carlton, Brunswick, Northcote, Thornbury and Richmond (read 2026-12-02): left out because the own page gave no street address, no dish names, a different address from the candidate (AL Nawab lists St Kilda and NSW only; Jalwa says only Brunswick; Degani and Ollie's Pizza Parlour no dishes; Southern United Seafood is an online abalone shop) or did not load: Okra Sri Lankan Cuisine (page is a different venue), Criniti's, Scales Fish N Chippery, Sydney Road Kebabs and Pizza, Nawab Sahab, Best Turkish Bakery, Athens Voice, Ka-Chin, Bridge Kebab House, I Spicy, Royal Eatery, Sandwich Parlour (domains did not resolve), Egglab, Kale Mary (404 or expired certificate), Sal's Pizza, Jerry Joy, Korya (dishes only from reviews), La Casareccia, A Slice of Rome, Jamu, Sonny's other pages. Hechoenmexico and Hungry Hungry pages: HTTP 403 or script-rendered, not worked around.",
-    "RST Seafood Restaurant (5 Rae St, Fitzroy North VIC 3068): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02."
+    "RST Seafood Restaurant (5 Rae St, Fitzroy North VIC 3068): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
+    "Pass 31, Footscray, Yarraville, North Melbourne, Abbotsford, South Yarra, Windsor, St Kilda and Balaclava (read 2026-12-02): about 40 candidates left out because the venue's own domain did not resolve (Yetenbi, Luuq Food Cafe, Rizq, Hyderabadi Bahar, Papillon's, Twin Brothers, Elounge, Beluga Fish and Chippery, Meal Bay Halal, RnB's Grill, Tequila, Grillo Grill Kebab, California Burgers, Paradice Biryani, Gyoza King, Noodles Hut), returned an error, a domain-for-sale page, or a page with no street address or no dish names in text (Miss An'am, AT43, Moroccan Soup Bar, Curry Corner is a grocer, AB's Street Bites, The Yarra Indian, Yan Melbourne, Oushou, Nora Thai, Otakoi, Carlisle Pizza, Derby Thai, Kwan's Table, Ozzy Thai, Si Senor, Benny's American Burger, Singa Pura (HTTP 401))."
   ]
 };
