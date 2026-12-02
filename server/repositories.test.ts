@@ -52,7 +52,8 @@ describe('SqliteCatalogueRepository', () => {
   });
   it('finds cravings by name or keyword, case-insensitively', async () => {
     expect((await repo.findCravings('  BIG MAC ')).map((c) => c.id)).toEqual(['burger']);
-    expect((await repo.findCravings('chocolate')).map((c) => c.id)).toEqual(['chocolate', 'tim-tams']);
+    // Later chocolate cravings (e.g. chocolate cake) also match, so check the originals are found rather than the whole list.
+    expect((await repo.findCravings('chocolate')).map((c) => c.id)).toEqual(expect.arrayContaining(['chocolate', 'tim-tams']));
   });
   it('lists all cravings: the popular ten in order, then the rest in seed order', async () => {
     expect((await repo.allCravings()).map((c) => c.id)).toEqual(SEED_DATA.allCravingIds);
