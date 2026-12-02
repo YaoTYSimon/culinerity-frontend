@@ -30,6 +30,13 @@ describe('data licences', () => {
     expect(v?.text).toContain('CC BY 4.0');
     expect(v?.text).toContain('22 November 2026');
   });
+  it('credits Vicmap Address for the street list under CC BY 4.0 with a checked date', () => {
+    const v = DATA_LICENCES.find((l) => l.id === 'vicmap-address');
+    expect(v?.text).toContain('Vicmap Address');
+    expect(v?.text).toContain('State of Victoria');
+    expect(v?.text).toContain('CC BY 4.0');
+    expect(v?.text).toContain('2 December 2026');
+  });
   it('has no Foursquare, OpenStreetMap or ODbL entry', () => {
     const all = JSON.stringify(DATA_LICENCES);
     expect(all).not.toMatch(/foursquare|openstreetmap|odbl/i);

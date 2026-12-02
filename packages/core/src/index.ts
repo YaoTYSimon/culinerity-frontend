@@ -46,6 +46,7 @@ export * from './places/distance';
 export * from './places/rank';
 export * from './places/filters';
 export * from './places/centroid';
+export * from './places/address';
 export * from './places/location';
 export * from './food/types';
 export * from './food/allergens';
