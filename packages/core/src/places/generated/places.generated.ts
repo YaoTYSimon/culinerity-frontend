@@ -1416,10 +1416,10 @@ export const placeData: PlaceData = {
     {
       "id": "carlisle-seafood-balaclava-src",
       "publisher": "Carlisle Seafood",
-      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (286 Carlisle St, Balaclava Vic 3183; dishes named on the page: fish, hot chips and chicken nuggets). Read once on 2026-11-23, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 286 CARLISLE STREET BALACLAVA 3183, read 2026-11-23; the page itself gives no coordinates",
-      "url": "https://carlisleseafood.yumbojumbo.com.au",
-      "licence": "Operator page, rights not stated; facts only (Carlisle Seafood: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-23"
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (286 Carlisle St, Balaclava Vic 3183; dishes named on the page: fish, hot chips and chicken nuggets; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 286 CARLISLE STREET BALACLAVA 3183, read 2026-11-23; the page itself gives no coordinates",
+      "url": "https://carlisleseafood.yumbojumbo.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Carlisle Seafood: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     },
     {
       "id": "outlook-drive-fish-and-chips-dandenong-north-src",
@@ -1544,10 +1544,10 @@ export const placeData: PlaceData = {
     {
       "id": "bear-house-restaurant-cranbourne-src",
       "publisher": "Bear House Restaurant",
-      "title": "Operator page (the venue's own website) (110 Sladen Street, Cranbourne Vic 3977; dishes named on the page: prawn dumpling (har gow), steamed dim sim, BBQ pork bun and homemade meat spring roll). Read once on 2026-11-25, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 110 SLADEN STREET CRANBOURNE 3977, read 2026-11-25; the page itself gives no coordinates",
-      "url": "https://www.bearhouserestaurant-online.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Bear House Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-25"
+      "title": "Operator page (the venue's own website) (110 Sladen Street, Cranbourne Vic 3977; dishes named on the page: prawn dumpling (har gow), steamed dim sim, BBQ pork bun and homemade meat spring roll). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 110 SLADEN STREET CRANBOURNE 3977, read 2026-11-25; the page itself gives no coordinates",
+      "url": "https://www.bearhouserestaurant-online.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Bear House Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     },
     {
       "id": "hois-kitchen-noble-park-src",
@@ -1560,18 +1560,18 @@ export const placeData: PlaceData = {
     {
       "id": "turbo-asian-food-noble-park-src",
       "publisher": "Turbo Asian Food",
-      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (1260 Heatherton Rd, Noble Park Vic 3174; dishes named on the page: special fried rice, honey chicken in batter, Singapore noodles and spring rolls). Read once on 2026-11-25, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1260 HEATHERTON ROAD NOBLE PARK 3174, read 2026-11-25; the page itself gives no coordinates",
-      "url": "https://turboasianfood.yumbojumbo.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Turbo Asian Food: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-25"
+      "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (1260 Heatherton Rd, Noble Park Vic 3174; dishes named on the page: special fried rice, honey chicken in batter, Singapore noodles and spring rolls; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1260 HEATHERTON ROAD NOBLE PARK 3174, read 2026-11-25; the page itself gives no coordinates",
+      "url": "https://turboasianfood.yumbojumbo.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Turbo Asian Food: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     },
     {
       "id": "thu-do-noble-park-src",
       "publisher": "Thu Do",
-      "title": "Operator page (the venue's own website) (30a Douglas St, Noble Park Vic 3174; dishes named on the page: rice paper rolls (goi cuon), salt and pepper quail, grilled beef in betel leaves and chicken satay skewers). Read once on 2026-11-25, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 30A DOUGLAS STREET NOBLE PARK 3174, read 2026-11-25; the page itself gives no coordinates",
-      "url": "https://www.thudo.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Thu Do: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-25"
+      "title": "Operator page (the venue's own website) (30a Douglas St, Noble Park Vic 3174; dishes named on the page: rice paper rolls (goi cuon), salt and pepper quail, grilled beef in betel leaves and chicken satay skewers). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 30A DOUGLAS STREET NOBLE PARK 3174, read 2026-11-25; the page itself gives no coordinates",
+      "url": "https://www.thudo.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Thu Do: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     },
     {
       "id": "classic-korean-chicken-noble-park-north-src",
@@ -2352,9 +2352,9 @@ export const placeData: PlaceData = {
     {
       "id": "sauci-pasta-bar-carnegie-src",
       "publisher": "Sauci Pasta Bar",
-      "title": "Operator page (the venue's own website) (6/23 Koornang Rd, Carnegie VIC 3163; dishes named on the page: Napoli sauce, vodka sauce, pesto, boscaiola, arrabiata with sausage). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 23 KOORNANG ROAD CARNEGIE 3163, 5 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
-      "url": "https://www.saucipasta.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Sauci Pasta Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "title": "Operator page (the venue's own website) (6/23 Koornang Rd, Carnegie VIC 3163; dishes named on the page: Napoli sauce, vodka sauce, pesto, boscaiola, arrabiata with sausage; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 23 KOORNANG ROAD CARNEGIE 3163, 5 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://saucipasta.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (Sauci Pasta Bar: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
     },
     {
@@ -2984,9 +2984,9 @@ export const placeData: PlaceData = {
     {
       "id": "dumpling-zone-berwick-src",
       "publisher": "Dumpling Zone",
-      "title": "Operator page (the venue's own website) (79 High St, Berwick VIC 3806; dishes named on the page: pan fried dumplings, special fried rice, combination fried rice, Singaporean fried noodle). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 79 HIGH STREET BERWICK 3806, 9 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
-      "url": "https://www.dumplingzone.com.au",
-      "licence": "Operator page, rights not stated; facts only (Dumpling Zone: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "title": "Operator page (the venue's own website) (79 High St, Berwick VIC 3806; dishes named on the page: pan fried dumplings, special fried rice, combination fried rice, Singaporean fried noodle; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 79 HIGH STREET BERWICK 3806, 9 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.dumplingzone.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Dumpling Zone: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
     },
     {
@@ -3160,9 +3160,9 @@ export const placeData: PlaceData = {
     {
       "id": "branded-burgers-and-bar-seville-src",
       "publisher": "Branded Burgers and Bar",
-      "title": "Operator page (the venue's own website) (Shop 11, 567 Warburton Hwy, Seville VIC 3139; dishes named on the page: Smokey and the Branded, Our Drummond Burger, zucchini and corn fritters, pancakes). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 567 WARBURTON HIGHWAY SEVILLE 3139, 24 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
-      "url": "https://www.brandedburgersandbar.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Branded Burgers and Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "title": "Operator page (the venue's own website) (Shop 11, 567 Warburton Hwy, Seville VIC 3139; dishes named on the page: Smokey and the Branded, Our Drummond Burger, zucchini and corn fritters, pancakes; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 567 WARBURTON HIGHWAY SEVILLE 3139, 24 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.brandedburgersandbar.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Branded Burgers and Bar: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
     },
     {
@@ -7278,11 +7278,29 @@ export const placeData: PlaceData = {
       "address": "286 Carlisle St, Balaclava Vic 3183",
       "suburb": "Balaclava",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names fish, hot chips and chicken nuggets. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-23",
+      "note": "Sources undated: operator page only. Menu names fish, hot chips and chicken nuggets. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Scallop Souvlaki",
+            "price": "$15.25"
+          },
+          {
+            "name": "Fish Burger",
+            "price": "$15.25"
+          },
+          {
+            "name": "Hamburger the Lot",
+            "price": "$15.25"
+          }
+        ],
+        "sourceId": "carlisle-seafood-balaclava-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
       "sourceId": "carlisle-seafood-balaclava-src",
       "verification": "primary"
     },
@@ -7700,11 +7718,29 @@ export const placeData: PlaceData = {
       "address": "110 Sladen Street, Cranbourne Vic 3977",
       "suburb": "Cranbourne",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names prawn dumpling (har gow), steamed dim sim, BBQ pork bun and homemade meat spring roll. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-25",
+      "note": "Sources undated: operator page only. Menu names prawn dumpling (har gow), steamed dim sim, BBQ pork bun and homemade meat spring roll. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Peking Duck (6 Pcs)",
+            "price": "$24.80"
+          },
+          {
+            "name": "Pork Dumpling (10 Pcs)",
+            "price": "$22.15"
+          },
+          {
+            "name": "Chicken Prawn Dumpling (10 Pcs)",
+            "price": "$24.60"
+          }
+        ],
+        "sourceId": "bear-house-restaurant-cranbourne-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
       "sourceId": "bear-house-restaurant-cranbourne-src",
       "verification": "primary"
     },
@@ -7748,11 +7784,29 @@ export const placeData: PlaceData = {
       "address": "1260 Heatherton Rd, Noble Park Vic 3174",
       "suburb": "Noble Park",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names special fried rice, honey chicken in batter, Singapore noodles and spring rolls. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-25",
+      "note": "Sources undated: operator page only. Menu names special fried rice, honey chicken in batter, Singapore noodles and spring rolls. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Lemon Chicken in Batter",
+            "price": "$20.30"
+          },
+          {
+            "name": "Honey Chicken In Batter",
+            "price": "$20.30"
+          },
+          {
+            "name": "Mongolian Beef with Veges",
+            "price": "$20.65"
+          }
+        ],
+        "sourceId": "turbo-asian-food-noble-park-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
       "sourceId": "turbo-asian-food-noble-park-src",
       "verification": "primary"
     },
@@ -7765,11 +7819,29 @@ export const placeData: PlaceData = {
       "address": "30a Douglas St, Noble Park Vic 3174",
       "suburb": "Noble Park",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names rice paper rolls (goi cuon), salt and pepper quail, grilled beef in betel leaves and chicken satay skewers. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-25",
+      "note": "Sources undated: operator page only. Menu names rice paper rolls (goi cuon), salt and pepper quail, grilled beef in betel leaves and chicken satay skewers. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Rare Beef Pho",
+            "price": "$20.10"
+          },
+          {
+            "name": "Chicken Pho",
+            "price": "$20.10"
+          },
+          {
+            "name": "Combination Beef Pho",
+            "price": "$22.35"
+          }
+        ],
+        "sourceId": "thu-do-noble-park-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
       "sourceId": "thu-do-noble-park-src",
       "verification": "primary"
     },
@@ -10093,10 +10165,28 @@ export const placeData: PlaceData = {
       "address": "6/23 Koornang Rd, Carnegie VIC 3163",
       "suburb": "Carnegie",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Napoli sauce, vodka sauce, pesto, boscaiola, arrabiata with sausage. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Napoli sauce, vodka sauce, pesto, boscaiola, arrabiata with sausage. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Amatriciana",
+            "price": "$22"
+          },
+          {
+            "name": "Bolognese",
+            "price": "$23"
+          },
+          {
+            "name": "Boscaiola",
+            "price": "$23"
+          }
+        ],
+        "sourceId": "sauci-pasta-bar-carnegie-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "sauci-pasta-bar-carnegie-src",
       "verification": "primary"
@@ -12182,10 +12272,24 @@ export const placeData: PlaceData = {
       "address": "79 High St, Berwick VIC 3806",
       "suburb": "Berwick",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names pan fried dumplings, special fried rice, combination fried rice, Singaporean fried noodle. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names pan fried dumplings, special fried rice, combination fried rice, Singaporean fried noodle. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Singaporean fried noodle",
+            "price": "$19.30"
+          },
+          {
+            "name": "Pan fried dumpling with Pork/Beef",
+            "price": "$19.30"
+          }
+        ],
+        "sourceId": "dumpling-zone-berwick-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "dumpling-zone-berwick-src",
       "verification": "primary"
@@ -12770,10 +12874,28 @@ export const placeData: PlaceData = {
       "address": "Shop 11, 567 Warburton Hwy, Seville VIC 3139",
       "suburb": "Seville",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Smokey and the Branded, Our Drummond Burger, zucchini and corn fritters, pancakes. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Smokey and the Branded, Our Drummond Burger, zucchini and corn fritters, pancakes. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Eggs Benedict",
+            "price": "$21"
+          },
+          {
+            "name": "Smashed Avo",
+            "price": "$24"
+          },
+          {
+            "name": "Brekky Burger",
+            "price": "$22"
+          }
+        ],
+        "sourceId": "branded-burgers-and-bar-seville-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "branded-burgers-and-bar-seville-src",
       "verification": "primary"
@@ -14361,6 +14483,7 @@ export const placeData: PlaceData = {
     "Pass 49, CBD, Southbank, Docklands, East Melbourne, Flemington to Essendon, Preston to Greensborough, Box Hill to Oakleigh, Malvern to Moorabbin, Deer Park, St Albans, Tarneit and the eastern and north-eastern suburbs (read 2026-12-02): about 580 own-domain candidates from the bulk shards were fetched as text, with the menu page tried when the home page named no dishes; about 480 were left out because the domain did not resolve or errored (about 100), returned 403 or 404 or a redirect to an unrelated or gambling page (Boots & Barley), were JS-only, booking-widget, Square or Wix shells with no readable menu, printed no dollar prices or no dish names, or were chains and franchises (Axil, Roll'd, Smokin Joe's, Ferguson Plarre, Bowltiful's other outlets, Master Roll Vietnam, Taco Bill). Printed menus left out because the name could not be tied to the price unambiguously: No22 Cafe, Saki Japanese, San Lorenzo Pizzeria, Monty Cafe, My Thai on Keilor (two different price lists on the page). Left out for having no Vicmap Address point within 50 m: Saporito Cafe (12-16 Kavanagh St), Rumour Has It (2 Monteath Ave), Vakna Blossom Garden (Caroline Springs).",
     "Pass 50, whole-city sweep of own-domain candidates from the bulk shards in Melbourne's north, west, east and bayside (read 2026-12-02): about 330 candidates fetched as text; about 270 left out because the domain did not resolve, errored, returned 403 or 404, redirected to a page that is not the venue (gambling or fundraising pages, a newspaper article), was a JS-only, booking-form or Linktree-style shell, printed no dollar prices or only drinks, retail or catering prices, or was a chain (Smokin Joe's, Ferguson Plarre, Market Lane, Taco Bill, Hello Harry, Jo's Grill, Mascalzone). Left out for no Vicmap Address point within 50 m: Vicky's Pizza Restaurant (5/7 Strathalbyn St), Noodle Sushi House (1 Sanctuary Rd), Yassas Greek Way is at 340 Craigieburn Rd (nearest point 74 m). Left out because the page printed a different outlet address (Punjabi Zaika, Craigieburn) or no address (Littorio's) or prices with one decimal only (Cafe Kahvila).",
     "Pass 51, outer ring and takeaways (read 2026-12-02): the remaining own-domain candidates from the bulk shards in Geelong, the Bellarine, the Mornington Peninsula, Phillip Island, Berwick, Pakenham, Cranbourne, Sunbury, Melton and the south-east, and about 240 takeaway and bakery candidates, were fetched as text (about 190 left out: unresolved or erroring domains, JS-only or booking shells, address not printed on the page, prices only as ranges, 'From' prices, one-decimal prices such as $31.9, A$-prefixed ordering pages, catering or cake prices, or chains). Left out for no Vicmap Address point within 50 m: Kefco Cafe (1090 Centre Rd, Oakleigh South).",
-    "Pass 52, second look at candidates whose home page showed no prices (read 2026-12-02): about 1000 own-domain candidates were re-fetched at /menu, /menus, /our-menu, /menu.html, /food, /food-menu, /online-menu and /dine-in-menu (text only, one request per path until a page printed at least 6 dollar prices); about 28 pages did, and 9 were added. Left out: template placeholder menus (Khaomai Eatery, Aladdin's Kebabs and Pizza), combo-deal-only pages (Dingley Kebab House), pages where dish names could not be tied to prices (Angkor Cafe, Peach Orchard Grove, Fork N Flower, Kolapasi's neighbours), a chain outlet (Johnny Boys Langwarrin), and Kolapasi Indian Kitchen (no Vicmap Address point within 50 m). O'Town (92 Kingsway, Glen Waverley) was found via a web search for the operator's own ordering page."
+    "Pass 52, second look at candidates whose home page showed no prices (read 2026-12-02): about 1000 own-domain candidates were re-fetched at /menu, /menus, /our-menu, /menu.html, /food, /food-menu, /online-menu and /dine-in-menu (text only, one request per path until a page printed at least 6 dollar prices); about 28 pages did, and 9 were added. Left out: template placeholder menus (Khaomai Eatery, Aladdin's Kebabs and Pizza), combo-deal-only pages (Dingley Kebab House), pages where dish names could not be tied to prices (Angkor Cafe, Peach Orchard Grove, Fork N Flower, Kolapasi's neighbours), a chain outlet (Johnny Boys Langwarrin), and Kolapasi Indian Kitchen (no Vicmap Address point within 50 m). O'Town (92 Kingsway, Glen Waverley) was found via a web search for the operator's own ordering page.",
+    "Pass 53 (read 2026-12-02): about 100 existing places without printed prices had their own site tried again at the usual menu paths; 7 now print exact dollar prices. Left unrecorded: combo and deal-only pages (Papa Joes, Dingley-style deals), placeholder template menus (Khaomai Eatery, Aladhins Kebabs & Pizza), pages where only some dishes could be tied to a price (Peking Duck Dynasty, Wagyu Bowl). About 260 candidates whose domain did not resolve were retried once with and without www: none resolved."
   ]
 };
