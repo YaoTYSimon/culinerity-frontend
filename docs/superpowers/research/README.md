@@ -113,6 +113,7 @@ Context figures are never arithmetic defaults. Legal review of the What if notic
 - Pass 45 (2026-12-02), Ivanhoe, Macleod and Montmorency: 6 venues added (printed prices for 3), about 16 candidates left out (reasons in notFound). Dataset now 387 places (150 cafe-restaurant, 49 takeaway; 80 with printed prices), 91 notFound entries.
 - Pass 46 (2026-12-02), Coburg, Fawkner, Seville and Hurstbridge: 7 venues added (printed prices for 3), about 30 candidates left out (reasons in notFound). Dataset now 394 places (156 cafe-restaurant, 50 takeaway; 83 with printed prices), 96 notFound entries.
 - Pass 47 (2026-12-02), Melbourne CBD third look: 6 venues added (Annam, Tomo's Little Collins, Bali Hai, Curry Vault with printed prices, Buza Chicken Queen Street, Claypots Barbarossa), about 30 candidates left out (reasons in notFound). Dataset now 400 places (162 cafe-restaurant, 50 takeaway; 84 with printed prices), 100 notFound entries.
+- Pass 48 (2026-12-02), St Kilda, Prahran, Balaclava, Collingwood, Fitzroy and Carlton restaurants: 8 venues added (printed prices for Miss Mat Cafe), about 30 candidates left out (reasons in notFound). Dataset now 408 places (170 cafe-restaurant, 50 takeaway; 85 with printed prices), 101 notFound entries.
 - Refresh: edit the JSON, run `npm run build:places` (validates and rewrites `packages/core/src/places/generated/places.generated.ts`), commit both. A test fails if the committed generated file is out of date.
 
 ## Centroids

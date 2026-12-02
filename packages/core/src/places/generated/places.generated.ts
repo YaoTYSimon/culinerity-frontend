@@ -3220,6 +3220,70 @@ export const placeData: PlaceData = {
       "url": "https://claypotsbarbarossa.com.au/",
       "licence": "Operator page, rights not stated; facts only (Claypots Barbarossa: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "miss-mat-cafe-balaclava-src",
+      "publisher": "Miss Mat Cafe",
+      "title": "Operator page (the venue's own website with its ordering menu) (261 Carlisle St, Balaclava VIC 3183; dishes named on the page: Beef Brisket Benedict, Lamb Kofta Bowl, Falafel Bowl, Menemen, Pistachio French Toast; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 261 CARLISLE STREET BALACLAVA 3183, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://missmatcafe.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Miss Mat Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "the-lady-of-st-kilda-st-kilda-src",
+      "publisher": "The Lady of St Kilda",
+      "title": "Operator page (the venue's own website) (204 Barkly St, St Kilda VIC 3182; dishes named on the page: falafel, sambousek, stone-baked pizzas, fresh pastas, pita burgers). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 204A BARKLY STREET ST KILDA 3182, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.ladyofstkilda.com.au/",
+      "licence": "Operator page, rights not stated; facts only (The Lady of St Kilda: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "smith-st-bistrot-collingwood-src",
+      "publisher": "Smith St Bistrot",
+      "title": "Operator page (the venue's own website) (300 Smith St, Collingwood VIC 3066; dishes named on the page: Chicken Liver Parfait, Scallops, Escargot de Bourgogne, Agneau roti, Gnocchi a la parisienne). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 300 SMITH STREET COLLINGWOOD 3066, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.smithstbistrot.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Smith St Bistrot: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "bistro-sousou-fitzroy-src",
+      "publisher": "Bistro Sousou",
+      "title": "Operator page (the venue's own website) (153 Gertrude St, Fitzroy VIC 3065; dishes named on the page: Steak and Fries Night, Steak Frites, Thursday Mussels and Frites). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 153 GERTRUDE STREET FITZROY 3065, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.bistrosousou.com.au",
+      "licence": "Operator page, rights not stated; facts only (Bistro Sousou: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "al-dente-enoteca-carlton-src",
+      "publisher": "Al Dente Enoteca",
+      "title": "Operator page (the venue's own website) (161-163 Nicholson St, Carlton VIC 3053; dishes named on the page: Kangaroo Tartare, Tortelloni Cacio e Pepe, Ragu, Parfait). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 161-163 NICHOLSON STREET CARLTON 3053, 9 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://aldenteenoteca.com/",
+      "licence": "Operator page, rights not stated; facts only (Al Dente Enoteca: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "uminono-prahran-src",
+      "publisher": "Uminono",
+      "title": "Operator page (the venue's own website) (24 Chatham St, Prahran VIC 3181; dishes named on the page: Chirashi sushi, sushi box). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 24 CHATHAM STREET PRAHRAN 3181, 9 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.uminono.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Uminono: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "the-code-pizza-bar-collingwood-src",
+      "publisher": "The Code Pizza Bar",
+      "title": "Operator page (the venue's own website) (37 Langridge St, Collingwood VIC 3066; dishes named on the page: Regina Margherita, Duca di Parma, Capricciosa, Lasagna Della Mamma, Tiramisu). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 37 LANGRIDGE STREET COLLINGWOOD 3066, 19 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.thecodepizzabar.com.au/",
+      "licence": "Operator page, rights not stated; facts only (The Code Pizza Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "manolo-bar-restaurant-fitzroy-src",
+      "publisher": "Manolo Bar & Restaurant",
+      "title": "Operator page (the venue's own website) (57-61 Johnston St, Fitzroy VIC 3065; dishes named on the page: croquetas, montaditos). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 602/57 JOHNSTON STREET FITZROY 3065, 17 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://manolobar.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Manolo Bar & Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -12074,6 +12138,160 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "claypots-barbarossa-melbourne-src",
       "verification": "primary"
+    },
+    {
+      "id": "miss-mat-cafe-balaclava",
+      "name": "Miss Mat Cafe",
+      "kind": "cafe-restaurant",
+      "lat": -37.86914984302821,
+      "lng": 144.9953025654273,
+      "address": "261 Carlisle St, Balaclava VIC 3183",
+      "suburb": "Balaclava",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Beef Brisket Benedict, Lamb Kofta Bowl, Falafel Bowl, Menemen, Pistachio French Toast. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Beef Brisket Benedict",
+            "price": "$25"
+          },
+          {
+            "name": "Lamb Kofta Bowl",
+            "price": "$25"
+          },
+          {
+            "name": "Falafel Bowl",
+            "price": "$21"
+          }
+        ],
+        "sourceId": "miss-mat-cafe-balaclava-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "miss-mat-cafe-balaclava-src",
+      "verification": "primary"
+    },
+    {
+      "id": "the-lady-of-st-kilda-st-kilda",
+      "name": "The Lady of St Kilda",
+      "kind": "cafe-restaurant",
+      "lat": -37.86995970009604,
+      "lng": 144.98091825690602,
+      "address": "204 Barkly St, St Kilda VIC 3182",
+      "suburb": "St Kilda",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names falafel, sambousek, stone-baked pizzas, fresh pastas, pita burgers. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "the-lady-of-st-kilda-st-kilda-src",
+      "verification": "primary"
+    },
+    {
+      "id": "smith-st-bistrot-collingwood",
+      "name": "Smith St Bistrot",
+      "kind": "cafe-restaurant",
+      "lat": -37.80023208217176,
+      "lng": 144.9842939891998,
+      "address": "300 Smith St, Collingwood VIC 3066",
+      "suburb": "Collingwood",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Liver Parfait, Scallops, Escargot de Bourgogne, Agneau roti, Gnocchi a la parisienne. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "smith-st-bistrot-collingwood-src",
+      "verification": "primary"
+    },
+    {
+      "id": "bistro-sousou-fitzroy",
+      "name": "Bistro Sousou",
+      "kind": "cafe-restaurant",
+      "lat": -37.80582502105285,
+      "lng": 144.9796532277634,
+      "address": "153 Gertrude St, Fitzroy VIC 3065",
+      "suburb": "Fitzroy",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Steak and Fries Night, Steak Frites, Thursday Mussels and Frites. Prices and opening hours are not recorded here: check the venue before you go. The page prints set-night prices that include a glass of wine, so none are recorded.",
+      "checked": "2026-12-02",
+      "sourceId": "bistro-sousou-fitzroy-src",
+      "verification": "primary"
+    },
+    {
+      "id": "al-dente-enoteca-carlton",
+      "name": "Al Dente Enoteca",
+      "kind": "cafe-restaurant",
+      "lat": -37.79641343323646,
+      "lng": 144.9748715718628,
+      "address": "161-163 Nicholson St, Carlton VIC 3053",
+      "suburb": "Carlton",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Kangaroo Tartare, Tortelloni Cacio e Pepe, Ragu, Parfait. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "al-dente-enoteca-carlton-src",
+      "verification": "primary"
+    },
+    {
+      "id": "uminono-prahran",
+      "name": "Uminono",
+      "kind": "cafe-restaurant",
+      "lat": -37.84906406833493,
+      "lng": 144.99309647466774,
+      "address": "24 Chatham St, Prahran VIC 3181",
+      "suburb": "Prahran",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chirashi sushi, sushi box. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "uminono-prahran-src",
+      "verification": "primary"
+    },
+    {
+      "id": "the-code-pizza-bar-collingwood",
+      "name": "The Code Pizza Bar",
+      "kind": "cafe-restaurant",
+      "lat": -37.806787509226254,
+      "lng": 144.98536927978145,
+      "address": "37 Langridge St, Collingwood VIC 3066",
+      "suburb": "Collingwood",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Regina Margherita, Duca di Parma, Capricciosa, Lasagna Della Mamma, Tiramisu. Prices and opening hours are not recorded here: check the venue before you go. The page prints a price range for its pizzas, not exact prices, so none are recorded.",
+      "checked": "2026-12-02",
+      "sourceId": "the-code-pizza-bar-collingwood-src",
+      "verification": "primary"
+    },
+    {
+      "id": "manolo-bar-restaurant-fitzroy",
+      "name": "Manolo Bar & Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.79769538115259,
+      "lng": 144.97677587539928,
+      "address": "57-61 Johnston St, Fitzroy VIC 3065",
+      "suburb": "Fitzroy",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names croquetas, montaditos. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "manolo-bar-restaurant-fitzroy-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -12176,6 +12394,7 @@ export const placeData: PlaceData = {
     "Pass 47, Melbourne CBD third look (read 2026-12-02): left out because the own domain did not resolve, redirected to an unrelated or casino page, returned 403 or 503, or was a placeholder (Goldie Canteen, Lollo, Pachanga, Portello Rosso (certificate), Guksu, Ikijime, Pazzi per la Pizza, Seven Star, Rice Paper Scissors (redirect not followed)), or printed no street number, no dish names, only menu PDFs or only set-menu prices (David's Master Pot, Fortune Alley, Disuko, Supernormal, Aagaman, Fishpot, Hanbaobao (two CBD stores), Musashi, Thai Social, China Red, Bowltiful, Straight Outta Saigon, Poked, Maison Batard, Elchi, Akaiito, Di Stasio, Famil-Lee, Sachi, ALT Pasta Bar).",
     "Old Beijing (31-37 Artemis Ln, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 76 m), read 2026-12-02.",
     "Cha Ching (348 Flinders Ln, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 79 m), read 2026-12-02.",
-    "Gyoza Gyoza Emporium (115-117 Little Bourke St, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 478 m), read 2026-12-02."
+    "Gyoza Gyoza Emporium (115-117 Little Bourke St, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 478 m), read 2026-12-02.",
+    "Pass 48, St Kilda, Prahran, Balaclava, South Yarra, Collingwood, Fitzroy and Carlton restaurants (read 2026-12-02): about 30 candidates left out because the own domain did not resolve, redirected to an unrelated or gambling page, returned 403 or 404 (Na He Bistro, Beyond the Palms, Local Owl, Tickle Fish, Pink Ginger, Chez Olivier (promotion prices only), Capitano, Parco, Firebird and Officina Gastronomica (redirects not followed), Okami), or printed no street number, no dish names, dishes only from image names, or only menu PDFs or set-menu prices (Hawker Hall, Juana Taco, Charlong, Dispensary, Bang Bang, Three Elephants, Chez Misty, Bounty of the Sun, All Things Equal, Future Canteen, Nogga, Aoi Tsuki, Omnia, Nobi, Kumo Sushi, Orlo, Alimentari, 102 Uniq, Isme, Norma, Kahaani, Good Measure, St Charly). Blu Oyster Co's page address is in Beaumaris, not the candidate's St Kilda address."
   ]
 };
