@@ -1812,6 +1812,46 @@ export const placeData: PlaceData = {
       "url": "https://chubbybuddies.yumbojumbo.com.au/",
       "licence": "Operator page, rights not stated; facts only (Chubby Buddies: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "tbbq-fitzroy-src",
+      "publisher": "TBBQ",
+      "title": "Operator page (the venue's own website) (339 Brunswick St, Fitzroy VIC 3065; dishes named on the page: Black Angus brisket, Black Angus beef short rib, pork belly burnt end; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 339 BRUNSWICK STREET FITZROY 3065, 0 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://tbbq.com.au/",
+      "licence": "Operator page, rights not stated; facts only (TBBQ: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "piccolino-woodfired-pizza-fitzroy-north-src",
+      "publisher": "Piccolino Woodfired Pizza",
+      "title": "Operator page (the venue's own website) (148 Scotchmer St, North Fitzroy VIC 3068; dishes named on the page: Margherita, Carbonara, Traditional Bolognese, Wild Boar Ragu). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 148 SCOTCHMER STREET FITZROY NORTH 3068, 17 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.piccolinopizza.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Piccolino Woodfired Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "good-times-fitzroy-north-src",
+      "publisher": "Good Times",
+      "title": "Operator page (the venue's own website) (214 St Georges Rd, Fitzroy North VIC 3068; dishes named on the page: Bolognese, Pesto Classic, Walnut, Napolitana). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 214 ST GEORGES ROAD FITZROY NORTH 3068, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.goodtimesfitzroynorth.com",
+      "licence": "Operator page, rights not stated; facts only (Good Times: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "khaomai-thai-eatery-bar-fitzroy-north-src",
+      "publisher": "Khaomai Thai Eatery & Bar",
+      "title": "Operator page (the venue's own website) (356 St Georges Rd, Fitzroy North VIC 3068; dishes named on the page: Chive Cake, Miang Pla, Ka Na Moo Krob). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 356 ST GEORGES ROAD FITZROY NORTH 3068, 5 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.khaomaithai.com/",
+      "licence": "Operator page, rights not stated; facts only (Khaomai Thai Eatery & Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "sir-charles-fitzroy-fitzroy-src",
+      "publisher": "Sir Charles Fitzroy",
+      "title": "Operator page (the venue's own website) (121 Johnston St, Fitzroy VIC 3065; dishes named on the page: Sir Charles Benedict). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 121-123 JOHNSTON STREET FITZROY 3065, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://sircharlesfitzroy.com/menu/",
+      "licence": "Operator page, rights not stated; facts only (Sir Charles Fitzroy: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -6512,6 +6552,109 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "chubby-buddies-edithvale-src",
       "verification": "primary"
+    },
+    {
+      "id": "tbbq-fitzroy",
+      "name": "TBBQ",
+      "kind": "cafe-restaurant",
+      "lat": -37.79706994829747,
+      "lng": 144.97848631441266,
+      "address": "339 Brunswick St, Fitzroy VIC 3065",
+      "suburb": "Fitzroy",
+      "priceBand": "pricier",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Black Angus brisket, Black Angus beef short rib, pork belly burnt end. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Black Angus brisket",
+            "price": "$32"
+          },
+          {
+            "name": "Black Angus beef short rib",
+            "price": "$52"
+          },
+          {
+            "name": "Pork belly burnt end",
+            "price": "$39"
+          }
+        ],
+        "sourceId": "tbbq-fitzroy-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "tbbq-fitzroy-src",
+      "verification": "primary"
+    },
+    {
+      "id": "piccolino-woodfired-pizza-fitzroy-north",
+      "name": "Piccolino Woodfired Pizza",
+      "kind": "cafe-restaurant",
+      "lat": -37.783521548655855,
+      "lng": 144.98419265743917,
+      "address": "148 Scotchmer St, North Fitzroy VIC 3068",
+      "suburb": "Fitzroy North",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita, Carbonara, Traditional Bolognese, Wild Boar Ragu. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "piccolino-woodfired-pizza-fitzroy-north-src",
+      "verification": "primary"
+    },
+    {
+      "id": "good-times-fitzroy-north",
+      "name": "Good Times",
+      "kind": "cafe-restaurant",
+      "lat": -37.78406135633354,
+      "lng": 144.9834687644405,
+      "address": "214 St Georges Rd, Fitzroy North VIC 3068",
+      "suburb": "Fitzroy North",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Bolognese, Pesto Classic, Walnut, Napolitana. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "good-times-fitzroy-north-src",
+      "verification": "primary"
+    },
+    {
+      "id": "khaomai-thai-eatery-bar-fitzroy-north",
+      "name": "Khaomai Thai Eatery & Bar",
+      "kind": "cafe-restaurant",
+      "lat": -37.77935702187546,
+      "lng": 144.98739512896915,
+      "address": "356 St Georges Rd, Fitzroy North VIC 3068",
+      "suburb": "Fitzroy North",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chive Cake, Miang Pla, Ka Na Moo Krob. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "khaomai-thai-eatery-bar-fitzroy-north-src",
+      "verification": "primary"
+    },
+    {
+      "id": "sir-charles-fitzroy-fitzroy",
+      "name": "Sir Charles Fitzroy",
+      "kind": "cafe-restaurant",
+      "lat": -37.798214217845555,
+      "lng": 144.97893529239164,
+      "address": "121 Johnston St, Fitzroy VIC 3065",
+      "suburb": "Fitzroy",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Sir Charles Benedict. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "sir-charles-fitzroy-fitzroy-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -6563,6 +6706,9 @@ export const placeData: PlaceData = {
     "Craving restaurants pass 2 (operator pages read 2026-11-25, research file 2026-11-25-craving-restaurants-2.md), 24 of 28 venues added as checked places, sources undated (operator page only). Left out, with reasons: Off The Boat Fish & Chippery & Kebab (2-10 William Thwaites Blvd, Cranbourne): Vicmap Address has a point only for number 2 (in Cranbourne North), none for 4, 6, 8 or 10, so a coordinate within 50 m of the whole printed 2-10 range could not be confirmed; St Albans Pizza Point (171 Main Rd W, St Albans): Vicmap Address has no point for 171 Main Road West (171 Main Road East is a different road, not used); Hola Mexico (Karingal Hub, S205/197 Karingal Dr, Frankston): the printed address has no street number of its own and the page names a branch elsewhere, so it was skipped; Dakao Hoang Restaurant (6/17 Balmoral Avenue, Springvale): the page shows only (c) 2022, marked weak in the research file, and Vicmap Address has no point for 17 Balmoral Avenue (seen in pass 1). Hours are not stated for any added venue (the research file recorded only whether hours were present).",
     "Twenty-sixth pass (operator and council pages read 2026-11-25), 8 places added: Boroondara Farmers Market (Hawthorn), Regional Farmers Market at Abbotsford Convent (Abbotsford), Alphington and Coburg farmers markets (Melbourne Farmers Markets), St John's Diamond Creek Food Support Pantry, Millgrove Baptist Church Friday food (LinC), Eltham Lions Club community pantry and Food is Free Ringwood East. Left out, with reasons: Rosanna Fire Station Community House pantry (232 Lower Plenty Road; operator page, Banyule guide and Diamond Valley Community Support list agree, but Vicmap Address has no point for 232, only 230, 231, 233 and 236); LCIS Community Cafe Friday session at Altona Meadows Community Centre (28-36 Trafalgar Avenue; no Vicmap point for 28-36); Discovery Community Care food relief, Mount Evelyn (87 Monbulk Road, Wednesdays 3pm to 6pm on the operator page; no Vicmap point for 87, only 81-85 and 89); Dandenong Ranges Emergency Relief Service, Belgrave (1616-1624 Burwood Highway; no Vicmap point in that range); Montrose Church of Christ (7 Leith Road) and Hope on Friday, Tecoma (3 Clifford Grove): no Vicmap point, and the Tecoma church page does not mention the program; Koha Community Cafe, Warburton (25A Dammans Road has a Vicmap point, but only a news report and an events listing give the meal and pantry times, no operator page was found); LinC Yarra Valley sites other than Millgrove: Wandin North (LinC says Fridays 10:30am, Yarra Ranges Council lists the Wandin Senior Citizens' site at 11am, a conflict), Woori Yallock, Yarra Junction (Wednesday at Zac's Place; Friday at the Yarraburn Centre until February 2027) have only the undated LinC page; Hurstbridge Hub pantry (Vines Baptist Church, 50 Graysharps Road) and Eltham LinC pantry (conflicting street numbers 29-31 and 79-81 Pitt Street, dropped earlier for that reason): one undated list only; Rotary Diamond Creek Pantry (the Diamond Creek Traders page gives Diamond Creek Community Centre, Main Hurstbridge Road, Saturdays from 9am, no street number; the Rotary page returned HTTP 500); Foothills Community Care Upwey meal (operator page now says the Foothills Hub, 62-64 Main Street, above the IGA, while the council page and Feed One Feed All say Upwey Baptist Church, 21 Darling Avenue; its footer says 2019); ADRA Community Pantry, Upper Ferntree Gully (operator Monday 1pm to 4pm against Knox council Monday 1pm to 3pm by appointment); Compass Community Care Pantry, Bentleigh East (footer 2021, no hours); Banksia Gardens pantry at Kenley Court, Meadow Heights (footer 2021); Kingsbury Drive Community Market, Bundoora (footer 2021, Carpark 3 with no street number); Carlton Farmers Market (Melbourne Farmers Markets; no street number); Essendon Farmers Market (no operator page found); Fitzroy Market (mixed craft and vintage market, not added); Magpie Nest Cafe (the Collingwood Football Club page gives no address or hours); Port Phillip free food directory and South Melbourne Market visit page (HTTP 429, not retried); Yarra City Council food relief page (HTTP 403, not worked around); Lentil as Anything (the old domain redirects to an unrelated site); Darebin Food Guide May 2026 and Merri-bek community meals PDFs (text could not be read by the fetch tool); Local 2 Community, Frankston North (its site has no pantry details) and Project Fresh Start community fridges (conflicting restock days, Frankston already has four places).",
     "Punjab Grill Restaurant (Shop 8-9 Glengala Village, 475 Fitzgerald Rd, Sunshine West VIC 3020): left out, no Vicmap Address point within 50 m of the candidate position (nearest 60 m), read 2026-12-02.",
-    "Bombay Cafe and Takeaway (2 Garden Dr, Tullamarine VIC 3043): left out, no Vicmap Address point within 50 m of the candidate position (nearest 97 m), read 2026-12-02."
+    "Bombay Cafe and Takeaway (2 Garden Dr, Tullamarine VIC 3043): left out, no Vicmap Address point within 50 m of the candidate position (nearest 97 m), read 2026-12-02.",
+    "RST Seafood Restaurant (5 Rae St, Fitzroy North VIC 3068): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
+    "Pass 28, Fitzroy and Fitzroy North (read 2026-12-02): candidates from our own Overture shards whose own page gave no street address, dishes or prices in text, or whose domain did not resolve, were left out (Tora Dumplings, Rue de Thanh, Yeshi Ethiopian, Just Falafs, Pillar of Pepper, Crop, Burger Lords And co, Addict Food And Coffee, Al Metro, Marigold Indian, La Sera Pizza, Angelos Pizza E Cucina). RST Seafood Restaurant (5 Rae St) has no Vicmap Address point for that street number.",
+    "Pass 28, Melbourne CBD first look (read 2026-12-02): BBQ King, Master Lanzhou, Burgers n Babes (page says 585 Lonsdale St, candidate 583 Little Lonsdale St), Tahini Lebanese Diner (page lists Docklands only), Shanghai Street, Dragon Hot Pot, SamSam Chicken (page says 207-209 Swanston St), Kenangan, Mensho Tokyo (no dishes on the page), I Love Chicken (page address 617 Lonsdale St), Luci, Brick Lane, Superhiro and many Square Online, Hungry Hungry (HTTP 403, not worked around) and script-rendered ordering pages gave no usable text or address, so none were added. Korean Table and Royale Pizza returned HTTP 403 or an empty table."
   ]
 };

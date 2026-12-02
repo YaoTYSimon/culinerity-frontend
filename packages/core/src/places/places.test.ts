@@ -167,8 +167,11 @@ describe('committed places', () => {
       expect(n.until, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
-  it('never claim pricier unless a farmers market', () => {
-    for (const p of placeData.places.filter((x) => x.priceBand === 'pricier')) expect(p.name).toMatch(/farmers market/i);
+  it('never claim pricier unless a farmers market, or printed menu prices derive it', () => {
+    for (const p of placeData.places.filter((x) => x.priceBand === 'pricier')) {
+      if (p.prices) expect(bandFromPrices(p.prices.items), p.id).toBe('pricier');
+      else expect(p.name).toMatch(/farmers market/i);
+    }
   });
 });
 
