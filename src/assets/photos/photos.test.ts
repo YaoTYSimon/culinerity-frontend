@@ -20,8 +20,10 @@ describe('photoFor', () => {
 
 describe('dish photos', () => {
   const ids = [...new Set([...SEED_DATA.allCravingIds, ...SEED_DATA.swaps.map((s) => s.alternativeId), ...allRecipes().map((r) => r.id)])];
-  it('gives every craving, swap food and recipe a photo', () => {
-    const missing = ids.filter((id) => !photoFor(id));
+  // No honest photo exists (Pixabay only has spring rolls for a Chiko Roll), so these show the drawing, never a different food.
+  const DRAWING_ONLY = ['chiko-roll'];
+  it('gives every craving, swap food and recipe a photo, except the drawing-only ones', () => {
+    const missing = ids.filter((id) => !photoFor(id) && !DRAWING_ONLY.includes(id));
     expect(missing, `add a row to DISH_PHOTO for: ${missing.join(', ')}`).toEqual([]);
   });
   it('points every row at a photo file', () => {

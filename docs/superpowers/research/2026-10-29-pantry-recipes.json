@@ -4209,6 +4209,45 @@
     "Add the tomatoes, coconut milk, pumpkin and chickpeas and simmer until the pumpkin is soft.",
     "Serve over the rice with chopped coriander."
    ]
+  },
+  {
+   "id": "vegetarian-sushi",
+   "serves": 5,
+   "minutes": 50,
+   "needs": [
+    "stove"
+   ],
+   "blurb": "Sushi rice rolled in nori with carrot, cucumber, capsicum and avocado.",
+   "drop": [],
+   "seasonings": [],
+   "safety": [
+    "rice",
+    "leftovers"
+   ],
+   "steps": [
+    "Cook the rice as the packet says, tip into a bowl, stir the vinegar through and let it cool.",
+    "Cut the carrot, cucumber and capsicum into thin sticks and the avocado into strips.",
+    "Mix the yoghurt with a little mustard. Lay a nori sheet on a bamboo mat and press a layer of rice over it, leaving a gap at one end.",
+    "Spread a strip of the yoghurt mix, lay the vegetables and avocado on it and roll up tightly, wetting the edge to seal.",
+    "Chill, slice each roll into pieces and serve with soy sauce for dipping."
+   ]
+  },
+  {
+   "id": "smoothie-bowl",
+   "serves": 2,
+   "minutes": 5,
+   "needs": [
+    "blender"
+   ],
+   "blurb": "Banana, spinach, yoghurt and berries blended thick and topped with oats and almonds.",
+   "drop": [],
+   "seasonings": [],
+   "safety": [],
+   "steps": [
+    "Put the spinach, banana, yoghurt and berries in a blender with half of the oats.",
+    "Blend until smooth and thick, adding a splash of milk or water only if it will not move.",
+    "Pour into a bowl and top with the rest of the oats and the almonds. Eat straight away."
+   ]
   }
  ],
  "notFound": [

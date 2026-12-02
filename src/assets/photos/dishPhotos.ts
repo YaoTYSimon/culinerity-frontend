@@ -9,7 +9,7 @@ export const DISH_PHOTO: Record<string, string> = {
   'butter-chicken-jar-sauce': 'curry-rice', 'lasagne-frozen': 'spaghetti-bolognese', 'chicken-nuggets': 'fried-chicken', 
   'chinese-takeaway': 'fried-rice', 'tacos-burritos': 'tacos', 'anzac-biscuits': 'biscuits',
   'pad-thai': 'stir-fry', 'takeaway-curry': 'curry-rice', 'creamy-pasta': 'pasta-creamy', 'bacon-and-egg-roll': 'bacon-egg-roll',
-  'tim-tams': 'biscuits', 'savoury-snacks': 'mixed-nuts', 'pancakes-and-donuts': 'doughnut', 
+  'tim-tams': 'biscuits', 'savoury-snacks': 'mixed-nuts', 'pancakes-and-donuts': 'doughnut', 'fruit-smoothie': 'smoothie', 'banana-bread-cafe': 'banana-bread',
   // Swap foods
   'smash-burger': 'burger', 'chicken-salad-roll': 'salad', 'oven-wedges': 'hot-chips', 'roast-chickpeas': 'mixed-nuts', 'homemade-milk-tea': 'bubble-tea',
   'fruit-iced-tea': 'soft-drink', 'egg-noodle-stirfry': 'stir-fry', 'egg-fried-rice': 'fried-rice', 'turkish-bread-pizza': 'pizza', 'spaghetti-pomodoro': 'pasta-tomato',
@@ -27,7 +27,7 @@ export const DISH_PHOTO: Record<string, string> = {
   'rice-pol-sambol-egg': 'rice-bowl', 'lemon-rice-peanuts': 'rice-bowl', 'baked-fish-capsicum': 'fish-and-chips', 'tofu-noodle-veg-stir-fry': 'stir-fry',
   'creamy-vegetable-pasta': 'pasta-creamy', 'chicken-pesto-pasta': 'pasta-creamy', 'mini-omelettes': 'omelette', 'spinach-egg-roll-ups': 'omelette',
   'tropical-frozen-yoghurt-bites': 'ice-cream', 'banana-bread-slice': 'banana-bread', 'avocado-salsa-pita-chips': 'hummus-plate', 'spiced-mixed-nuts': 'mixed-nuts',
-  'banana-blueberry-pikelets': 'welcome-pancakes', 'pizza-scrolls': 'pizza', 'beef-taco-roll': 'tacos',
+  'banana-blueberry-pikelets': 'welcome-pancakes', 'pizza-scrolls': 'pizza', 'beef-taco-roll': 'tacos', 'vegetarian-sushi': 'sushi', 'smoothie-bowl': 'acai-bowl',
   // Cook recipes (shared with swap foods where the id is the same)
   'chana-masala': 'welcome-curry', 'aloo-gobi': 'welcome-curry', 'chicken-veg-nuggets': 'fried-chicken', 'beef-veg-sausage-rolls': 'sausage-roll',
   'lentil-sweet-potato-patties': 'fritters', 'ginger-chicken-veg-stir-fry': 'stir-fry', 'san-choy-bow': 'salad', 'simple-beef-nachos': 'nachos',

@@ -70,6 +70,9 @@ describe('CravingSearch', () => {
     ['pad thai', /recipe: tofu, noodle and vegetable stir fry \(health and wellbeing queensland\)/i],
     ['ice cream', /recipe: tropical frozen yoghurt bites \(health and wellbeing queensland\)/i],
     ['garlic bread', /recipe: pizza scrolls \(health and wellbeing queensland\)/i],
+    ['sushi', /recipe: vegetarian sushi \(health and wellbeing queensland\)/i],
+    ['acai bowl', /recipe: smoothie bowl \(health and wellbeing queensland\)/i],
+    ['meat pie', /recipe: healthy sausage roll \(health and wellbeing queensland\)/i],
   ])('finds the %s craving and credits the recipe', async (query, name) => {
     renderSearch();
     search(query);

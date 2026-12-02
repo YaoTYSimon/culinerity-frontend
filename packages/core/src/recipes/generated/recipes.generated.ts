@@ -12621,6 +12621,171 @@ export const recipesData: RecipesData = {
           "certifiedMeat": false
         }
       }
+    },
+    {
+      "id": "vegetarian-sushi",
+      "name": "Vegetarian sushi rolls",
+      "blurb": "Sushi rice rolled in nori with carrot, cucumber, capsicum and avocado.",
+      "traditions": [],
+      "serves": 5,
+      "minutes": 50,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "rice",
+          "grams": 185
+        },
+        {
+          "ingredient": "vinegar",
+          "grams": 30
+        },
+        {
+          "ingredient": "yoghurt",
+          "grams": 76.5
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 61
+        },
+        {
+          "ingredient": "cucumber",
+          "grams": 130
+        },
+        {
+          "ingredient": "capsicum-red",
+          "grams": 59.5
+        },
+        {
+          "ingredient": "avocado",
+          "grams": 136
+        },
+        {
+          "ingredient": "soy-sauce-reduced",
+          "grams": 32
+        }
+      ],
+      "seasonings": [],
+      "steps": [
+        "Cook the rice as the packet says, tip into a bowl, stir the vinegar through and let it cool.",
+        "Cut the carrot, cucumber and capsicum into thin sticks and the avocado into strips.",
+        "Mix the yoghurt with a little mustard. Lay a nori sheet on a bamboo mat and press a layer of rice over it, leaving a gap at one end.",
+        "Spread a strip of the yoghurt mix, lay the vegetables and avocado on it and roll up tightly, wetting the edge to seal.",
+        "Chill, slice each roll into pieces and serve with soy sauce for dipping."
+      ],
+      "safety": [
+        "rice",
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe method, written by us. Ingredient weights are the swap food's per-serve weights times 5 serves and nutrition per serve is the swap food's, computed from every ingredient it lists (raw or dry unless the food-table row says boiled or canned), including any not counted here; cooking changes are not modelled. Salt, pepper and uncounted extras are to taste, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Vegetarian Sushi\", Health and Wellbeing Queensland, https://hw.qld.gov.au/healthy-recipes/vegetarian-sushi/. Health and Wellbeing Queensland, licence assumed CC BY 4.0 from qld.gov.au/legal/copyright, page not confirmed. Only the ingredient list (facts) is used; the method wording is our own. Method written by us.",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 812,
+          "proteinG": 4.6,
+          "fibreG": 2.6,
+          "sugarG": 2.6,
+          "sodiumMg": 272
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "vegetarian-sushi",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
+      "id": "smoothie-bowl",
+      "name": "Banana and berry smoothie bowl",
+      "blurb": "Banana, spinach, yoghurt and berries blended thick and topped with oats and almonds.",
+      "traditions": [],
+      "serves": 2,
+      "minutes": 5,
+      "needs": [
+        "blender"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "spinach",
+          "grams": 30
+        },
+        {
+          "ingredient": "banana",
+          "grams": 236
+        },
+        {
+          "ingredient": "yoghurt",
+          "grams": 245
+        },
+        {
+          "ingredient": "blueberries-frozen",
+          "grams": 155
+        },
+        {
+          "ingredient": "oats-rolled",
+          "grams": 40
+        },
+        {
+          "ingredient": "almonds",
+          "grams": 13.6
+        }
+      ],
+      "seasonings": [],
+      "steps": [
+        "Put the spinach, banana, yoghurt and berries in a blender with half of the oats.",
+        "Blend until smooth and thick, adding a splash of milk or water only if it will not move.",
+        "Pour into a bowl and top with the rest of the oats and the almonds. Eat straight away."
+      ],
+      "safety": [],
+      "basis": "Author's own simple recipe method, written by us. Ingredient weights are the swap food's per-serve weights times 2 serves and nutrition per serve is the swap food's, computed from every ingredient it lists (raw or dry unless the food-table row says boiled or canned), including any not counted here; cooking changes are not modelled. Salt, pepper and uncounted extras are to taste, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Smoothie Bowl\", Health and Wellbeing Queensland, https://hw.qld.gov.au/healthy-recipes/smoothie-bowl/. Health and Wellbeing Queensland, licence assumed CC BY 4.0 from qld.gov.au/legal/copyright, page not confirmed. Only the ingredient list (facts) is used; the method wording is our own. Method written by us.",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 1492,
+          "proteinG": 12.5,
+          "fibreG": 8.1,
+          "sugarG": 30.4,
+          "sodiumMg": 86
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "smoothie-bowl",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [
+            "milk",
+            "oats",
+            "almond"
+          ],
+          "allergensKnown": true,
+          "certifiedMeat": false
+        }
+      }
     }
   ],
   "starters": [

@@ -897,6 +897,24 @@ export const culturalData: CulturalData = {
       "licence": "Health and Wellbeing Queensland, licence assumed CC BY 4.0 from qld.gov.au/legal/copyright, page not confirmed. Only the ingredient list (facts) is used; the method wording is our own.",
       "accessed": "2026-11-25",
       "verification": "secondary"
+    },
+    {
+      "id": "hwq-vegetarian-sushi",
+      "publisher": "Health and Wellbeing Queensland",
+      "title": "Vegetarian Sushi",
+      "url": "https://hw.qld.gov.au/healthy-recipes/vegetarian-sushi/",
+      "licence": "Health and Wellbeing Queensland, licence assumed CC BY 4.0 from qld.gov.au/legal/copyright, page not confirmed. Only the ingredient list (facts) is used; the method wording is our own.",
+      "accessed": "2026-12-02",
+      "verification": "secondary"
+    },
+    {
+      "id": "hwq-smoothie-bowl",
+      "publisher": "Health and Wellbeing Queensland",
+      "title": "Smoothie Bowl",
+      "url": "https://hw.qld.gov.au/healthy-recipes/smoothie-bowl/",
+      "licence": "Health and Wellbeing Queensland, licence assumed CC BY 4.0 from qld.gov.au/legal/copyright, page not confirmed. Only the ingredient list (facts) is used; the method wording is our own.",
+      "accessed": "2026-12-02",
+      "verification": "secondary"
     }
   ],
   "traditions": [
@@ -2448,6 +2466,34 @@ export const culturalData: CulturalData = {
         "kind": "alternative"
       },
       {
+        "id": "vegetarian-sushi",
+        "name": "Vegetarian sushi rolls",
+        "category": "home cooking",
+        "keywords": [
+          "sushi",
+          "sushi roll",
+          "vegetable sushi",
+          "nori roll",
+          "maki"
+        ],
+        "unitLabel": "1 roll (6 pieces)",
+        "kind": "alternative"
+      },
+      {
+        "id": "smoothie-bowl",
+        "name": "Banana and berry smoothie bowl",
+        "category": "home cooking",
+        "keywords": [
+          "acai",
+          "acai bowl",
+          "smoothie bowl",
+          "berry bowl",
+          "breakfast bowl"
+        ],
+        "unitLabel": "1 bowl",
+        "kind": "alternative"
+      },
+      {
         "id": "butter-chicken-jar-sauce",
         "name": "Butter chicken with rice (jar sauce)",
         "category": "packaged meal",
@@ -2716,6 +2762,174 @@ export const culturalData: CulturalData = {
           "garlic toast"
         ],
         "unitLabel": "2 slices (about 60 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "sushi",
+        "name": "Sushi rolls (takeaway)",
+        "category": "fast food",
+        "keywords": [
+          "sushi",
+          "sushi roll",
+          "sushi rolls",
+          "hand roll",
+          "chicken sushi"
+        ],
+        "unitLabel": "1 sushi roll (8 pieces, about 125 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "acai-bowl",
+        "name": "Acai bowl",
+        "category": "cafe food",
+        "keywords": [
+          "acai",
+          "acai bowl",
+          "smoothie bowl",
+          "berry bowl",
+          "granola bowl"
+        ],
+        "unitLabel": "1 regular bowl (about 320 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "meat-pie",
+        "name": "Meat pie",
+        "category": "bakery",
+        "keywords": [
+          "meat pie",
+          "pie",
+          "beef pie",
+          "party pie",
+          "pie and sauce"
+        ],
+        "unitLabel": "1 pie (about 175 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "chiko-roll",
+        "name": "Fried roll (Chiko Roll style)",
+        "category": "fast food",
+        "keywords": [
+          "chiko roll",
+          "chiko",
+          "fried roll",
+          "deep fried roll",
+          "servo roll"
+        ],
+        "unitLabel": "1 roll (about 150 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "cheese-toastie",
+        "name": "Cheese toastie",
+        "category": "cafe food",
+        "keywords": [
+          "toastie",
+          "cheese toastie",
+          "jaffle",
+          "toasted cheese sandwich",
+          "toasted sandwich"
+        ],
+        "unitLabel": "1 toastie (about 120 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "cafe-muffin",
+        "name": "Blueberry muffin (cafe)",
+        "category": "bakery",
+        "keywords": [
+          "muffin",
+          "muffins",
+          "blueberry muffin",
+          "cafe muffin",
+          "cupcake"
+        ],
+        "unitLabel": "1 muffin (about 140 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "fruit-smoothie",
+        "name": "Fruit smoothie (juice bar)",
+        "category": "drink",
+        "keywords": [
+          "smoothie",
+          "fruit smoothie",
+          "banana smoothie",
+          "juice bar",
+          "honey smoothie"
+        ],
+        "unitLabel": "1 regular (about 480 ml)",
+        "kind": "craving"
+      },
+      {
+        "id": "muesli-bar",
+        "name": "Muesli bar (packaged)",
+        "category": "packaged snack",
+        "keywords": [
+          "muesli bar",
+          "muesli bars",
+          "granola bar",
+          "oat bar",
+          "snack bar"
+        ],
+        "unitLabel": "1 bar (about 33 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "mac-and-cheese",
+        "name": "Mac and cheese (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "mac and cheese",
+          "macaroni cheese",
+          "mac n cheese",
+          "cheesy pasta",
+          "pasta bake"
+        ],
+        "unitLabel": "1 tray (about 260 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "banana-bread-cafe",
+        "name": "Banana bread (cafe slice)",
+        "category": "bakery",
+        "keywords": [
+          "banana bread",
+          "banana cake",
+          "cafe banana bread",
+          "banana loaf",
+          "cake slice"
+        ],
+        "unitLabel": "1 slice (about 140 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "spaghetti-bolognese",
+        "name": "Spaghetti bolognese (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "spaghetti bolognese",
+          "spag bol",
+          "bolognese",
+          "bolognaise",
+          "pasta and meat sauce"
+        ],
+        "unitLabel": "1 serve (about 330 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "chocolate-cake",
+        "name": "Chocolate cake (cafe slice)",
+        "category": "bakery",
+        "keywords": [
+          "chocolate cake",
+          "cake slice",
+          "cafe cake",
+          "cake",
+          "mud cake"
+        ],
+        "unitLabel": "1 slice (about 110 g)",
         "kind": "craving"
       }
     ],
@@ -3905,6 +4119,38 @@ export const culturalData: CulturalData = {
         "isSample": true
       },
       {
+        "itemId": "vegetarian-sushi",
+        "store": "Coles",
+        "pricePerServe": 0.7,
+        "unitLabel": "1 roll (6 pieces)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "vegetarian-sushi",
+        "store": "Woolworths",
+        "pricePerServe": 0.8,
+        "unitLabel": "1 roll (6 pieces)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "smoothie-bowl",
+        "store": "Coles",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 bowl",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "smoothie-bowl",
+        "store": "Woolworths",
+        "pricePerServe": 2.6,
+        "unitLabel": "1 bowl",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
         "itemId": "butter-chicken-jar-sauce",
         "store": "Coles",
         "pricePerServe": 3.4,
@@ -4205,6 +4451,198 @@ export const culturalData: CulturalData = {
         "store": "Woolworths",
         "pricePerServe": 2.5,
         "unitLabel": "2 slices (about 60 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "sushi",
+        "store": "Coles",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 sushi roll (8 pieces, about 125 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "sushi",
+        "store": "Woolworths",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 sushi roll (8 pieces, about 125 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "acai-bowl",
+        "store": "Coles",
+        "pricePerServe": 14,
+        "unitLabel": "1 regular bowl (about 320 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "acai-bowl",
+        "store": "Woolworths",
+        "pricePerServe": 14,
+        "unitLabel": "1 regular bowl (about 320 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "meat-pie",
+        "store": "Coles",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 pie (about 175 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "meat-pie",
+        "store": "Woolworths",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 pie (about 175 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "chiko-roll",
+        "store": "Coles",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 roll (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "chiko-roll",
+        "store": "Woolworths",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 roll (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cheese-toastie",
+        "store": "Coles",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 toastie (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cheese-toastie",
+        "store": "Woolworths",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 toastie (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cafe-muffin",
+        "store": "Coles",
+        "pricePerServe": 5,
+        "unitLabel": "1 muffin (about 140 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cafe-muffin",
+        "store": "Woolworths",
+        "pricePerServe": 5,
+        "unitLabel": "1 muffin (about 140 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fruit-smoothie",
+        "store": "Coles",
+        "pricePerServe": 8.5,
+        "unitLabel": "1 regular (about 480 ml)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fruit-smoothie",
+        "store": "Woolworths",
+        "pricePerServe": 8.5,
+        "unitLabel": "1 regular (about 480 ml)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "muesli-bar",
+        "store": "Coles",
+        "pricePerServe": 1.5,
+        "unitLabel": "1 bar (about 33 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "muesli-bar",
+        "store": "Woolworths",
+        "pricePerServe": 1.5,
+        "unitLabel": "1 bar (about 33 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "mac-and-cheese",
+        "store": "Coles",
+        "pricePerServe": 9,
+        "unitLabel": "1 tray (about 260 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "mac-and-cheese",
+        "store": "Woolworths",
+        "pricePerServe": 9,
+        "unitLabel": "1 tray (about 260 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "banana-bread-cafe",
+        "store": "Coles",
+        "pricePerServe": 6,
+        "unitLabel": "1 slice (about 140 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "banana-bread-cafe",
+        "store": "Woolworths",
+        "pricePerServe": 6,
+        "unitLabel": "1 slice (about 140 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "spaghetti-bolognese",
+        "store": "Coles",
+        "pricePerServe": 12,
+        "unitLabel": "1 serve (about 330 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "spaghetti-bolognese",
+        "store": "Woolworths",
+        "pricePerServe": 12,
+        "unitLabel": "1 serve (about 330 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "chocolate-cake",
+        "store": "Coles",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 slice (about 110 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "chocolate-cake",
+        "store": "Woolworths",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 slice (about 110 g)",
         "observedAt": "2026-10-28",
         "isSample": true
       }
@@ -4877,6 +5315,24 @@ export const culturalData: CulturalData = {
         "sodiumModelled": false
       },
       {
+        "itemId": "vegetarian-sushi",
+        "energyKj": 812,
+        "proteinG": 4.6,
+        "fibreG": 2.6,
+        "sugarG": 2.6,
+        "sodiumMg": 272,
+        "sodiumModelled": false
+      },
+      {
+        "itemId": "smoothie-bowl",
+        "energyKj": 1492,
+        "proteinG": 12.5,
+        "fibreG": 8.1,
+        "sugarG": 30.4,
+        "sodiumMg": 86,
+        "sodiumModelled": false
+      },
+      {
         "itemId": "butter-chicken-jar-sauce",
         "energyKj": 2149,
         "proteinG": 36.1,
@@ -5028,6 +5484,102 @@ export const culturalData: CulturalData = {
         "fibreG": 1.8,
         "sugarG": 2,
         "sodiumMg": 348
+      },
+      {
+        "itemId": "sushi",
+        "energyKj": 1071,
+        "proteinG": 12.4,
+        "fibreG": 1.9,
+        "sugarG": 4.3,
+        "sodiumMg": 18
+      },
+      {
+        "itemId": "acai-bowl",
+        "energyKj": 1645,
+        "proteinG": 7.1,
+        "fibreG": 11.2,
+        "sugarG": 39.7,
+        "sodiumMg": 6
+      },
+      {
+        "itemId": "meat-pie",
+        "energyKj": 1785,
+        "proteinG": 25.2,
+        "fibreG": 2.9,
+        "sugarG": 0.9,
+        "sodiumMg": 371
+      },
+      {
+        "itemId": "chiko-roll",
+        "energyKj": 1571,
+        "proteinG": 11.3,
+        "fibreG": 4.2,
+        "sugarG": 6.5,
+        "sodiumMg": 752
+      },
+      {
+        "itemId": "cheese-toastie",
+        "energyKj": 1651,
+        "proteinG": 16.4,
+        "fibreG": 2.1,
+        "sugarG": 2.5,
+        "sodiumMg": 602
+      },
+      {
+        "itemId": "cafe-muffin",
+        "energyKj": 1665,
+        "proteinG": 6.4,
+        "fibreG": 1.4,
+        "sugarG": 29.1,
+        "sodiumMg": 448
+      },
+      {
+        "itemId": "fruit-smoothie",
+        "energyKj": 1880,
+        "proteinG": 14.9,
+        "fibreG": 2.7,
+        "sugarG": 53.6,
+        "sodiumMg": 149
+      },
+      {
+        "itemId": "muesli-bar",
+        "energyKj": 584,
+        "proteinG": 2.6,
+        "fibreG": 1.8,
+        "sugarG": 9.5,
+        "sodiumMg": 33
+      },
+      {
+        "itemId": "mac-and-cheese",
+        "energyKj": 2620,
+        "proteinG": 25.1,
+        "fibreG": 2.8,
+        "sugarG": 6.9,
+        "sodiumMg": 398
+      },
+      {
+        "itemId": "banana-bread-cafe",
+        "energyKj": 1621,
+        "proteinG": 5.6,
+        "fibreG": 1.7,
+        "sugarG": 29.5,
+        "sodiumMg": 382
+      },
+      {
+        "itemId": "spaghetti-bolognese",
+        "energyKj": 2344,
+        "proteinG": 34.3,
+        "fibreG": 5.6,
+        "sugarG": 9.3,
+        "sodiumMg": 701
+      },
+      {
+        "itemId": "chocolate-cake",
+        "energyKj": 1581,
+        "proteinG": 6.5,
+        "fibreG": 2,
+        "sugarG": 26.9,
+        "sodiumMg": 391
       }
     ],
     "swaps": [
@@ -5445,6 +5997,96 @@ export const culturalData: CulturalData = {
         "cravingId": "garlic-bread",
         "alternativeId": "pizza-scrolls",
         "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "sushi",
+        "alternativeId": "vegetarian-sushi",
+        "note": "Sushi rice rolled with carrot, cucumber, capsicum and avocado, with a yoghurt and mustard spread in place of mayo."
+      },
+      {
+        "cravingId": "acai-bowl",
+        "alternativeId": "smoothie-bowl",
+        "note": "Banana, spinach, yoghurt and berries blended thick and topped with oats and almonds."
+      },
+      {
+        "cravingId": "meat-pie",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "Lean beef mince and grated vegetables in a pastry roll, baked in a batch."
+      },
+      {
+        "cravingId": "chiko-roll",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "A pastry roll with lean beef and vegetables, baked rather than deep fried."
+      },
+      {
+        "cravingId": "chiko-roll",
+        "alternativeId": "san-choy-bow",
+        "note": "Pork mince and chopped vegetables in crisp lettuce cups: a hand-held snack with no pastry."
+      },
+      {
+        "cravingId": "cheese-toastie",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "cafe-muffin",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "cafe-muffin",
+        "alternativeId": "oat-banana-muffin",
+        "note": "Batch-bake once for the week; oats and banana give fibre with little added sugar."
+      },
+      {
+        "cravingId": "fruit-smoothie",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "fruit-smoothie",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "muesli-bar",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "muesli-bar",
+        "alternativeId": "spiced-mixed-nuts",
+        "note": "Raw nuts tossed in honey and cinnamon and baked until crisp."
+      },
+      {
+        "cravingId": "mac-and-cheese",
+        "alternativeId": "creamy-vegetable-pasta",
+        "note": "Penne in a milk and sour cream sauce with grated vegetables, made as one big batch."
+      },
+      {
+        "cravingId": "banana-bread-cafe",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "banana-bread-cafe",
+        "alternativeId": "oat-banana-muffin",
+        "note": "Batch-bake once for the week; oats and banana give fibre with little added sugar."
+      },
+      {
+        "cravingId": "spaghetti-bolognese",
+        "alternativeId": "spaghetti-pomodoro",
+        "note": "A bag of pasta and a tin of tomatoes makes several serves of a meat-free tomato sauce."
+      },
+      {
+        "cravingId": "chocolate-cake",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "chocolate-cake",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
       }
     ],
     "foodInfo": [
@@ -7419,6 +8061,56 @@ export const culturalData: CulturalData = {
         }
       },
       {
+        "itemId": "vegetarian-sushi",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        },
+        "recipe": {
+          "title": "Vegetarian Sushi",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/healthy-recipes/vegetarian-sushi/"
+        }
+      },
+      {
+        "itemId": "smoothie-bowl",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [
+            "milk",
+            "oats",
+            "almond"
+          ],
+          "allergensKnown": true,
+          "certifiedMeat": false
+        },
+        "recipe": {
+          "title": "Smoothie Bowl",
+          "publisher": "Health and Wellbeing Queensland",
+          "url": "https://hw.qld.gov.au/healthy-recipes/smoothie-bowl/"
+        }
+      },
+      {
         "itemId": "butter-chicken-jar-sauce",
         "traditions": [
           "indian-north"
@@ -7772,6 +8464,241 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": false
         }
+      },
+      {
+        "itemId": "sushi",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "acai-bowl",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "oats"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "meat-pie",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "yes",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "chiko-roll",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "cheese-toastie",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "cafe-muffin",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "fruit-smoothie",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "muesli-bar",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "oats",
+            "milk",
+            "almond"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "mac-and-cheese",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "banana-bread-cafe",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "spaghetti-bolognese",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "yes",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "chocolate-cake",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
       }
     ],
     "cravingIds": [
@@ -7793,7 +8720,19 @@ export const culturalData: CulturalData = {
       "tim-tams",
       "savoury-snacks",
       "pancakes-and-donuts",
-      "garlic-bread"
+      "garlic-bread",
+      "sushi",
+      "acai-bowl",
+      "meat-pie",
+      "chiko-roll",
+      "cheese-toastie",
+      "cafe-muffin",
+      "fruit-smoothie",
+      "muesli-bar",
+      "mac-and-cheese",
+      "banana-bread-cafe",
+      "spaghetti-bolognese",
+      "chocolate-cake"
     ]
   },
   "notFound": [

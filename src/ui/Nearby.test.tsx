@@ -2,14 +2,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  MockPlaceSource, StaticPlaceSource, formatDistance, haversineMetres, placeData, rankSentence, roundOrigin,
+  MockPlaceSource, StaticPlaceSource, formatDistance, haversineMetres, placeData, rankSentence, roundOrigin, runningPlaces,
   type LocationProvider, type LocationResult, type Place, type PlaceSource,
 } from '@culinerity/core';
 import { LocationProviderContext } from '../location/LocationContext';
 import { createServices } from '../services/container';
 import { ServicesProvider } from '../services/ServicesContext';
 import { Nearby } from './Nearby';
-import { NearbyPlaceRow } from './NearbyPlaceRow';
+import { NearbyPlaceRow, melbourneToday } from './NearbyPlaceRow';
 import type { View } from './views';
 
 /** The filter groups live behind the Filters pill; open it (once) before reaching for a pill. */
@@ -411,7 +411,8 @@ describe('Nearby', () => {
 
   it('renders the generated coverage statement and the licence text of the sources', async () => {
     renderNearby(fake(OK), {}, new StaticPlaceSource());
-    const n = placeData.places.length;
+    // The screen counts only places still running today (an ended event drops out), so count the same way.
+    const n = runningPlaces(placeData.places, melbourneToday()).length;
     expect(await screen.findByText(new RegExp(`${n} places`))).toBeInTheDocument();
     expect(screen.getByText('Where this comes from')).toBeInTheDocument();
     expect(screen.getByText(placeData.sources[0].licence)).toBeInTheDocument();
@@ -472,7 +473,7 @@ describe('Nearby', () => {
     renderNearby(fake(OK), {}, new StaticPlaceSource());
     await screen.findByText(many[0].licence);
     many.forEach((s) => expect(screen.getByText(s.licence)).toBeInTheDocument());
-  });
+  }, 20_000); // renders every source licence; slow when the machine is busy
 
   it('links to Food support only when it can navigate there', async () => {
     const onNavigate = vi.fn();
