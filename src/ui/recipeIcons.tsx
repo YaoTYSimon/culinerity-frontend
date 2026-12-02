@@ -24,6 +24,7 @@ export const RECIPE_ICON: Record<string, IconKind> = {
   'spinach-egg-roll-ups': 'sandwich', 'banana-bread-slice': 'plate', 'banana-blueberry-pikelets': 'plate', 'pizza-scrolls': 'plate',
   'creamy-vegetable-pasta': 'pasta', 'chicken-pesto-pasta': 'pasta', 'tofu-noodle-veg-stir-fry': 'noodles', 'pumpkin-chickpea-coconut-curry': 'curry',
   'eggplant-chickpea-stew': 'curry', 'coconut-dhal': 'curry', 'green-bean-coconut-curry': 'curry', 'pumpkin-coconut-curry': 'curry',
+  'vegetarian-sushi': 'rice', 'smoothie-bowl': 'bowl',
 };
 
 export const iconKindFor = (recipeId: string): IconKind => RECIPE_ICON[recipeId] ?? 'bowl';

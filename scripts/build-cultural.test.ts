@@ -6,7 +6,7 @@ import { buildCatalogue, buildCultural, calendarWarning, computeNutrition, deriv
 
 const data = () => JSON.parse(readFileSync(DATA_PATH, 'utf8'));
 /** A fixed date, so no test depends on when it runs. */
-const PINNED_TODAY = '2026-11-25';
+const PINNED_TODAY = '2026-12-02';
 const errorsFor = (mut: (d: any) => void, today: string = PINNED_TODAY) => {
   const d = data();
   mut(d);
@@ -42,7 +42,7 @@ describe('build-cultural', () => {
   });
   it('rejects a checked date after today in Melbourne', () => {
     expect(errorsFor((d) => (d.calendar[0].checked = '2999-01-01'))).toMatch(/checked/);
-    expect(errorsFor((d) => (d.calendar[0].checked = '2026-11-26'), '2026-11-25')).toMatch(/checked/);
+    expect(errorsFor((d) => (d.calendar[0].checked = '2026-12-03'), '2026-12-02')).toMatch(/checked/);
   });
   it('rejects a row with approx missing or not boolean', () => {
     expect(errorsFor((d) => delete d.calendar[0].approx)).toMatch(/approx/);
@@ -64,14 +64,14 @@ describe('build-cultural', () => {
   });
   it('fails freshness when the calendar ends less than 12 months after today', () => {
     expect(errorsFor(() => {}, '2028-09-20')).toMatch(/calendar needs refreshing/);
-    expect(errorsFor(() => {}, '2026-11-25')).not.toMatch(/calendar needs refreshing/);
+    expect(errorsFor(() => {}, '2026-12-02')).not.toMatch(/calendar needs refreshing/);
   });
   it('building never fails on the clock: an expired calendar is a warning, not an error', () => {
     expect(() => buildCultural(data(), '2031-01-01')).not.toThrow();
-    expect(buildCultural(data(), '2031-01-01')).toBe(buildCultural(data(), '2026-11-25'));
-    expect(calendarWarning(data(), '2026-11-25')).toBeNull();
+    expect(buildCultural(data(), '2031-01-01')).toBe(buildCultural(data(), '2026-12-02'));
+    expect(calendarWarning(data(), '2026-12-02')).toBeNull();
     expect(calendarWarning(data(), '2028-09-20')).toMatch(/less than 12 months of calendar remain.*README/s);
-    expect(calendarWarning({ ...data(), calendar: [] }, '2026-11-25')).toMatch(/less than 12 months/);
+    expect(calendarWarning({ ...data(), calendar: [] }, '2026-12-02')).toMatch(/less than 12 months/);
   });
   it('rejects a computed row that differs from the algorithm', () => {
     expect(errorsFor((d) => (d.calendar.find((r: any) => r.occasion === 'easter').start = '2027-03-27'))).toMatch(/computed/i);
@@ -416,6 +416,15 @@ describe('generated catalogue', () => {
     for (const id of ['chicken-parmigiana', 'chicken-wings', 'laksa', 'pad-thai-home', 'chicken-parmesan-home', 'miso-roast-chicken', 'spanish-chicken-veg-skewers', 'coconut-lentil-soup', 'bean-quesadillas']) {
       expect(c.items.some((i: any) => i.id === id), id).toBe(false);
     }
+  });
+  it('has the batch 3 cravings, each with a swap, and the dropped ones absent', () => {
+    const c = built();
+    const expected: Record<string, number> = { sushi: 1, 'acai-bowl': 1, 'meat-pie': 1, 'chiko-roll': 2, 'cheese-toastie': 1, 'cafe-muffin': 2, 'fruit-smoothie': 2, 'muesli-bar': 2, 'mac-and-cheese': 1, 'banana-bread-cafe': 2, 'spaghetti-bolognese': 1, 'chocolate-cake': 2 };
+    for (const [id, n] of Object.entries(expected)) expect(c.swaps.filter((s: any) => s.cravingId === id).length, id).toBe(n);
+    const credited = new Map(c.foodInfo.filter((f: any) => f.recipe).map((f: any) => [f.itemId, f.recipe]));
+    for (const id of ['vegetarian-sushi', 'smoothie-bowl']) expect(credited.has(id), id).toBe(true);
+    // Never added: dim sims (swap worse on sugars by more than 5 g), lamington and potato gems (no matching photo), shepherd's pie (worse on sugars than a meat pie).
+    for (const id of ['dim-sim', 'lamington', 'potato-gems', 'smashed-potatoes-herb-salsa', 'vegetable-shepherds-pie']) expect(c.items.some((i: any) => i.id === id), id).toBe(false);
   });
   it('every cultural price is sample-flagged and between 0.2 and 15', () => {
     const c = built();
