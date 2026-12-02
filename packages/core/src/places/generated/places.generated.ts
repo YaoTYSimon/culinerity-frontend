@@ -2132,6 +2132,70 @@ export const placeData: PlaceData = {
       "url": "https://silkthairestaurant.com.au/",
       "licence": "Operator page, rights not stated; facts only (Silk Thai Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "mandina-kitchen-carlton-prices-src",
+      "publisher": "Mandina Kitchen",
+      "title": "Operator menu page (the venue's own website) (menu prices as printed on the page: Fasooliya, Shakshooka, Lamb Mugalgal). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated. Prices only; the venue's name, address and coordinates are from its other source record",
+      "url": "https://www.mandinakitchen.com.au/authentic-yemeni-cusine-mandina-kitchen/main-menu/",
+      "licence": "Operator page, rights not stated; facts only (Mandina Kitchen: dish names and printed prices)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "la-chanh-richmond-prices-src",
+      "publisher": "La Chanh",
+      "title": "Operator menu page (the venue's own website) (menu prices as printed on the page: Spring Rolls Vermicelli, Charcoal Grilled Pork Vermicelli, Seafood Crispy Noodles). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated. Prices only; the venue's name, address and coordinates are from its other source record",
+      "url": "https://www.lachanh.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (La Chanh: dish names and printed prices)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "marmara-restaurant-windsor-prices-src",
+      "publisher": "Marmara Restaurant",
+      "title": "Operator menu page (the venue's own website) (menu prices as printed on the page: Traditional Beef Dumplings, Slow Cooked Lamb and Chickpeas Claypot, Lamb Cutlets). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated. Prices only; the venue's name, address and coordinates are from its other source record",
+      "url": "https://marmara.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (Marmara Restaurant: dish names and printed prices)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "il-villaggio-coburg-prices-src",
+      "publisher": "Il Villaggio",
+      "title": "Operator menu page (the venue's own website) (menu prices as printed on the page: Focaccia Pizza, Lasagna, Fried Calamari). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated. Prices only; the venue's name, address and coordinates are from its other source record",
+      "url": "https://il-villagio.tuckerfox.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Il Villaggio: dish names and printed prices)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "mas-thai-restaurant-sunbury-prices-src",
+      "publisher": "Mas Thai Restaurant",
+      "title": "Operator menu page (the venue's own website) (menu prices as printed on the page: Pad Thai, BBQ Pork, Talay Raum Mit). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated. Prices only; the venue's name, address and coordinates are from its other source record",
+      "url": "https://masthairestaurant-sunbury.tuckerfox.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Mas Thai Restaurant: dish names and printed prices)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "lincoln-food-store-essendon-prices-src",
+      "publisher": "Lincoln Food Store",
+      "title": "Operator menu page (the venue's own website) (menu prices as printed on the page: Toast/Fruit Loaf (GF), Smashed Avocado, Beef Battered Flathead Tails). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated. Prices only; the venue's name, address and coordinates are from its other source record",
+      "url": "https://lincoln-food-store.yumbojumbo.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Lincoln Food Store: dish names and printed prices)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "chubby-buddies-edithvale-prices-src",
+      "publisher": "Chubby Buddies",
+      "title": "Operator menu page (the venue's own website) (menu prices as printed on the page: Chicken Ribs, Mongolian Beef, Sizzling Prawn). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated. Prices only; the venue's name, address and coordinates are from its other source record",
+      "url": "https://chubbybuddies.yumbojumbo.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Chubby Buddies: dish names and printed prices)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "the-springs-fish-chips-caroline-springs-prices-src",
+      "publisher": "The Springs Fish & Chips",
+      "title": "Operator menu page (the venue's own website) (menu prices as printed on the page: Basa, Snapper, Salmon). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated. Prices only; the venue's name, address and coordinates are from its other source record",
+      "url": "https://thespringsfishandchips.tuckerfox.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (The Springs Fish & Chips: dish names and printed prices)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -6674,10 +6738,28 @@ export const placeData: PlaceData = {
       "address": "95A Evans St, Sunbury VIC 3429",
       "suburb": "Sunbury",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Pad Thai, Pad See Ew, Chicken Satay. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Pad Thai, Pad See Ew, Chicken Satay. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Pad Thai",
+            "price": "$16.65"
+          },
+          {
+            "name": "BBQ Pork",
+            "price": "$21.15"
+          },
+          {
+            "name": "Talay Raum Mit",
+            "price": "$23.35"
+          }
+        ],
+        "sourceId": "mas-thai-restaurant-sunbury-prices-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "mas-thai-restaurant-sunbury-src",
       "verification": "primary"
@@ -6691,10 +6773,28 @@ export const placeData: PlaceData = {
       "address": "Shop 4/9 Federation Way, Caroline Springs VIC 3023",
       "suburb": "Caroline Springs",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names potato cakes, dim sims, hot chips, flake, calamari rings, chicken nuggets. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names potato cakes, dim sims, hot chips, flake, calamari rings, chicken nuggets. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Basa",
+            "price": "$14.55"
+          },
+          {
+            "name": "Snapper",
+            "price": "$17.90"
+          },
+          {
+            "name": "Salmon",
+            "price": "$22.35"
+          }
+        ],
+        "sourceId": "the-springs-fish-chips-caroline-springs-prices-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "the-springs-fish-chips-caroline-springs-src",
       "verification": "primary"
@@ -6708,10 +6808,28 @@ export const placeData: PlaceData = {
       "address": "105 Lincoln Rd, Essendon VIC 3040",
       "suburb": "Essendon",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names crispy chicken burger. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names crispy chicken burger. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Toast/Fruit Loaf (GF)",
+            "price": "$11.20"
+          },
+          {
+            "name": "Smashed Avocado",
+            "price": "$24.40"
+          },
+          {
+            "name": "Beef Battered Flathead Tails",
+            "price": "$32.50"
+          }
+        ],
+        "sourceId": "lincoln-food-store-essendon-prices-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "lincoln-food-store-essendon-src",
       "verification": "primary"
@@ -6756,10 +6874,28 @@ export const placeData: PlaceData = {
       "address": "99 Gaffney St, Coburg VIC 3058",
       "suburb": "Coburg",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Margherita pizza, Vegetarian pizza, Hawaiian pizza, Capricciosa pizza, Prosciutto pizza. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Margherita pizza, Vegetarian pizza, Hawaiian pizza, Capricciosa pizza, Prosciutto pizza. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Focaccia Pizza",
+            "price": "$17.10"
+          },
+          {
+            "name": "Lasagna",
+            "price": "$28.85"
+          },
+          {
+            "name": "Fried Calamari",
+            "price": "$34.15"
+          }
+        ],
+        "sourceId": "il-villaggio-coburg-prices-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "il-villaggio-coburg-src",
       "verification": "primary"
@@ -6825,10 +6961,28 @@ export const placeData: PlaceData = {
       "address": "245 Nepean Hwy, Edithvale VIC 3196",
       "suburb": "Edithvale",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Special Fried Rice, Honey Chicken, Pan-Fried Pork Dumplings. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Special Fried Rice, Honey Chicken, Pan-Fried Pork Dumplings. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Ribs",
+            "price": "$22.25"
+          },
+          {
+            "name": "Mongolian Beef",
+            "price": "$25.90"
+          },
+          {
+            "name": "Sizzling Prawn",
+            "price": "$31.00"
+          }
+        ],
+        "sourceId": "chubby-buddies-edithvale-prices-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "chubby-buddies-edithvale-src",
       "verification": "primary"
@@ -6944,11 +7098,29 @@ export const placeData: PlaceData = {
       "lng": 144.96614384868442,
       "address": "143 Lygon St, Carlton VIC 3053",
       "suburb": "Carlton",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Lamb Mandi, Chicken Mandi, Kunafah. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Lamb Mandi, Chicken Mandi, Kunafah. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Fasooliya",
+            "price": "$13"
+          },
+          {
+            "name": "Shakshooka",
+            "price": "$15"
+          },
+          {
+            "name": "Lamb Mugalgal",
+            "price": "$20"
+          }
+        ],
+        "sourceId": "mandina-kitchen-carlton-prices-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "mandina-kitchen-carlton-src",
       "verification": "primary"
@@ -7096,10 +7268,28 @@ export const placeData: PlaceData = {
       "address": "258b Victoria St, Richmond VIC 3121",
       "suburb": "Richmond",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names charcoal grilled pork vermicelli, crispy chicken noodles, Vietnamese spring rolls, pho beef noodle soup. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names charcoal grilled pork vermicelli, crispy chicken noodles, Vietnamese spring rolls, pho beef noodle soup. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Spring Rolls Vermicelli",
+            "price": "$17.90"
+          },
+          {
+            "name": "Charcoal Grilled Pork Vermicelli",
+            "price": "$21.25"
+          },
+          {
+            "name": "Seafood Crispy Noodles",
+            "price": "$36.85"
+          }
+        ],
+        "sourceId": "la-chanh-richmond-prices-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "la-chanh-richmond-src",
       "verification": "primary"
@@ -7366,10 +7556,28 @@ export const placeData: PlaceData = {
       "address": "68 Chapel St, Windsor VIC 3181",
       "suburb": "Windsor",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Iskender, Lahmacun, char-grilled calamari, seafood claypot, salmon claypot. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Iskender, Lahmacun, char-grilled calamari, seafood claypot, salmon claypot. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Traditional Beef Dumplings",
+            "price": "$26.00"
+          },
+          {
+            "name": "Slow Cooked Lamb and Chickpeas Claypot",
+            "price": "$32.00"
+          },
+          {
+            "name": "Lamb Cutlets",
+            "price": "$37.50"
+          }
+        ],
+        "sourceId": "marmara-restaurant-windsor-prices-src",
+        "checked": "2026-12-02"
+      },
       "checked": "2026-12-02",
       "sourceId": "marmara-restaurant-windsor-src",
       "verification": "primary"

@@ -103,6 +103,7 @@ Context figures are never arithmetic defaults. Legal review of the What if notic
 - Pass 31 (2026-12-02), South Yarra, Windsor, St Kilda, Balaclava, Footscray, Yarraville, North Melbourne: 7 venues added (printed prices for 5), about 40 candidates left out (dead domains and pages without addresses or dishes, in notFound). Dataset now 257 places (41 cafe-restaurant, 28 takeaway; 20 with printed prices), 54 notFound entries.
 - Pass 32 (2026-12-02), Hawthorn, Camberwell, Hawthorn East and Oakleigh East: 6 venues added (printed prices for 3), about 28 candidates left out (reasons in notFound). Dataset now 263 places (47 cafe-restaurant, 28 takeaway; 23 with printed prices), 55 notFound entries.
 - Pass 33 (2026-12-02), St Albans, Kensington, Flemington, Ascot Vale, Glenroy and Preston: 9 venues added (printed prices for 1), about 30 candidates left out (reasons in notFound). Dataset now 272 places (56 cafe-restaurant, 28 takeaway; 24 with printed prices), 57 notFound entries.
+- Back-fill (2026-12-02): printed prices from the venue's own menu page (a second source record, id ending -prices-src) for 8 pass 28 to 33 venues. Dataset now 272 places (56 cafe-restaurant, 28 takeaway; 32 with printed prices), 57 notFound entries.
 - Refresh: edit the JSON, run `npm run build:places` (validates and rewrites `packages/core/src/places/generated/places.generated.ts`), commit both. A test fails if the committed generated file is out of date.
 
 ## Centroids
