@@ -471,7 +471,8 @@ describe('Nearby', () => {
     cleanup();
     renderNearby(fake(OK), {}, new StaticPlaceSource());
     await screen.findByText(many[0].licence);
-    many.forEach((s) => expect(screen.getByText(s.licence)).toBeInTheDocument());
+    const shown = document.body.textContent ?? '';
+    many.forEach((s) => expect(shown).toContain(s.licence));
   });
 
   it('links to Food support only when it can navigate there', async () => {
