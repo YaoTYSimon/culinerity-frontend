@@ -2012,6 +2012,54 @@ export const placeData: PlaceData = {
       "url": "https://gold-burger.com/",
       "licence": "Operator page, rights not stated; facts only (Gold Burger: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "master-roll-vietnam-hawthorn-hawthorn-src",
+      "publisher": "Master Roll Vietnam Hawthorn",
+      "title": "Operator page (the venue's own website) (696 Glenferrie Rd, Hawthorn VIC 3122; dishes named on the page: grilled pork chop with broken rice, beef pho, crispy roast pork banh mi, spring rolls; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 7/696 GLENFERRIE ROAD HAWTHORN 3122, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://masterroll.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Master Roll Vietnam Hawthorn: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "cielo-pizza-and-more-camberwell-src",
+      "publisher": "Cielo Pizza and More",
+      "title": "Operator page (the venue's own website with its ordering menu) (477 Burke Rd, Camberwell VIC 3124; dishes named on the page: Margarita Pizza, Supreme Pizza, Butter Chicken Pizza, Herb Pizza, Garlic Pizza; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/477 BURKE ROAD CAMBERWELL 3124, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://cielopizzaandmore.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Cielo Pizza and More: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "tandoori-den-camberwell-camberwell-src",
+      "publisher": "Tandoori Den Camberwell",
+      "title": "Operator page (the venue's own website) (261 Camberwell Rd, Camberwell VIC 3124; dishes named on the page: Chicken Tikka, Burra Kebab, Prawn Vindaloo). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 261 CAMBERWELL ROAD CAMBERWELL 3124, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://tandooriden.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Tandoori Den Camberwell: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "daikokuten-hawthorn-east-src",
+      "publisher": "Daikokuten",
+      "title": "Operator page (the venue's own website) (Shop 1, 398 Tooronga Rd, Hawthorn East VIC 3123; dishes named on the page: onigiri set, rice balls). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2/398 TOORONGA ROAD HAWTHORN EAST 3123, 1 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.daikokuten.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Daikokuten: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "hakka-cuisine-camberwell-src",
+      "publisher": "Hakka Cuisine",
+      "title": "Operator page (the venue's own website) (Shop 5/1101 Toorak Rd, Camberwell VIC 3124; dishes named on the page: Hakka glutinous rice dumplings). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 104/1101 TOORAK ROAD CAMBERWELL 3124, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.hakkacuisine.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Hakka Cuisine: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "lazio-pizzeria-oakleigh-east-oakleigh-east-src",
+      "publisher": "Lazio Pizzeria Oakleigh East",
+      "title": "Operator page (the venue's own website with its ordering menu) (186C Huntingdale Rd, Oakleigh East VIC 3166; dishes named on the page: Margherita, Hawaiian, Pollo Parmigiana, Bolognese, Fish and Chips; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 186D HUNTINGDALE ROAD OAKLEIGH EAST 3166, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://laziopizzeria.com.au/oakleigheast/",
+      "licence": "Operator page, rights not stated; facts only (Lazio Pizzeria Oakleigh East: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -7323,6 +7371,162 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "gold-burger-balaclava-src",
       "verification": "primary"
+    },
+    {
+      "id": "master-roll-vietnam-hawthorn-hawthorn",
+      "name": "Master Roll Vietnam Hawthorn",
+      "kind": "cafe-restaurant",
+      "lat": -37.82037989513427,
+      "lng": 145.03593164275932,
+      "address": "696 Glenferrie Rd, Hawthorn VIC 3122",
+      "suburb": "Hawthorn",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names grilled pork chop with broken rice, beef pho, crispy roast pork banh mi, spring rolls. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Grilled Pork Chop with Broken Rice",
+            "price": "$18.00"
+          },
+          {
+            "name": "Beef Pho",
+            "price": "$18.00"
+          },
+          {
+            "name": "Crispy Roast Pork Banh Mi",
+            "price": "$15.00"
+          }
+        ],
+        "sourceId": "master-roll-vietnam-hawthorn-hawthorn-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "master-roll-vietnam-hawthorn-hawthorn-src",
+      "verification": "primary"
+    },
+    {
+      "id": "cielo-pizza-and-more-camberwell",
+      "name": "Cielo Pizza and More",
+      "kind": "cafe-restaurant",
+      "lat": -37.84525997403183,
+      "lng": 145.05383239837545,
+      "address": "477 Burke Rd, Camberwell VIC 3124",
+      "suburb": "Camberwell",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margarita Pizza, Supreme Pizza, Butter Chicken Pizza, Herb Pizza, Garlic Pizza. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margarita Pizza (large)",
+            "price": "$18"
+          },
+          {
+            "name": "Supreme Pizza (large)",
+            "price": "$20"
+          },
+          {
+            "name": "Butter Chicken Pizza (large)",
+            "price": "$21.50"
+          }
+        ],
+        "sourceId": "cielo-pizza-and-more-camberwell-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "cielo-pizza-and-more-camberwell-src",
+      "verification": "primary"
+    },
+    {
+      "id": "tandoori-den-camberwell-camberwell",
+      "name": "Tandoori Den Camberwell",
+      "kind": "cafe-restaurant",
+      "lat": -37.83192907988165,
+      "lng": 145.0577313750677,
+      "address": "261 Camberwell Rd, Camberwell VIC 3124",
+      "suburb": "Camberwell",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Tikka, Burra Kebab, Prawn Vindaloo. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "tandoori-den-camberwell-camberwell-src",
+      "verification": "primary"
+    },
+    {
+      "id": "daikokuten-hawthorn-east",
+      "name": "Daikokuten",
+      "kind": "cafe-restaurant",
+      "lat": -37.8405739379146,
+      "lng": 145.046058196447,
+      "address": "Shop 1, 398 Tooronga Rd, Hawthorn East VIC 3123",
+      "suburb": "Hawthorn East",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names onigiri set, rice balls. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "daikokuten-hawthorn-east-src",
+      "verification": "primary"
+    },
+    {
+      "id": "hakka-cuisine-camberwell",
+      "name": "Hakka Cuisine",
+      "kind": "cafe-restaurant",
+      "lat": -37.84786449380695,
+      "lng": 145.07499039400776,
+      "address": "Shop 5/1101 Toorak Rd, Camberwell VIC 3124",
+      "suburb": "Camberwell",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Hakka glutinous rice dumplings. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "hakka-cuisine-camberwell-src",
+      "verification": "primary"
+    },
+    {
+      "id": "lazio-pizzeria-oakleigh-east-oakleigh-east",
+      "name": "Lazio Pizzeria Oakleigh East",
+      "kind": "cafe-restaurant",
+      "lat": -37.89980378920909,
+      "lng": 145.10589655496383,
+      "address": "186C Huntingdale Rd, Oakleigh East VIC 3166",
+      "suburb": "Oakleigh East",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita, Hawaiian, Pollo Parmigiana, Bolognese, Fish and Chips. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Fish and Chips",
+            "price": "$23"
+          },
+          {
+            "name": "Calamari Fritti",
+            "price": "$27"
+          },
+          {
+            "name": "Chili Prawn",
+            "price": "$28"
+          }
+        ],
+        "sourceId": "lazio-pizzeria-oakleigh-east-oakleigh-east-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "lazio-pizzeria-oakleigh-east-oakleigh-east-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -7379,6 +7583,7 @@ export const placeData: PlaceData = {
     "Pass 28, Melbourne CBD first look (read 2026-12-02): BBQ King, Master Lanzhou, Burgers n Babes (page says 585 Lonsdale St, candidate 583 Little Lonsdale St), Tahini Lebanese Diner (page lists Docklands only), Shanghai Street, Dragon Hot Pot, SamSam Chicken (page says 207-209 Swanston St), Kenangan, Mensho Tokyo (no dishes on the page), I Love Chicken (page address 617 Lonsdale St), Luci, Brick Lane, Superhiro and many Square Online, Hungry Hungry (HTTP 403, not worked around) and script-rendered ordering pages gave no usable text or address, so none were added. Korean Table and Royale Pizza returned HTTP 403 or an empty table.",
     "Pass 30, Carlton, Brunswick, Northcote, Thornbury and Richmond (read 2026-12-02): left out because the own page gave no street address, no dish names, a different address from the candidate (AL Nawab lists St Kilda and NSW only; Jalwa says only Brunswick; Degani and Ollie's Pizza Parlour no dishes; Southern United Seafood is an online abalone shop) or did not load: Okra Sri Lankan Cuisine (page is a different venue), Criniti's, Scales Fish N Chippery, Sydney Road Kebabs and Pizza, Nawab Sahab, Best Turkish Bakery, Athens Voice, Ka-Chin, Bridge Kebab House, I Spicy, Royal Eatery, Sandwich Parlour (domains did not resolve), Egglab, Kale Mary (404 or expired certificate), Sal's Pizza, Jerry Joy, Korya (dishes only from reviews), La Casareccia, A Slice of Rome, Jamu, Sonny's other pages. Hechoenmexico and Hungry Hungry pages: HTTP 403 or script-rendered, not worked around.",
     "RST Seafood Restaurant (5 Rae St, Fitzroy North VIC 3068): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
-    "Pass 31, Footscray, Yarraville, North Melbourne, Abbotsford, South Yarra, Windsor, St Kilda and Balaclava (read 2026-12-02): about 40 candidates left out because the venue's own domain did not resolve (Yetenbi, Luuq Food Cafe, Rizq, Hyderabadi Bahar, Papillon's, Twin Brothers, Elounge, Beluga Fish and Chippery, Meal Bay Halal, RnB's Grill, Tequila, Grillo Grill Kebab, California Burgers, Paradice Biryani, Gyoza King, Noodles Hut), returned an error, a domain-for-sale page, or a page with no street address or no dish names in text (Miss An'am, AT43, Moroccan Soup Bar, Curry Corner is a grocer, AB's Street Bites, The Yarra Indian, Yan Melbourne, Oushou, Nora Thai, Otakoi, Carlisle Pizza, Derby Thai, Kwan's Table, Ozzy Thai, Si Senor, Benny's American Burger, Singa Pura (HTTP 401))."
+    "Pass 31, Footscray, Yarraville, North Melbourne, Abbotsford, South Yarra, Windsor, St Kilda and Balaclava (read 2026-12-02): about 40 candidates left out because the venue's own domain did not resolve (Yetenbi, Luuq Food Cafe, Rizq, Hyderabadi Bahar, Papillon's, Twin Brothers, Elounge, Beluga Fish and Chippery, Meal Bay Halal, RnB's Grill, Tequila, Grillo Grill Kebab, California Burgers, Paradice Biryani, Gyoza King, Noodles Hut), returned an error, a domain-for-sale page, or a page with no street address or no dish names in text (Miss An'am, AT43, Moroccan Soup Bar, Curry Corner is a grocer, AB's Street Bites, The Yarra Indian, Yan Melbourne, Oushou, Nora Thai, Otakoi, Carlisle Pizza, Derby Thai, Kwan's Table, Ozzy Thai, Si Senor, Benny's American Burger, Singa Pura (HTTP 401)).",
+    "Pass 32, Hawthorn, Camberwell, Box Hill, Malvern, Caulfield and Oakleigh (read 2026-12-02): about 28 candidates left out because the venue's own domain did not resolve or was for sale (Hawthorn Grill House, The Art of Fried Chicken, L'Burger, DooBoo, Dumplings Delish, Dosa Grill Caulfield, Big Belly Burgers, Taboon, Kebab Hub, Peter Cat), redirected to an unrelated site (Petrino Woodfire Pizza), or showed no street address or no dish names in text (Nini's, Meat Me Now, Laung Laachi, Auburn Road Pizza, Tenkyu, Afghan Village (dishes only from reviews), Dale Lapau, Hon Food, Il Birrificio, Katori, Simon's Peiking Duck, Pizza 888, Amici, Sala Thai, Woodfired Piatto, Caffe Greco, Il Maestro, Trono, Mr Korean, Taste Of Home)."
   ]
 };
