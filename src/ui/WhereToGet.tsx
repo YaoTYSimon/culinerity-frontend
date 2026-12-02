@@ -10,7 +10,7 @@ import { PillButton } from './PillButton';
 import { BulkKindGlyph, Chevron, PinGlyph } from './placeIcons';
 import { bulkView } from './bulkView';
 import { useBulkPlaces } from './useBulkPlaces';
-import { useOrigin } from './useOrigin';
+import { originPhrase, useOrigin } from './useOrigin';
 
 export const WHERE_LABEL = 'Where to get it';
 const NONE_NEARBY = 'Nothing close by';
@@ -85,7 +85,7 @@ export function WhereToGet({ cravingId, profileSuburb, today }: { cravingId: str
         {open && (
           <>
             <OriginControls state={o} idPrefix={`where-${cravingId}`} profileSuburb={profileSuburb} />
-            {origin?.label && <p className="text-sm text-muted">from the middle of {origin.label}</p>}
+            {origin?.label && <p className="text-sm text-muted">{originPhrase(origin)}</p>}
             {found && (
               <div className="grid gap-5">
                 <GroupNote text={BULK_TIER_LABEL} />

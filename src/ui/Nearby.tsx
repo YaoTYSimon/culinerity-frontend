@@ -9,7 +9,7 @@ import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 import { NearbyBulk } from './NearbyBulk';
 import { OriginControls } from './OriginControls';
-import { useOrigin } from './useOrigin';
+import { originPhrase, useOrigin } from './useOrigin';
 import { NearbyFilters } from './NearbyFilters';
 import { NearbyMap } from './NearbyMap';
 import { NearbyPlaceRow, melbourneToday, nearbyRowId } from './NearbyPlaceRow';
@@ -132,7 +132,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
       )}
 
       {places && !origin && (
-        <p className="text-base text-pretty">Use your location, or type a suburb or postcode.</p>
+        <p className="text-base text-pretty">Use your location, or type an address or suburb.</p>
       )}
 
       {places && origin && (
@@ -143,7 +143,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
             onClear={() => { setFilter(NO_FILTERS); setShown(PAGE); }}
             status={<LiveCount text={nothing ? NOTHING_TEXT : plural(rows.length) + (bulk.mode === 'shown' ? `, ${bulk.ranked.length} not checked by us` : '')} />}
           />
-          {origin.label && <p className="text-sm text-muted">from the middle of {origin.label}</p>}
+          {origin.label && <p className="text-sm text-muted">{originPhrase(origin)}</p>}
           {dots.length > 0 && <NearbyViewSwitch value={mapOn ? 'map' : 'list'} onChange={setMode} />}
           {mapOn && origin && <NearbyMap dots={dots} origin={origin} onShowInList={showInList} />}
           {!mapOn && tiered && rows.length > 0 && <h2 className="mt-2 font-display text-2xl leading-tight font-bold text-balance">{CHECKED_TIER_LABEL}</h2>}
