@@ -2716,6 +2716,46 @@ export const placeData: PlaceData = {
       "url": "https://www.duffpizza.com.au/",
       "licence": "Operator page, rights not stated; facts only (Duff Pizza Pasta: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "hakata-gensuke-healeys-lane-melbourne-src",
+      "publisher": "Hakata Gensuke Healeys Lane",
+      "title": "Operator page (the venue's own website) (Shop B1 & B2, 550 Lonsdale St, Melbourne VIC 3000; dishes named on the page: tonkotsu ramen, chicken karaage, gyoza, kushiage, onigiri). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 550 LONSDALE STREET MELBOURNE 3000, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.gensuke.com.au/healeyslane",
+      "licence": "Operator page, rights not stated; facts only (Hakata Gensuke Healeys Lane: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "ikkai-melbourne-src",
+      "publisher": "IKKAI",
+      "title": "Operator page (the venue's own website) (113 Hardware St, Melbourne VIC 3000; dishes named on the page: wagyu slice donburi, ox tongue donburi, unagi eel donburi, chicken karaage, takoyaki). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 113 HARDWARE STREET MELBOURNE 3000, 18 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://ikkai.com.au/",
+      "licence": "Operator page, rights not stated; facts only (IKKAI: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "red-spice-road-melbourne-src",
+      "publisher": "Red Spice Road",
+      "title": "Operator page (the venue's own website) (141 Queen St, Melbourne VIC 3000; dishes named on the page: crab-filled betel leaves, prawn jungle curry, pork belly, green papaya salad, tuna tataki). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 131-141 QUEEN STREET MELBOURNE 3000, 20 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://redspiceroad.com",
+      "licence": "Operator page, rights not stated; facts only (Red Spice Road: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "fancy-hank-s-barbecue-restaurant-melbourne-src",
+      "publisher": "Fancy Hank's Barbecue Restaurant",
+      "title": "Operator page (the venue's own website) (1/79 Bourke St, Melbourne VIC 3000; dishes named on the page: smoked brisket, pulled pork, brisket sandwiches, loaded fries). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 79 BOURKE STREET MELBOURNE 3000, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.fancyhanks.com/",
+      "licence": "Operator page, rights not stated; facts only (Fancy Hank's Barbecue Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "operator-diner-melbourne-src",
+      "publisher": "Operator Diner",
+      "title": "Operator page (the venue's own website) (Shop 2/130 Lonsdale St, Melbourne VIC 3000; dishes named on the page: Big Poppa, Gone Fishing, Bun in a Million, Benny from the Block, Brooklyn Blues). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 130 LONSDALE STREET MELBOURNE 3000, 41 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://operatordiner.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Operator Diner: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -10095,6 +10135,91 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "duff-pizza-pasta-cranbourne-west-src",
       "verification": "primary"
+    },
+    {
+      "id": "hakata-gensuke-healeys-lane-melbourne",
+      "name": "Hakata Gensuke Healeys Lane",
+      "kind": "cafe-restaurant",
+      "lat": -37.81381603525112,
+      "lng": 144.95615753908058,
+      "address": "Shop B1 & B2, 550 Lonsdale St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names tonkotsu ramen, chicken karaage, gyoza, kushiage, onigiri. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "hakata-gensuke-healeys-lane-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "ikkai-melbourne",
+      "name": "IKKAI",
+      "kind": "cafe-restaurant",
+      "lat": -37.812530553982924,
+      "lng": 144.9606023213598,
+      "address": "113 Hardware St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names wagyu slice donburi, ox tongue donburi, unagi eel donburi, chicken karaage, takoyaki. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "ikkai-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "red-spice-road-melbourne",
+      "name": "Red Spice Road",
+      "kind": "cafe-restaurant",
+      "lat": -37.815465957086964,
+      "lng": 144.96063211218953,
+      "address": "141 Queen St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names crab-filled betel leaves, prawn jungle curry, pork belly, green papaya salad, tuna tataki. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "red-spice-road-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "fancy-hank-s-barbecue-restaurant-melbourne",
+      "name": "Fancy Hank's Barbecue Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.81214824980156,
+      "lng": 144.97104282905266,
+      "address": "1/79 Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names smoked brisket, pulled pork, brisket sandwiches, loaded fries. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "fancy-hank-s-barbecue-restaurant-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "operator-diner-melbourne",
+      "name": "Operator Diner",
+      "kind": "cafe-restaurant",
+      "lat": -37.80984833070461,
+      "lng": 144.96833979566784,
+      "address": "Shop 2/130 Lonsdale St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Big Poppa, Gone Fishing, Bun in a Million, Benny from the Block, Brooklyn Blues. Prices and opening hours are not recorded here: check the venue before you go. The page prints its prices without a dollar sign, so none are recorded.",
+      "checked": "2026-12-02",
+      "sourceId": "operator-diner-melbourne-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -10171,6 +10296,8 @@ export const placeData: PlaceData = {
     "Pass 38, outer east and south-east (Ringwood, Heathmont, Croydon, Boronia, Ferntree Gully, Rowville, Frankston, Narre Warren, Pakenham and Cranbourne; read 2026-12-02): about 60 candidates left out because the own domain did not resolve, was parked, or returned 403 or a certificate error (Golden Curry Hut, Never Regular, New Turtle Den, T-mans, Mum's Burger Kitchen, Kim's Vietnamese, Holy Smoke, Anjappar, Global Noodle, La Casa de Tito, Antonio's, Halong, Uncle Sam's, Nepa Bliss, Pind Baluchi, Overseas Restaurant, Vietyummese, Ivu's, Ripper Kebabs, Flounders, Zesty Parma, The Pizza Nest, Oz Boys, Ocean Bites, Tamarind 8), or printed no street address or no dish names in text (The Firehouse and Embers (generic categories), Villarosa, Nikos Tavern (desserts only), Knead It (the Yea venue), La Bocca, Lala's Kitchen, Dumpling Kitchen, Ranong Town, Jade Pavillion, Oliver's Corner, Waves on the Beach, Afghan Central, Chola's, Chaat Darbar, Tadka Club, Eve's Pizzeria). Printed prices that were combo or family packs were not used.",
     "Parma and Beyond (447b Mt Dandenong Rd, Kilsyth VIC): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
     "Beast Burger and Parma (2/1035 Cranbourne-Frankston Rd, Cranbourne West VIC 3977): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
-    "Mr Gummy Fish and Chips (1 Linsell Blvd, Cranbourne East VIC 3977): left out, no Vicmap Address point within 50 m of the candidate position (nearest 185 m), read 2026-12-02."
+    "Mr Gummy Fish and Chips (1 Linsell Blvd, Cranbourne East VIC 3977): left out, no Vicmap Address point within 50 m of the candidate position (nearest 185 m), read 2026-12-02.",
+    "Pass 39, Melbourne CBD second look (read 2026-12-02): left out because the own domain did not resolve or had an expired certificate (Ayam Goreng Street, Little Billy, Heresy, Nelayan, Ghislaine, Taco Bill, Dosa Hut, Seoul Soul page empty), or the page printed no dish names, no street number, or only menu PDFs and event prices (Pepper Lunch, Freyja, Mister Munro, Trattoria Emilia, La Cucina, Little Gordon, Tippy-Tay, Blackbird, No35, Askal (dishes only from image captions), Sayers (redirects to an unrelated site), Yes Porketta (page is a Queensland venue)). Operator Diner and La Famiglia print prices without a dollar sign, so none are recorded.",
+    "Kumo Desserts (198 Little Lonsdale St, Melbourne VIC 3000): left out, no Vicmap Address point within 50 m of the candidate position (nearest 159 m), read 2026-12-02."
   ]
 };
