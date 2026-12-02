@@ -78,8 +78,8 @@ describe('WhereToGet', () => {
   it('works from a typed suburb', async () => {
     mount('pizza');
     openIt();
-    fireEvent.change(screen.getByLabelText('Type a suburb or postcode'), { target: { value: 'Melbourne' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use this suburb' })); });
+    fireEvent.change(screen.getByLabelText('Your address or suburb'), { target: { value: 'Melbourne' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use this' })); });
     const list = await screen.findByRole('list', { name: 'Supermarkets' });
     expect(within(list).getAllByRole('listitem').length).toBeGreaterThan(0);
   });

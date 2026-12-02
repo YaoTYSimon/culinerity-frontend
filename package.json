@@ -22,6 +22,7 @@
     "check:places-bulk": "node scripts/check-places-bulk.mjs",
     "build:map": "node scripts/build-map-outline.mjs",
     "build:centroids": "node scripts/build-centroids.mjs",
+    "build:addresses": "node scripts/build-addresses.mjs",
     "dev:all": "node scripts/dev-all.mjs"
   },
   "dependencies": {

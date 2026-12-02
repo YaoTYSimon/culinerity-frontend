@@ -30,6 +30,12 @@ export function buildDataLicences(overtureRelease: string | null): DataLicence[]
       text: 'Vicmap Admin, Local Government Area Boundaries (aligned to Topo), State of Victoria (Department of Transport and Planning), CC BY 4.0. Simplified, projected and redrawn. Checked 22 November 2026.',
       url: 'https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/10',
     },
+    {
+      id: 'vicmap-address',
+      label: 'Street list',
+      text: 'Vicmap Address, State of Victoria (Department of Transport and Planning), CC BY 4.0. A sample of address points reduced to one point per street and suburb, so a typed address is matched to a street, not a house. Checked 2 December 2026.',
+      url: 'https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Address/FeatureServer/0',
+    },
   ];
 }
 

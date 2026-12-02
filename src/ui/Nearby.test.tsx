@@ -43,8 +43,8 @@ const press = async (name: string | RegExp = 'Use my location') =>
   act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
 const names = () => within(screen.getByRole('list', { name: 'Places near you' })).getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
 const typeSuburb = (text: string) => {
-  fireEvent.change(screen.getByLabelText('Type a suburb or postcode'), { target: { value: text } });
-  fireEvent.click(screen.getByRole('button', { name: 'Use this suburb' }));
+  fireEvent.change(screen.getByLabelText('Your address or suburb'), { target: { value: text } });
+  fireEvent.click(screen.getByRole('button', { name: 'Use this' }));
 };
 const many = (n: number, lat = -37.81, lng = 144.96): PlaceSource => ({
   sources: async () => [],
@@ -126,7 +126,7 @@ describe('Nearby', () => {
     renderNearby(fake({ ok: false, reason: 'denied' }, OK));
     await press();
     expect(screen.getByText(/Location is off for this site\. You can type a suburb instead, or turn it on in your browser settings\./)).toBeInTheDocument();
-    expect(screen.getByLabelText('Type a suburb or postcode')).toHaveFocus();
+    expect(screen.getByLabelText('Your address or suburb')).toHaveFocus();
     await press();
     expect(screen.queryByText(/Location is off/)).not.toBeInTheDocument();
     expect(names()).toHaveLength(3);
@@ -187,12 +187,12 @@ describe('Nearby', () => {
     expect(names()).toHaveLength(3);
   });
 
-  it('several matches become "Did you mean" buttons; choosing one ranks from it', async () => {
+  it('several matches become a list of options; choosing one ranks from it', async () => {
     renderNearby(fake(OK));
     await screen.findByText(/starter list/i);
     typeSuburb('fitz');
-    expect(screen.getByText(/Did you mean/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Fitzroy' }));
+    expect(screen.getByRole('combobox', { name: 'Your address or suburb' })).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(screen.getByRole('option', { name: /^Fitzroy suburb/ }));
     expect(screen.getByText('from the middle of Fitzroy')).toBeInTheDocument();
   });
 
@@ -205,7 +205,7 @@ describe('Nearby', () => {
   it('prefills the field from the profile suburb without ranking or storing', () => {
     const provider = fake(OK);
     renderNearby(provider, { profileSuburb: 'Carlton' });
-    expect(screen.getByLabelText('Type a suburb or postcode')).toHaveValue('Carlton');
+    expect(screen.getByLabelText('Your address or suburb')).toHaveValue('Carlton');
     expect(provider.locate).not.toHaveBeenCalled();
     expect(screen.queryByRole('list', { name: 'Places near you' })).not.toBeInTheDocument();
     expect(localStorage.length + sessionStorage.length).toBe(0);
@@ -432,7 +432,7 @@ describe('Nearby', () => {
     expect(await screen.findByText('from the middle of Footscray')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Clear my location' })).toHaveLength(1);
     await press('Clear my location');
-    expect(screen.getByLabelText('Type a suburb or postcode')).toHaveValue('');
+    expect(screen.getByLabelText('Your address or suburb')).toHaveValue('');
     expect(screen.queryByRole('list', { name: 'Places near you' })).not.toBeInTheDocument();
   });
 
@@ -455,12 +455,12 @@ describe('Nearby', () => {
 
   it('hints how to use a prefilled suburb, until it is used', async () => {
     renderNearby(fake(OK), { profileSuburb: 'Footscray' });
-    expect(screen.getByText('Press Use this suburb to see places near it.')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Use this suburb' }));
-    expect(screen.queryByText('Press Use this suburb to see places near it.')).not.toBeInTheDocument();
+    expect(screen.getByText('Press Use this to see places near it.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Use this' }));
+    expect(screen.queryByText('Press Use this to see places near it.')).not.toBeInTheDocument();
     cleanup();
     renderNearby(fake(OK));
-    expect(screen.queryByText(/Press Use this suburb/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Press Use this/)).not.toBeInTheDocument();
   });
 
   it('shows the injected source\'s own sources and licences, plus the centroid licence, none dropped', async () => {

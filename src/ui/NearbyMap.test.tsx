@@ -43,8 +43,8 @@ async function open(opts: { n?: number; bulk?: number | null; typed?: string; em
   );
   await screen.findByText(/^Use your location/);
   if (opts.typed) {
-    fireEvent.change(screen.getByLabelText('Type a suburb or postcode'), { target: { value: opts.typed } });
-    fireEvent.click(screen.getByRole('button', { name: 'Use this suburb' }));
+    fireEvent.change(screen.getByLabelText('Your address or suburb'), { target: { value: opts.typed } });
+    fireEvent.click(screen.getByRole('button', { name: 'Use this' }));
   } else if (!opts.noPosition) {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
   }

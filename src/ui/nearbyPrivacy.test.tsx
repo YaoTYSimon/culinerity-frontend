@@ -128,8 +128,8 @@ describe('full flow (spec 23, 24)', () => {
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Fresh produce' }));
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
-    fireEvent.change(screen.getByLabelText('Type a suburb or postcode'), { target: { value: 'Footscray' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Use this suburb' }));
+    fireEvent.change(screen.getByLabelText('Your address or suburb'), { target: { value: 'Footscray' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Use this' }));
     const links = screen.getAllByRole('link', { name: /in Maps/ });
     expect(links.length).toBeGreaterThan(0);
     links.forEach((l) => fireEvent.click(l));
@@ -285,10 +285,10 @@ describe('profile stays untouched (spec 24)', () => {
     const savesBefore = store.saved.length;
     fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
     pickMenuItem('Nearby');
-    const field = await screen.findByLabelText('Type a suburb or postcode');
+    const field = await screen.findByLabelText('Your address or suburb');
     expect(field).toHaveValue('Carlton');
     fireEvent.change(field, { target: { value: 'Footscray' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Use this suburb' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Use this' }));
     expect(await screen.findByText('from the middle of Footscray')).toBeInTheDocument();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
     expect(store.saved.length).toBe(savesBefore);
