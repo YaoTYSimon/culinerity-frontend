@@ -2436,6 +2436,166 @@ export const placeData: PlaceData = {
       "url": "https://lephan.com.au/",
       "licence": "Operator page, rights not stated; facts only (Le Phan Vietnamese Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "izumi-caroline-springs-caroline-springs-src",
+      "publisher": "Izumi Caroline Springs",
+      "title": "Operator page (the venue's own website) (Shop 5/11 Commercial Rd, Caroline Springs VIC 3023; dishes named on the page: Spicy Miso, Ramen, Salmon, Aburi Roll). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2/11 COMMERCIAL ROAD CAROLINE SPRINGS 3023, 30 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://izumics.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Izumi Caroline Springs: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "oceans-edge-fresh-fish-n-chippery-caroline-springs-src",
+      "publisher": "Oceans Edge Fresh Fish 'n' Chippery",
+      "title": "Operator page (the venue's own website) (120 Gourlay Rd, Caroline Springs VIC 3023; dishes named on the page: potato cakes, dim sims, flake, Gyros Box, Beef Burger Lot; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 120 GOURLAY ROAD CAROLINE SPRINGS 3023, 15 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.oceansedgefresh.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Oceans Edge Fresh Fish 'n' Chippery: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "western-pho-deer-park-src",
+      "publisher": "Western Pho",
+      "title": "Operator page (the venue's own website) (823 Ballarat Rd, Deer Park VIC 3023; dishes named on the page: pho, bread rolls, rice paper rolls, fried rice). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3S/823S-825S BALLARAT ROAD DEER PARK 3023, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.eatviet.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Western Pho: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "bladin-street-fish-and-chips-laverton-src",
+      "publisher": "Bladin Street Fish and Chips",
+      "title": "Operator page (the venue's own website) (58 Bladin St, Laverton VIC 3028; dishes named on the page: Flake, Lamb Souvlaki, Monster Burger, whiting, barramundi; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 58 BLADIN STREET LAVERTON 3028, 17 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://bladinstreetfishchips.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Bladin Street Fish and Chips: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "bhaiyaji-s-tarneit-src",
+      "publisher": "Bhaiyaji's",
+      "title": "Operator page (the venue's own website) (2/652 Tarneit Rd, Tarneit VIC 3029; dishes named on the page: Dhaba Chicken, pav bhaji, Tandoori Chicken Masala, Chicken Biryani, dahi bhalla). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2/652 TARNEIT ROAD TARNEIT 3029, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.bhaiyajis.com.au",
+      "licence": "Operator page, rights not stated; facts only (Bhaiyaji's: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "simply-indian-hoppers-crossing-hoppers-crossing-src",
+      "publisher": "Simply Indian Hoppers Crossing",
+      "title": "Operator page (the venue's own website) (Unit 1/266-274 Derrimut Rd, Hoppers Crossing VIC 3029; dishes named on the page: dosa, biryani, butter chicken). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2/266-274 DERRIMUT ROAD HOPPERS CROSSING 3029, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://simplyindian.net.au/",
+      "licence": "Operator page, rights not stated; facts only (Simply Indian Hoppers Crossing: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "the-industrial-kitchen-truganina-src",
+      "publisher": "The Industrial Kitchen",
+      "title": "Operator page (the venue's own website) (1 Agar Dr, Truganina VIC 3029; dishes named on the page: Southern Fried Chicken Burger, The Industrial Double Beef Burger, Cheese Burger, Lamb Souvlaki; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 AGAR DRIVE TRUGANINA 3029, 12 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://industrialkitchen.com.au/",
+      "licence": "Operator page, rights not stated; facts only (The Industrial Kitchen: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "big-brother-s-pizza-werribee-src",
+      "publisher": "Big Brother's Pizza",
+      "title": "Operator page (the venue's own website) (34B Synnot St, Werribee VIC 3030; dishes named on the page: Meat Deluxe Pizza, Americano A Lot Pizza, Lamb Lover Pizza, Chicken Avocado Pizza, Cajun Chicken Pizza). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 34B SYNNOT STREET WERRIBEE 3030, 16 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://bigbrotherspizza.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Big Brother's Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "rococo-point-cook-point-cook-src",
+      "publisher": "Rococo Point Cook",
+      "title": "Operator page (the venue's own website) (123/22-30 Wallace Ave, Point Cook VIC 3030; dishes named on the page: gnocchi, house-made pasta, steak, antipasti). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 123/22-30 WALLACE AVENUE POINT COOK 3030, 26 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.rococo.net.au/",
+      "licence": "Operator page, rights not stated; facts only (Rococo Point Cook: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "laphing-central-broadmeadows-broadmeadows-src",
+      "publisher": "Laphing Central Broadmeadows",
+      "title": "Operator page (the venue's own website) (9/36 King William St, Broadmeadows VIC 3047; dishes named on the page: laphing, handmade momo, chow mein, Newari khaja, pani puri). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 9/36 KING WILLIAM STREET BROADMEADOWS 3047, 1 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://laphingcentral.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Laphing Central Broadmeadows: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "four-season-pizza-and-pasta-craigieburn-src",
+      "publisher": "Four Season Pizza and Pasta",
+      "title": "Operator page (the venue's own website with its ordering menu) (Shop 2/176 Elevation Blvd, Craigieburn VIC 3064; dishes named on the page: Margherita, Capricciosa, Meat Lovers, Parma Chicken, Lasagna Tray; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 4/176 ELEVATION BOULEVARD CRAIGIEBURN 3064, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://fourseasonpizza.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Four Season Pizza and Pasta: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "central-pizza-restaurant-craigieburn-craigieburn-src",
+      "publisher": "Central Pizza Restaurant Craigieburn",
+      "title": "Operator page (the venue's own website) (10 Craigieburn Rd, Craigieburn VIC 3064; dishes named on the page: Margherita, Capricciosa, Central pizza, Super Aussie Pizza). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 10 CRAIGIEBURN ROAD CRAIGIEBURN 3064, 26 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://craigieburn.centralpizzarestaurant.com.au",
+      "licence": "Operator page, rights not stated; facts only (Central Pizza Restaurant Craigieburn: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "mr-pitta-thomastown-src",
+      "publisher": "Mr Pitta",
+      "title": "Operator page (the venue's own website) (24 Strong Ave, Thomastown VIC 3074; dishes named on the page: Brekkie fold, Euro beef burger, Neapolitana pizza, pitta rolls). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 24 STRONG AVENUE THOMASTOWN 3074, 40 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.mrpitta.com.au",
+      "licence": "Operator page, rights not stated; facts only (Mr Pitta: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "crispy-station-thomastown-src",
+      "publisher": "Crispy Station",
+      "title": "Operator page (the venue's own website) (195 High St, Thomastown VIC 3074; dishes named on the page: Seafood Pack, Magic Crispy, The Lot Burger, whole crispy fried chicken meal, Philly cheese steak). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 195 HIGH STREET THOMASTOWN 3074, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.crispystation.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Crispy Station: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "harvest-pizza-and-pasta-epping-src",
+      "publisher": "Harvest Pizza and Pasta",
+      "title": "Operator page (the venue's own website with its ordering menu) (303 Harvest Home Rd, Epping VIC 3076; dishes named on the page: Bolognese, Napoli, Creamy Mushroom, Peri Peri Chicken, Margherita; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 303 HARVEST HOME ROAD EPPING 3076, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://theharvestpizza.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Harvest Pizza and Pasta: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "soprano-s-pizza-and-pasta-bundoora-bundoora-src",
+      "publisher": "Soprano's Pizza and Pasta Bundoora",
+      "title": "Operator page (the venue's own website with its ordering menu) (1312 Plenty Rd, Bundoora VIC 3083; dishes named on the page: Lamb Shank, Steak Sandwich, 4 Cheese pizza, Sticky Date Pudding; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1312 PLENTY ROAD BUNDOORA 3083, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://sopranospizzabundoora.com.au/bundoora/",
+      "licence": "Operator page, rights not stated; facts only (Soprano's Pizza and Pasta Bundoora: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "slices-at-andy-s-bundoora-src",
+      "publisher": "Slices at Andy's",
+      "title": "Operator page (the venue's own website with its ordering menu) (7 Andrew Pl, Bundoora VIC 3083; dishes named on the page: Carbonara Pasta, Margarita Pizza, Pork Spare Ribs Half Rack, Garlic Bread, Sicilian Calzone; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 7 ANDREW PLACE BUNDOORA 3083, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.slicesatandys.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Slices at Andy's: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "slice-me-nice-pizzeria-templestowe-src",
+      "publisher": "Slice Me Nice Pizzeria",
+      "title": "Operator page (the venue's own website) (2/22 Newmans Rd, Templestowe VIC 3106; dishes named on the page: Margherita, Meat Lovers). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 22 NEWMANS ROAD TEMPLESTOWE 3106, 9 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.slicemenicepizzeria.com/",
+      "licence": "Operator page, rights not stated; facts only (Slice Me Nice Pizzeria: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "vegie-mum-doncaster-src",
+      "publisher": "Vegie Mum",
+      "title": "Operator page (the venue's own website) (27 Village Ave, Doncaster VIC 3108; dishes named on the page: special fried rice, satay skewer, sweet and sour pork, curry laksa). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 27 VILLAGE AVENUE DONCASTER 3108, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://www.vegiemum.com.au",
+      "licence": "Operator page, rights not stated; facts only (Vegie Mum: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "pacino-s-restaurant-doncaster-src",
+      "publisher": "Pacino's Restaurant",
+      "title": "Operator page (the venue's own website) (708 Doncaster Rd, Doncaster VIC 3108; dishes named on the page: Primavera, Ortolana, Al Tonno, Tuscany, Salmon Pescatore). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 708 DONCASTER ROAD DONCASTER 3108, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://pacinospizza.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Pacino's Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -8936,6 +9096,472 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "le-phan-vietnamese-restaurant-sandringham-src",
       "verification": "primary"
+    },
+    {
+      "id": "izumi-caroline-springs-caroline-springs",
+      "name": "Izumi Caroline Springs",
+      "kind": "cafe-restaurant",
+      "lat": -37.72940109884822,
+      "lng": 144.743922144078,
+      "address": "Shop 5/11 Commercial Rd, Caroline Springs VIC 3023",
+      "suburb": "Caroline Springs",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Spicy Miso, Ramen, Salmon, Aburi Roll. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "izumi-caroline-springs-caroline-springs-src",
+      "verification": "primary"
+    },
+    {
+      "id": "oceans-edge-fresh-fish-n-chippery-caroline-springs",
+      "name": "Oceans Edge Fresh Fish 'n' Chippery",
+      "kind": "takeaway",
+      "lat": -37.71062560280284,
+      "lng": 144.74027005317188,
+      "address": "120 Gourlay Rd, Caroline Springs VIC 3023",
+      "suburb": "Caroline Springs",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names potato cakes, dim sims, flake, Gyros Box, Beef Burger Lot. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Gyros Box",
+            "price": "$26.90"
+          },
+          {
+            "name": "Chicken Parmigana",
+            "price": "$15.00"
+          },
+          {
+            "name": "Beef Burger Lot",
+            "price": "$16.50"
+          }
+        ],
+        "sourceId": "oceans-edge-fresh-fish-n-chippery-caroline-springs-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "oceans-edge-fresh-fish-n-chippery-caroline-springs-src",
+      "verification": "primary"
+    },
+    {
+      "id": "western-pho-deer-park",
+      "name": "Western Pho",
+      "kind": "cafe-restaurant",
+      "lat": -37.770247034846996,
+      "lng": 144.77263875405546,
+      "address": "823 Ballarat Rd, Deer Park VIC 3023",
+      "suburb": "Deer Park",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names pho, bread rolls, rice paper rolls, fried rice. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "western-pho-deer-park-src",
+      "verification": "primary"
+    },
+    {
+      "id": "bladin-street-fish-and-chips-laverton",
+      "name": "Bladin Street Fish and Chips",
+      "kind": "takeaway",
+      "lat": -37.85286193166444,
+      "lng": 144.7753508173056,
+      "address": "58 Bladin St, Laverton VIC 3028",
+      "suburb": "Laverton",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Flake, Lamb Souvlaki, Monster Burger, whiting, barramundi. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Flake",
+            "price": "$9.99"
+          },
+          {
+            "name": "Lamb Souvlaki",
+            "price": "$15.00"
+          },
+          {
+            "name": "Monster Burger",
+            "price": "$18.00"
+          }
+        ],
+        "sourceId": "bladin-street-fish-and-chips-laverton-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "bladin-street-fish-and-chips-laverton-src",
+      "verification": "primary"
+    },
+    {
+      "id": "bhaiyaji-s-tarneit",
+      "name": "Bhaiyaji's",
+      "kind": "cafe-restaurant",
+      "lat": -37.851087182008065,
+      "lng": 144.668202480433,
+      "address": "2/652 Tarneit Rd, Tarneit VIC 3029",
+      "suburb": "Tarneit",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Dhaba Chicken, pav bhaji, Tandoori Chicken Masala, Chicken Biryani, dahi bhalla. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "bhaiyaji-s-tarneit-src",
+      "verification": "primary"
+    },
+    {
+      "id": "simply-indian-hoppers-crossing-hoppers-crossing",
+      "name": "Simply Indian Hoppers Crossing",
+      "kind": "cafe-restaurant",
+      "lat": -37.86120149781393,
+      "lng": 144.686157541903,
+      "address": "Unit 1/266-274 Derrimut Rd, Hoppers Crossing VIC 3029",
+      "suburb": "Hoppers Crossing",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names dosa, biryani, butter chicken. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "simply-indian-hoppers-crossing-hoppers-crossing-src",
+      "verification": "primary"
+    },
+    {
+      "id": "the-industrial-kitchen-truganina",
+      "name": "The Industrial Kitchen",
+      "kind": "cafe-restaurant",
+      "lat": -37.799165693739425,
+      "lng": 144.7514620384309,
+      "address": "1 Agar Dr, Truganina VIC 3029",
+      "suburb": "Truganina",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Southern Fried Chicken Burger, The Industrial Double Beef Burger, Cheese Burger, Lamb Souvlaki. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Southern Fried Chicken Burger",
+            "price": "$16.50"
+          },
+          {
+            "name": "The Industrial Double Beef Burger",
+            "price": "$19.50"
+          },
+          {
+            "name": "Cheese Burger",
+            "price": "$13.50"
+          }
+        ],
+        "sourceId": "the-industrial-kitchen-truganina-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "the-industrial-kitchen-truganina-src",
+      "verification": "primary"
+    },
+    {
+      "id": "big-brother-s-pizza-werribee",
+      "name": "Big Brother's Pizza",
+      "kind": "cafe-restaurant",
+      "lat": -37.90236986917525,
+      "lng": 144.66155495092377,
+      "address": "34B Synnot St, Werribee VIC 3030",
+      "suburb": "Werribee",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Meat Deluxe Pizza, Americano A Lot Pizza, Lamb Lover Pizza, Chicken Avocado Pizza, Cajun Chicken Pizza. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "big-brother-s-pizza-werribee-src",
+      "verification": "primary"
+    },
+    {
+      "id": "rococo-point-cook-point-cook",
+      "name": "Rococo Point Cook",
+      "kind": "cafe-restaurant",
+      "lat": -37.87254097694877,
+      "lng": 144.74698182120707,
+      "address": "123/22-30 Wallace Ave, Point Cook VIC 3030",
+      "suburb": "Point Cook",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names gnocchi, house-made pasta, steak, antipasti. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "rococo-point-cook-point-cook-src",
+      "verification": "primary"
+    },
+    {
+      "id": "laphing-central-broadmeadows-broadmeadows",
+      "name": "Laphing Central Broadmeadows",
+      "kind": "cafe-restaurant",
+      "lat": -37.67989502905555,
+      "lng": 144.92395976873098,
+      "address": "9/36 King William St, Broadmeadows VIC 3047",
+      "suburb": "Broadmeadows",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names laphing, handmade momo, chow mein, Newari khaja, pani puri. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "laphing-central-broadmeadows-broadmeadows-src",
+      "verification": "primary"
+    },
+    {
+      "id": "four-season-pizza-and-pasta-craigieburn",
+      "name": "Four Season Pizza and Pasta",
+      "kind": "cafe-restaurant",
+      "lat": -37.598174972858736,
+      "lng": 144.89181205969552,
+      "address": "Shop 2/176 Elevation Blvd, Craigieburn VIC 3064",
+      "suburb": "Craigieburn",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita, Capricciosa, Meat Lovers, Parma Chicken, Lasagna Tray. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (large)",
+            "price": "$15.90"
+          },
+          {
+            "name": "Capricciosa (large)",
+            "price": "$15.90"
+          },
+          {
+            "name": "Meat Lovers (large)",
+            "price": "$15.90"
+          }
+        ],
+        "sourceId": "four-season-pizza-and-pasta-craigieburn-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "four-season-pizza-and-pasta-craigieburn-src",
+      "verification": "primary"
+    },
+    {
+      "id": "central-pizza-restaurant-craigieburn-craigieburn",
+      "name": "Central Pizza Restaurant Craigieburn",
+      "kind": "cafe-restaurant",
+      "lat": -37.59860239984976,
+      "lng": 144.9404760938318,
+      "address": "10 Craigieburn Rd, Craigieburn VIC 3064",
+      "suburb": "Craigieburn",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita, Capricciosa, Central pizza, Super Aussie Pizza. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "central-pizza-restaurant-craigieburn-craigieburn-src",
+      "verification": "primary"
+    },
+    {
+      "id": "mr-pitta-thomastown",
+      "name": "Mr Pitta",
+      "kind": "cafe-restaurant",
+      "lat": -37.6893837148432,
+      "lng": 145.00377232210045,
+      "address": "24 Strong Ave, Thomastown VIC 3074",
+      "suburb": "Thomastown",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Brekkie fold, Euro beef burger, Neapolitana pizza, pitta rolls. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "mr-pitta-thomastown-src",
+      "verification": "primary"
+    },
+    {
+      "id": "crispy-station-thomastown",
+      "name": "Crispy Station",
+      "kind": "takeaway",
+      "lat": -37.68059092286457,
+      "lng": 145.01357263911797,
+      "address": "195 High St, Thomastown VIC 3074",
+      "suburb": "Thomastown",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Seafood Pack, Magic Crispy, The Lot Burger, whole crispy fried chicken meal, Philly cheese steak. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "crispy-station-thomastown-src",
+      "verification": "primary"
+    },
+    {
+      "id": "harvest-pizza-and-pasta-epping",
+      "name": "Harvest Pizza and Pasta",
+      "kind": "cafe-restaurant",
+      "lat": -37.62117643114825,
+      "lng": 145.00786448598618,
+      "address": "303 Harvest Home Rd, Epping VIC 3076",
+      "suburb": "Epping",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Bolognese, Napoli, Creamy Mushroom, Peri Peri Chicken, Margherita. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Bolognese",
+            "price": "$19"
+          },
+          {
+            "name": "Napoli",
+            "price": "$19"
+          },
+          {
+            "name": "Creamy Mushroom",
+            "price": "$19"
+          }
+        ],
+        "sourceId": "harvest-pizza-and-pasta-epping-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "harvest-pizza-and-pasta-epping-src",
+      "verification": "primary"
+    },
+    {
+      "id": "soprano-s-pizza-and-pasta-bundoora-bundoora",
+      "name": "Soprano's Pizza and Pasta Bundoora",
+      "kind": "cafe-restaurant",
+      "lat": -37.69945310917465,
+      "lng": 145.05873947975087,
+      "address": "1312 Plenty Rd, Bundoora VIC 3083",
+      "suburb": "Bundoora",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Lamb Shank, Steak Sandwich, 4 Cheese pizza, Sticky Date Pudding. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Lamb Shank (1 pc)",
+            "price": "$31.90"
+          },
+          {
+            "name": "Steak Sandwich",
+            "price": "$23.90"
+          },
+          {
+            "name": "4 Cheese (large)",
+            "price": "$17"
+          }
+        ],
+        "sourceId": "soprano-s-pizza-and-pasta-bundoora-bundoora-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "soprano-s-pizza-and-pasta-bundoora-bundoora-src",
+      "verification": "primary"
+    },
+    {
+      "id": "slices-at-andy-s-bundoora",
+      "name": "Slices at Andy's",
+      "kind": "cafe-restaurant",
+      "lat": -37.700779944274416,
+      "lng": 145.07235389075115,
+      "address": "7 Andrew Pl, Bundoora VIC 3083",
+      "suburb": "Bundoora",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Carbonara Pasta, Margarita Pizza, Pork Spare Ribs Half Rack, Garlic Bread, Sicilian Calzone. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Carbonara Pasta",
+            "price": "$17.80"
+          },
+          {
+            "name": "Margarita Pizza",
+            "price": "$12.05"
+          },
+          {
+            "name": "Pork Spare Ribs Half Rack",
+            "price": "$24.40"
+          }
+        ],
+        "sourceId": "slices-at-andy-s-bundoora-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "slices-at-andy-s-bundoora-src",
+      "verification": "primary"
+    },
+    {
+      "id": "slice-me-nice-pizzeria-templestowe",
+      "name": "Slice Me Nice Pizzeria",
+      "kind": "cafe-restaurant",
+      "lat": -37.752808768861236,
+      "lng": 145.15217568419163,
+      "address": "2/22 Newmans Rd, Templestowe VIC 3106",
+      "suburb": "Templestowe",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Margherita, Meat Lovers. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "slice-me-nice-pizzeria-templestowe-src",
+      "verification": "primary"
+    },
+    {
+      "id": "vegie-mum-doncaster",
+      "name": "Vegie Mum",
+      "kind": "cafe-restaurant",
+      "lat": -37.781752177003895,
+      "lng": 145.109060875942,
+      "address": "27 Village Ave, Doncaster VIC 3108",
+      "suburb": "Doncaster",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names special fried rice, satay skewer, sweet and sour pork, curry laksa. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "vegie-mum-doncaster-src",
+      "verification": "primary"
+    },
+    {
+      "id": "pacino-s-restaurant-doncaster",
+      "name": "Pacino's Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.7875612066765,
+      "lng": 145.13208389897002,
+      "address": "708 Doncaster Rd, Doncaster VIC 3108",
+      "suburb": "Doncaster",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Primavera, Ortolana, Al Tonno, Tuscany, Salmon Pescatore. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-02",
+      "sourceId": "pacino-s-restaurant-doncaster-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -9001,6 +9627,13 @@ export const placeData: PlaceData = {
     "Pass 35, south-east and east (Chadstone, Mount Waverley, Glen Waverley, Wantirna South, Carnegie, Bentleigh East, Clayton, Mulgrave, Noble Park, Springvale, Dandenong, Cheltenham, Mordialloc and Sandringham, read 2026-12-02): about 75 candidates left out because the own domain did not resolve, was parked or suspended (Louis Pizza, Masizzim, Studfield Fish and Chips, Zests Pizza, Mango Tree, Kotthu Kotthu, Arco, Super Rapsa, Zesty Joe's, Butler's Smokehouse, Wot a Kebab, Mahan, Dani's Delight, Taste of Jaipur, Shavans), returned 403 or 404 (Hyderabad Darbar, Cinnamon Gate, Pizza Planet, which says it is permanently closed), or printed no street address or no dish names in text (Achilles, Dumplings Plus, Proud Peacock, Hamlet, Southern Society, Glenny Kebabs, Paloma Pizza, Fontains, Pho Huong Viet, Panda Hot Pot, Saigon Mamma, Salt Water Fish and Chips, My Thai Kitchen, Pandu's, Fat Jak's, Q Barbeque, Machan Nights, Casa Mia, Husna's thalis only, Yassas, Miss Viet, Zero Cucina, Bridge Fish and Chips, Cubbyhouse, Oscar's Hangout, Sultan Pizza, Big Papa's, Ausspice, EJZ). Le Phan's prices on the page looked inconsistent and were not recorded.",
     "Shanghai Red Chadstone (Shop EX017, 1341 Dandenong Rd, Chadstone VIC 3148): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
     "Kamuko (Unit 1/127 Jackson Rd, Noble Park North VIC 3174): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
-    "The Fish House Australian Seafood Co (Shop 8A, Kingston Central Plaza, 288 Centre Dandenong Rd, Cheltenham VIC 3192): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02."
+    "The Fish House Australian Seafood Co (Shop 8A, Kingston Central Plaza, 288 Centre Dandenong Rd, Cheltenham VIC 3192): left out, no Vicmap Address point within 50 m of the candidate position, read 2026-12-02.",
+    "Pass 36, outer west (Caroline Springs, Deer Park, Laverton, Altona Meadows, Tarneit, Hoppers Crossing, Truganina, Werribee, Point Cook; read 2026-12-02): about 40 candidates left out because the own domain did not resolve (Spice Indian, Delite Fish, Spice Junction, Punjabi Xpress, Rasoi, 6s Pizza, Dumplings Delight, Khalsa House, Indian Vegetarian Tiffin, Garg, Angaara, Olive's Pizza, Mama Mee, Happy Hot Pot, Urban Grill), or printed no street address or no dish names in text (Apni Rasoi, Silog, The Indian Wok, BurgerRoad, No 93 BBQ House, The Couta, Flippin Dough, Alma's, Pizza Kings, Noodle Corner, Hunky Dory, Pizzatude, Little Dragon, Curry Masterchef, Tandoori Fusion, Fire and Slice, Ho Liao, Tucker's, Momo Star, Master Wok, Pulao Place, Westside Pizza, Pans On Fire, Kolapasi, Kesari). New York Minute's page is the Noosa venue. Snack India is a sweets shop. BUL BBQ Werribee prints per-age buffet prices, not dish prices.",
+    "Dum Ki Biryani (7 Corundum Ln, Truganina VIC 3029): left out, no Vicmap Address point within 50 m of the candidate position (nearest 7145 m), read 2026-12-02.",
+    "Sankalp Hoppers Crossing (3/57 Forsyth Rd, Hoppers Crossing VIC 3029): left out, no Vicmap Address point within 50 m of the candidate position (nearest 80 m), read 2026-12-02.",
+    "Laddu Gopal Pure Vegetarian Restaurant (Shop 11/211 Leakes Rd, Truganina VIC 3029): left out, no Vicmap Address point within 50 m of the candidate position (nearest 96 m), read 2026-12-02.",
+    "Pass 37, outer north (Broadmeadows, Craigieburn, Thomastown, Lalor, Epping, Mill Park, Bundoora, Greensborough, Eltham, Templestowe and Doncaster; read 2026-12-02): about 55 candidates left out because the own domain did not resolve, was parked, or had a certificate error (Caesar's Charcoal Chicken, Rich Chilli Thai, Merrifield Kebab House, Cha Car Street, Patty and Dough, The Celebrations, Golden Dragon, Yak and Yeti, Mariam's Pizza, Marhaba, La Katina, Tessto, Two Brown Angus, Athidi, Li's Dumpling, Charlee's, Burger Lounge, Manoush w Saj), returned 404 or 522, or printed no street address or no dish names in text (Ziyka, Qithara, Baba Sweets is a sweets shop, Victoria's Pizza, Afghan Charcoal Master Kebabs, Family Style Pizza, Sandy's Pizza, Much A More, Ludhiana Junction, Jashn, Taste of India, Diwan, Mehek, Pho 999, Salsa's, Godfather's, Ginger Garlic, Zonnies, Paul and Sons, Local Hero, NeNe Chicken). La Famiglia's prices are printed without a dollar sign and were not recorded.",
+    "Punjabi Zaika (9A Grasslands Ave, Craigieburn VIC 3064): left out, no Vicmap Address point within 50 m of the candidate position (nearest 10092 m), read 2026-12-02.",
+    "La Famiglia Italian Restaurant (175 Cooper St, Epping VIC 3076): left out, no Vicmap Address point within 50 m of the candidate position (nearest 330 m), read 2026-12-02."
   ]
 };
