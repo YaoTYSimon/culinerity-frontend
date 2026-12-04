@@ -22,4 +22,12 @@ describe('credit links have a 24 px target (WCAG 2.2 target size)', () => {
     expect(links.length).toBeGreaterThan(0);
     for (const a of links) expect(a.className, a.textContent ?? '').toMatch(/\bmin-h-6\b/);
   });
+
+  it('names each photo\'s own host in its link label, never the wrong site', () => {
+    const { container } = render(<PhotoCredits />);
+    const labels = [...container.querySelectorAll('a')].map((a) => a.getAttribute('aria-label') ?? '').filter((l) => l.includes(' on '));
+    expect(labels.some((l) => l.includes('on Pixabay'))).toBe(true);
+    expect(labels.some((l) => l.includes('on Wikimedia Commons'))).toBe(true);
+    expect(labels.filter((l) => l.includes('Pixabay Content Licence'))).toEqual([]);
+  });
 });
