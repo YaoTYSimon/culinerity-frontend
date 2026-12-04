@@ -9,6 +9,7 @@ import { BarRows, type Bar } from './BarRows';
 import { figureParts, POVERTY_LINE_NOTE } from './BenchmarkRows';
 import { CompactRows } from './CompactRows';
 import { Disclosure } from './Disclosure';
+import { PillButton } from './PillButton';
 import { FoodAccessHeatmap } from './FoodAccessHeatmap';
 import { ExternalLink } from './ExternalLink';
 import { EnglishPageNote } from './EnglishPageNote';
@@ -19,6 +20,8 @@ import { ShareDial } from './ShareDial';
 interface Props {
   now: Date;
   source?: BenchmarkSource;
+  /** Shows the link to the accessibility statement at the foot of the page. */
+  onOpenAccessibility?: () => void;
 }
 
 const DEFAULT_SOURCE = new StaticBenchmarkSource();
@@ -63,7 +66,7 @@ function Group({ title, caption, children }: { title: string; caption: ReactNode
 }
 
 /** What the data says about food insecurity, where each figure comes from and what the evidence says helps. Read-only: no user data. */
-export function PolicyView({ now, source = DEFAULT_SOURCE }: Props) {
+export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }: Props) {
   const sources = source.sources();
   // Only the groups this page shows; the what-if figures belong to that view and never appear here.
   const all = [...source.indicators('policy'), ...source.indicators('budget')];
@@ -273,6 +276,11 @@ export function PolicyView({ now, source = DEFAULT_SOURCE }: Props) {
       {sectionHelps}
       {sectionCost}
       {sectionAbout}
+      {onOpenAccessibility && (
+        <PillButton variant="text" onClick={onOpenAccessibility} className="-ms-3 justify-self-start">
+          Accessibility statement
+        </PillButton>
+      )}
     </div>
   );
 }

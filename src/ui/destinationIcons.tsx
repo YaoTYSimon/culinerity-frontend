@@ -20,7 +20,7 @@ const Big = (Icon: () => ReactNode) => () => (
 );
 
 /** One icon per destination, reusing the dock and menu icons where they fit. */
-export const DEST_ICONS: Record<NavTarget, () => ReactNode> = {
+export const DEST_ICONS: Record<Exclude<NavTarget, 'accessibility'>, () => ReactNode> = {
   home: Big(HomeIcon),
   nearby: Big(NearbyIcon),
   budget: Big(BudgetIcon),
