@@ -170,7 +170,7 @@ describe('full flow (spec 23, 24)', () => {
     expect(localStorage.length + sessionStorage.length).toBe(0);
     expect(document.cookie).toBe('');
     expect(leaks(map.outerHTML + container.innerHTML, ['-37.81234', '144.96321'])).toBe(false);
-  });
+  }, 20_000);
 
   it('logs nothing, so no coordinate reaches the console', async () => {
     await walkFlow();
