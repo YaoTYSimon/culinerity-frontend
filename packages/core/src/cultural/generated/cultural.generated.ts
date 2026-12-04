@@ -2931,6 +2931,139 @@ export const culturalData: CulturalData = {
         ],
         "unitLabel": "1 slice (about 110 g)",
         "kind": "craving"
+      },
+      {
+        "id": "banh-mi",
+        "name": "Banh mi (pork roll)",
+        "category": "takeaway meal",
+        "keywords": [
+          "banh mi",
+          "vietnamese roll",
+          "pork roll",
+          "bahn mi"
+        ],
+        "unitLabel": "1 roll (about 240 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "laksa",
+        "name": "Laksa (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "laksa",
+          "curry laksa",
+          "chicken laksa",
+          "malaysian noodle soup"
+        ],
+        "unitLabel": "1 large bowl (about 450 g with broth)",
+        "kind": "craving"
+      },
+      {
+        "id": "gozleme",
+        "name": "Gozleme (spinach and feta)",
+        "category": "takeaway meal",
+        "keywords": [
+          "gozleme",
+          "gozleme spinach",
+          "turkish pancake",
+          "market gozleme"
+        ],
+        "unitLabel": "1 gozleme (about 200 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "scones",
+        "name": "Scones with jam and cream (cafe)",
+        "category": "bakery",
+        "keywords": [
+          "scones",
+          "scone",
+          "jam and cream scone",
+          "devonshire tea"
+        ],
+        "unitLabel": "1 large scone with jam (about 130 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "vanilla-slice",
+        "name": "Vanilla slice (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "vanilla slice",
+          "custard slice",
+          "custard square",
+          "snot block"
+        ],
+        "unitLabel": "1 slice (about 180 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "dumplings",
+        "name": "Dumplings and dim sims (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "dumplings",
+          "dim sims",
+          "dim sim",
+          "fried dumplings",
+          "dim sum"
+        ],
+        "unitLabel": "1 serve (about 6 dim sims, 300 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "spring-rolls",
+        "name": "Spring rolls (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "spring rolls",
+          "spring roll",
+          "egg rolls",
+          "vegetable spring rolls"
+        ],
+        "unitLabel": "2 rolls (about 160 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "pide",
+        "name": "Pide (Turkish pizza)",
+        "category": "takeaway meal",
+        "keywords": [
+          "pide",
+          "turkish pizza",
+          "lahmacun",
+          "turkish bread pizza",
+          "meat pide"
+        ],
+        "unitLabel": "1 pide (about 290 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "roast-chicken-and-chips",
+        "name": "Roast chicken and chips (chook shop)",
+        "category": "takeaway meal",
+        "keywords": [
+          "roast chicken",
+          "chook and chips",
+          "chicken and chips",
+          "charcoal chicken",
+          "hot chook"
+        ],
+        "unitLabel": "1 serve (about 200 g chicken and 200 g chips)",
+        "kind": "craving"
+      },
+      {
+        "id": "souvlaki",
+        "name": "Souvlaki wrap (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "souvlaki",
+          "chicken souvlaki",
+          "gyros",
+          "greek wrap"
+        ],
+        "unitLabel": "1 wrap (about 290 g)",
+        "kind": "craving"
       }
     ],
     "prices": [
@@ -4645,6 +4778,166 @@ export const culturalData: CulturalData = {
         "unitLabel": "1 slice (about 110 g)",
         "observedAt": "2026-10-28",
         "isSample": true
+      },
+      {
+        "itemId": "banh-mi",
+        "store": "Coles",
+        "pricePerServe": 8,
+        "unitLabel": "1 roll (about 240 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "banh-mi",
+        "store": "Woolworths",
+        "pricePerServe": 8,
+        "unitLabel": "1 roll (about 240 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "laksa",
+        "store": "Coles",
+        "pricePerServe": 14,
+        "unitLabel": "1 large bowl (about 450 g with broth)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "laksa",
+        "store": "Woolworths",
+        "pricePerServe": 14,
+        "unitLabel": "1 large bowl (about 450 g with broth)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "gozleme",
+        "store": "Coles",
+        "pricePerServe": 12,
+        "unitLabel": "1 gozleme (about 200 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "gozleme",
+        "store": "Woolworths",
+        "pricePerServe": 12,
+        "unitLabel": "1 gozleme (about 200 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "scones",
+        "store": "Coles",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 large scone with jam (about 130 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "scones",
+        "store": "Woolworths",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 large scone with jam (about 130 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "vanilla-slice",
+        "store": "Coles",
+        "pricePerServe": 6,
+        "unitLabel": "1 slice (about 180 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "vanilla-slice",
+        "store": "Woolworths",
+        "pricePerServe": 6,
+        "unitLabel": "1 slice (about 180 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "dumplings",
+        "store": "Coles",
+        "pricePerServe": 9,
+        "unitLabel": "1 serve (about 6 dim sims, 300 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "dumplings",
+        "store": "Woolworths",
+        "pricePerServe": 9,
+        "unitLabel": "1 serve (about 6 dim sims, 300 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "spring-rolls",
+        "store": "Coles",
+        "pricePerServe": 5,
+        "unitLabel": "2 rolls (about 160 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "spring-rolls",
+        "store": "Woolworths",
+        "pricePerServe": 5,
+        "unitLabel": "2 rolls (about 160 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "pide",
+        "store": "Coles",
+        "pricePerServe": 12,
+        "unitLabel": "1 pide (about 290 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "pide",
+        "store": "Woolworths",
+        "pricePerServe": 12,
+        "unitLabel": "1 pide (about 290 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "roast-chicken-and-chips",
+        "store": "Coles",
+        "pricePerServe": 14,
+        "unitLabel": "1 serve (about 200 g chicken and 200 g chips)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "roast-chicken-and-chips",
+        "store": "Woolworths",
+        "pricePerServe": 14,
+        "unitLabel": "1 serve (about 200 g chicken and 200 g chips)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "souvlaki",
+        "store": "Coles",
+        "pricePerServe": 11,
+        "unitLabel": "1 wrap (about 290 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "souvlaki",
+        "store": "Woolworths",
+        "pricePerServe": 11,
+        "unitLabel": "1 wrap (about 290 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
       }
     ],
     "nutrition": [
@@ -5580,6 +5873,86 @@ export const culturalData: CulturalData = {
         "fibreG": 2,
         "sugarG": 26.9,
         "sodiumMg": 391
+      },
+      {
+        "itemId": "banh-mi",
+        "energyKj": 1808,
+        "proteinG": 24.2,
+        "fibreG": 4.7,
+        "sugarG": 8.3,
+        "sodiumMg": 575
+      },
+      {
+        "itemId": "laksa",
+        "energyKj": 2624,
+        "proteinG": 22.6,
+        "fibreG": 2.1,
+        "sugarG": 2,
+        "sodiumMg": 77
+      },
+      {
+        "itemId": "gozleme",
+        "energyKj": 2224,
+        "proteinG": 18.2,
+        "fibreG": 3.5,
+        "sugarG": 1.9,
+        "sodiumMg": 549
+      },
+      {
+        "itemId": "scones",
+        "energyKj": 1844,
+        "proteinG": 8.5,
+        "fibreG": 1.5,
+        "sugarG": 18.6,
+        "sodiumMg": 648
+      },
+      {
+        "itemId": "vanilla-slice",
+        "energyKj": 1955,
+        "proteinG": 9.2,
+        "fibreG": 2,
+        "sugarG": 46.1,
+        "sodiumMg": 299
+      },
+      {
+        "itemId": "dumplings",
+        "energyKj": 2732,
+        "proteinG": 31.4,
+        "fibreG": 3.7,
+        "sugarG": 4.9,
+        "sodiumMg": 522
+      },
+      {
+        "itemId": "spring-rolls",
+        "energyKj": 1675,
+        "proteinG": 12,
+        "fibreG": 4.5,
+        "sugarG": 6.9,
+        "sodiumMg": 802
+      },
+      {
+        "itemId": "pide",
+        "energyKj": 2973,
+        "proteinG": 35.3,
+        "fibreG": 3.4,
+        "sugarG": 4.6,
+        "sodiumMg": 258
+      },
+      {
+        "itemId": "roast-chicken-and-chips",
+        "energyKj": 2978,
+        "proteinG": 44.6,
+        "fibreG": 6,
+        "sugarG": 0,
+        "sodiumMg": 502
+      },
+      {
+        "itemId": "souvlaki",
+        "energyKj": 1928,
+        "proteinG": 34.3,
+        "fibreG": 5.3,
+        "sugarG": 5.9,
+        "sodiumMg": 586
       }
     ],
     "swaps": [
@@ -6087,6 +6460,161 @@ export const culturalData: CulturalData = {
         "cravingId": "chocolate-cake",
         "alternativeId": "carrot-date-oat-biscuit",
         "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "banh-mi",
+        "alternativeId": "tofu-banh-mi",
+        "note": "A bread roll filled with pan-fried tofu, cucumber, carrot and coriander."
+      },
+      {
+        "cravingId": "banh-mi",
+        "alternativeId": "chicken-rice-paper-rolls",
+        "note": "Rice paper wrapped around noodles, chicken and fresh herbs; nothing is fried."
+      },
+      {
+        "cravingId": "banh-mi",
+        "alternativeId": "chicken-souvlaki-pita",
+        "note": "Chicken grilled with lemon in a pita with tomato and a yoghurt, cucumber and garlic sauce."
+      },
+      {
+        "cravingId": "laksa",
+        "alternativeId": "chicken-noodle-bowl",
+        "note": "Cold rice noodles piled with chicken, salad, herbs and a few peanuts."
+      },
+      {
+        "cravingId": "laksa",
+        "alternativeId": "chicken-pho",
+        "note": "Chicken simmered with ginger and onion, served over rice noodles with fresh herbs."
+      },
+      {
+        "cravingId": "laksa",
+        "alternativeId": "chicken-rice-paper-rolls",
+        "note": "Rice paper wrapped around noodles, chicken and fresh herbs; nothing is fried."
+      },
+      {
+        "cravingId": "gozleme",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "gozleme",
+        "alternativeId": "zucchini-frittata",
+        "note": "Eggs and zucchini set in a pan and cut into slices, hot or cold."
+      },
+      {
+        "cravingId": "scones",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "scones",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "scones",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "vanilla-slice",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "vanilla-slice",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "dumplings",
+        "alternativeId": "chicken-cabbage-dumplings",
+        "note": "A chicken and cabbage filling wrapped in a plain flour dough and boiled or pan-fried instead of deep-fried."
+      },
+      {
+        "cravingId": "spring-rolls",
+        "alternativeId": "chicken-rice-paper-rolls",
+        "note": "Rice paper wrapped around noodles, chicken and fresh herbs; nothing is fried."
+      },
+      {
+        "cravingId": "spring-rolls",
+        "alternativeId": "san-choy-bow",
+        "note": "Pork mince and chopped vegetables in crisp lettuce cups: a hand-held snack with no pastry."
+      },
+      {
+        "cravingId": "pide",
+        "alternativeId": "baked-kibbeh",
+        "note": "Lamb and bulgur pressed into a tray and baked, then cut into slices."
+      },
+      {
+        "cravingId": "pide",
+        "alternativeId": "chicken-shish-rice",
+        "note": "Chicken marinated in yoghurt, garlic and lemon, grilled on skewers with capsicum and onion."
+      },
+      {
+        "cravingId": "pide",
+        "alternativeId": "mujaddara",
+        "note": "Lentils and rice cooked together and topped with soft onion, from the pantry."
+      },
+      {
+        "cravingId": "roast-chicken-and-chips",
+        "alternativeId": "chicken-adobo-rice",
+        "note": "Chicken simmered in soy sauce, vinegar and garlic and served with rice."
+      },
+      {
+        "cravingId": "roast-chicken-and-chips",
+        "alternativeId": "chicken-vegetable-fried-rice",
+        "note": "Rice, egg, chicken and vegetables stir-fried in one pan: a hot plate from cooked rice and fridge odds and ends."
+      },
+      {
+        "cravingId": "roast-chicken-and-chips",
+        "alternativeId": "tabbouleh",
+        "note": "A parsley salad with a little bulgur, tomato and mint, dressed with lemon and olive oil."
+      },
+      {
+        "cravingId": "souvlaki",
+        "alternativeId": "chicken-souvlaki-pita",
+        "note": "Chicken grilled with lemon in a pita with tomato and a yoghurt, cucumber and garlic sauce."
+      },
+      {
+        "cravingId": "souvlaki",
+        "alternativeId": "fattoush",
+        "note": "Toasted pita with cos lettuce, tomato, cucumber and radish in a lemon and olive oil dressing."
+      },
+      {
+        "cravingId": "banh-mi",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "A pastry roll with lean beef and vegetables, baked rather than deep fried."
+      },
+      {
+        "cravingId": "laksa",
+        "alternativeId": "ginger-chicken-veg-stir-fry",
+        "note": "Chicken, bok choy, broccoli and carrot stir-fried with ginger and soy, served on brown rice."
+      },
+      {
+        "cravingId": "dumplings",
+        "alternativeId": "san-choy-bow",
+        "note": "Pork mince and chopped vegetables in crisp lettuce cups: a hand-held snack with no pastry."
+      },
+      {
+        "cravingId": "pide",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "pide",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "A pastry roll with lean beef and vegetables, baked rather than deep fried."
+      },
+      {
+        "cravingId": "roast-chicken-and-chips",
+        "alternativeId": "ginger-chicken-veg-stir-fry",
+        "note": "Chicken, bok choy, broccoli and carrot stir-fried with ginger and soy, served on brown rice."
+      },
+      {
+        "cravingId": "souvlaki",
+        "alternativeId": "chicken-avocado-soft-tacos",
+        "note": "Soft tortillas filled with shredded chicken, beans, avocado, salad and a little cheese."
       }
     ],
     "foodInfo": [
@@ -8699,6 +9227,199 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": false
         }
+      },
+      {
+        "itemId": "banh-mi",
+        "traditions": [],
+        "flags": {
+          "halal": "no",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "yes",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "laksa",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [
+            "soy"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "gozleme",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "scones",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "vanilla-slice",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "dumplings",
+        "traditions": [],
+        "flags": {
+          "halal": "no",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "yes",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "spring-rolls",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "pide",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "roast-chicken-and-chips",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "souvlaki",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
       }
     ],
     "cravingIds": [
@@ -8732,7 +9453,17 @@ export const culturalData: CulturalData = {
       "mac-and-cheese",
       "banana-bread-cafe",
       "spaghetti-bolognese",
-      "chocolate-cake"
+      "chocolate-cake",
+      "banh-mi",
+      "laksa",
+      "gozleme",
+      "scones",
+      "vanilla-slice",
+      "dumplings",
+      "spring-rolls",
+      "pide",
+      "roast-chicken-and-chips",
+      "souvlaki"
     ]
   },
   "notFound": [
