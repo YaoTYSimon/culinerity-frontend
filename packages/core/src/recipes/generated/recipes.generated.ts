@@ -6149,6 +6149,296 @@ export const recipesData: RecipesData = {
       "basis": "Bought bagel: wheat (gluten yes), other ingredients not known here"
     },
     {
+      "id": "bread-white-toasted",
+      "name": "Bread, white, toasted",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001541",
+      "nutritionName": "Bread, from white flour, toasted",
+      "per100g": {
+        "energyKj": 1241,
+        "proteinG": 10.8,
+        "fibreG": 4.3,
+        "sugarG": 3.7,
+        "sodiumMg": 512
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought white bread, toasted: wheat (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "vegemite",
+      "name": "Vegemite (yeast extract spread)",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F008785",
+      "nutritionName": "Spread, yeast, vegemite",
+      "per100g": {
+        "energyKj": 683,
+        "proteinG": 24.4,
+        "fibreG": 6.5,
+        "sugarG": 1.6,
+        "sodiumMg": 3000
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "basis": "Yeast extract spread: ingredients and any gluten from barley are not known here, so every flag stays unknown"
+    },
+    {
+      "id": "spaghetti-canned",
+      "name": "Spaghetti in tomato and cheese sauce, canned",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F008737",
+      "nutritionName": "Spaghetti in tomato & cheese sauce, canned",
+      "per100g": {
+        "energyKj": 227,
+        "proteinG": 2.5,
+        "fibreG": 0.8,
+        "sugarG": 4,
+        "sodiumMg": 330
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Canned spaghetti: wheat pasta (gluten yes) in a cheese sauce, other ingredients not known here"
+    },
+    {
+      "id": "crumpet-toasted",
+      "name": "Crumpet, white flour, toasted",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003313",
+      "nutritionName": "Crumpet, from white flour, toasted",
+      "per100g": {
+        "energyKj": 930,
+        "proteinG": 7.1,
+        "fibreG": 3,
+        "sugarG": 2.6,
+        "sodiumMg": 860
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought crumpets: wheat (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "potato-crisps",
+      "name": "Potato crisps, plain, salted",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F007193",
+      "nutritionName": "Potato crisps or chips, plain, salted",
+      "per100g": {
+        "energyKj": 2140,
+        "proteinG": 6,
+        "fibreG": 3.2,
+        "sugarG": 0.9,
+        "sodiumMg": 592
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "basis": "Bought potato crisps: the row is plain salted, flavours differ, so every flag stays unknown"
+    },
+    {
+      "id": "lolly-jelly",
+      "name": "Lolly, jelly varieties",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F005236",
+      "nutritionName": "Lolly, jelly varieties",
+      "per100g": {
+        "energyKj": 1260,
+        "proteinG": 3.9,
+        "fibreG": 0,
+        "sugarG": 45.3,
+        "sodiumMg": 39
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "basis": "Jelly lollies (snakes, beans, gummies): recipes differ by brand and may use gelatin, so every flag stays unknown"
+    },
+    {
+      "id": "ice-cream-cone",
+      "name": "Cone, wafer style, for ice cream",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003095",
+      "nutritionName": "Cone, wafer style, for ice cream",
+      "per100g": {
+        "energyKj": 1681,
+        "proteinG": 9.1,
+        "fibreG": 3.2,
+        "sugarG": 2.6,
+        "sodiumMg": 328
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Wafer cone: wheat (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "brownie",
+      "name": "Brownie, chocolate, without nuts, commercial",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F008273",
+      "nutritionName": "Slice, brownie, chocolate, without nuts, commercial",
+      "per100g": {
+        "energyKj": 1735,
+        "proteinG": 7.1,
+        "fibreG": 2.6,
+        "sugarG": 36.3,
+        "sodiumMg": 130
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought brownie: wheat flour (gluten yes), eggs and dairy likely but not known here"
+    },
+    {
+      "id": "caramel-slice",
+      "name": "Slice, caramel",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F008278",
+      "nutritionName": "Slice, caramel",
+      "per100g": {
+        "energyKj": 1856,
+        "proteinG": 5.3,
+        "fibreG": 0.8,
+        "sugarG": 41.8,
+        "sodiumMg": 193
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought caramel slice: wheat base (gluten yes), dairy and other ingredients not known here"
+    },
+    {
+      "id": "filo-baked",
+      "name": "Pastry, filo, commercial, baked",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F006496",
+      "nutritionName": "Pastry, filo, commercial, baked",
+      "per100g": {
+        "energyKj": 1631,
+        "proteinG": 12.2,
+        "fibreG": 4.3,
+        "sugarG": 2.1,
+        "sodiumMg": 766
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought filo pastry: wheat (gluten yes), other ingredients not known here"
+    },
+    {
       "id": "tuna-canned",
       "name": "Tuna, canned",
       "nutritionSourceId": "afcd-r3",

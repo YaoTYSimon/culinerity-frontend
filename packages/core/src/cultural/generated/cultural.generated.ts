@@ -3467,6 +3467,141 @@ export const culturalData: CulturalData = {
         ],
         "unitLabel": "1 bagel (about 130 g)",
         "kind": "craving"
+      },
+      {
+        "id": "vegemite-toast",
+        "name": "Vegemite toast",
+        "category": "cafe food",
+        "keywords": [
+          "vegemite toast",
+          "vegemite on toast",
+          "toast and vegemite",
+          "buttered toast",
+          "toast with butter",
+          "vegemite"
+        ],
+        "unitLabel": "2 slices (about 85 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "spaghetti-on-toast",
+        "name": "Spaghetti on toast",
+        "category": "cafe food",
+        "keywords": [
+          "spaghetti on toast",
+          "tinned spaghetti",
+          "canned spaghetti",
+          "spaghetti toast"
+        ],
+        "unitLabel": "1 plate (about 300 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "crumpets",
+        "name": "Crumpets with butter and honey",
+        "category": "bakery",
+        "keywords": [
+          "crumpet",
+          "crumpets",
+          "crumpets with butter",
+          "crumpets and honey",
+          "buttered crumpet",
+          "toasted crumpets"
+        ],
+        "unitLabel": "2 crumpets (about 120 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "potato-crisps",
+        "name": "Potato crisps (packet)",
+        "category": "packaged snack",
+        "keywords": [
+          "potato chips",
+          "crisps",
+          "potato crisps",
+          "chip packet",
+          "bag of chips",
+          "smiths chips",
+          "kettle chips"
+        ],
+        "unitLabel": "1 small bag (about 45 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "lollies",
+        "name": "Lollies (jelly beans, snakes and gummies)",
+        "category": "packaged snack",
+        "keywords": [
+          "lollies",
+          "lolly",
+          "jelly beans",
+          "jelly snakes",
+          "gummies",
+          "gummy bears",
+          "snakes",
+          "lolly bag",
+          "sweets"
+        ],
+        "unitLabel": "1 small bag (about 60 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "baklava",
+        "name": "Baklava (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "baklava",
+          "baklawa",
+          "greek baklava",
+          "turkish baklava",
+          "honey nut pastry",
+          "filo and nut pastry"
+        ],
+        "unitLabel": "1 piece (about 60 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "ice-cream-cone",
+        "name": "Ice cream cone (Cornetto or soft serve cone)",
+        "category": "dessert",
+        "keywords": [
+          "ice cream cone",
+          "cornetto",
+          "cone ice cream",
+          "ice cream in a cone",
+          "waffle cone",
+          "choc top"
+        ],
+        "unitLabel": "1 cone (about 100 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "brownie",
+        "name": "Chocolate brownie (cafe)",
+        "category": "bakery",
+        "keywords": [
+          "brownie",
+          "chocolate brownie",
+          "brownies",
+          "fudge brownie",
+          "brownie slice"
+        ],
+        "unitLabel": "1 slice (about 80 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "caramel-slice",
+        "name": "Caramel slice (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "caramel slice",
+          "caramel slices",
+          "millionaire's shortbread",
+          "millionaires shortbread",
+          "caramel square"
+        ],
+        "unitLabel": "1 slice (about 90 g)",
+        "kind": "craving"
       }
     ],
     "prices": [
@@ -5789,6 +5924,150 @@ export const culturalData: CulturalData = {
         "unitLabel": "1 bagel (about 130 g)",
         "observedAt": "2026-10-28",
         "isSample": true
+      },
+      {
+        "itemId": "vegemite-toast",
+        "store": "Coles",
+        "pricePerServe": 4,
+        "unitLabel": "2 slices (about 85 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "vegemite-toast",
+        "store": "Woolworths",
+        "pricePerServe": 4,
+        "unitLabel": "2 slices (about 85 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "spaghetti-on-toast",
+        "store": "Coles",
+        "pricePerServe": 8,
+        "unitLabel": "1 plate (about 300 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "spaghetti-on-toast",
+        "store": "Woolworths",
+        "pricePerServe": 8,
+        "unitLabel": "1 plate (about 300 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "crumpets",
+        "store": "Coles",
+        "pricePerServe": 5,
+        "unitLabel": "2 crumpets (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "crumpets",
+        "store": "Woolworths",
+        "pricePerServe": 5,
+        "unitLabel": "2 crumpets (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "potato-crisps",
+        "store": "Coles",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 small bag (about 45 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "potato-crisps",
+        "store": "Woolworths",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 small bag (about 45 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "lollies",
+        "store": "Coles",
+        "pricePerServe": 3,
+        "unitLabel": "1 small bag (about 60 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "lollies",
+        "store": "Woolworths",
+        "pricePerServe": 3,
+        "unitLabel": "1 small bag (about 60 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "baklava",
+        "store": "Coles",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 piece (about 60 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "baklava",
+        "store": "Woolworths",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 piece (about 60 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "ice-cream-cone",
+        "store": "Coles",
+        "pricePerServe": 4,
+        "unitLabel": "1 cone (about 100 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "ice-cream-cone",
+        "store": "Woolworths",
+        "pricePerServe": 4,
+        "unitLabel": "1 cone (about 100 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "brownie",
+        "store": "Coles",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 slice (about 80 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "brownie",
+        "store": "Woolworths",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 slice (about 80 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "caramel-slice",
+        "store": "Coles",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 slice (about 90 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "caramel-slice",
+        "store": "Woolworths",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 slice (about 90 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
       }
     ],
     "nutrition": [
@@ -7028,6 +7307,78 @@ export const culturalData: CulturalData = {
         "fibreG": 3.1,
         "sugarG": 6.3,
         "sodiumMg": 586
+      },
+      {
+        "itemId": "vegemite-toast",
+        "energyKj": 1210,
+        "proteinG": 8.9,
+        "fibreG": 3.3,
+        "sugarG": 2.7,
+        "sodiumMg": 586
+      },
+      {
+        "itemId": "spaghetti-on-toast",
+        "energyKj": 1614,
+        "proteinG": 13.1,
+        "fibreG": 4.8,
+        "sugarG": 11.4,
+        "sodiumMg": 1146
+      },
+      {
+        "itemId": "crumpets",
+        "energyKj": 1353,
+        "proteinG": 7.2,
+        "fibreG": 3,
+        "sugarG": 9.9,
+        "sodiumMg": 938
+      },
+      {
+        "itemId": "potato-crisps",
+        "energyKj": 963,
+        "proteinG": 2.7,
+        "fibreG": 1.4,
+        "sugarG": 0.4,
+        "sodiumMg": 266
+      },
+      {
+        "itemId": "lollies",
+        "energyKj": 756,
+        "proteinG": 2.3,
+        "fibreG": 0,
+        "sugarG": 27.2,
+        "sodiumMg": 23
+      },
+      {
+        "itemId": "baklava",
+        "energyKj": 1076,
+        "proteinG": 5.3,
+        "fibreG": 2,
+        "sugarG": 15.4,
+        "sodiumMg": 194
+      },
+      {
+        "itemId": "ice-cream-cone",
+        "energyKj": 860,
+        "proteinG": 4.1,
+        "fibreG": 0.3,
+        "sugarG": 16.8,
+        "sodiumMg": 69
+      },
+      {
+        "itemId": "brownie",
+        "energyKj": 1388,
+        "proteinG": 5.7,
+        "fibreG": 2.1,
+        "sugarG": 29,
+        "sodiumMg": 104
+      },
+      {
+        "itemId": "caramel-slice",
+        "energyKj": 1670,
+        "proteinG": 4.8,
+        "fibreG": 0.7,
+        "sugarG": 37.6,
+        "sodiumMg": 174
       }
     ],
     "swaps": [
@@ -8150,6 +8501,176 @@ export const culturalData: CulturalData = {
         "cravingId": "bagel",
         "alternativeId": "mini-omelettes",
         "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "vegemite-toast",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "vegemite-toast",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "vegemite-toast",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "spaghetti-on-toast",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "spaghetti-on-toast",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "spaghetti-on-toast",
+        "alternativeId": "creamy-vegetable-pasta",
+        "note": "Penne in a milk and sour cream sauce with grated vegetables, made as one big batch."
+      },
+      {
+        "cravingId": "spaghetti-on-toast",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "crumpets",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "crumpets",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "crumpets",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "crumpets",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "potato-crisps",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "potato-crisps",
+        "alternativeId": "spiced-mixed-nuts",
+        "note": "Raw nuts tossed in honey and cinnamon and baked until crisp."
+      },
+      {
+        "cravingId": "potato-crisps",
+        "alternativeId": "chicken-veg-nuggets",
+        "note": "Chicken mince and grated veg shaped into nuggets, with a yoghurt and parsley dip."
+      },
+      {
+        "cravingId": "lollies",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "lollies",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "lollies",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "lollies",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "baklava",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "baklava",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "baklava",
+        "alternativeId": "anzac-biscuits-home",
+        "note": "Oats, flour, coconut and golden syrup baked at home in one big batch."
+      },
+      {
+        "cravingId": "baklava",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "ice-cream-cone",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "ice-cream-cone",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "ice-cream-cone",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "ice-cream-cone",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "brownie",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "brownie",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "brownie",
+        "alternativeId": "anzac-biscuits-home",
+        "note": "Oats, flour, coconut and golden syrup baked at home in one big batch."
+      },
+      {
+        "cravingId": "brownie",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "caramel-slice",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "caramel-slice",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "caramel-slice",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "caramel-slice",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
       }
     ],
     "foodInfo": [
@@ -11493,6 +12014,178 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": false
         }
+      },
+      {
+        "itemId": "vegemite-toast",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "spaghetti-on-toast",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "crumpets",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "potato-crisps",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "lollies",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "baklava",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "walnut"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "ice-cream-cone",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "milk",
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "brownie",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "caramel-slice",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
       }
     ],
     "cravingIds": [
@@ -11564,7 +12257,16 @@ export const culturalData: CulturalData = {
       "danish",
       "ramen",
       "popcorn",
-      "bagel"
+      "bagel",
+      "vegemite-toast",
+      "spaghetti-on-toast",
+      "crumpets",
+      "potato-crisps",
+      "lollies",
+      "baklava",
+      "ice-cream-cone",
+      "brownie",
+      "caramel-slice"
     ]
   },
   "notFound": [
@@ -11593,6 +12295,7 @@ export const culturalData: CulturalData = {
     "[catalogue] Halal and vegan are unknown for processed or packaged ingredients (canned or tinned goods, passata, olives, coconut milk, cocoa, tamarind, tea, sparkling water, tofu, tahini, jar sauces, bread, noodles, rice paper, cheese) because no read source covers those product types; the 19 existing alternatives use guessed ingredient lists, so they can exclude but never qualify.",
     "[catalogue] Existing alternatives: the repo has 19 hand-entered alternatives (not 20); their ingredient lists come from each dish's name and note only, with names and flags, no nutrition change.",
     "[catalogue] Batch 6 (2026-12-05): nine AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05; the same file reproduced two existing rows exactly): hot dog F004389, hot cross bun F009792, sweet sandwich biscuit F001233, chocolate milk F005587, cream cheese F002444, squid F008828, breadcrumbs F001683, wrap bread F001415, apple pie F006679. Not added: iced coffee (no honest credited swap), jelly, cordial and energy drink (no credited swap passes the rules or none exists), croissant and danish (already found under the pastry craving), ramen (no broth row).",
-    "[catalogue] Batch 7 (2026-12-06): seven AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05): latte F009796, energy drink F008421, croissant F003305, danish F010173, instant wheat noodles boiled undrained F006054, popcorn F006844, bagel F000233. Not added: jelly and cordial (no credited swap passes the rules), chicken parmigiana (a takeaway parmigiana with chips is over the $15 price ceiling and no sourced price exists)."
+    "[catalogue] Batch 7 (2026-12-06): seven AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05): latte F009796, energy drink F008421, croissant F003305, danish F010173, instant wheat noodles boiled undrained F006054, popcorn F006844, bagel F000233. Not added: jelly and cordial (no credited swap passes the rules), chicken parmigiana (a takeaway parmigiana with chips is over the $15 price ceiling and no sourced price exists).",
+    "[catalogue] Batch 8 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): white bread toasted F001541, Vegemite F008785, canned spaghetti in tomato and cheese sauce F008737, crumpet toasted F003313, plain salted potato crisps F007193, jelly lollies F005236, ice cream wafer cone F003095, chocolate brownie F008273, caramel slice F008278, baked filo pastry F006496. Not added: samosa and Turkish delight (no AFCD row), frozen yoghurt (no AFCD row), potato cake (no AFCD row), meat pie variants, dim sim, kebab, bubble tea, fried rice and butter chicken (already cravings or covered by an existing craving's keywords), jelly and cordial (no credited swap passes), chicken parmigiana (over the price ceiling)."
   ]
 };

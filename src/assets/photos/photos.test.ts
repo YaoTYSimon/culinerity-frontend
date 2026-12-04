@@ -20,8 +20,8 @@ describe('photoFor', () => {
 
 describe('dish photos', () => {
   const ids = [...new Set([...SEED_DATA.allCravingIds, ...SEED_DATA.swaps.map((s) => s.alternativeId), ...allRecipes().map((r) => r.id)])];
-  // No honest photo exists (Pixabay only has spring rolls for a Chiko Roll, a woman at a stall for a gozleme, no vanilla slice at all, no jam-and-cream sandwich biscuit and no chocolate milk), so these show the drawing, never a different food.
-  const DRAWING_ONLY = ['chiko-roll', 'gozleme', 'vanilla-slice', 'jam-cream-biscuits', 'flavoured-milk', 'hot-dog', 'chicken-wrap'];
+  // No honest photo exists (Pixabay only has spring rolls for a Chiko Roll, a woman at a stall for a gozleme, no vanilla slice at all, no jam-and-cream sandwich biscuit, no chocolate milk, no Vegemite toast and no spaghetti on toast), so these show the drawing, never a different food.
+  const DRAWING_ONLY = ['chiko-roll', 'gozleme', 'vanilla-slice', 'jam-cream-biscuits', 'flavoured-milk', 'hot-dog', 'chicken-wrap', 'vegemite-toast', 'spaghetti-on-toast'];
   it('gives every craving, swap food and recipe a photo, except the drawing-only ones', () => {
     const missing = ids.filter((id) => !photoFor(id) && !DRAWING_ONLY.includes(id));
     expect(missing, `add a row to DISH_PHOTO for: ${missing.join(', ')}`).toEqual([]);
