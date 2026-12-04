@@ -3064,6 +3064,155 @@ export const culturalData: CulturalData = {
         ],
         "unitLabel": "1 wrap (about 290 g)",
         "kind": "craving"
+      },
+      {
+        "id": "lamington",
+        "name": "Lamington (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "lamington",
+          "lamingtons",
+          "coconut cake",
+          "chocolate coconut cake"
+        ],
+        "unitLabel": "1 lamington (about 75 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "cinnamon-scroll",
+        "name": "Cinnamon scroll (cafe)",
+        "category": "bakery",
+        "keywords": [
+          "cinnamon scroll",
+          "cinnamon bun",
+          "cinnamon roll",
+          "scroll",
+          "sticky bun"
+        ],
+        "unitLabel": "1 scroll (about 130 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "hash-browns",
+        "name": "Hash browns and potato gems (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "hash brown",
+          "hash browns",
+          "potato gems",
+          "gems",
+          "tater tots",
+          "potato rosti"
+        ],
+        "unitLabel": "1 serve (about 100 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "loaded-fries",
+        "name": "Loaded fries (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "loaded fries",
+          "cheesy fries",
+          "dirty fries",
+          "chips with cheese and bacon",
+          "chips and cheese"
+        ],
+        "unitLabel": "1 box (about 275 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "fish-burger",
+        "name": "Fish burger (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "fish burger",
+          "fish sandwich",
+          "fish fillet burger",
+          "fish roll"
+        ],
+        "unitLabel": "1 burger (about 220 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "curry-puffs",
+        "name": "Curry puffs (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "curry puff",
+          "curry puffs",
+          "curry pastry",
+          "samosa pastry"
+        ],
+        "unitLabel": "2 puffs (about 150 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "bao",
+        "name": "Bao (pork bun)",
+        "category": "takeaway meal",
+        "keywords": [
+          "bao",
+          "bao bun",
+          "pork bun",
+          "steamed bun",
+          "bbq pork bun"
+        ],
+        "unitLabel": "2 buns (about 170 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "nasi-goreng",
+        "name": "Nasi goreng (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "nasi goreng",
+          "indonesian fried rice",
+          "nasi goreng chicken",
+          "sweet soy fried rice"
+        ],
+        "unitLabel": "1 plate (about 410 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "custard-tart",
+        "name": "Custard tart (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "custard tart",
+          "egg tart",
+          "portuguese tart",
+          "portuguese custard tart",
+          "pastel de nata"
+        ],
+        "unitLabel": "1 tart (about 110 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "hot-chocolate",
+        "name": "Hot chocolate (cafe)",
+        "category": "drink",
+        "keywords": [
+          "hot chocolate",
+          "hot choc",
+          "cafe hot chocolate",
+          "chocolate drink"
+        ],
+        "unitLabel": "1 medium cup (about 320 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "pho",
+        "name": "Pho (beef, takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "pho",
+          "beef pho takeaway",
+          "pho bo takeaway",
+          "vietnamese noodle soup"
+        ],
+        "unitLabel": "1 large bowl (about 500 g with broth)",
+        "kind": "craving"
       }
     ],
     "prices": [
@@ -4938,6 +5087,182 @@ export const culturalData: CulturalData = {
         "unitLabel": "1 wrap (about 290 g)",
         "observedAt": "2026-10-28",
         "isSample": true
+      },
+      {
+        "itemId": "lamington",
+        "store": "Coles",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 lamington (about 75 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "lamington",
+        "store": "Woolworths",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 lamington (about 75 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cinnamon-scroll",
+        "store": "Coles",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 scroll (about 130 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cinnamon-scroll",
+        "store": "Woolworths",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 scroll (about 130 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "hash-browns",
+        "store": "Coles",
+        "pricePerServe": 3,
+        "unitLabel": "1 serve (about 100 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "hash-browns",
+        "store": "Woolworths",
+        "pricePerServe": 3,
+        "unitLabel": "1 serve (about 100 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "loaded-fries",
+        "store": "Coles",
+        "pricePerServe": 12,
+        "unitLabel": "1 box (about 275 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "loaded-fries",
+        "store": "Woolworths",
+        "pricePerServe": 12,
+        "unitLabel": "1 box (about 275 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fish-burger",
+        "store": "Coles",
+        "pricePerServe": 9,
+        "unitLabel": "1 burger (about 220 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fish-burger",
+        "store": "Woolworths",
+        "pricePerServe": 9,
+        "unitLabel": "1 burger (about 220 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "curry-puffs",
+        "store": "Coles",
+        "pricePerServe": 6,
+        "unitLabel": "2 puffs (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "curry-puffs",
+        "store": "Woolworths",
+        "pricePerServe": 6,
+        "unitLabel": "2 puffs (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "bao",
+        "store": "Coles",
+        "pricePerServe": 9,
+        "unitLabel": "2 buns (about 170 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "bao",
+        "store": "Woolworths",
+        "pricePerServe": 9,
+        "unitLabel": "2 buns (about 170 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "nasi-goreng",
+        "store": "Coles",
+        "pricePerServe": 14,
+        "unitLabel": "1 plate (about 410 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "nasi-goreng",
+        "store": "Woolworths",
+        "pricePerServe": 14,
+        "unitLabel": "1 plate (about 410 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "custard-tart",
+        "store": "Coles",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 tart (about 110 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "custard-tart",
+        "store": "Woolworths",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 tart (about 110 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "hot-chocolate",
+        "store": "Coles",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 medium cup (about 320 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "hot-chocolate",
+        "store": "Woolworths",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 medium cup (about 320 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "pho",
+        "store": "Coles",
+        "pricePerServe": 13,
+        "unitLabel": "1 large bowl (about 500 g with broth)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "pho",
+        "store": "Woolworths",
+        "pricePerServe": 13,
+        "unitLabel": "1 large bowl (about 500 g with broth)",
+        "observedAt": "2026-10-28",
+        "isSample": true
       }
     ],
     "nutrition": [
@@ -5953,6 +6278,94 @@ export const culturalData: CulturalData = {
         "fibreG": 5.3,
         "sugarG": 5.9,
         "sodiumMg": 586
+      },
+      {
+        "itemId": "lamington",
+        "energyKj": 1193,
+        "proteinG": 4.8,
+        "fibreG": 2.5,
+        "sugarG": 21.4,
+        "sodiumMg": 231
+      },
+      {
+        "itemId": "cinnamon-scroll",
+        "energyKj": 1976,
+        "proteinG": 7.1,
+        "fibreG": 1.9,
+        "sugarG": 37,
+        "sodiumMg": 131
+      },
+      {
+        "itemId": "hash-browns",
+        "energyKj": 586,
+        "proteinG": 2.1,
+        "fibreG": 1.5,
+        "sugarG": 1.5,
+        "sodiumMg": 5
+      },
+      {
+        "itemId": "loaded-fries",
+        "energyKj": 3203,
+        "proteinG": 19.6,
+        "fibreG": 6,
+        "sugarG": 0.7,
+        "sodiumMg": 876
+      },
+      {
+        "itemId": "fish-burger",
+        "energyKj": 2034,
+        "proteinG": 29.7,
+        "fibreG": 3.8,
+        "sugarG": 6.7,
+        "sodiumMg": 746
+      },
+      {
+        "itemId": "curry-puffs",
+        "energyKj": 1567,
+        "proteinG": 11.8,
+        "fibreG": 3.3,
+        "sugarG": 2,
+        "sodiumMg": 294
+      },
+      {
+        "itemId": "bao",
+        "energyKj": 1507,
+        "proteinG": 17.9,
+        "fibreG": 1.6,
+        "sugarG": 6.6,
+        "sodiumMg": 368
+      },
+      {
+        "itemId": "nasi-goreng",
+        "energyKj": 3052,
+        "proteinG": 37.8,
+        "fibreG": 3.6,
+        "sugarG": 3.4,
+        "sodiumMg": 2144
+      },
+      {
+        "itemId": "custard-tart",
+        "energyKj": 1173,
+        "proteinG": 7.6,
+        "fibreG": 1.5,
+        "sugarG": 18.8,
+        "sodiumMg": 233
+      },
+      {
+        "itemId": "hot-chocolate",
+        "energyKj": 1157,
+        "proteinG": 11.7,
+        "fibreG": 2.2,
+        "sugarG": 31.3,
+        "sodiumMg": 111
+      },
+      {
+        "itemId": "pho",
+        "energyKj": 1682,
+        "proteinG": 26.6,
+        "fibreG": 2.8,
+        "sugarG": 1.5,
+        "sodiumMg": 38
       }
     ],
     "swaps": [
@@ -6615,6 +7028,181 @@ export const culturalData: CulturalData = {
         "cravingId": "souvlaki",
         "alternativeId": "chicken-avocado-soft-tacos",
         "note": "Soft tortillas filled with shredded chicken, beans, avocado, salad and a little cheese."
+      },
+      {
+        "cravingId": "lamington",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "lamington",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "lamington",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "lamington",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "cinnamon-scroll",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "cinnamon-scroll",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "cinnamon-scroll",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "hash-browns",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked, with spinach through them."
+      },
+      {
+        "cravingId": "loaded-fries",
+        "alternativeId": "simple-beef-nachos",
+        "note": "Beef mince cooked with tinned tomato and taco seasoning over corn chips, in a smaller serve."
+      },
+      {
+        "cravingId": "loaded-fries",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "loaded-fries",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked, with spinach through them."
+      },
+      {
+        "cravingId": "loaded-fries",
+        "alternativeId": "chicken-avocado-soft-tacos",
+        "note": "Soft tortillas filled with shredded chicken, beans, avocado, salad and a little cheese."
+      },
+      {
+        "cravingId": "fish-burger",
+        "alternativeId": "baked-fish-capsicum",
+        "note": "Fish fillets baked in the oven with capsicum, garlic and herbs: no batter, no deep fryer."
+      },
+      {
+        "cravingId": "fish-burger",
+        "alternativeId": "chicken-avocado-soft-tacos",
+        "note": "Soft tortillas filled with shredded chicken, beans, avocado, salad and a little cheese."
+      },
+      {
+        "cravingId": "fish-burger",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked, with spinach through them."
+      },
+      {
+        "cravingId": "fish-burger",
+        "alternativeId": "chicken-souvlaki-pita",
+        "note": "Chicken grilled with lemon in a pita with tomato and a yoghurt, cucumber and garlic sauce."
+      },
+      {
+        "cravingId": "curry-puffs",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "A pastry roll with lean beef and vegetables, baked rather than deep fried."
+      },
+      {
+        "cravingId": "curry-puffs",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked, with spinach through them."
+      },
+      {
+        "cravingId": "curry-puffs",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "bao",
+        "alternativeId": "san-choy-bow",
+        "note": "Pork mince and chopped vegetables in crisp lettuce cups: a hand-held snack with no pastry."
+      },
+      {
+        "cravingId": "bao",
+        "alternativeId": "chicken-rice-paper-rolls",
+        "note": "Rice paper wrapped around noodles, chicken and fresh herbs; nothing is fried."
+      },
+      {
+        "cravingId": "bao",
+        "alternativeId": "vegetarian-sushi",
+        "note": "Sushi rice rolled with carrot, cucumber, capsicum and avocado, with a yoghurt and mustard spread in place of mayo."
+      },
+      {
+        "cravingId": "nasi-goreng",
+        "alternativeId": "chicken-vegetable-fried-rice",
+        "note": "Rice, egg, chicken and vegetables stir-fried in one pan: a hot plate from cooked rice and fridge odds and ends."
+      },
+      {
+        "cravingId": "nasi-goreng",
+        "alternativeId": "ginger-chicken-veg-stir-fry",
+        "note": "Chicken, bok choy, broccoli and carrot stir-fried with ginger and soy, served on brown rice."
+      },
+      {
+        "cravingId": "nasi-goreng",
+        "alternativeId": "chicken-adobo-rice",
+        "note": "Chicken simmered in soy sauce, vinegar and garlic and served with rice."
+      },
+      {
+        "cravingId": "custard-tart",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "custard-tart",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "custard-tart",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "custard-tart",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "hot-chocolate",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "hot-chocolate",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "pho",
+        "alternativeId": "chicken-rice-paper-rolls",
+        "note": "Rice paper wrapped around noodles, chicken and fresh herbs; nothing is fried."
+      },
+      {
+        "cravingId": "pho",
+        "alternativeId": "vegetarian-sushi",
+        "note": "Sushi rice rolled with carrot, cucumber, capsicum and avocado, with a yoghurt and mustard spread in place of mayo."
+      },
+      {
+        "cravingId": "pho",
+        "alternativeId": "chicken-pho",
+        "note": "Chicken simmered with ginger and onion, served over rice noodles with fresh herbs."
+      },
+      {
+        "cravingId": "pho",
+        "alternativeId": "beef-pho",
+        "note": "Thin beef cooked in a ginger and onion broth, served over rice noodles with fresh herbs."
       }
     ],
     "foodInfo": [
@@ -9420,6 +10008,217 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": true
         }
+      },
+      {
+        "itemId": "lamington",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "cinnamon-scroll",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "hash-browns",
+        "traditions": [],
+        "flags": {
+          "halal": "yes",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "yes",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "no",
+          "allergens": [],
+          "allergensKnown": true,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "loaded-fries",
+        "traditions": [],
+        "flags": {
+          "halal": "no",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "yes",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "fish-burger",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "curry-puffs",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "yes",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "bao",
+        "traditions": [],
+        "flags": {
+          "halal": "no",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "yes",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "nasi-goreng",
+        "traditions": [],
+        "flags": {
+          "halal": "no",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "yes",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "custard-tart",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "hot-chocolate",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "pho",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "yes",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
       }
     ],
     "cravingIds": [
@@ -9463,7 +10262,18 @@ export const culturalData: CulturalData = {
       "spring-rolls",
       "pide",
       "roast-chicken-and-chips",
-      "souvlaki"
+      "souvlaki",
+      "lamington",
+      "cinnamon-scroll",
+      "hash-browns",
+      "loaded-fries",
+      "fish-burger",
+      "curry-puffs",
+      "bao",
+      "nasi-goreng",
+      "custard-tart",
+      "hot-chocolate",
+      "pho"
     ]
   },
   "notFound": [
