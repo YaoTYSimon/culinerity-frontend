@@ -208,4 +208,18 @@ export const vi: Language['messages'] = {
   'place.hours': 'Giờ mở cửa',
   'place.hoursCheck': '(kiểm tra trước khi đi)',
   'place.checked': 'Kiểm tra lần cuối {date}',
+
+  'origin.use': 'Dùng vị trí của tôi',
+  'origin.clear': 'Xóa vị trí của tôi',
+  'origin.finding': 'Đang tìm vị trí của bạn…',
+  'origin.label': 'Địa chỉ hoặc khu vực của bạn',
+  'origin.useThis': 'Dùng',
+  'origin.private': 'Chỉ ở trên thiết bị này',
+  'origin.cancel': 'Hủy',
+  'origin.denied': 'Vị trí đang tắt cho trang này. Bạn có thể nhập tên khu vực, hoặc bật lại trong cài đặt trình duyệt.',
+  'origin.unavailable': 'Chúng tôi không xác định được bạn ở đâu. Hãy nhập tên khu vực.',
+  'origin.timeout': 'Mất quá nhiều thời gian. Thử lại, hoặc nhập tên khu vực.',
+  'origin.noMatch': 'Chúng tôi chưa có khu vực này. Thử khu vực gần đó.',
+  'profile.guest': 'Khách',
+  'plate.outOf': 'trên 100',
 };

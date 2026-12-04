@@ -208,4 +208,18 @@ export const zhHans: Language['messages'] = {
   'place.hours': '营业时间',
   'place.hoursCheck': '（出发前请确认）',
   'place.checked': '上次核实：{date}',
+
+  'origin.use': '使用我的位置',
+  'origin.clear': '清除我的位置',
+  'origin.finding': '正在定位…',
+  'origin.label': '你的地址或郊区',
+  'origin.useThis': '使用',
+  'origin.private': '只留在这台设备上',
+  'origin.cancel': '取消',
+  'origin.denied': '此网站的定位已关闭。你可以改为输入郊区，或在浏览器设置中开启。',
+  'origin.unavailable': '我们无法确定你在哪里。请改为输入郊区。',
+  'origin.timeout': '耗时太久。请再试一次，或输入郊区。',
+  'origin.noMatch': '我们还没有这个郊区。请试试附近的。',
+  'profile.guest': '访客',
+  'plate.outOf': '满分 100',
 };

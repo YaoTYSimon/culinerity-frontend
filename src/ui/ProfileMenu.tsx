@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { isDeletionConfirmed, type AccountRecord } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { describeLeftovers } from '../auth/removeNotice';
 import type { AuthState } from '../auth/useAuth';
 import { Avatar } from './Avatar';
@@ -40,6 +41,7 @@ interface BlockProps {
  */
 export function ProfileBlock({ auth, firstItem, onClose, onDelete, onCreateProfile }: BlockProps) {
   const { current, accounts } = auth;
+  const t = useT();
   // Switch profile and Lock both call lock(): the screen that follows depends on how many profiles exist (the chooser, or the one profile's sign-in).
   const showChooser = () => auth.lock();
   return (
@@ -77,7 +79,7 @@ export function ProfileBlock({ auth, firstItem, onClose, onDelete, onCreateProfi
         <>
           <p className="flex items-center gap-2 px-4 text-base font-semibold">
             <GuestAvatar />
-            Guest
+            {t('profile.guest')}
           </p>
           <div className="flex flex-wrap gap-x-1">
             <button
@@ -89,11 +91,11 @@ export function ProfileBlock({ auth, firstItem, onClose, onDelete, onCreateProfi
                 onCreateProfile();
               }}
             >
-              Create a profile
+              {t('start.create')}
             </button>
             {accounts.length > 0 && (
               <button type="button" className={ITEM} onClick={showChooser}>
-                Sign in
+                {t('start.signin')}
               </button>
             )}
           </div>

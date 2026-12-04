@@ -211,4 +211,18 @@ export const ar: Language['messages'] = {
   'place.hours': 'ساعات العمل',
   'place.hoursCheck': '(تحقق قبل الذهاب)',
   'place.checked': 'آخر تحقق: {date}',
+
+  'origin.use': 'استخدم موقعي',
+  'origin.clear': 'امسح موقعي',
+  'origin.finding': 'جارٍ تحديد موقعك…',
+  'origin.label': 'عنوانك أو ضاحيتك',
+  'origin.useThis': 'استخدم',
+  'origin.private': 'يبقى على هذا الجهاز',
+  'origin.cancel': 'إلغاء',
+  'origin.denied': 'الموقع متوقف لهذا الموقع. يمكنك كتابة اسم ضاحية بدلًا منه، أو تشغيله من إعدادات المتصفح.',
+  'origin.unavailable': 'لم نتمكن من معرفة مكانك. اكتب اسم ضاحية بدلًا من ذلك.',
+  'origin.timeout': 'استغرق ذلك وقتًا طويلًا. حاول مرة أخرى، أو اكتب اسم ضاحية.',
+  'origin.noMatch': 'ليست لدينا هذه الضاحية بعد. جرّب ضاحية قريبة.',
+  'profile.guest': 'ضيف',
+  'plate.outOf': 'من 100',
 };

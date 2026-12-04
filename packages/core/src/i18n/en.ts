@@ -223,6 +223,19 @@ export const en = {
   'place.hours': 'Hours',
   'place.hoursCheck': '(check before you go)',
   'place.checked': 'Last checked {date}',
+  'origin.use': 'Use my location',
+  'origin.clear': 'Clear my location',
+  'origin.finding': 'Finding you…',
+  'origin.label': 'Your address or suburb',
+  'origin.useThis': 'Use this',
+  'origin.private': 'Stays on this device',
+  'origin.cancel': 'Cancel',
+  'origin.denied': 'Location is off for this site. You can type a suburb instead, or turn it on in your browser settings.',
+  'origin.unavailable': 'We couldn\'t work out where you are. Type a suburb instead.',
+  'origin.timeout': 'That took too long. Try again, or type a suburb.',
+  'origin.noMatch': 'We don\'t have that suburb yet. Try one nearby.',
+  'profile.guest': 'Guest',
+  'plate.outOf': 'out of 100',
 } as const satisfies Record<string, string>;
 
 export type MessageKey = keyof typeof en;

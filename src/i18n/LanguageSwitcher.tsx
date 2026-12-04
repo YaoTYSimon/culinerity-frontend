@@ -86,10 +86,10 @@ export function DraftNote() {
   const { language, t } = useI18n();
   if (language.reviewed) return null;
   return (
-    <p role="note" className="px-4 pb-2 text-xs text-pretty text-muted">
-      <span lang={language.tag} dir={language.dir}>{t('lang.draft')}</span>
-      <span className="mx-1.5" aria-hidden="true">·</span>
-      <span lang="en" dir="ltr">{translate('en', 'lang.draft')}</span>
-    </p>
+    <div role="note" className="grid gap-0.5 px-4 pb-2 text-xs text-pretty text-muted">
+      <p lang={language.tag} dir={language.dir}>{t('lang.draft')}</p>
+      <p lang="en" dir="ltr" className="justify-self-start">{translate('en', 'lang.draft')}</p>
+    </div>
+
   );
 }

@@ -1,4 +1,5 @@
 import { scoreBand } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { PLATE_CENTRE, PlateRim } from './PlateRim';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 
 /** The score dial: a plate whose rim fills as the number rises. */
 export function Plate({ score, band, animate = true, className = '' }: Props) {
+  const t = useT();
   const known = score !== null && Number.isFinite(score);
   const value = known ? Math.min(100, Math.max(0, Math.round(score))) : 0;
   const bandLabel = known ? (band ?? scoreBand(value)) : '';
@@ -34,7 +36,7 @@ export function Plate({ score, band, animate = true, className = '' }: Props) {
         {known ? value : '?'}
       </text>
       <text x={PLATE_CENTRE} y="186" textAnchor="middle" fontSize="14" className="fill-muted">
-        {known ? `out of 100 · ${bandLabel}` : 'out of 100'}
+        {known ? `${t('plate.outOf')} · ${bandLabel}` : t('plate.outOf')}
       </text>
     </svg>
   );
