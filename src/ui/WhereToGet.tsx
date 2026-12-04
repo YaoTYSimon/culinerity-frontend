@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react';
-import { NO_FILTERS, formatDistance, placeData, whereToGet, type CheckedEatery, type RankedBulk } from '@culinerity/core';
+import { NO_FILTERS, placeData, whereToGet, type CheckedEatery, type RankedBulk } from '@culinerity/core';
+import { distanceText } from '../i18n/format';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
 import { GroupNote } from './NearbyBulk';
@@ -42,7 +43,7 @@ function CheckedGroup({ rows }: { rows: CheckedEatery[] }) {
           <li key={p.id} className="flex items-start justify-between gap-3">
             <div className="grid min-w-0 gap-0.5">
               <h4 className="line-clamp-2 text-base font-semibold text-pretty break-words">{p.name}</h4>
-              <p className="text-sm text-muted">{[p.suburb, formatDistance(distanceM)].join(' · ')}</p>
+              <p className="text-sm text-muted">{[p.suburb, distanceText(t, distanceM)].join(' · ')}</p>
             </div>
             <NearbyMapsLink name={p.name} address={p.address} compact />
           </li>

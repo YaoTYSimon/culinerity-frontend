@@ -1,5 +1,8 @@
 import { useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { THEME_IDS, validateName, validatePassword, type ThemeId } from '@culinerity/core';
+import { authText } from '../i18n/authText';
+import { useT } from '../i18n/I18nProvider';
+import type { MessageKey } from '@culinerity/core';
 import { supportsPasscode } from '../auth/uuid';
 import { useAuth } from '../auth/useAuth';
 import { LocalProfileStore } from '../storage/localProfileStore';
@@ -18,11 +21,6 @@ interface Props {
   readGuestProfile?: () => Record<string, unknown>;
 }
 
-const SAVED_NOT_SIGNED_IN =
-  'Your profile is saved, but we could not sign you in just now. You can choose it from the sign-in screen.';
-const NAME_HELP = 'A first name or nickname is plenty. It stays on this device.';
-const PASSWORD_HELP = "Optional. We can't reset a forgotten password.";
-
 const defaultReadGuest = (): Record<string, unknown> => ({ ...new LocalProfileStore().load() });
 
 /** Only a guest who has saved something (more than having seen the welcome page) gets the data choice. */
@@ -31,6 +29,7 @@ const hasGuestData = (p: Record<string, unknown>): boolean => Object.keys(p).som
 /** Name, optional password, avatar colour, and (only if there is guest data) where to start from. */
 export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultReadGuest }: Props) {
   const { create, signIn, signOut, showNote, status } = useAuth();
+  const t = useT();
   const [name, setName] = useState('');
   const [passcode, setPasscode] = useState('');
   const [again, setAgain] = useState('');
@@ -54,12 +53,12 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
     e.preventDefault();
     if (busyRef.current || created) return;
     const n = validateName(name);
-    if (!n.ok) return setMessage(n.reason ?? 'Please enter a name.');
+    if (!n.ok) return setMessage(authText(t, n.reason ?? 'Please enter a name.'));
     const wantsLock = canLock && (passcode !== '' || again !== '');
     if (wantsLock) {
       const p = validatePassword(passcode);
-      if (!p.ok) return setMessage(p.reason ?? 'Use 6 to 64 characters.');
-      if (passcode !== again) return setMessage("Those didn't match.");
+      if (!p.ok) return setMessage(authText(t, p.reason ?? 'Use 6 to 64 characters.'));
+      if (passcode !== again) return setMessage(t('auth.noMatch'));
     }
     const code = wantsLock ? passcode : undefined;
     busyRef.current = true;
@@ -74,7 +73,7 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
         migrateGuestData: migrated,
       });
       if (!r.ok) {
-        setMessage(r.message);
+        setMessage(authText(t, r.message));
         return;
       }
       // The password is not kept past this call, in state or anywhere else.
@@ -86,11 +85,11 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
       } else if (status === 'guest' && migrated) {
         // The guest data now lives in the new profile. Leave the guest app (which still holds a copy in
         // memory and would write it back to the guest key) for the sign-in screen.
-        showNote(SAVED_NOT_SIGNED_IN);
+        showNote(t('auth.savedNotSignedIn'));
         signOut();
       } else {
         setCreated(true);
-        setMessage(SAVED_NOT_SIGNED_IN);
+        setMessage(t('auth.savedNotSignedIn'));
       }
     } finally {
       busyRef.current = false;
@@ -115,11 +114,11 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
 
   return (
     <form onSubmit={submit} onKeyDown={onKeyDown} className="grid gap-6 pb-4 pt-2" noValidate>
-      <FocusHeading>Create a profile.</FocusHeading>
+      <FocusHeading>{t('auth.create.title')}</FocusHeading>
 
       <div className="grid gap-2">
         <label htmlFor="create-name" className="text-base font-semibold">
-          Name
+          {t('auth.name')}
         </label>
         <input
           id="create-name"
@@ -131,17 +130,18 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
           className={INPUT_CLASS}
         />
         <p id="create-name-help" className="px-2 text-[13px] text-pretty text-muted">
-          {NAME_HELP}
+          {t('auth.nameHelp')}
         </p>
       </div>
 
       <div role="group" aria-labelledby="create-colour" className="grid gap-3">
         <p id="create-colour" className="text-base font-semibold">
-          Avatar colour
+          {t('auth.avatarColour')}
         </p>
         <div className="flex justify-between gap-1">
-          {AVATAR_COLOURS.map(({ id, name: colourName }) => {
+          {AVATAR_COLOURS.map(({ id }) => {
             const on = id === colour;
+            const colourName = t(`auth.colour.${id}` as MessageKey);
             return (
               <button
                 key={id}
@@ -169,7 +169,7 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
         </div>
         <div className="flex items-center gap-3 text-muted">
           <Avatar name={name} colour={colour} size={40} />
-          <span className="text-[13px]">How you will look on the sign-in screen.</span>
+          <span className="text-[13px]">{t('auth.preview')}</span>
         </div>
       </div>
 
@@ -177,7 +177,7 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
         <div className="grid gap-4">
           <div className="grid gap-2">
             <label htmlFor="create-passcode" className="text-base font-semibold">
-              Password
+              {t('signin.password')}
             </label>
             <div className="flex items-center gap-2">
               <input
@@ -197,16 +197,16 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
                 aria-pressed={showPasscode}
                 onClick={() => setShowPasscode((s) => !s)}
               >
-                Show
+                {t('signin.show')}
               </PillButton>
             </div>
             <p id="create-passcode-help" className="px-2 text-[13px] text-pretty text-muted">
-              {PASSWORD_HELP}
+              {t('auth.passwordHelp')}
             </p>
           </div>
           <div className="grid gap-2">
             <label htmlFor="create-passcode-again" className="text-base font-semibold">
-              Confirm password
+              {t('auth.confirmPassword')}
             </label>
             <input
               id="create-passcode-again"
@@ -223,19 +223,19 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
         </div>
       ) : (
         <p className="text-base text-pretty text-muted">
-          This browser can&apos;t protect profiles with a password. You can still make a profile without one.
+          {t('auth.noPassword')}
         </p>
       )}
 
       {guestHasData && (
         <div role="radiogroup" aria-labelledby="create-start" className="grid gap-3">
           <p id="create-start" className="text-base font-semibold">
-            Where should this profile start?
+            {t('auth.startWhere')}
           </p>
           <div className="grid gap-2">
             {[
-              { value: true, label: 'Start from my current data' },
-              { value: false, label: 'Start fresh' },
+              { value: true, label: t('auth.startCurrent') },
+              { value: false, label: t('auth.startFresh') },
             ].map((o) => (
               <PillButton
                 key={String(o.value)}
@@ -251,7 +251,7 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
             ))}
           </div>
           <p className="px-2 text-[13px] text-pretty text-muted">
-            Starting from your current data moves what is saved on this device so far into this profile.
+            {t('auth.startNote')}
           </p>
         </div>
       )}
@@ -261,16 +261,16 @@ export function CreateProfile({ onDone, onCancel, readGuestProfile = defaultRead
       <div className="grid justify-items-center gap-2">
         {created ? (
           <PillButton onClick={onDone} className="w-full">
-            Done
+            {t('common.done')}
           </PillButton>
         ) : (
           <PillButton type="submit" disabled={busy} className="w-full">
-            {busy ? 'Creating…' : 'Create profile'}
+            {busy ? t('auth.creating') : t('auth.createButton')}
           </PillButton>
         )}
         {onCancel && (
           <PillButton variant="text" onClick={onCancel}>
-            Cancel
+            {t('common.cancel')}
           </PillButton>
         )}
       </div>

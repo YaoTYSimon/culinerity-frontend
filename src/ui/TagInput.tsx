@@ -1,5 +1,6 @@
 import { useId, useState, type KeyboardEvent } from 'react';
 import { cleanText, MAX_TEXT } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { INPUT_CLASS } from './formParts';
 import { PillButton } from './PillButton';
 
@@ -13,6 +14,7 @@ interface Props {
 
 /** Free-text tags: add with Enter or "Add", remove with a labelled button. Text is cleaned and duplicates are ignored. */
 export function TagInput({ label, values, onChange, max, hint }: Props) {
+  const t = useT();
   const id = useId();
   const [text, setText] = useState('');
   const [note, setNote] = useState('');
@@ -24,11 +26,11 @@ export function TagInput({ label, values, onChange, max, hint }: Props) {
     setText('');
     if (values.some((v) => v.toLowerCase() === clean.toLowerCase())) return;
     onChange([...values, clean]);
-    setNote(`Added ${clean}`);
+    setNote(t('tag.added', { text: clean }));
   };
   const remove = (value: string) => {
     onChange(values.filter((v) => v !== value));
-    setNote(`Removed ${value}`);
+    setNote(t('tag.removed', { text: value }));
   };
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== 'Enter') return;
@@ -51,17 +53,17 @@ export function TagInput({ label, values, onChange, max, hint }: Props) {
           onChange={(e) => setText(e.target.value)}
           onKeyDown={onKeyDown}
         />
-        <PillButton variant="surface" onClick={add} disabled={full} className="shrink-0">Add</PillButton>
+        <PillButton variant="surface" onClick={add} disabled={full} className="shrink-0">{t('common.add')}</PillButton>
       </div>
       {hint && <p id={`${id}-hint`} className="text-sm text-pretty text-muted">{hint}</p>}
       {values.length > 0 && (
         <ul className="flex min-w-0 flex-wrap gap-2">
           {values.map((v) => (
-            <li key={v} className="flex min-h-11 max-w-full min-w-0 items-center rounded-full bg-surface pl-4">
+            <li key={v} className="flex min-h-11 max-w-full min-w-0 items-center rounded-full bg-surface ps-4">
               <span className="min-w-0 break-words text-base [overflow-wrap:anywhere]">{v}</span>
               <button
                 type="button"
-                aria-label={`Remove ${v}`}
+                aria-label={t('tag.remove', { text: v })}
                 onClick={() => remove(v)}
                 className="focus-ring motion-colors inline-flex size-11 shrink-0 items-center justify-center rounded-full"
               >

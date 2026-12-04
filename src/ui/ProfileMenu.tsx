@@ -2,14 +2,14 @@ import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent,
 import { createPortal } from 'react-dom';
 import { isDeletionConfirmed, type AccountRecord } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
-import { describeLeftovers } from '../auth/removeNotice';
+import { authText, leftoversText } from '../i18n/authText';
 import type { AuthState } from '../auth/useAuth';
 import { Avatar } from './Avatar';
 import { INPUT_CLASS, Live } from './formParts';
 import { PillButton } from './PillButton';
 
 const ITEM =
-  'focus-ring motion-colors flex min-h-11 items-center rounded-full px-4 text-left text-base font-semibold hover:bg-bg';
+  'focus-ring motion-colors flex min-h-11 items-center rounded-full px-4 text-start text-base font-semibold hover:bg-bg';
 
 /** Neutral person glyph for a guest: a flat surface circle, no letter. */
 export function GuestAvatar() {
@@ -45,23 +45,23 @@ export function ProfileBlock({ auth, firstItem, onClose, onDelete, onCreateProfi
   // Switch profile and Lock both call lock(): the screen that follows depends on how many profiles exist (the chooser, or the one profile's sign-in).
   const showChooser = () => auth.lock();
   return (
-    <section aria-label="Profile" className="grid gap-0.5">
+    <section aria-label={t('auth.profile')} className="grid gap-0.5">
       {current ? (
         <>
           <p className="flex items-center gap-2 px-4 text-base font-semibold [overflow-wrap:anywhere]">
             <Avatar name={current.name} colour={current.colour} size={28} />
-            <span className="sr-only">Signed in as </span>
+            <span className="sr-only">{t('auth.signedInAs')} </span>
             {current.name}
           </p>
           <div className="flex flex-wrap gap-x-1">
             <button ref={firstItem} type="button" className={ITEM} onClick={showChooser}>
-              Switch profile
+              {t('auth.switch')}
             </button>
             <button type="button" className={ITEM} onClick={showChooser}>
-              Lock
+              {t('auth.lock')}
             </button>
             <button type="button" className={ITEM} onClick={() => auth.signOut()}>
-              Sign out
+              {t('auth.signOut')}
             </button>
             <button
               type="button"
@@ -71,7 +71,7 @@ export function ProfileBlock({ auth, firstItem, onClose, onDelete, onCreateProfi
                 onDelete();
               }}
             >
-              Delete profile
+              {t('auth.deleteProfile')}
             </button>
           </div>
         </>
@@ -106,6 +106,7 @@ export function ProfileBlock({ auth, firstItem, onClose, onDelete, onCreateProfi
 }
 
 export function DeleteDialog({ auth, account, onClose }: { auth: AuthState; account: AccountRecord; onClose: () => void }) {
+  const t = useT();
   const [typed, setTyped] = useState('');
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
@@ -131,11 +132,11 @@ export function DeleteDialog({ auth, account, onClose }: { auth: AuthState; acco
       if (r.ok) return; // the shell signs out and this dialog unmounts with it
       setFailed(true);
       if (r.remaining.length) {
-        setMessage(describeLeftovers(r.remaining));
+        setMessage(leftoversText(t, r.remaining));
       } else if (r.reason === 'name-mismatch') {
-        setMessage("That isn't quite the name. Type it exactly as shown, then try again.");
+        setMessage(t('auth.mismatch'));
       } else {
-        setMessage("We couldn't remove that profile. Try again.");
+        setMessage(t('auth.removeFail'));
       }
     } finally {
       busyRef.current = false;
@@ -183,16 +184,13 @@ export function DeleteDialog({ auth, account, onClose }: { auth: AuthState; acco
         <form onSubmit={submit} className="grid gap-5" noValidate>
           <div className="grid gap-3">
             <h2 id={titleId} className="font-display text-[26px] text-balance">
-              Delete this profile?
+              {t('auth.deleteTitle')}
             </h2>
-            <p className="text-base text-pretty text-muted">
-              This removes <span className="font-semibold text-ink [overflow-wrap:anywhere]">{account.name}</span> and everything saved
-              under it on this device. It can&apos;t be undone. Other profiles are not touched.
-            </p>
+            <p className="text-base text-pretty text-muted [overflow-wrap:anywhere]">{t('auth.deleteBodyDialog', { name: account.name })}</p>
           </div>
           <div className="grid gap-2">
             <label htmlFor={inputId} className="text-base font-semibold [overflow-wrap:anywhere]">
-              Type {account.name} to confirm
+              {t('auth.typeToConfirm', { name: account.name })}
             </label>
             <input
               id={inputId}
@@ -208,10 +206,10 @@ export function DeleteDialog({ auth, account, onClose }: { auth: AuthState; acco
           <Live>{message}</Live>
           <div className="grid justify-items-center gap-2">
             <PillButton type="submit" disabled={busy || !isDeletionConfirmed(account, typed)} className="w-full">
-              {busy ? 'Deleting…' : 'Delete profile'}
+              {busy ? t('auth.deleting') : t('auth.deleteProfile')}
             </PillButton>
             <PillButton variant="text" onClick={onClose}>
-              {failed ? 'Close' : 'Cancel'}
+              {failed ? t('common.close') : t('common.cancel')}
             </PillButton>
           </div>
         </form>

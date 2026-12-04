@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BULK_GROUP_TEXT, BULK_RELIEF_NOTE, BULK_TIER_LABEL, bulkSourceLine, splitReliefFirst } from '@culinerity/core';
+import { BULK_TIER_LABEL, bulkSourceLine, splitReliefFirst } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { buildDataLicences } from '../content/dataLicences';
 import { Disclosure } from './Disclosure';
@@ -65,7 +65,7 @@ function BulkTier({ view, reportContact }: { view: Shown; reportContact?: string
       {grouped && (
         <div className="grid gap-4 pb-6" data-testid="bulk-relief">
           <h3 id="nearby-relief-h" className="font-display text-xl leading-tight font-bold text-balance">{t('bulk.reliefHeading')}</h3>
-          <GroupNote text={BULK_RELIEF_NOTE} />
+          <GroupNote text={t('bulk.reliefNote')} />
           <ul aria-labelledby="nearby-relief-h" className="grid gap-6">
             {relief.slice(0, reliefShown).map((r) => <NearbyBulkRow key={r.place.id} item={r} reportContact={reportContact} level={4} />)}
           </ul>
@@ -77,7 +77,7 @@ function BulkTier({ view, reportContact }: { view: Shown; reportContact?: string
       {rest.length > 0 && (
         <div className="grid gap-4">
           {grouped && <h3 id="nearby-rest-h" className="font-display text-xl leading-tight font-bold text-balance">{t('bulk.restHeading')}</h3>}
-          <GroupNote text={BULK_GROUP_TEXT} />
+          <GroupNote text={t('bulk.groupText')} />
           <ul aria-label={t('bulk.tierNear')} className="grid gap-6">
             {visible.map((r) => <NearbyBulkRow key={r.place.id} item={r} reportContact={reportContact} level={level} />)}
           </ul>

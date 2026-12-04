@@ -29,7 +29,7 @@ export function useOrigin(profileSuburb?: string) {
   const [gazPhase, setGazPhase] = useState<GazetteerPhase>('idle');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNote] = useState<'origin.streetsFailed' | 'origin.streetNotFound' | null>(null);
   const gazSource = useGazetteerSource();
   const gazAsked = useRef(false);
   const alive = useRef(true);
@@ -94,7 +94,7 @@ export function useOrigin(profileSuburb?: string) {
     setOpen(false);
     setActive(-1);
     setTyped(m.label);
-    setNote(streetNotFound && m.precision !== 'street' ? (gazPhase === 'failed' ? "Streets didn't load, using the suburb" : 'Street not found, using the suburb') : null);
+    setNote(streetNotFound && m.precision !== 'street' ? (gazPhase === 'failed' ? 'origin.streetsFailed' : 'origin.streetNotFound') : null);
     setOrigin({ lat: m.lat, lng: m.lng, label: m.label, precision: m.precision });
   };
   const same = (a: string, b: string) => a.toLowerCase().replace(/[^a-z0-9]/g, '') === b.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -107,7 +107,7 @@ export function useOrigin(profileSuburb?: string) {
     if (!top) { setNoMatch(true); setNote(null); setOpen(false); return; }
     setNoMatch(false);
     if (r.matches.length === 1 || (top.precision !== 'street' && same(top.label, text))) choose(top, r.streetNotFound);
-    else { setNote(r.streetNotFound ? 'Street not found, using the suburb' : null); setOpen(true); setActive(0); }
+    else { setNote(r.streetNotFound ? 'origin.streetNotFound' : null); setOpen(true); setActive(0); }
   };
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();

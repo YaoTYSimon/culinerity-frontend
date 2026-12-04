@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { type RankedSwap, type RecipeCredit, healthLabel } from '@culinerity/core';
+import { dateLocale } from '../i18n/dateLocale';
 import { useFoodName, useT } from '../i18n/I18nProvider';
 import { savingVsCraving } from './savings';
 import { noBreak } from './noBreak';
@@ -55,7 +56,7 @@ interface Props {
 function formatDate(iso: string): string | null {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return noBreak(d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
+  return noBreak(new Intl.DateTimeFormat(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d));
 }
 
 export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies = [], nutritionNote = false, cravingHealth = null, cravingCost = null, recipes, cookable, onCook, cravingId, profileSuburb, onAddToWeek }: Props) {
@@ -67,9 +68,9 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       {(rulesOn || unmatchedAllergies.length > 0) && (
         <div className="grid gap-1 text-pretty">
-          {rulesOn && <p className="text-sm text-muted">{RULES_LINE}</p>}
+          {rulesOn && <p className="text-sm text-muted">{t('swaps.rules')}</p>}
           {unmatchedAllergies.map((a) => (
-            <p key={a} className="text-sm font-semibold">We could not check "{a}". Read every label.</p>
+            <p key={a} className="text-sm font-semibold">{t('swaps.cantCheck', { name: a })}</p>
           ))}
         </div>
       )}
@@ -77,7 +78,7 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
         {swaps.map((s) => {
           const { alternative, note } = s.candidate;
           const health = healthLabel(s.health, cravingHealth);
-          const date = s.price ? (formatDate(s.price.observedAt) ?? 'date unknown') : null;
+          const date = s.price ? (formatDate(s.price.observedAt) ?? t('swaps.dateUnknown')) : null;
           const food = notes?.[alternative.id];
           const saving = s.price ? savingVsCraving(cravingCost, s.cost) : null;
           const recipe = recipes?.[alternative.id];
@@ -94,11 +95,11 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
                   {health && <span>{health}</span>}
                   {s.withinBudget !== null && <span>{s.withinBudget ? t('swaps.within') : t('swaps.over')}</span>}
                 </p>
-                {date && <p className="text-xs text-muted">Price seen {date}</p>}
+                {date && <p className="text-xs text-muted">{t('swaps.priceSeen', { date })}</p>}
                 {recipe && (
                   <p className="text-xs text-muted">
-                    <a href={recipe.url} target="_blank" rel="noopener noreferrer" className={CREDIT_LINK} aria-label={`Recipe: ${recipe.title} (${recipe.publisher}), opens in a new tab`}>
-                      Recipe: {recipe.title} ({recipe.publisher})
+                    <a href={recipe.url} target="_blank" rel="noopener noreferrer" className={CREDIT_LINK} aria-label={t('swaps.recipeAria', { title: recipe.title, publisher: recipe.publisher })}>
+                      {t('swaps.recipe', { title: recipe.title, publisher: recipe.publisher })}
                     </a>
                   </p>
                 )}
@@ -137,7 +138,7 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
         })}
       </ul>
       {cravingId && <WhereToGet cravingId={cravingId} profileSuburb={profileSuburb} />}
-      {nutritionNote && <p className="text-xs text-muted">{NUTRITION_NOTE}</p>}
+      {nutritionNote && <p className="text-xs text-muted">{t('swaps.nutritionNote')}</p>}
       {anySample && (
         <p className="text-xs text-muted">
           <span className="font-semibold text-ink">{t('swaps.sample')}</span>

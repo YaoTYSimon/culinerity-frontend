@@ -1,4 +1,5 @@
 import { reportAccessibilityHref, REPORT_PROBLEM_CONTACT } from '../content/reportProblem';
+import { useI18n } from '../i18n/I18nProvider';
 import { Disclosure } from './Disclosure';
 import { PageHeader } from './PageHeader';
 import { PillButton } from './PillButton';
@@ -20,40 +21,42 @@ const NOT_TESTED = [
   'Other devices: we tested one desktop browser at phone and desktop widths, not real phones.',
 ];
 
-/** English only for now (the translations are unreviewed drafts); `lang="en"` keeps screen readers pronouncing it right in any interface language. A short, honest statement of what was tested and what was not. It never claims conformance with a standard. */
+/** The headings, disclosure titles and buttons follow the chosen language; the statement itself stays English (the translations are unreviewed drafts), marked `lang="en"` so screen readers pronounce it right. A short, honest statement of what was tested and what was not. It never claims conformance with a standard. */
 export function AccessibilityView({ onBack }: { onBack: () => void }) {
+  const { t, language } = useI18n();
   const report = reportAccessibilityHref(REPORT_PROBLEM_CONTACT);
   return (
-    <div lang="en" dir="ltr" className="grid gap-4">
+    <div className="grid gap-4">
       <PageHeader photo="policy-shared-meal" size={80}>
-        <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none max-[359px]:text-[26px]">Accessibility.</h1>
+        <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none max-[359px]:text-[26px]">{t('a11y.title')}</h1>
       </PageHeader>
-      <p className="text-base text-pretty">
+      {language.code !== 'en' && <p className="text-sm text-pretty text-muted">{t('a11y.englishNote')}</p>}
+      <p lang="en" dir="ltr" className="text-start text-base text-pretty">
         We want Culinerity to work for everyone, and we check it as we build it. We have not had it tested by people who use assistive technology, so there will be gaps. We do not claim it meets any standard. We tested it against WCAG 2.2 AA and tell you below what that covered.
       </p>
-      <Disclosure summary="What we tested">
-        <ul aria-label="What we tested" className="grid list-disc gap-2 pl-5 pt-1 text-sm text-pretty">
+      <Disclosure summary={t('a11y.tested')}>
+        <ul lang="en" dir="ltr" aria-label={t('a11y.tested')} className="grid list-disc gap-2 ps-5 pt-1 text-start text-sm text-pretty">
           {TESTED.map((x) => <li key={x}>{x}</li>)}
         </ul>
       </Disclosure>
-      <Disclosure summary="What we have not tested">
-        <ul aria-label="What we have not tested" className="grid list-disc gap-2 pl-5 pt-1 text-sm text-pretty">
+      <Disclosure summary={t('a11y.notTested')}>
+        <ul lang="en" dir="ltr" aria-label={t('a11y.notTested')} className="grid list-disc gap-2 ps-5 pt-1 text-start text-sm text-pretty">
           {NOT_TESTED.map((x) => <li key={x}>{x}</li>)}
         </ul>
       </Disclosure>
-      <Disclosure summary="Report a problem">
+      <Disclosure summary={t('a11y.report')}>
         <div className="grid justify-items-start gap-2 pt-1 text-sm text-pretty">
           {report ? (
             <>
-              <p>Tell us which page, and what got in the way. Your email app opens with a message ready to send. Nothing about you is added.</p>
-              <a href={report} className="focus-ring motion-colors inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4">Report an accessibility problem</a>
+              <p lang="en" dir="ltr" className="text-start">Tell us which page, and what got in the way. Your email app opens with a message ready to send. Nothing about you is added.</p>
+              <a href={report} className="focus-ring motion-colors inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4">{t('a11y.reportLink')}</a>
             </>
           ) : (
-            <p>A way to report an accessibility problem is not set up yet. It will appear here when it is.</p>
+            <p lang="en" dir="ltr" className="text-start">A way to report an accessibility problem is not set up yet. It will appear here when it is.</p>
           )}
         </div>
       </Disclosure>
-      <PillButton variant="text" onClick={onBack} className="-ms-3 justify-self-start">Back to Data and policy</PillButton>
+      <PillButton variant="text" onClick={onBack} className="-ms-3 justify-self-start">{t('a11y.back')}</PillButton>
     </div>
   );
 }

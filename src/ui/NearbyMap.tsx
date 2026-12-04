@@ -1,10 +1,11 @@
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
-  MAP_COUNCILS, MAP_VIEWBOX, countInView, dotRadius, formatDistance, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomViewBox,
+  MAP_COUNCILS, MAP_VIEWBOX, countInView, dotRadius, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomViewBox,
   type MapDot, type PlaceKind, type ViewBox,
 } from '@culinerity/core';
+import { distanceText } from '../i18n/format';
+import { keyOf, useT } from '../i18n/I18nProvider';
 import { NearbyMapsLink } from './NearbyMapsLink';
-import { KIND } from './NearbyPlaceRow';
 import { PillButton } from './PillButton';
 
 interface Props {
@@ -59,6 +60,7 @@ function MapButton({ label, onClick, children }: { label: string; onClick: () =>
 
 /** Greater Melbourne drawn on the device from a bundled outline: no tiles, no request to any host. */
 export function NearbyMap({ dots, origin, onShowInList }: Props) {
+  const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
   const checkedDots = useMemo(() => dots.filter((d) => d.checked), [dots]);
   const fit = useMemo(() => localViewBox(youOn ? origin : null, checkedDots, NEAREST), [checkedDots, origin, youOn]);
@@ -111,8 +113,8 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
   const endDrag = () => { drag.current = null; };
 
   const inView = countInView(vb, dots);
-  const places = inView === dots.length ? `${dots.length} ${dots.length === 1 ? 'place' : 'places'} near you` : `${inView} of ${dots.length} places near you`;
-  const you = youOn ? `. ${origin.label ? `You are here (middle of ${origin.label})` : 'You are here'}` : '';
+  const places = inView === dots.length ? t('map.count', { n: dots.length }) : t('map.countOf', { n: inView, total: dots.length });
+  const you = youOn ? `. ${origin.label ? t('map.youHereMiddle', { label: origin.label }) : t('map.youHere')}` : '';
   const viewBox = `${vb.x} ${vb.y} ${vb.w} ${vb.h}`;
   const you2 = youOn ? projectPoint(origin.lat, origin.lng) : null;
   const rC = dotRadius(vb, R_CHECKED);
@@ -151,10 +153,10 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
               return <circle data-testid="map-selected" cx={x} cy={y} r={rC * 2} fill="none" stroke="var(--ink)" strokeWidth={line * 1.5} aria-hidden="true" />;
             })()}
           </svg>
-          <svg role="group" aria-label="Places checked by us" viewBox={viewBox} className="pointer-events-none absolute inset-0 size-full">
+          <svg role="group" aria-label={t('map.places')} viewBox={viewBox} className="pointer-events-none absolute inset-0 size-full">
             {checkedDots.map((d) => {
               const { x, y } = projectPoint(d.lat, d.lng);
-              const label = `${d.name}, ${formatDistance(d.metres)}`;
+              const label = `${d.name}, ${distanceText(t, d.metres)}`;
               return (
                 <g
                   key={d.id} data-dot="checked" role="button" tabIndex={0} aria-label={label} aria-pressed={pickedId === d.id}
@@ -176,16 +178,16 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
                   <text
                     data-testid="map-you-label" x={you2.x} y={you2.y + rY * 1.9 + fs} textAnchor="middle" fontSize={fs} fontWeight={700}
                     fill="var(--ink)" stroke="var(--bg)" strokeWidth={fs * 0.28} paintOrder="stroke"
-                  >You</text>
+                  >{t('map.you')}</text>
                 )}
               </g>
             )}
           </svg>
         </div>
-        <div className="absolute right-3 bottom-3 grid gap-2">
-          <MapButton label="Zoom in" onClick={() => zoom(ZOOM_STEP)}><path d="M12 5v14M5 12h14" /></MapButton>
-          <MapButton label="Zoom out" onClick={() => zoom(1 / ZOOM_STEP)}><path d="M5 12h14" /></MapButton>
-          <MapButton label="Whole map" onClick={() => set({ ...MAP_VIEWBOX })}><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></MapButton>
+        <div className="absolute end-3 bottom-3 grid gap-2">
+          <MapButton label={t('map.zoomIn')} onClick={() => zoom(ZOOM_STEP)}><path d="M12 5v14M5 12h14" /></MapButton>
+          <MapButton label={t('map.zoomOut')} onClick={() => zoom(1 / ZOOM_STEP)}><path d="M5 12h14" /></MapButton>
+          <MapButton label={t('map.whole')} onClick={() => set({ ...MAP_VIEWBOX })}><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></MapButton>
         </div>
       </div>
 
@@ -195,12 +197,12 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
             <p className="flex min-w-0 items-center gap-2 text-base font-semibold">
               {picked.kind ? <KindIcon kind={picked.kind} /> : <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-ink" />}
               <span className="break-words">{picked.name}</span>
-              <span className="sr-only">{picked.kind ? KIND[picked.kind] : 'Not checked by us'}</span>
-              <span className="shrink-0 font-normal text-muted">{formatDistance(picked.metres)}</span>
+              <span className="sr-only">{picked.kind ? t(keyOf('place.kind', picked.kind)) : t('map.notChecked')}</span>
+              <span className="shrink-0 font-normal text-muted">{distanceText(t, picked.metres)}</span>
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <NearbyMapsLink name={picked.name} address={picked.address} />
-              {picked.checked && <PillButton variant="surface" className="mt-1" onClick={() => onShowInList(picked.id)}>Show in list</PillButton>}
+              {picked.checked && <PillButton variant="surface" className="mt-1" onClick={() => onShowInList(picked.id)}>{t('map.showInList')}</PillButton>}
             </div>
           </div>
         )}

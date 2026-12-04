@@ -3,6 +3,7 @@ import {
   baselineFromProfile, DESCRIBE_NAME, explain, formatCents, removeWhatIf, renameWhatIf, restoreWhatIf, runWhatIf, sanitizeWhatIfs, saveWhatIf,
   weekSummary, type Profile, type SavedWhatIf, type Scenario,
 } from '@culinerity/core';
+import { useI18n } from '../i18n/I18nProvider';
 import { defaultId } from './AddSpend';
 import { ComparePicker, WhatIfCompare } from './WhatIfCompare';
 import { WhatIfSaved } from './WhatIfSaved';
@@ -13,7 +14,7 @@ import { WhatIfForm } from './WhatIfForm';
 import { WhatIfNumbers } from './WhatIfNumbers';
 import { WhatIfResults } from './WhatIfResults';
 import { buildScenario, emptyValues, scenarioToDraft, type Errors, type FieldKey, type Kind, type StepKind } from './whatIfDraft';
-import { WHATIF_COPY } from './whatIfCopy';
+import { whatIfCopy, WHATIF_NOTICE } from './whatIfCopy';
 
 interface Props {
   profile: Profile;
@@ -37,6 +38,8 @@ const UNDO_MS = 6000;
 type Undo = { kind: 'one'; item: SavedWhatIf; index: number } | { kind: 'all'; items: SavedWhatIf[] };
 
 function Screen({ profile, now, clock, onChange, onSeeSwaps, onOpenBudget, onOpenSupport, onOpenNearby }: Props) {
+  const { t, language } = useI18n();
+  const WHATIF_COPY = useMemo(() => whatIfCopy(t, language.tag), [t, language.tag]);
   const [kind, setKind] = useState<Kind | null>(null);
   const [picked, setPicked] = useState<StepKind[]>([]);
   const [values, setValues] = useState(emptyValues);
@@ -83,7 +86,7 @@ function Screen({ profile, now, clock, onChange, onSeeSwaps, onOpenBudget, onOpe
 
   const submit = () => {
     if (kind === null) return;
-    const built = buildScenario(kind, picked, values);
+    const built = buildScenario(kind, picked, values, WHATIF_COPY, t);
     setErrors(built.ok ? {} : built.errors);
     setFormError(built.ok ? undefined : built.formError);
     if (!built.ok) { setRefused((n) => n + 1); return; }
@@ -191,7 +194,8 @@ function Screen({ profile, now, clock, onChange, onSeeSwaps, onOpenBudget, onOpe
       <PageHeader photo="budget-harvest">
         <FocusHeading>{WHATIF_COPY.title}</FocusHeading>
       </PageHeader>
-      <p className="text-base text-pretty">{WHATIF_COPY.notice}</p>
+      {language.code !== 'en' && <p className="text-sm text-pretty text-muted">{WHATIF_COPY.englishNote}</p>}
+      <p lang="en" dir="ltr" className="text-start text-base text-pretty">{WHATIF_NOTICE}</p>
       <WhatIfNumbers profile={profile} onChange={onChange} onSaved={() => setStatus(WHATIF_COPY.numbersSaved)} />
       <div ref={form} className="grid gap-6">
         <WhatIfForm

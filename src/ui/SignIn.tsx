@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { AccountRecord, ProfileId, RemoveResult, SignInResult } from '@culinerity/core';
 import { useAuth } from '../auth/useAuth';
+import { authText, leftoversText } from '../i18n/authText';
 import { useT } from '../i18n/I18nProvider';
 import { Avatar } from './Avatar';
 import { PageHeader } from './PageHeader';
@@ -32,9 +33,6 @@ const everySecond = (cb: () => void): (() => void) => {
   return () => clearInterval(handle);
 };
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const pauseMessage = (s: number) => `Too many tries. You can try again in ${plural(s, 'second', 'seconds')}.`;
-
 /** "Who is this?": the profile chooser, the password step, and the delete / create side screens. */
 export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props) {
   const { accounts, signIn, remove, continueAsGuest } = useAuth();
@@ -62,8 +60,8 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
   // The profile vanished (deleted here or in another tab): fall back to the chooser.
   const vanished = (mode.kind === 'passcode' || mode.kind === 'delete') && !target;
   useEffect(() => {
-    if (vanished) go({ kind: 'choose' }, "That profile isn't here any more.");
-  }, [vanished, go]);
+    if (vanished) go({ kind: 'choose' }, t('auth.gone'));
+  }, [vanished, go, t]);
 
   // Count the pause down. Only the seconds shown change; nothing animates.
   const pausing = pause !== null;
@@ -75,18 +73,16 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
       if (left > 0) setPause({ until, left, ticked: true });
       else {
         setPause(null);
-        setMessage('You can try again now.');
+        setMessage(t('auth.tryNow'));
       }
     });
-  }, [pausing, until, ticker, now]);
+  }, [pausing, until, ticker, now, t]);
 
   function explain(r: Extract<SignInResult, { ok: false }>, account: AccountRecord) {
     switch (r.reason) {
       case 'wrong-passcode': {
         const n = r.triesLeft;
-        setMessage(
-          n === undefined ? "That password didn't match." : `That password didn't match. ${plural(n, 'try', 'tries')} left.`,
-        );
+        setMessage(n === undefined ? t('auth.wrongNoCount') : t('auth.wrong', { n }));
         passcodeRef.current?.focus();
         return;
       }
@@ -97,13 +93,13 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
         return;
       }
       case 'unknown-profile':
-        go({ kind: 'choose' }, "That profile isn't here any more.");
+        go({ kind: 'choose' }, t('auth.gone'));
         return;
       case 'needs-passcode':
         go({ kind: 'passcode', id: account.id });
         return;
       default:
-        setMessage("This browser can't keep you signed in. Try again, or continue as a guest.");
+        setMessage(t('auth.noKeep'));
     }
   }
 
@@ -136,7 +132,7 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
     const value = passcodeRef.current?.value ?? '';
     if (passcodeRef.current) passcodeRef.current.value = '';
     if (!value) {
-      setMessage('Please enter your password.');
+      setMessage(t('auth.enterPassword'));
       return;
     }
     setMessage('');
@@ -157,15 +153,15 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
     }
     if (r.ok) return go({ kind: 'choose' });
     if (r.reason === 'name-mismatch') {
-      setMessage("That isn't quite the name. Type it exactly as shown, then try again.");
+      setMessage(t('auth.mismatch'));
     } else if (r.reason === 'unknown-profile') {
-      go({ kind: 'choose' }, "That profile isn't here any more.");
+      go({ kind: 'choose' }, t('auth.gone'));
     } else {
       go(
         { kind: 'choose' },
         r.remaining.length
-          ? "Some data could not be removed from this browser. You can clear this site's data in your browser settings to finish."
-          : "We couldn't remove that profile. Try again.",
+          ? t('auth.leftoversShort')
+          : t('auth.removeFail'),
       );
     }
   }
@@ -175,7 +171,7 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
   };
 
   const paused = pause !== null && pause.left > 0;
-  const liveText = paused ? pauseMessage(pause.left) : message;
+  const liveText = paused ? t('auth.pause', { n: pause.left }) : message;
 
   let body;
   if (mode.kind === 'create') {
@@ -215,10 +211,10 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
               </PillButton>
             </div>
           </div>
-          <Live mode={pause?.ticked ? 'off' : 'assertive'}>{liveText}</Live>
+          <Live mode={pause?.ticked ? 'off' : 'assertive'}>{authText(t, liveText)}</Live>
           {/* Paused: aria-disabled (not disabled) keeps it fully readable; submit() ignores it meanwhile. */}
           <PillButton type="submit" disabled={busy} aria-disabled={paused || undefined} className="w-full">
-            {busy ? t('signin.checking') : paused ? `Try again in ${pause.left} s` : t('signin.submit')}
+            {busy ? t('signin.checking') : paused ? t('auth.tryIn', { n: pause.left }) : t('signin.submit')}
           </PillButton>
         </form>
         <div className="grid justify-items-center gap-1">
@@ -226,7 +222,7 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
             {t('signin.other')}
           </PillButton>
           <PillButton variant="text" onClick={() => go({ kind: 'delete', id: target.id })}>
-            Forgot password? Delete this profile
+            {t('auth.forgot')}
           </PillButton>
         </div>
         <p className="text-[13px] text-pretty text-muted">{t('signin.honesty')}</p>
@@ -236,15 +232,12 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
     body = (
       <form onSubmit={submitDelete} className="grid gap-6 pb-4 pt-2" noValidate>
         <div className="grid gap-3">
-          <FocusHeading>Delete this profile?</FocusHeading>
-          <p className="text-base text-pretty text-muted">
-            This removes {target.name} and everything saved under it on this device. It can&apos;t be undone. Anyone
-            using this browser can do this, so a forgotten password isn&apos;t the end of the road.
-          </p>
+          <FocusHeading>{t('auth.deleteTitle')}</FocusHeading>
+          <p className="text-base text-pretty text-muted">{t('auth.deleteBody', { name: target.name })}</p>
         </div>
         <div className="grid gap-2">
           <label htmlFor="signin-confirm" className="text-base font-semibold">
-            Type {target.name} to confirm
+            {t('auth.typeToConfirm', { name: target.name })}
           </label>
           <input
             id="signin-confirm"
@@ -256,13 +249,13 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
             className={INPUT_CLASS}
           />
         </div>
-        <Live>{message}</Live>
+        <Live>{authText(t, message)}</Live>
         <div className="grid justify-items-center gap-2">
           <PillButton type="submit" disabled={busy} className="w-full">
-            Delete profile
+            {t('auth.deleteProfile')}
           </PillButton>
           <PillButton variant="text" onClick={() => go({ kind: 'passcode', id: target.id })}>
-            Cancel
+            {t('common.cancel')}
           </PillButton>
         </div>
       </form>
@@ -271,13 +264,13 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
     const rest = accounts.slice(MAX_SHOWN);
     body = (
       <div className="grid gap-6 pb-4 pt-2">
-        <FocusHeading>More profiles.</FocusHeading>
+        <FocusHeading>{t('auth.more')}</FocusHeading>
         <ul className="grid gap-2">
           {rest.map((a) => (
             <li key={a.id}>
               <button
                 type="button"
-                aria-label={`Sign in as ${a.name}`}
+                aria-label={t('auth.signInAs', { name: a.name })}
                 disabled={busy}
                 onClick={() => choose(a)}
                 className="focus-ring motion-colors flex min-h-11 w-full items-center gap-3 rounded-full bg-surface py-1.5 pe-6 ps-1.5 text-start font-semibold text-ink disabled:opacity-60"
@@ -288,10 +281,10 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
             </li>
           ))}
         </ul>
-        <Live>{message}</Live>
+        <Live>{authText(t, message)}</Live>
         <div className="grid justify-items-center">
           <PillButton variant="text" onClick={() => go({ kind: 'choose' })}>
-            Back
+            {t('common.back')}
           </PillButton>
         </div>
       </div>
@@ -310,7 +303,7 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
             <li key={a.id}>
               <button
                 type="button"
-                aria-label={`Sign in as ${a.name}`}
+                aria-label={t('auth.signInAs', { name: a.name })}
                 disabled={busy}
                 onClick={() => choose(a)}
                 className={`group flex min-h-11 flex-col items-center gap-2 outline-none disabled:opacity-60 ${roomy ? 'w-28' : 'w-[84px]'}`}
@@ -328,7 +321,7 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
             </li>
           ))}
         </ul>
-        <Live>{message}</Live>
+        <Live>{authText(t, message)}</Live>
         <div className="grid justify-items-center gap-1">
           {accounts.length > MAX_SHOWN && (
             <PillButton variant="surface" onClick={() => go({ kind: 'more' })}>

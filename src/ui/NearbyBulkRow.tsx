@@ -1,5 +1,6 @@
 import { createElement, useId, useState } from 'react';
-import { bulkKindLabel, formatDistance, type RankedBulk } from '@culinerity/core';
+import { bulkKindLabel, type RankedBulk } from '@culinerity/core';
+import { distanceText } from '../i18n/format';
 import { useT } from '../i18n/I18nProvider';
 import { REPORT_PROBLEM_CONTACT, reportProblemHref } from '../content/reportProblem';
 import { ExternalLink } from './ExternalLink';
@@ -40,7 +41,7 @@ export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, le
           {createElement(`h${level}`, { className: 'line-clamp-2 text-base font-semibold text-pretty break-words' }, p.name)}
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <BulkKindGlyph kind={p.kind} />
-            <span><span className="sr-only">{kind}, </span>{[p.postcode, formatDistance(distanceM).replace(/ /g, ' ')].filter(Boolean).join(' · ')}</span>
+            <span><span className="sr-only">{kind}, </span>{[p.postcode, distanceText(t, distanceM).replace(/ /g, ' ')].filter(Boolean).join(' · ')}</span>
           </p>
         </div>
         <NearbyMapsLink name={p.name} address={p.address} compact />

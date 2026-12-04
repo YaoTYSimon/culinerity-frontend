@@ -1,5 +1,7 @@
 import type { Ref } from 'react';
 import { formatCents, type Baseline, type Explanation, type ExplanationRow, type RowKey, type Scenario, type WhatIfResult } from '@culinerity/core';
+import { useI18n, type TFunction } from '../i18n/I18nProvider';
+import type { MessageKey } from '@culinerity/core';
 import { dayText } from './AddSpend';
 import { Disclosure } from './Disclosure';
 import { WhatIfTable } from './WhatIfTable';
@@ -7,7 +9,7 @@ import { WhatIfPlates } from './WhatIfPlates';
 import { WhatIfWeeks } from './WhatIfWeeks';
 import { WhatIfContext } from './WhatIfContext';
 import { WhatIfHelp } from './WhatIfHelp';
-import { needsSentence, WHATIF_COPY } from './whatIfCopy';
+import { needsSentence, whatIfCopy } from './whatIfCopy';
 
 type Help = Parameters<typeof WhatIfHelp>[0];
 
@@ -24,49 +26,53 @@ const LEFT_ROWS: RowKey[] = ['leftAfterCosts', 'leftAfterFood'];
 const abs = (c: number): string => formatCents(Math.abs(c));
 
 /** A figure as words: negative amounts left over read "short by", never a bare minus. */
-function figure(row: ExplanationRow, c: number | null): string {
-  if (c === null) return 'Not known';
-  return LEFT_ROWS.includes(row.key) && c < 0 ? `short by ${abs(c)}` : formatCents(c);
+function figure(t: TFunction, row: ExplanationRow, c: number | null): string {
+  if (c === null) return t('wi.notKnown');
+  return LEFT_ROWS.includes(row.key) && c < 0 ? t('wi.shortBy', { amount: abs(c) }) : formatCents(c);
 }
-const changeText = (c: number | null): string => (c === null ? '' : c === 0 ? 'No change' : `${abs(c)} ${c < 0 ? 'less' : 'more'}`);
+const changeText = (t: TFunction, c: number | null): string => (c === null ? '' : c === 0 ? t('wi.noChange') : t(c < 0 ? 'wi.less' : 'wi.more', { amount: abs(c) }));
 
 const shown = (r: ExplanationRow, hasBill: boolean): boolean =>
   (r.before !== null || r.after !== null) && (r.key !== 'oneOff' || hasBill);
 
 function Table({ rows, weekStart }: { rows: ExplanationRow[]; weekStart: string }) {
+  const { t } = useI18n();
   return (
     <WhatIfTable
-      caption={<>Before and after, for the week starting {dayText(weekStart)}</>}
-      headers={[null, 'Before', 'After', 'Change']}
+      caption={t('wi.caption', { day: dayText(weekStart) })}
+      headers={[null, t('wi.before'), t('wi.after'), t('wi.change')]}
       rows={rows.map((r) => ({
         key: r.key,
-        label: r.label,
+        label: t(`wi.row.${r.key}` as MessageKey),
         cells: [
-          { label: 'Before', text: r.before === null ? 'Not entered' : figure(r, r.before) },
-          { label: 'After', text: r.before === null ? 'Not known' : figure(r, r.after) },
-          { label: 'Change', text: changeText(r.change) },
+          { label: t('wi.before'), text: r.before === null ? t('wi.notEntered') : figure(t, r, r.before) },
+          { label: t('wi.after'), text: r.before === null ? t('wi.notKnown') : figure(t, r, r.after) },
+          { label: t('wi.change'), text: changeText(t, r.change) },
         ],
       }))}
     />
   );
 }
 
+/** The explanations are built in English by the core and stay English in every language (the page says so). */
 function List({ items }: { items: string[] }) {
-  return <ul className="grid list-disc gap-1 pl-5 text-base text-pretty">{items.map((t) => <li key={t}>{t}</li>)}</ul>;
+  return <ul lang="en" dir="ltr" className="grid list-disc gap-1 ps-5 text-start text-base text-pretty">{items.map((t) => <li key={t}>{t}</li>)}</ul>;
 }
 
 /** The answer: headline, before and after, how it was worked out, context and help. Help comes first when the sums fall short. */
 export function WhatIfResults({ scenario, result, explanation, now, headingRef, help }: Props) {
+  const { t, language } = useI18n();
+  const WHATIF_COPY = whatIfCopy(t, language.tag);
   const rentPercent = (s: Scenario) => (s.kind === 'combined' ? s.steps : [s]).some((x) => x.kind === 'rent-change' && x.by.mode === 'percent');
   const hasBill = (scenario.kind === 'combined' ? scenario.steps : [scenario]).some((x) => x.kind === 'one-off-bill');
   return (
     <section aria-labelledby="whatif-results" className="grid gap-4">
       <h2 id="whatif-results" ref={headingRef} tabIndex={-1} className="font-display text-[24px] outline-none">{WHATIF_COPY.resultsHeading}</h2>
-      {result.status === 'needs' && <p className="text-base text-pretty">{needsSentence(result.missing, rentPercent(scenario) && result.missing.includes('housingWeekly'))}</p>}
+      {result.status === 'needs' && <p className="text-base text-pretty">{needsSentence(result.missing, rentPercent(scenario) && result.missing.includes('housingWeekly'), t, language.tag)}</p>}
       {result.status === 'invalid' && <p className="text-base text-pretty">{WHATIF_COPY.invalidForm}</p>}
       {result.status === 'ok' && explanation && (
         <>
-          <p className="text-lg font-semibold text-pretty">{explanation.headline}</p>
+          <p lang="en" dir="ltr" className="text-start text-lg font-semibold text-pretty">{explanation.headline}</p>
           <WhatIfPlates beforeDays={result.before.foodDays} afterDays={result.weeks[result.firstAffectedWeek - 1].foodDays} />
           {explanation.shortfall && (
             <div className="grid gap-2">

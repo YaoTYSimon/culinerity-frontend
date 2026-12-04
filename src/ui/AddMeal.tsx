@@ -1,20 +1,16 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { cleanText, labelFor, MAX_TEXT, type CulturalMeal } from '@culinerity/core';
+import { cleanText, MAX_TEXT, type CulturalMeal } from '@culinerity/core';
+import { useT, type TFunction } from '../i18n/I18nProvider';
+import { OTHER_TRADITION, traditionLabel } from '../i18n/labels';
 import { atFor, earliestDay, localDay } from './AddSpend';
 import { dayLabel as dayText } from './foodCopy';
 import { INPUT_CLASS } from './formParts';
 import { PillButton } from './PillButton';
 
-/** The tradition saved when none of the person's own fits. */
-export const OTHER_TRADITION = 'Other';
+export { OTHER_TRADITION };
 
 type With = NonNullable<CulturalMeal['with']>;
-const WITH_OPTIONS: { value: With; label: string }[] = [
-  { value: 'family', label: 'Family' },
-  { value: 'friends', label: 'Friends' },
-  { value: 'community', label: 'Community' },
-  { value: 'alone', label: 'Alone' },
-];
+const WITH_OPTIONS: With[] = ['family', 'friends', 'community', 'alone'];
 
 interface AddProps {
   now: Date;
@@ -30,6 +26,7 @@ interface AddProps {
 
 /** Tap a tradition to save: the day defaults to today and can be changed first. */
 export function AddMeal({ now, clock, traditions, onPick, onSetUpFood, onCancel }: AddProps) {
+  const t = useT();
   const ids = useId();
   const today = localDay(now);
   const [day, setDay] = useState(today);
@@ -43,22 +40,22 @@ export function AddMeal({ now, clock, traditions, onPick, onSetUpFood, onCancel 
   }, [changing]);
 
   const pick = (tradition: string) => {
-    if (day === '') return setError('Choose a day.');
-    if (day < first || day > today) return setError(`Pick a day from ${dayText(first)} to today.`);
+    if (day === '') return setError(t('common.chooseDay'));
+    if (day < first || day > today) return setError(t('spend.dayRange', { from: dayText(first) }));
     setError('');
-    onPick(tradition, atFor(day, clock?.() ?? now), day === today ? 'today' : dayText(day));
+    onPick(tradition, atFor(day, clock?.() ?? now), day === today ? t('common.todayInline') : dayText(day));
   };
 
   const options = traditions.includes(OTHER_TRADITION) ? traditions : [...traditions, OTHER_TRADITION];
   return (
-    <section aria-label="Add a meal" className="grid gap-4">
+    <section aria-label={t('meals.add')} className="grid gap-4">
       <div className="flex flex-wrap items-center gap-x-2">
-        <p className="text-base font-semibold">{day === today ? 'Today' : dayText(day)}</p>
-        <PillButton variant="text" aria-expanded={changing} onClick={() => setChanging((c) => !c)}>Change day</PillButton>
+        <p className="text-base font-semibold">{day === today ? t('common.today') : dayText(day)}</p>
+        <PillButton variant="text" aria-expanded={changing} onClick={() => setChanging((c) => !c)}>{t('common.changeDay')}</PillButton>
       </div>
       {changing && (
         <div>
-          <label htmlFor={`${ids}-day`} className="mb-2 block text-sm font-medium">Day</label>
+          <label htmlFor={`${ids}-day`} className="mb-2 block text-sm font-medium">{t('common.day')}</label>
           <input
             ref={dayRef} id={`${ids}-day`} type="date" className={INPUT_CLASS} value={day} min={first} max={today}
             aria-invalid={error !== ''} aria-describedby={error ? `${ids}-error` : undefined}
@@ -67,18 +64,18 @@ export function AddMeal({ now, clock, traditions, onPick, onSetUpFood, onCancel 
         </div>
       )}
       {error && <p id={`${ids}-error`} className="px-5 text-sm font-semibold">{error}</p>}
-      <div role="group" aria-label="Tradition" className="flex flex-wrap gap-2">
-        {options.map((t) => (
-          <PillButton key={t} variant="surface" onClick={() => pick(t)}>{labelFor(t)}</PillButton>
+      <div role="group" aria-label={t('meals.tradition')} className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <PillButton key={o} variant="surface" onClick={() => pick(o)}>{traditionLabel(t, o)}</PillButton>
         ))}
       </div>
       {traditions.length === 0 && (
         <div>
-          <PillButton variant="text" className="-ml-3" onClick={onSetUpFood}>Set up My food</PillButton>
+          <PillButton variant="text" className="-ms-3" onClick={onSetUpFood}>{t('meals.setUp')}</PillButton>
         </div>
       )}
       <div>
-        <PillButton variant="text" className="-ml-3" onClick={onCancel}>Cancel</PillButton>
+        <PillButton variant="text" className="-ms-3" onClick={onCancel}>{t('common.cancel')}</PillButton>
       </div>
     </section>
   );
@@ -91,6 +88,7 @@ interface DetailsProps {
 
 /** The optional dish name and who it was shared with. */
 export function MealDetails({ onSave, onSkip }: DetailsProps) {
+  const t = useT();
   const ids = useId();
   const dishRef = useRef<HTMLInputElement>(null);
   const [dish, setDish] = useState('');
@@ -104,22 +102,22 @@ export function MealDetails({ onSave, onSkip }: DetailsProps) {
   return (
     <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); save(); }}>
       <div>
-        <label htmlFor={`${ids}-dish`} className="mb-2 block text-sm font-medium">Dish (optional)</label>
+        <label htmlFor={`${ids}-dish`} className="mb-2 block text-sm font-medium">{t('meals.dish')}</label>
         <input ref={dishRef} id={`${ids}-dish`} type="text" maxLength={MAX_TEXT} className={INPUT_CLASS} value={dish} onChange={(e) => setDish(e.target.value)} />
       </div>
-      <div role="group" aria-label="Who with (optional)" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t('meals.who')} className="flex flex-wrap gap-2">
         {WITH_OPTIONS.map((o) => (
-          <PillButton key={o.value} variant={who === o.value ? 'primary' : 'surface'} aria-pressed={who === o.value} onClick={() => setWho(who === o.value ? undefined : o.value)}>
-            {o.label}
+          <PillButton key={o} variant={who === o ? 'primary' : 'surface'} aria-pressed={who === o} onClick={() => setWho(who === o ? undefined : o)}>
+            {t(`meals.with.${o}`)}
           </PillButton>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <PillButton type="submit">Save details</PillButton>
-        <PillButton variant="text" onClick={onSkip}>Skip</PillButton>
+        <PillButton type="submit">{t('meals.saveDetails')}</PillButton>
+        <PillButton variant="text" onClick={onSkip}>{t('common.skip')}</PillButton>
       </div>
     </form>
   );
 }
 
-export const withText = (w: With): string => (w === 'alone' ? 'on my own' : `with ${w}`);
+export const withText = (t: TFunction, w: With): string => t(`meals.withText.${w}`);
