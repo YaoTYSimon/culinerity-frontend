@@ -3602,6 +3602,142 @@ export const culturalData: CulturalData = {
         ],
         "unitLabel": "1 slice (about 90 g)",
         "kind": "craving"
+      },
+      {
+        "id": "spanakopita",
+        "name": "Spanakopita (spinach and cheese pie)",
+        "category": "bakery",
+        "keywords": [
+          "spanakopita",
+          "spinach pie",
+          "spinach and cheese pie",
+          "spinach and feta pie",
+          "borek",
+          "greek pie",
+          "spinach triangle"
+        ],
+        "unitLabel": "1 slice (about 140 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "weetbix",
+        "name": "Weet-Bix with milk",
+        "category": "cafe food",
+        "keywords": [
+          "weetbix",
+          "weet-bix",
+          "weet bix",
+          "wheat biscuits",
+          "cereal and milk",
+          "breakfast cereal",
+          "cereal"
+        ],
+        "unitLabel": "2 biscuits with milk (about 180 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "coco-pops",
+        "name": "Sweet cereal with milk (Coco Pops style)",
+        "category": "cafe food",
+        "keywords": [
+          "coco pops",
+          "sweet cereal",
+          "chocolate cereal",
+          "kids cereal",
+          "cereal and milk",
+          "rice bubbles"
+        ],
+        "unitLabel": "1 bowl with milk (about 190 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "naan",
+        "name": "Naan bread (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "naan",
+          "naan bread",
+          "garlic naan",
+          "butter naan",
+          "indian bread",
+          "tandoori bread"
+        ],
+        "unitLabel": "1 naan (about 90 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "pavlova",
+        "name": "Pavlova",
+        "category": "dessert",
+        "keywords": [
+          "pavlova",
+          "pav",
+          "meringue",
+          "pavlova with cream",
+          "fruit pavlova",
+          "christmas pavlova"
+        ],
+        "unitLabel": "1 slice (about 125 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "sticky-date-pudding",
+        "name": "Sticky date pudding",
+        "category": "dessert",
+        "keywords": [
+          "sticky date pudding",
+          "sticky date",
+          "date pudding",
+          "toffee pudding",
+          "pub dessert"
+        ],
+        "unitLabel": "1 serve (about 150 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "carrot-cake",
+        "name": "Carrot cake (cafe slice)",
+        "category": "bakery",
+        "keywords": [
+          "carrot cake",
+          "carrot cake slice",
+          "cafe carrot cake",
+          "iced carrot cake",
+          "cake slice"
+        ],
+        "unitLabel": "1 slice (about 120 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "sponge-cake",
+        "name": "Sponge cake with jam and cream",
+        "category": "bakery",
+        "keywords": [
+          "sponge cake",
+          "jam and cream sponge",
+          "cream sponge",
+          "victoria sponge",
+          "sponge",
+          "country womens association sponge"
+        ],
+        "unitLabel": "1 slice (about 90 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "loukoumades",
+        "name": "Loukoumades (Greek honey puffs)",
+        "category": "bakery",
+        "keywords": [
+          "loukoumades",
+          "loukoumathes",
+          "honey puffs",
+          "greek donuts",
+          "greek doughnuts",
+          "honey doughnut",
+          "zeppole"
+        ],
+        "unitLabel": "6 puffs (about 100 g)",
+        "kind": "craving"
       }
     ],
     "prices": [
@@ -6068,6 +6204,150 @@ export const culturalData: CulturalData = {
         "unitLabel": "1 slice (about 90 g)",
         "observedAt": "2026-10-28",
         "isSample": true
+      },
+      {
+        "itemId": "spanakopita",
+        "store": "Coles",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 slice (about 140 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "spanakopita",
+        "store": "Woolworths",
+        "pricePerServe": 5.5,
+        "unitLabel": "1 slice (about 140 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "weetbix",
+        "store": "Coles",
+        "pricePerServe": 1.2,
+        "unitLabel": "2 biscuits with milk (about 180 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "weetbix",
+        "store": "Woolworths",
+        "pricePerServe": 1.2,
+        "unitLabel": "2 biscuits with milk (about 180 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "coco-pops",
+        "store": "Coles",
+        "pricePerServe": 1.5,
+        "unitLabel": "1 bowl with milk (about 190 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "coco-pops",
+        "store": "Woolworths",
+        "pricePerServe": 1.5,
+        "unitLabel": "1 bowl with milk (about 190 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "naan",
+        "store": "Coles",
+        "pricePerServe": 3,
+        "unitLabel": "1 naan (about 90 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "naan",
+        "store": "Woolworths",
+        "pricePerServe": 3,
+        "unitLabel": "1 naan (about 90 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "pavlova",
+        "store": "Coles",
+        "pricePerServe": 5,
+        "unitLabel": "1 slice (about 125 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "pavlova",
+        "store": "Woolworths",
+        "pricePerServe": 5,
+        "unitLabel": "1 slice (about 125 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "sticky-date-pudding",
+        "store": "Coles",
+        "pricePerServe": 9,
+        "unitLabel": "1 serve (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "sticky-date-pudding",
+        "store": "Woolworths",
+        "pricePerServe": 9,
+        "unitLabel": "1 serve (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "carrot-cake",
+        "store": "Coles",
+        "pricePerServe": 6,
+        "unitLabel": "1 slice (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "carrot-cake",
+        "store": "Woolworths",
+        "pricePerServe": 6,
+        "unitLabel": "1 slice (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "sponge-cake",
+        "store": "Coles",
+        "pricePerServe": 5,
+        "unitLabel": "1 slice (about 90 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "sponge-cake",
+        "store": "Woolworths",
+        "pricePerServe": 5,
+        "unitLabel": "1 slice (about 90 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "loukoumades",
+        "store": "Coles",
+        "pricePerServe": 8,
+        "unitLabel": "6 puffs (about 100 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "loukoumades",
+        "store": "Woolworths",
+        "pricePerServe": 8,
+        "unitLabel": "6 puffs (about 100 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
       }
     ],
     "nutrition": [
@@ -7379,6 +7659,78 @@ export const culturalData: CulturalData = {
         "fibreG": 0.7,
         "sugarG": 37.6,
         "sodiumMg": 174
+      },
+      {
+        "itemId": "spanakopita",
+        "energyKj": 1700,
+        "proteinG": 13.2,
+        "fibreG": 3.5,
+        "sugarG": 3.8,
+        "sodiumMg": 686
+      },
+      {
+        "itemId": "weetbix",
+        "energyKj": 830,
+        "proteinG": 8.5,
+        "fibreG": 3.3,
+        "sugarG": 8.8,
+        "sodiumMg": 142
+      },
+      {
+        "itemId": "coco-pops",
+        "energyKj": 1049,
+        "proteinG": 7.1,
+        "fibreG": 0.8,
+        "sugarG": 20.3,
+        "sodiumMg": 251
+      },
+      {
+        "itemId": "naan",
+        "energyKj": 1102,
+        "proteinG": 7.2,
+        "fibreG": 2.3,
+        "sugarG": 5.4,
+        "sodiumMg": 567
+      },
+      {
+        "itemId": "pavlova",
+        "energyKj": 1194,
+        "proteinG": 2.3,
+        "fibreG": 2,
+        "sugarG": 35.2,
+        "sodiumMg": 26
+      },
+      {
+        "itemId": "sticky-date-pudding",
+        "energyKj": 2211,
+        "proteinG": 4.5,
+        "fibreG": 2.4,
+        "sugarG": 57.9,
+        "sodiumMg": 506
+      },
+      {
+        "itemId": "carrot-cake",
+        "energyKj": 1944,
+        "proteinG": 5.3,
+        "fibreG": 1.8,
+        "sugarG": 36.6,
+        "sodiumMg": 366
+      },
+      {
+        "itemId": "sponge-cake",
+        "energyKj": 1373,
+        "proteinG": 6,
+        "fibreG": 1.1,
+        "sugarG": 33.8,
+        "sodiumMg": 250
+      },
+      {
+        "itemId": "loukoumades",
+        "energyKj": 1499,
+        "proteinG": 5.3,
+        "fibreG": 1.6,
+        "sugarG": 25.4,
+        "sodiumMg": 391
       }
     ],
     "swaps": [
@@ -8671,6 +9023,176 @@ export const culturalData: CulturalData = {
         "cravingId": "caramel-slice",
         "alternativeId": "banana-blueberry-pikelets",
         "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "spanakopita",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "spanakopita",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "spanakopita",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "spanakopita",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "Beef mince and grated veg baked in puff pastry, made as a batch for the freezer."
+      },
+      {
+        "cravingId": "weetbix",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "weetbix",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "weetbix",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "coco-pops",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "coco-pops",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "coco-pops",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "coco-pops",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "naan",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "naan",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "naan",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "pavlova",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "pavlova",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "pavlova",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "pavlova",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "sticky-date-pudding",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "sticky-date-pudding",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "sticky-date-pudding",
+        "alternativeId": "anzac-biscuits-home",
+        "note": "Oats, flour, coconut and golden syrup baked at home in one big batch."
+      },
+      {
+        "cravingId": "sticky-date-pudding",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "carrot-cake",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "carrot-cake",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "carrot-cake",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "carrot-cake",
+        "alternativeId": "anzac-biscuits-home",
+        "note": "Oats, flour, coconut and golden syrup baked at home in one big batch."
+      },
+      {
+        "cravingId": "sponge-cake",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "sponge-cake",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "sponge-cake",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "sponge-cake",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "loukoumades",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "loukoumades",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "loukoumades",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "loukoumades",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
       }
     ],
     "foodInfo": [
@@ -12186,6 +12708,179 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": false
         }
+      },
+      {
+        "itemId": "spanakopita",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "weetbix",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "coco-pops",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "naan",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "pavlova",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "sticky-date-pudding",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "carrot-cake",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "sponge-cake",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "loukoumades",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
       }
     ],
     "cravingIds": [
@@ -12266,7 +12961,16 @@ export const culturalData: CulturalData = {
       "baklava",
       "ice-cream-cone",
       "brownie",
-      "caramel-slice"
+      "caramel-slice",
+      "spanakopita",
+      "weetbix",
+      "coco-pops",
+      "naan",
+      "pavlova",
+      "sticky-date-pudding",
+      "carrot-cake",
+      "sponge-cake",
+      "loukoumades"
     ]
   },
   "notFound": [
@@ -12296,6 +13000,7 @@ export const culturalData: CulturalData = {
     "[catalogue] Existing alternatives: the repo has 19 hand-entered alternatives (not 20); their ingredient lists come from each dish's name and note only, with names and flags, no nutrition change.",
     "[catalogue] Batch 6 (2026-12-05): nine AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05; the same file reproduced two existing rows exactly): hot dog F004389, hot cross bun F009792, sweet sandwich biscuit F001233, chocolate milk F005587, cream cheese F002444, squid F008828, breadcrumbs F001683, wrap bread F001415, apple pie F006679. Not added: iced coffee (no honest credited swap), jelly, cordial and energy drink (no credited swap passes the rules or none exists), croissant and danish (already found under the pastry craving), ramen (no broth row).",
     "[catalogue] Batch 7 (2026-12-06): seven AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05): latte F009796, energy drink F008421, croissant F003305, danish F010173, instant wheat noodles boiled undrained F006054, popcorn F006844, bagel F000233. Not added: jelly and cordial (no credited swap passes the rules), chicken parmigiana (a takeaway parmigiana with chips is over the $15 price ceiling and no sourced price exists).",
-    "[catalogue] Batch 8 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): white bread toasted F001541, Vegemite F008785, canned spaghetti in tomato and cheese sauce F008737, crumpet toasted F003313, plain salted potato crisps F007193, jelly lollies F005236, ice cream wafer cone F003095, chocolate brownie F008273, caramel slice F008278, baked filo pastry F006496. Not added: samosa and Turkish delight (no AFCD row), frozen yoghurt (no AFCD row), potato cake (no AFCD row), meat pie variants, dim sim, kebab, bubble tea, fried rice and butter chicken (already cravings or covered by an existing craving's keywords), jelly and cordial (no credited swap passes), chicken parmigiana (over the price ceiling)."
+    "[catalogue] Batch 8 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): white bread toasted F001541, Vegemite F008785, canned spaghetti in tomato and cheese sauce F008737, crumpet toasted F003313, plain salted potato crisps F007193, jelly lollies F005236, ice cream wafer cone F003095, chocolate brownie F008273, caramel slice F008278, baked filo pastry F006496. Not added: samosa and Turkish delight (no AFCD row), frozen yoghurt (no AFCD row), potato cake (no AFCD row), meat pie variants, dim sim, kebab, bubble tea, fried rice and butter chicken (already cravings or covered by an existing craving's keywords), jelly and cordial (no credited swap passes), chicken parmigiana (over the price ceiling).",
+    "[catalogue] Batch 9 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): spinach and cheese pastry F006493, Weet-Bix F001844, Coco Pops F001807, naan F001647, meringue F005522, thickened cream F003270, sticky date pudding F007529, iced carrot cake F002100, jam and cream sponge F002177, cinnamon doughnut F003573. Not added: arancini, cannoli, tiramisu, dosa, chai latte, gulab jamun, jalebi, kunafa, shawarma, congee, mooncake, fry bread, hangi, kimchi fried rice, tteokbokki, roti, hoppers and injera (no AFCD row), Milo (already a keyword of the flavoured milk craving), pizza, burger and fried chicken (older cravings), dolmades (a low-energy dish with no sensible credited swap)."
   ]
 };

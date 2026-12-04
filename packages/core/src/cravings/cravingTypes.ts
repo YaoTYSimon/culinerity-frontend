@@ -31,6 +31,7 @@ export const CRAVING_TYPE_OF: Readonly<Record<string, CravingTypeId>> = {
   'hot-cross-buns': 'bakery', 'apple-pie': 'bakery', 'jam-cream-biscuits': 'sweet', cheesecake: 'sweet', 'flavoured-milk': 'drinks',
   'iced-coffee': 'drinks', 'energy-drink': 'drinks', croissant: 'bakery', danish: 'bakery', bagel: 'bakery', ramen: 'hot-meals', popcorn: 'salty-crunchy',
   'vegemite-toast': 'hot-meals', 'spaghetti-on-toast': 'hot-meals', crumpets: 'bakery', 'potato-crisps': 'salty-crunchy', lollies: 'sweet', baklava: 'bakery', 'ice-cream-cone': 'sweet', brownie: 'bakery', 'caramel-slice': 'bakery',
+  spanakopita: 'bakery', weetbix: 'hot-meals', 'coco-pops': 'sweet', naan: 'hot-meals', pavlova: 'sweet', 'sticky-date-pudding': 'sweet', 'carrot-cake': 'bakery', 'sponge-cake': 'bakery', loukoumades: 'bakery',
   'bubble-tea': 'drinks', 'soft-drink': 'drinks', milkshake: 'drinks', 'fruit-smoothie': 'drinks',
   pastry: 'bakery', 'sausage-roll': 'bakery', 'pancakes-and-donuts': 'bakery', 'garlic-bread': 'bakery', 'meat-pie': 'bakery', 'cafe-muffin': 'bakery', 'banana-bread-cafe': 'bakery', 'chocolate-cake': 'bakery', scones: 'bakery', 'vanilla-slice': 'bakery',
 };

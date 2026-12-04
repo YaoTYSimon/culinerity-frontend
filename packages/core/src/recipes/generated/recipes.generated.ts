@@ -6439,6 +6439,302 @@ export const recipesData: RecipesData = {
       "basis": "Bought filo pastry: wheat (gluten yes), other ingredients not known here"
     },
     {
+      "id": "spinach-cheese-pastry",
+      "name": "Pastry filled with spinach and cheese, frozen, baked",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F006493",
+      "nutritionName": "Pastry, filled with spinach & cheese, purchased frozen, baked",
+      "per100g": {
+        "energyKj": 1214,
+        "proteinG": 9.4,
+        "fibreG": 2.5,
+        "sugarG": 2.7,
+        "sodiumMg": 490
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought spinach and cheese pastry (spanakopita style): wheat pastry (gluten yes) and cheese (milk), other ingredients not known here"
+    },
+    {
+      "id": "weetbix",
+      "name": "Weet-Bix (wheat biscuit cereal)",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001844",
+      "nutritionName": "Breakfast cereal, whole wheat, biscuit, added vitamins & minerals (Sanitarium Weet Bix)",
+      "per100g": {
+        "energyKj": 1418,
+        "proteinG": 11.9,
+        "fibreG": 11,
+        "sugarG": 2.4,
+        "sodiumMg": 299
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Wheat biscuit breakfast cereal: wheat (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "coco-pops",
+      "name": "Coco Pops (cocoa puffed rice cereal)",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001807",
+      "nutritionName": "Breakfast cereal, puffed or popped rice, cocoa coating, added vitamins & minerals (Kellogg's Coco Pops)",
+      "per100g": {
+        "energyKj": 1610,
+        "proteinG": 5.3,
+        "fibreG": 1.9,
+        "sugarG": 30.4,
+        "sodiumMg": 496
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "basis": "Cocoa puffed rice cereal: other ingredients (malt, which can contain gluten) are not known here, so every flag stays unknown"
+    },
+    {
+      "id": "naan",
+      "name": "Naan bread, commercial",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001647",
+      "nutritionName": "Bread, Naan, commercial",
+      "per100g": {
+        "energyKj": 1224,
+        "proteinG": 8,
+        "fibreG": 2.6,
+        "sugarG": 6,
+        "sodiumMg": 630
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought naan: wheat (gluten yes), usually yoghurt or milk but not known here"
+    },
+    {
+      "id": "meringue",
+      "name": "Meringue, commercial",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F005522",
+      "nutritionName": "Meringue, all flavours, commercial",
+      "per100g": {
+        "energyKj": 1538,
+        "proteinG": 2.6,
+        "fibreG": 0,
+        "sugarG": 89.4,
+        "sodiumMg": 40
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "basis": "Bought meringue: egg whites and sugar, other ingredients not known here, so every flag stays unknown"
+    },
+    {
+      "id": "cream-thickened",
+      "name": "Cream, thickened, regular fat",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003270",
+      "nutritionName": "Cream, thickened, regular fat (~35%)",
+      "per100g": {
+        "energyKj": 1422,
+        "proteinG": 2,
+        "fibreG": 0,
+        "sugarG": 2.4,
+        "sodiumMg": 27
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": [
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Thickened cream: dairy (milk); thickeners such as gelatin are not known here"
+    },
+    {
+      "id": "sticky-date-pudding",
+      "name": "Sticky date pudding, homemade",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F007529",
+      "nutritionName": "Pudding, sticky date, homemade",
+      "per100g": {
+        "energyKj": 1474,
+        "proteinG": 3,
+        "fibreG": 1.6,
+        "sugarG": 38.6,
+        "sodiumMg": 337
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Homemade sticky date pudding: wheat flour (gluten yes), butter and eggs likely but not known here"
+    },
+    {
+      "id": "carrot-cake-iced",
+      "name": "Carrot cake, commercial, iced",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F002100",
+      "nutritionName": "Cake, carrot, commercial, iced",
+      "per100g": {
+        "energyKj": 1620,
+        "proteinG": 4.4,
+        "fibreG": 1.5,
+        "sugarG": 30.5,
+        "sodiumMg": 305
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought iced carrot cake: wheat flour (gluten yes), eggs, dairy and nuts possible but not known here"
+    },
+    {
+      "id": "sponge-jam-cream",
+      "name": "Sponge cake, commercial, filled with jam and cream",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F002177",
+      "nutritionName": "Cake, sponge, plain, commercial, uniced, filled with jam & cream",
+      "per100g": {
+        "energyKj": 1526,
+        "proteinG": 6.7,
+        "fibreG": 1.2,
+        "sugarG": 37.6,
+        "sodiumMg": 278
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought sponge cake with jam and cream: wheat (gluten yes), egg and milk likely but not known here"
+    },
+    {
+      "id": "doughnut-cinnamon",
+      "name": "Doughnut, dusted with cinnamon and sugar",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003573",
+      "nutritionName": "Doughnut, dusted with cinnamon & sugar",
+      "per100g": {
+        "energyKj": 1583,
+        "proteinG": 6.6,
+        "fibreG": 2,
+        "sugarG": 13.7,
+        "sodiumMg": 487
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought cinnamon doughnut: wheat (gluten yes), other ingredients not known here"
+    },
+    {
       "id": "tuna-canned",
       "name": "Tuna, canned",
       "nutritionSourceId": "afcd-r3",

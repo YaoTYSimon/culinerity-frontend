@@ -153,6 +153,7 @@ Context figures are never arithmetic defaults. Legal review of the What if notic
 - Cravings batch 6 (2026-12-05): ten more cravings and nine new AFCD Release 3 rows read from the official FSANZ Nutrient profiles workbook (CC BY 4.0), no new recipe credits. Sources, drops and estimates are in `2026-12-05-craving-batch-6.md`.
 - Cravings batch 7 (2026-12-06): seven more cravings and seven new AFCD Release 3 rows read from the official FSANZ Nutrient profiles workbook (CC BY 4.0), no new recipe credits. Sources, drops and estimates are in `2026-12-06-craving-batch-7.md`.
 - Cravings batch 8 (2026-12-06): nine more cravings and ten new AFCD Release 3 rows read from the official FSANZ Nutrient profiles workbook (CC BY 4.0), no new recipe credits. Sources, drops and estimates are in `2026-12-06-craving-batch-8.md`.
+- Cravings batch 9 (2026-12-06): nine more cravings (Greek, Indian and Australian baking and breakfast items) and ten new AFCD Release 3 rows read from the official FSANZ Nutrient profiles workbook (CC BY 4.0), no new recipe credits. Sources, drops and estimates are in `2026-12-06-craving-batch-9.md`.
 - Refresh: edit the JSON, run `npm run build:cultural`, commit both files. A test regenerates the file in memory and fails if the committed copy is out of date.
 
 ### Refreshing the cultural calendar
