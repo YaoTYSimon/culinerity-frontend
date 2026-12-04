@@ -85,8 +85,8 @@ describe('browse cravings by type', () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: 'Salty and crunchy' }));
     expect(screen.getByRole('button', { name: 'Salty and crunchy' })).toHaveAttribute('aria-pressed', 'true');
-    expect(tiles().map((t) => t.textContent)).toEqual(expect.arrayContaining(['Nachos (takeaway)', 'Chicken nuggets', 'Hot chips', 'Cheese puffs (Cheezels style)', 'Fried roll (Chiko Roll style)', 'Spring rolls (takeaway)', 'Hash browns and potato gems (takeaway)']));
-    expect(screen.getByText('7 cravings')).toBeInTheDocument();
+    expect(tiles().map((t) => t.textContent)).toEqual(expect.arrayContaining(['Nachos (takeaway)', 'Chicken nuggets', 'Hot chips', 'Cheese puffs (Cheezels style)', 'Fried roll (Chiko Roll style)', 'Spring rolls (takeaway)', 'Hash browns and potato gems (takeaway)', 'Popcorn (bag)']));
+    expect(screen.getByText('8 cravings')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
     expect(tiles()).toHaveLength(10);
   });

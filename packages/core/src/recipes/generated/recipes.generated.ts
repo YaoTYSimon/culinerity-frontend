@@ -5942,6 +5942,213 @@ export const recipesData: RecipesData = {
       "basis": "Bought apple pie: wheat pastry (gluten yes), other ingredients not known here"
     },
     {
+      "id": "coffee-latte",
+      "name": "Coffee, flat white or latte, regular milk",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F009796",
+      "nutritionName": "Coffee, flat white/latte/cappuccino, from ground coffee beans, with regular fat cow's milk",
+      "per100g": {
+        "energyKj": 196,
+        "proteinG": 2.8,
+        "fibreG": 0,
+        "sugarG": 3.4,
+        "sodiumMg": 29
+      },
+      "vegetarian": "yes",
+      "vegan": "no",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "no",
+      "pork": "no",
+      "alcohol": "no",
+      "gluten": "unknown",
+      "allergens": [
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "vegetarian": "wikipedia-vegetarianism",
+        "vegan": "vegan-australia-pledge",
+        "beef": "afcd-r3",
+        "pork": "afcd-r3",
+        "alcohol": "afcd-r3",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Cafe milk coffee: cow milk (milk allergen), whether it is halal or kosher is not decided here"
+    },
+    {
+      "id": "energy-drink",
+      "name": "Energy drink (Red Bull row)",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F008421",
+      "nutritionName": "Soft drink, energy drink, Red Bull",
+      "per100g": {
+        "energyKj": 182,
+        "proteinG": 0.1,
+        "fibreG": 0,
+        "sugarG": 10.8,
+        "sodiumMg": 71
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "basis": "Bought energy drink: the AFCD row is for one brand and others differ, so every flag stays unknown"
+    },
+    {
+      "id": "croissant",
+      "name": "Croissant, plain",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003305",
+      "nutritionName": "Croissant, plain",
+      "per100g": {
+        "energyKj": 1505,
+        "proteinG": 10,
+        "fibreG": 2.7,
+        "sugarG": 5.1,
+        "sodiumMg": 462
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought plain croissant: wheat (gluten yes), butter or other ingredients not known here"
+    },
+    {
+      "id": "danish-pastry",
+      "name": "Danish pastry, sweet, all types",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F010173",
+      "nutritionName": "Pastry, danish, sweet, all types",
+      "per100g": {
+        "energyKj": 1300,
+        "proteinG": 7.5,
+        "fibreG": 3.7,
+        "sugarG": 16.4,
+        "sodiumMg": 264
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought danish: wheat pastry (gluten yes), filling and other ingredients not known here"
+    },
+    {
+      "id": "instant-noodles-boiled",
+      "name": "Instant wheat noodles, flavoured, boiled, undrained",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F006054",
+      "nutritionName": "Noodle, wheat, instant, flavoured, boiled, undrained",
+      "per100g": {
+        "energyKj": 226,
+        "proteinG": 1.4,
+        "fibreG": 0.4,
+        "sugarG": 0.1,
+        "sodiumMg": 137
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Boiled instant wheat noodles in their flavoured cooking water: wheat (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "popcorn-butter",
+      "name": "Popcorn, commercial, butter flavoured, salted",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F006844",
+      "nutritionName": "Popcorn, commercial, butter flavoured, salted",
+      "per100g": {
+        "energyKj": 2053,
+        "proteinG": 9.1,
+        "fibreG": 8.8,
+        "sugarG": 0.6,
+        "sodiumMg": 626
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "basis": "Bought butter flavoured popcorn: maize, but flavouring and cross-contact are not known here, so gluten and allergens stay unknown"
+    },
+    {
+      "id": "bagel",
+      "name": "Bagel, white flour, commercial",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F000233",
+      "nutritionName": "Bagel, from white flour, commercial",
+      "per100g": {
+        "energyKj": 1109,
+        "proteinG": 10.4,
+        "fibreG": 3.1,
+        "sugarG": 6.2,
+        "sodiumMg": 490
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought bagel: wheat (gluten yes), other ingredients not known here"
+    },
+    {
       "id": "tuna-canned",
       "name": "Tuna, canned",
       "nutritionSourceId": "afcd-r3",
