@@ -27,6 +27,8 @@ export const CRAVING_TYPE_OF: Readonly<Record<string, CravingTypeId>> = {
   'instant-noodles': 'hot-meals', 'butter-chicken-jar-sauce': 'hot-meals', 'lasagne-frozen': 'hot-meals', 'chinese-takeaway': 'hot-meals',
   'pad-thai': 'hot-meals', 'takeaway-curry': 'hot-meals', 'creamy-pasta': 'hot-meals', 'bacon-and-egg-roll': 'hot-meals', 'cheese-toastie': 'hot-meals', 'mac-and-cheese': 'hot-meals', 'spaghetti-bolognese': 'hot-meals',
   laksa: 'hot-meals', dumplings: 'hot-meals',
+  'hot-dog': 'fast-food', calamari: 'fast-food', 'chicken-wrap': 'fast-food', 'schnitzel-roll': 'fast-food', 'katsu-curry': 'hot-meals',
+  'hot-cross-buns': 'bakery', 'apple-pie': 'bakery', 'jam-cream-biscuits': 'sweet', cheesecake: 'sweet', 'flavoured-milk': 'drinks',
   'bubble-tea': 'drinks', 'soft-drink': 'drinks', milkshake: 'drinks', 'fruit-smoothie': 'drinks',
   pastry: 'bakery', 'sausage-roll': 'bakery', 'pancakes-and-donuts': 'bakery', 'garlic-bread': 'bakery', 'meat-pie': 'bakery', 'cafe-muffin': 'bakery', 'banana-bread-cafe': 'bakery', 'chocolate-cake': 'bakery', scones: 'bakery', 'vanilla-slice': 'bakery',
 };
