@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { SupportPlace } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { photoUrl } from '../assets/photos';
 import { useServices } from '../services/ServicesContext';
 import { PillButton } from './PillButton';
@@ -9,9 +10,10 @@ const directionsUrl = (p: SupportPlace) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' ' + p.suburb)}`;
 
 function Skeleton() {
+  const t = useT();
   return (
     <div role="status" className="grid gap-6">
-      <p className="sr-only">Loading places…</p>
+      <p className="sr-only">{t('support.loading')}</p>
       <div aria-hidden="true" className="grid gap-6">
         {[0, 1, 2].map((i) => (
           <div key={i} className="grid gap-2 motion-safe:animate-pulse">
@@ -27,6 +29,7 @@ function Skeleton() {
 }
 
 export function SupportPanel({ suburb }: { suburb?: string }) {
+  const t = useT();
   const { support } = useServices();
   const [places, setPlaces] = useState<SupportPlace[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -48,16 +51,16 @@ export function SupportPanel({ suburb }: { suburb?: string }) {
     <section aria-labelledby="support-h" className="grid gap-5">
       <div className="flex items-start gap-3">
         <div className="grid min-w-0 flex-1 gap-3">
-          <h1 id="support-h" tabIndex={-1} className="font-display text-[30px] leading-tight font-bold text-balance outline-none">Free food near you.</h1>
-          <p className="text-base text-pretty text-muted">Call ahead to check times.</p>
+          <h1 id="support-h" tabIndex={-1} className="font-display text-[30px] leading-tight font-bold text-balance outline-none">{t('support.title')}</h1>
+          <p className="text-base text-pretty text-muted">{t('support.callAhead')}</p>
         </div>
         <RoundPhoto src={photoUrl('welcome-pancakes')} size={132} eager className="mt-1" />
       </div>
 
       {failed && (
         <div role="alert" className="grid justify-items-start gap-3">
-          <p className="text-base font-semibold text-pretty">We can't load the list just now. Please try again.</p>
-          <PillButton onClick={retry}>Try again</PillButton>
+          <p className="text-base font-semibold text-pretty">{t('support.loadFail')}</p>
+          <PillButton onClick={retry}>{t('nearby.retry')}</PillButton>
         </div>
       )}
       {!failed && places === null && <Skeleton />}
@@ -72,16 +75,16 @@ export function SupportPanel({ suburb }: { suburb?: string }) {
                 href={directionsUrl(p)}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Directions to ${p.name}`}
+                aria-label={t('support.directionsTo', { name: p.name })}
                 className="focus-ring motion-colors mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-surface px-6 text-center font-semibold text-ink"
               >
-                Directions
+                {t('support.directions')}
               </a>
             </li>
           ))}
         </ul>
       )}
-      {places && places.some((p) => p.isSample) && <p className="text-xs text-muted">Sample data</p>}
+      {places && places.some((p) => p.isSample) && <p className="text-xs text-muted">{t('common.sampleData')}</p>}
     </section>
   );
 }

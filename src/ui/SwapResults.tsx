@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { type RankedSwap, type RecipeCredit, healthLabel } from '@culinerity/core';
-import { useT } from '../i18n/I18nProvider';
+import { useFoodName, useT } from '../i18n/I18nProvider';
 import { savingVsCraving } from './savings';
 import { noBreak } from './noBreak';
 import { FoodFitNotes } from './FoodFitNotes';
@@ -59,6 +59,7 @@ function formatDate(iso: string): string | null {
 
 export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies = [], nutritionNote = false, cravingHealth = null, cravingCost = null, recipes, cookable, onCook, cravingId, profileSuburb, onAddToWeek }: Props) {
   const t = useT();
+  const foodName = useFoodName();
   const [added, setAdded] = useState<Record<string, number>>({});
   const anySample = swaps.some((s) => s.price?.isSample);
   return (
@@ -79,11 +80,12 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
           const food = notes?.[alternative.id];
           const saving = s.price ? savingVsCraving(cravingCost, s.cost) : null;
           const recipe = recipes?.[alternative.id];
+          const shown = foodName(alternative.id, alternative.name);
           return (
             <li key={alternative.id} className="flex items-center gap-3">
               <RoundPhoto itemId={alternative.id} size={58} />
               <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-semibold leading-snug text-balance">{alternative.name}</p>
+                <p className="text-[15px] font-semibold leading-snug text-balance">{shown}</p>
                 <p className="text-xs text-muted">{s.price ? t('swaps.perServe', { store: s.price.store }) : note}</p>
                 {food && <FoodFitNotes note={food} />}
                 {saving !== null && <p className="mt-1.5 text-sm font-semibold">{t('swaps.saves', { amount: saving.toFixed(2) })}</p>}
@@ -101,7 +103,7 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
                 )}
                 {onCook && cookable?.has(alternative.id) && (
                   <p className="text-xs">
-                    <button type="button" onClick={() => onCook(alternative.id)} className="focus-ring rounded-full font-semibold underline underline-offset-2" aria-label={`${t('swaps.cookIt')}: ${alternative.name}`}>{t('swaps.cookIt')}</button>
+                    <button type="button" onClick={() => onCook(alternative.id)} className="focus-ring rounded-full font-semibold underline underline-offset-2" aria-label={`${t('swaps.cookIt')}: ${shown}`}>{t('swaps.cookIt')}</button>
                   </p>
                 )}
                 <span role="status" className="block text-xs font-semibold empty:hidden">
@@ -117,7 +119,7 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
                 {saving !== null && (
                   <PillButton
                     size="icon"
-                    aria-label={t('swaps.add', { name: alternative.name })}
+                    aria-label={t('swaps.add', { name: shown })}
                     onClick={() => {
                       onAddToWeek?.({ itemId: alternative.id, name: alternative.name, saving });
                       setAdded((prev) => ({ ...prev, [alternative.id]: (prev[alternative.id] ?? 0) + 1 }));

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { cravingTypeOf, recipeById, type FoodItem, type Profile, type ProfiledSwap, type RecipeCredit, cravingsForTraditions, swapService, traditions, shownForTraditions, traditionsWithFoods } from '@culinerity/core';
-import { keyOf, useT } from '../i18n/I18nProvider';
+import { keyOf, useFoodName, useT } from '../i18n/I18nProvider';
 import { useCatalogueStatus, useServices } from '../services/ServicesContext';
 import { hasFoodRules } from './foodCopy';
 import { SwapResults, type SwapNote, type WeekSwapInput } from './SwapResults';
@@ -57,6 +57,7 @@ type SwapsOutcomeData = Extract<Outcome, { kind: 'swaps' }>;
 function SwapsOutcome({ outcome, rulesOn, profileSuburb, onAddToWeek, onChangeFoodRules, onCook }: { outcome: SwapsOutcomeData; rulesOn: boolean; profileSuburb?: string; onAddToWeek: (swap: WeekSwapInput) => void; onChangeFoodRules?: () => void; onCook?: (recipeId: string) => void }) {
   const { craving, profiled, hidden } = outcome;
   const t = useT();
+  const foodName = useFoodName();
   const { catalogue } = useServices();
   const swaps = profiled.map((p) => p.swap);
   // Nothing fits the person's rules: say so kindly and list nothing else.
@@ -81,8 +82,8 @@ function SwapsOutcome({ outcome, rulesOn, profileSuburb, onAddToWeek, onChangeFo
         <RoundPhoto itemId={craving.id} size={48} eager className="row-span-2" />
         <h2 className="col-start-2 text-xl font-semibold text-balance">
           {swaps.length === 0
-            ? t('swaps.none', { name: craving.name })
-            : t('swaps.heading', { n: swaps.length, name: craving.name })}
+            ? t('swaps.none', { name: foodName(craving.id, craving.name) })
+            : t('swaps.heading', { n: swaps.length, name: foodName(craving.id, craving.name) })}
         </h2>
         {outcome.cravingCost !== null && swaps.length > 0 && (
           <p className="col-start-2 text-xs text-muted">{t('swaps.yourCraving', { cost: outcome.cravingCost.toFixed(2) })}</p>
@@ -106,6 +107,7 @@ function SwapsOutcome({ outcome, rulesOn, profileSuburb, onAddToWeek, onChangeFo
 export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook }: { profile: Profile; onAddToWeek: (swap: WeekSwapInput) => void; onChangeFoodRules?: () => void; onCook?: (recipeId: string) => void }) {
   const services = useServices();
   const t = useT();
+  const foodName = useFoodName();
   const catalogue = useCatalogueStatus();
   const [text, setText] = useState('');
   const [outcome, setOutcome] = useState<Outcome>({ kind: 'none' });
@@ -222,7 +224,7 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
           {picklist.map((c, i) => (
             <button key={c.id} type="button" className={tile} onClick={() => pick(c)}>
               <RoundPhoto itemId={c.id} size={120} fluid eager={i < 4} className="aspect-square w-full max-w-[140px] group-focus-visible:ring-2 group-focus-visible:ring-ink group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-bg" />
-              {c.name}
+              {foodName(c.id, c.name)}
             </button>
           ))}
         </div>
@@ -275,7 +277,7 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
             <div className="flex flex-wrap gap-2">
               {categories.map((c) => (
                 <PillButton key={c.id} variant="surface" className="text-sm" onClick={() => pick(c)}>
-                  {c.category}: {c.name}
+                  {c.category}: {foodName(c.id, c.name)}
                 </PillButton>
               ))}
             </div>

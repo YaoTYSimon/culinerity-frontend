@@ -1,3 +1,5 @@
+import { useT } from '../i18n/I18nProvider';
+
 interface Props {
   /** Accessible name of the bar, e.g. "Check-in progress". */
   label: string;
@@ -9,6 +11,7 @@ interface Props {
 
 /** A slim round progress bar with "N of M", shared by the one-question-per-screen flows. */
 export function StepProgress({ label, noun, step, total }: Props) {
+  const t = useT();
   return (
     <div className="flex items-center gap-3">
       <div
@@ -17,7 +20,7 @@ export function StepProgress({ label, noun, step, total }: Props) {
         aria-valuemin={1}
         aria-valuemax={total}
         aria-valuenow={step}
-        aria-valuetext={`${noun} ${step} of ${total}`}
+        aria-valuetext={`${noun} ${t('common.stepOf', { step, total })}`}
         className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-surface"
       >
         <div
@@ -25,7 +28,7 @@ export function StepProgress({ label, noun, step, total }: Props) {
           style={{ width: `${(step / total) * 100}%` }}
         />
       </div>
-      <p className="shrink-0 text-sm text-muted" aria-hidden="true">{step} of {total}</p>
+      <p className="shrink-0 text-sm text-muted" aria-hidden="true">{t('common.stepOf', { step, total })}</p>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LANG, LANGUAGES, detectLang, languageOf, parseLang, translate, en, type MessageKey } from './index';
+import { DOMAINS, FIES_QUESTIONS } from '../domain/scoring/questionnaire';
+import { SEED_DATA } from '../sources/mock/seedData';
+import { DEFAULT_LANG, LANGUAGES, detectLang, foodName, languageOf, parseLang, translate, en, type MessageKey } from './index';
 
 const enKeys = Object.keys(en) as MessageKey[];
 const holes = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
@@ -45,6 +47,11 @@ describe('catalogue completeness', () => {
     expect(missing).toEqual([]);
   });
 
+  it('the check-in wording in the catalogue is the wording core scores', () => {
+    FIES_QUESTIONS.forEach((q, i) => expect(en[`q.fies.${i}` as MessageKey], `fies ${i}`).toBe(q));
+    for (const [id, list] of Object.entries(DOMAINS)) list.forEach((q, i) => expect(en[`q.${id}.${i}` as MessageKey], `${id}.${i}`).toBe(q));
+  });
+
   it('plural messages have a form count the language can use', () => {
     for (const l of LANGUAGES) {
       const rules = new Intl.PluralRules(l.tag);
@@ -54,6 +61,31 @@ describe('catalogue completeness', () => {
         expect([1, 2, cats], `${l.code} ${key}`).toContain(forms);
       }
     }
+  });
+});
+
+const foodIds = [...new Set(SEED_DATA.swaps.flatMap((s) => [s.cravingId, s.alternativeId]))];
+
+describe('food names', () => {
+  it.each(LANGUAGES.filter((l) => l.code !== 'en').map((l) => [l.code, l] as const))('%s: has a name for every craving and swap food, none empty, none unknown', (_code, lang) => {
+    const names = lang.names ?? {};
+    expect(foodIds.filter((id) => !(id in names))).toEqual([]);
+    for (const [id, text] of Object.entries(names)) {
+      expect(foodIds.includes(id), `unknown id ${id}`).toBe(true);
+      expect(text.trim(), id).not.toBe('');
+    }
+  });
+
+  it('falls back to the English name for an id the language lacks or empties', () => {
+    expect(foodName('en', 'burger', 'Takeaway burger')).toBe('Takeaway burger');
+    expect(foodName('vi', 'no-such-food', 'Mystery')).toBe('Mystery');
+    const vi = languageOf('vi');
+    const names = vi.names as Record<string, string>;
+    const saved = names['burger'];
+    names['burger'] = ' ';
+    expect(foodName('vi', 'burger', 'Takeaway burger')).toBe('Takeaway burger');
+    names['burger'] = saved;
+    expect(foodName('vi', 'burger', 'Takeaway burger')).toBe(saved);
   });
 });
 

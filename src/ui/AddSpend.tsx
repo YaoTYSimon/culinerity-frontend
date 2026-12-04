@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { MAX_SPEND_AMOUNT, MAX_SPEND_NOTE, parseMoney, SPEND_CATEGORIES, type SpendEntry } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
+import { dateLocale } from '../i18n/dateLocale';
 import { dayLabel } from './foodCopy';
 import { INPUT_CLASS } from './formParts';
 import { formatDollars } from './money';
@@ -7,8 +9,7 @@ import { PillButton } from './PillButton';
 
 type Category = SpendEntry['category'];
 
-const CATEGORY_LABELS: Record<Category, string> = { groceries: 'Groceries', takeaway: 'Takeaway', market: 'Market', other: 'Other' };
-export const categoryLabel = (c: Category): string => CATEGORY_LABELS[c];
+export const categoryKey = (c: Category) => `spend.cat.${c}` as const;
 
 interface Props {
   /** The time the page last rendered; sets the allowed days. */
@@ -40,7 +41,7 @@ export function atFor(day: string, now: Date): string {
 
 export const dayText = (day: string): string => {
   const [y, m, d] = day.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+  return new Date(y, m - 1, d).toLocaleDateString(dateLocale(), { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
 };
 
 /** How an instant (ISO timestamp) reads as its local day, e.g. "Thu 29 Oct". */
@@ -50,6 +51,7 @@ export const defaultId = (): string => globalThis.crypto?.randomUUID?.() ?? `${D
 
 /** Amount, optional note, category and date: one short form, saved in one tap. */
 export function AddSpend({ now, clock, onAdd, onCancel, newId = defaultId }: Props) {
+  const t = useT();
   const ids = useId();
   const amountRef = useRef<HTMLInputElement>(null);
   const [amount, setAmount] = useState('');
@@ -66,17 +68,17 @@ export function AddSpend({ now, clock, onAdd, onCancel, newId = defaultId }: Pro
     e.preventDefault();
     const value = parseMoney(amount, { allowZero: false, max: MAX_SPEND_AMOUNT });
     if (value === null) {
-      setError(`Enter an amount in dollars, above zero and up to ${formatDollars(MAX_SPEND_AMOUNT)}.`);
+      setError(t('budget.amountError', { max: formatDollars(MAX_SPEND_AMOUNT) }));
       amountRef.current?.focus();
       return;
     }
     const first = earliestDay(now);
     if (day === '') {
-      setDateError('Choose a date.');
+      setDateError(t('spend.chooseDate'));
       return;
     }
     if (day < first || day > today) {
-      setDateError(`Pick a day from ${dayText(first)} to today.`);
+      setDateError(t('spend.dayRange', { from: dayText(first) }));
       return;
     }
     const text = note.trim();
@@ -87,7 +89,7 @@ export function AddSpend({ now, clock, onAdd, onCancel, newId = defaultId }: Pro
   return (
     <form onSubmit={submit} className="grid gap-4" noValidate>
       <div>
-        <label htmlFor={`${ids}-amount`} className={label}>Amount ($)</label>
+        <label htmlFor={`${ids}-amount`} className={label}>{t('spend.amount')}</label>
         <input
           ref={amountRef} id={`${ids}-amount`} type="text" inputMode="decimal" className={INPUT_CLASS} value={amount}
           aria-invalid={error !== ''} aria-describedby={error ? `${ids}-error` : undefined}
@@ -96,18 +98,18 @@ export function AddSpend({ now, clock, onAdd, onCancel, newId = defaultId }: Pro
         {error && <p id={`${ids}-error`} className="mt-2 px-5 text-sm font-semibold text-ink">{error}</p>}
       </div>
       <div>
-        <label htmlFor={`${ids}-note`} className={label}>Note (optional)</label>
+        <label htmlFor={`${ids}-note`} className={label}>{t('spend.note')}</label>
         <input id={`${ids}-note`} type="text" maxLength={MAX_SPEND_NOTE} className={INPUT_CLASS} value={note} onChange={(e) => setNote(e.target.value)} />
       </div>
-      <div role="group" aria-label="Category" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t('spend.category')} className="flex flex-wrap gap-2">
         {SPEND_CATEGORIES.map((c) => (
           <PillButton key={c} variant={c === category ? 'primary' : 'surface'} aria-pressed={c === category} onClick={() => setCategory(c)}>
-            {CATEGORY_LABELS[c]}
+            {t(categoryKey(c))}
           </PillButton>
         ))}
       </div>
       <div>
-        <label htmlFor={`${ids}-date`} className={label}>Date</label>
+        <label htmlFor={`${ids}-date`} className={label}>{t('common.date')}</label>
         <input
           id={`${ids}-date`} type="date" className={INPUT_CLASS} value={day} min={earliestDay(now)} max={today}
           aria-invalid={dateError !== ''} aria-describedby={dateError ? `${ids}-date-error` : undefined}
@@ -116,8 +118,8 @@ export function AddSpend({ now, clock, onAdd, onCancel, newId = defaultId }: Pro
         {dateError && <p id={`${ids}-date-error`} className="mt-2 px-5 text-sm font-semibold text-ink">{dateError}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <PillButton type="submit">Save</PillButton>
-        <PillButton variant="text" onClick={onCancel}>Cancel</PillButton>
+        <PillButton type="submit">{t('common.save')}</PillButton>
+        <PillButton variant="text" onClick={onCancel}>{t('common.cancel')}</PillButton>
       </div>
     </form>
   );

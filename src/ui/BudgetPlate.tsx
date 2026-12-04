@@ -1,4 +1,5 @@
 import type { BudgetSummary } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { formatDollars } from './money';
 import { PLATE_CENTRE, PlateRim } from './PlateRim';
 
@@ -15,10 +16,11 @@ const amountSize = (text: string): number => (text.length <= 4 ? 80 : text.lengt
 
 /** The week as a plate: the rim fills with the share spent; the centre says what is left (or over, or spent). */
 export function BudgetPlate({ summary, budget, className = '' }: Props) {
+  const t = useT();
   const hasBudget = summary.percentSpent !== null && budget !== undefined;
   const over = summary.pace === 'over';
   const amount = formatDollars(!hasBudget ? summary.spent : over ? summary.over : (summary.remaining ?? 0));
-  const word = !hasBudget ? 'spent' : over ? 'over' : 'left';
+  const word = t(!hasBudget ? 'budget.plate.spent' : over ? 'budget.plate.over' : 'budget.plate.left');
   const fill = hasBudget ? Math.min(FULL, Math.max(0, summary.percentSpent ?? 0)) : 0;
 
   return (

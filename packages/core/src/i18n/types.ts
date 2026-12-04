@@ -16,6 +16,11 @@ export interface Language {
   reviewedBy?: string;
   /** Only the keys this language has translated; the rest fall back to English. */
   messages: Partial<Record<MessageKey, string>>;
+  /** Food display names by id for this language; any id left out shows its English name. */
+  names?: Names;
 }
+
+/** Display names for foods, by food id (cravings and swap foods). A missing id falls back to the English name from the data. */
+export type Names = Readonly<Record<string, string>>;
 
 export type Params = Readonly<Record<string, string | number>>;

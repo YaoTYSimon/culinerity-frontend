@@ -1,4 +1,5 @@
 import { foodSafetyData, sourcesFor, type FoodSafetyContact, type FoodSafetyData } from '@culinerity/core';
+import { EnglishPageNote } from './EnglishPageNote';
 import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 import { FocusHeading } from './FocusHeading';
@@ -30,6 +31,7 @@ export function FoodSafetyView({ data = foodSafetyData }: { data?: FoodSafetyDat
     <div className="grid gap-8">
       <header className="grid gap-3">
         <FocusHeading>{FOOD_SAFETY_TITLE}</FocusHeading>
+        <EnglishPageNote heading="official.foodSafety" official />
         <p className="text-base leading-7 text-pretty">{FOOD_SAFETY_INTRO}</p>
       </header>
 

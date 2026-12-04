@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react';
-import { BULK_TIER_LABEL, CHECKED_TIER_LABEL, NO_FILTERS, formatDistance, placeData, whereToGet, type CheckedEatery, type RankedBulk } from '@culinerity/core';
+import { NO_FILTERS, formatDistance, placeData, whereToGet, type CheckedEatery, type RankedBulk } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
 import { GroupNote } from './NearbyBulk';
 import { NearbyBulkRow } from './NearbyBulkRow';
@@ -13,7 +14,6 @@ import { useBulkPlaces } from './useBulkPlaces';
 import { originPhrase, useOrigin } from './useOrigin';
 
 export const WHERE_LABEL = 'Where to get it';
-const NONE_NEARBY = 'Nothing close by';
 
 function Group({ title, kind, rows, showDetails }: { title: string; kind: 'supermarket' | 'takeaway'; rows: RankedBulk[]; showDetails: boolean }) {
   const id = useId();
@@ -30,12 +30,13 @@ function Group({ title, kind, rows, showDetails }: { title: string; kind: 'super
 
 /** Venues we have read the menu of. Same short row: name, distance, round Maps button. */
 function CheckedGroup({ rows }: { rows: CheckedEatery[] }) {
+  const t = useT();
   const id = useId();
   if (rows.length === 0) return null;
   return (
     <div className="grid gap-3">
-      <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind="takeaway" />Takeaway</h3>
-      <GroupNote text={CHECKED_TIER_LABEL} />
+      <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind="takeaway" />{t('where.takeaway')}</h3>
+      <GroupNote text={t('nearby.checkedTier')} />
       <ul aria-labelledby={id} className="grid gap-4">
         {rows.map(({ place: p, distanceM }) => (
           <li key={p.id} className="flex items-start justify-between gap-3">
@@ -57,6 +58,7 @@ function CheckedGroup({ rows }: { rows: CheckedEatery[] }) {
  * the position stays on the device and shows as distance only once the person has chosen it.
  */
 export function WhereToGet({ cravingId, profileSuburb, today }: { cravingId: string; profileSuburb?: string; today?: string }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [details, setDetails] = useState(false);
   const panel = useId();
@@ -70,7 +72,7 @@ export function WhereToGet({ cravingId, profileSuburb, today }: { cravingId: str
   const found = useMemo(() => (view.mode === 'shown' ? whereToGet(view.ranked, cravingId, undefined, { checked: placeData.places, origin: origin ?? undefined }) : null), [view, cravingId, origin]);
   const any = found !== null && (found.supermarkets.length > 0 || found.eateries.length > 0 || found.checkedEateries.length > 0);
   return (
-    <section aria-label={WHERE_LABEL} className="grid gap-4">
+    <section aria-label={t('where.title')} className="grid gap-4">
       <PillButton
         variant="surface"
         aria-expanded={open}
@@ -78,34 +80,34 @@ export function WhereToGet({ cravingId, profileSuburb, today }: { cravingId: str
         onClick={() => setOpen((v) => !v)}
         className="min-h-12 justify-between gap-3 justify-self-start"
       >
-        <span className="inline-flex items-center gap-2"><PinGlyph />{WHERE_LABEL}</span>
+        <span className="inline-flex items-center gap-2"><PinGlyph />{t('where.title')}</span>
         <Chevron open={open} />
       </PillButton>
       <div id={panel} hidden={!open} className="grid gap-4">
         {open && (
           <>
             <OriginControls state={o} idPrefix={`where-${cravingId}`} profileSuburb={profileSuburb} />
-            {origin?.label && <p className="text-sm text-muted">{originPhrase(origin)}</p>}
+            {origin?.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
             {found && (
               <div className="grid gap-5">
-                <GroupNote text={BULK_TIER_LABEL} />
+                <GroupNote text={t('bulk.tier')} />
                 {any ? (
                   <>
-                    <Group title="Supermarkets" kind="supermarket" rows={found.supermarkets} showDetails={details} />
+                    <Group title={t('where.supermarkets')} kind="supermarket" rows={found.supermarkets} showDetails={details} />
                     <CheckedGroup rows={found.checkedEateries} />
-                    <Group title={found.checkedEateries.length > 0 ? 'More takeaway' : 'Takeaway'} kind="takeaway" rows={found.eateries} showDetails={details} />
+                    <Group title={found.checkedEateries.length > 0 ? t('where.moreTakeaway') : t('where.takeaway')} kind="takeaway" rows={found.eateries} showDetails={details} />
                     <button
                       type="button"
                       aria-expanded={details}
                       onClick={() => setDetails((d) => !d)}
                       className="focus-ring motion-colors inline-flex min-h-11 items-center gap-2 justify-self-start rounded-full text-sm font-semibold"
                     >
-                      {details ? 'Hide details' : 'Show details'}
+                      {details ? t('where.hide') : t('where.show')}
                       <Chevron open={details} />
                     </button>
                   </>
                 ) : (
-                  <p className="text-base font-semibold">{NONE_NEARBY}</p>
+                  <p className="text-base font-semibold">{t('where.none')}</p>
                 )}
               </div>
             )}

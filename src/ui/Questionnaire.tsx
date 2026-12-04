@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { DOMAINS, FIES_QUESTIONS, FREQUENCIES, type Answers, type DomainId, computeScore } from '@culinerity/core';
+import { DOMAINS, FIES_QUESTIONS, type MessageKey, type Answers, type DomainId, computeScore } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { photoUrl } from '../assets/photos';
 import { PillButton } from './PillButton';
 import { RoundPhoto } from './RoundPhoto';
@@ -13,13 +14,16 @@ interface Props {
 const DOMAIN_IDS = Object.keys(DOMAINS) as DomainId[];
 
 type Step =
-  | { kind: 'fies'; index: number; text: string }
-  | { kind: 'domain'; id: DomainId; index: number; text: string };
+  | { kind: 'fies'; index: number; key: MessageKey }
+  | { kind: 'domain'; id: DomainId; index: number; key: MessageKey };
 
-/** FIES first, then each domain's items in order. Wording and scoring stay in core. */
+/**
+ * FIES first, then each domain's items in order. Scoring stays in core; the wording is in the catalogue
+ * (q.fies.N and q.B.N ...), and a test checks the English there is the core wording.
+ */
 const STEPS: Step[] = [
-  ...FIES_QUESTIONS.map((text, index): Step => ({ kind: 'fies', index, text })),
-  ...DOMAIN_IDS.flatMap((id) => DOMAINS[id].map((text, index): Step => ({ kind: 'domain', id, index, text }))),
+  ...FIES_QUESTIONS.map((_, index): Step => ({ kind: 'fies', index, key: `q.fies.${index}` as MessageKey })),
+  ...DOMAIN_IDS.flatMap((id) => DOMAINS[id].map((_, index): Step => ({ kind: 'domain', id, index, key: `q.${id}.${index}` as MessageKey }))),
 ];
 const TOTAL = STEPS.length;
 
@@ -43,6 +47,7 @@ function Pill({ label, selected, onSelect }: { label: string; selected: boolean;
 
 /** One question per screen. Answering moves on; Back keeps earlier answers selected. */
 export function Questionnaire({ onComplete, onSkip }: Props) {
+  const t = useT();
   const [answers, setAnswers] = useState<Answers>(empty);
   const [step, setStep] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -76,10 +81,10 @@ export function Questionnaire({ onComplete, onSkip }: Props) {
   const value = answered();
 
   return (
-    <section className="flex min-h-[calc(100svh-9rem)] flex-col text-ink" aria-label="Check-in">
-      <StepProgress label="Check-in progress" noun="Question" step={step + 1} total={TOTAL} />
+    <section className="flex min-h-[calc(100svh-9rem)] flex-col text-ink" aria-label={t('checkin.label')}>
+      <StepProgress label={t('checkin.progress')} noun={t('checkin.noun')} step={step + 1} total={TOTAL} />
       <div role="status" aria-live="polite" className="sr-only">
-        Question {step + 1} of {TOTAL}: {current.text}
+        {t('checkin.question', { step: step + 1, total: TOTAL })}: {t(current.key)}
       </div>
 
       <div className="mt-4 flex justify-end">
@@ -92,42 +97,40 @@ export function Questionnaire({ onComplete, onSkip }: Props) {
           tabIndex={-1}
           className="font-display text-[27px] leading-tight font-bold text-balance outline-none"
         >
-          {current.text}
+          {t(current.key)}
         </h1>
         <p className="text-sm text-pretty text-muted">
-          {current.kind === 'fies'
-            ? 'Answer for the past 4 weeks, only as far as you are comfortable.'
-            : 'Thinking about the past 4 weeks, how often was this true?'}
+          {t(current.kind === 'fies' ? 'checkin.fiesHint' : 'checkin.domainHint')}
         </p>
       </div>
 
       <div
         role="group"
-        aria-label="Answers"
+        aria-label={t('checkin.answers')}
         className={`mt-6 grid gap-3 ${current.kind === 'fies' ? 'grid-cols-2' : 'grid-cols-1'}`}
       >
         {current.kind === 'fies' ? (
           <>
-            <Pill label="Yes" selected={value === true} onSelect={() => answerFies(true)} />
-            <Pill label="No" selected={value === false} onSelect={() => answerFies(false)} />
+            <Pill label={t('checkin.yes')} selected={value === true} onSelect={() => answerFies(true)} />
+            <Pill label={t('checkin.no')} selected={value === false} onSelect={() => answerFies(false)} />
           </>
         ) : (
-          FREQUENCIES.map((f, v) => (
-            <Pill key={f} label={f} selected={value === v} onSelect={() => answerDomain(v)} />
+          [0, 1, 2, 3, 4].map((v) => (
+            <Pill key={v} label={t(`freq.${v}` as MessageKey)} selected={value === v} onSelect={() => answerDomain(v)} />
           ))
         )}
       </div>
 
       <div className="mt-auto grid gap-2 pt-8">
         <div className="flex items-center justify-between">
-          <PillButton variant="text" onClick={() => setStep(Math.max(0, step - 1))} className="-ml-3">
-            Back
+          <PillButton variant="text" onClick={() => setStep(Math.max(0, step - 1))} className="-ms-3">
+            {t('common.back')}
           </PillButton>
-          <PillButton variant="text" onClick={onSkip} className="-mr-3">
-            Skip for now
+          <PillButton variant="text" onClick={onSkip} className="-me-3">
+            {t('checkin.skip')}
           </PillButton>
         </div>
-        <p className="text-center text-xs text-muted">Answers stay on this phone</p>
+        <p className="text-center text-xs text-muted">{t('checkin.private')}</p>
       </div>
     </section>
   );

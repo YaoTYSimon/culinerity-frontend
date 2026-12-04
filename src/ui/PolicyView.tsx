@@ -11,6 +11,7 @@ import { CompactRows } from './CompactRows';
 import { Disclosure } from './Disclosure';
 import { FoodAccessHeatmap } from './FoodAccessHeatmap';
 import { ExternalLink } from './ExternalLink';
+import { EnglishPageNote } from './EnglishPageNote';
 import { PageHeader } from './PageHeader';
 import { ScaleRows } from './ScaleRows';
 import { ShareDial } from './ShareDial';
@@ -259,6 +260,7 @@ export function PolicyView({ now, source = DEFAULT_SOURCE }: Props) {
         <PageHeader photo="policy-shared-meal" size={80}>
           <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none max-[359px]:text-[26px]">What we know about food insecurity.</h1>
         </PageHeader>
+        <EnglishPageNote heading="official.policy" />
         <p className="text-base text-pretty text-muted">
           Published figures and their sources. Different surveys, so never added together.
         </p>

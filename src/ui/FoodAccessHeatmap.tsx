@@ -15,6 +15,8 @@ import {
   type CouncilAccess,
   type Place,
 } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
+import { dateLocale } from '../i18n/dateLocale';
 import { buildDataLicences } from '../content/dataLicences';
 import { Disclosure } from './Disclosure';
 import { PillButton } from './PillButton';
@@ -41,6 +43,7 @@ const ANCHORS = new Map(MAP_COUNCILS.filter((c) => c.core).map((c) => [c.name, c
 
 /** Food access by council: checked places on a heat map drawn on the device, with a ranked list as the source of truth. No request, no storage. */
 export function FoodAccessHeatmap({ now, places = placeData.places, population = COUNCIL_POPULATION }: Props) {
+  const t = useT();
   const rows = useMemo(() => countByCouncil(runningPlaces([...places], iso(now)), population), [places, population, now]);
   const hasPopulation = rows.every((r) => r.per10k !== null);
   const [picked, setPicked] = useState<AccessMeasure>('per10k');
@@ -50,29 +53,27 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
   const max = Math.max(0, ...rows.map(valueOf));
   const byName = new Map(rows.map((r) => [r.name, r]));
   const total = rows.reduce((s, r) => s + r.count, 0);
-  const unit = measure === 'count' ? 'places' : 'places per 10,000 residents';
+  const unit = t(measure === 'count' ? 'heat.unitCount' : 'heat.unitPer10k');
   const titleId = useId();
   const licences = buildDataLicences(null).filter((l) => l.id === 'vicmap-lga' || l.id === 'abs-erp');
 
   const legend = [0, 1, 2, 3, 4].map((s) => {
     const hi = (max * s) / 4;
-    return { s, text: s === 0 ? 'None' : `up to ${fmt(measure === 'count' ? Math.ceil(hi) : hi, measure)}` };
+    return { s, text: s === 0 ? t('heat.none') : t('heat.upTo', { n: fmt(measure === 'count' ? Math.ceil(hi) : hi, measure) }) };
   });
-  const summary = `Map of Greater Melbourne councils shaded by ${unit}. ${ranked[0] ? `Most: ${councilLabel(ranked[0].name)}, ${fmt(valueOf(ranked[0]), measure)}.` : ''} The ranked list below has every figure.`;
+  const summary = t('heat.mapLabel', { unit, most: ranked[0] ? t('heat.most', { name: councilLabel(ranked[0].name), value: fmt(valueOf(ranked[0]), measure) }) : '' }).replace('  ', ' ');
 
   return (
     <div className="grid gap-4">
-      <p className="text-base text-pretty">
-        Places we have checked, not all provision. Councils with fewer checked places may still have plenty of help.
-      </p>
+      <p className="text-base text-pretty">{t('heat.intro')}</p>
 
       {hasPopulation && (
-        <div role="group" aria-label="Measure" className="flex flex-wrap gap-2">
-          <PillButton variant={measure === 'per10k' ? 'primary' : 'surface'} aria-pressed={measure === 'per10k'} onClick={() => setPicked('per10k')}>Per 10,000 residents</PillButton>
-          <PillButton variant={measure === 'count' ? 'primary' : 'surface'} aria-pressed={measure === 'count'} onClick={() => setPicked('count')}>Places</PillButton>
+        <div role="group" aria-label={t('heat.measure')} className="flex flex-wrap gap-2">
+          <PillButton variant={measure === 'per10k' ? 'primary' : 'surface'} aria-pressed={measure === 'per10k'} onClick={() => setPicked('per10k')}>{t('heat.per10k')}</PillButton>
+          <PillButton variant={measure === 'count' ? 'primary' : 'surface'} aria-pressed={measure === 'count'} onClick={() => setPicked('count')}>{t('heat.places')}</PillButton>
         </div>
       )}
-      {!hasPopulation && <p className="text-sm text-pretty text-muted">Counts only. No population figure for these councils.</p>}
+      {!hasPopulation && <p className="text-sm text-pretty text-muted">{t('heat.countsOnly')}</p>}
 
       <svg
         role="img"
@@ -100,7 +101,7 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
         })}
       </svg>
 
-      <ul aria-label="Legend" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <ul aria-label={t('heat.legend')} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         {legend.map((l) => (
           <li key={l.s} className="flex items-center gap-2">
             <span aria-hidden="true" className="inline-block size-4 rounded-full" style={{ background: heatFill(l.s) }} />
@@ -108,9 +109,9 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
           </li>
         ))}
       </ul>
-      <p className="text-sm text-pretty text-muted">Stronger colour means more. The number on each area is the figure in the list.</p>
+      <p className="text-sm text-pretty text-muted">{t('heat.stronger')}</p>
 
-      <h3 id={titleId} className="text-lg font-semibold text-balance">Ranked, most first</h3>
+      <h3 id={titleId} className="text-lg font-semibold text-balance">{t('heat.ranked')}</h3>
       <ol aria-labelledby={titleId} className="grid gap-3">
         {ranked.map((r, i) => {
           const v = valueOf(r);
@@ -124,17 +125,17 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
                 <div className="h-2 rounded-full" style={{ width: `${max > 0 ? Math.max(v > 0 ? 3 : 0, (v / max) * 100) : 0}%`, background: heatFill(Math.max(1, heatStep(v, max))) }} />
               </div>
               <p className="text-sm text-muted">
-                {r.count} {r.count === 1 ? 'place' : 'places'}{r.residents ? `, ${r.residents.toLocaleString('en-AU')} residents` : ''}
+                {t('heat.count', { n: r.count })}{r.residents ? `, ${t('heat.residents', { n: r.residents.toLocaleString(dateLocale()) })}` : ''}
               </p>
             </li>
           );
         })}
       </ol>
 
-      <Disclosure summary="About these figures">
+      <Disclosure summary={t('heat.about')}>
         <div className="grid gap-2 pt-1 text-sm text-pretty">
-          <p>{total} checked places: food relief, community meals, markets, grocers and co-ops. Takeaways, cafes and restaurants are not counted. Each is placed in the council its coordinates fall in.</p>
-          {hasPopulation && <p>Residents are the ABS estimate at {POPULATION_PERIOD}. Visitors and workers are not counted, so the City of Melbourne can read low.</p>}
+          <p>{t('heat.aboutTotal', { n: total })}</p>
+          {hasPopulation && <p>{t('heat.aboutResidents', { period: POPULATION_PERIOD })}</p>}
           {licences.map((l) => <p key={l.id}>{l.text}</p>)}
         </div>
       </Disclosure>

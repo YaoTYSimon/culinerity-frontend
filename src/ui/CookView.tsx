@@ -38,7 +38,7 @@ function Nothing({ text, linkLabel, onLink }: { text: string; linkLabel: string;
   return (
     <div className="grid justify-items-start gap-1">
       <p className="text-base text-pretty">{text}</p>
-      <PillButton variant="text" className="-ml-3" onClick={onLink}>{linkLabel}</PillButton>
+      <PillButton variant="text" className="-ms-3" onClick={onLink}>{linkLabel}</PillButton>
     </div>
   );
 }
@@ -108,7 +108,7 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
           status={
             <div className="grid justify-items-start gap-1">
               <UndoStatus text={message?.text ?? null} onUndo={message?.restore ?? null} />
-              {shopping.length > 0 && <PillButton variant="text" className="-ml-3" onClick={() => onNavigate('pantry')}>See my shopping list</PillButton>}
+              {shopping.length > 0 && <PillButton variant="text" className="-ms-3" onClick={() => onNavigate('pantry')}>{t('shopping.title')}</PillButton>}
             </div>
           }
         />

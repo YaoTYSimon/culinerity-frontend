@@ -1,5 +1,5 @@
 import { CRAVING_TYPES, type CravingTypeId, type FoodItem } from '@culinerity/core';
-import { keyOf, useT } from '../i18n/I18nProvider';
+import { keyOf, useFoodName, useT } from '../i18n/I18nProvider';
 import { photoFor } from '../assets/photos';
 import { CRAVING_ICON, CravingTypeIcon } from './cravingTypeIcons';
 import { RecipeIcon, iconKindFor } from './recipeIcons';
@@ -33,6 +33,7 @@ const ring = 'group-focus-visible:ring-2 group-focus-visible:ring-ink group-focu
 
 /** The round photo (or round icon when there is no photo) tiles, one per craving. */
 export function CravingTiles({ cravings, onPick }: { cravings: FoodItem[]; onPick: (c: FoodItem) => void }) {
+  const foodName = useFoodName();
   return (
     <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
       {cravings.map((c, i) => (
@@ -42,7 +43,7 @@ export function CravingTiles({ cravings, onPick }: { cravings: FoodItem[]; onPic
           ) : (
             <RecipeIcon kind={CRAVING_ICON[c.id] ?? iconKindFor(c.id)} size="fill" className={ring} />
           )}
-          {c.name}
+          {foodName(c.id, c.name)}
         </button>
       ))}
     </div>
