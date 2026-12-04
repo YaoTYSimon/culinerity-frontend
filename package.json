@@ -25,6 +25,7 @@
     "build:population": "node scripts/build-lga-population.mjs",
     "build:centroids": "node scripts/build-centroids.mjs",
     "build:addresses": "node scripts/build-addresses.mjs",
+    "export:translations": "node scripts/export-translation-review.mjs",
     "dev:all": "node scripts/dev-all.mjs"
   },
   "dependencies": {

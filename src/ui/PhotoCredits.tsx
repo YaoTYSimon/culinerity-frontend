@@ -1,6 +1,7 @@
 import { PHOTO_CREDITS } from '../assets/photos';
+import { CREDIT_LINK } from './creditLink';
 
-const link = 'underline underline-offset-2 hover:text-ink focus-ring rounded-full';
+const link = CREDIT_LINK;
 
 export function PhotoCredits() {
   return (

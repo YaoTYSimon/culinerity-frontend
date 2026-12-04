@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { LANGUAGES, translate } from '@culinerity/core';
+import { LANGUAGES, isSpeakerChecked, translate } from '@culinerity/core';
 import { useI18n } from './I18nProvider';
 
 const Globe = () => (
@@ -86,10 +86,17 @@ export function LanguageSwitcher({ open: controlled, onOpenChange }: { open?: bo
   );
 }
 
-/** "Draft, not yet checked by a speaker", in the language and in English, under the switcher while the language is unreviewed. */
+/** "Draft, not yet checked by a speaker" (or "Checked by a speaker on DATE" once a role and date are recorded), in the language and in English, under the switcher. */
 export function DraftNote() {
   const { language, t } = useI18n();
-  if (language.reviewed) return null;
+  if (language.code === 'en') return null;
+  if (isSpeakerChecked(language)) {
+    return (
+      <div role="note" className="grid gap-0.5 px-4 pb-2 text-xs text-pretty text-muted">
+        <p lang="en" dir="ltr" className="justify-self-start">Checked by a speaker on {language.reviewedOn}</p>
+      </div>
+    );
+  }
   return (
     <div role="note" className="grid gap-0.5 px-4 pb-2 text-xs text-pretty text-muted">
       <p lang={language.tag} dir={language.dir}>{t('lang.draft')}</p>

@@ -48,6 +48,11 @@ export const LANGUAGES: readonly Language[] = [
   { code: 'ta', native: 'தமிழ்', tag: 'ta', dir: 'ltr', reviewed: false, messages: ta, names: taNames },
 ];
 
+/** True only when a speaker's check is recorded in full: marked reviewed, with a role and a date. English is the source, never "checked". */
+export function isSpeakerChecked(language: Language): boolean {
+  return language.code !== 'en' && language.reviewed && !!language.reviewedBy?.trim() && !!language.reviewedOn?.trim();
+}
+
 export const DEFAULT_LANG: LangCode = 'en';
 
 export function languageOf(code: LangCode): Language {

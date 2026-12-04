@@ -1,6 +1,7 @@
+import { CREDIT_LINK } from './creditLink';
 import { culturalSources } from '@culinerity/core';
 
-const link = 'underline underline-offset-2 hover:text-ink focus-ring rounded-full';
+const link = CREDIT_LINK;
 const CC_BY = 'https://creativecommons.org/licenses/by/4.0/';
 
 /**

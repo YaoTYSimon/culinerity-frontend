@@ -12,8 +12,10 @@ export interface Language {
   dir: 'ltr' | 'rtl';
   /** True only once a named speaker has checked the whole catalogue. No language ships as reviewed by default. */
   reviewed: boolean;
-  /** Who checked it and when; present only with `reviewed: true`. */
+  /** The role of who checked it, e.g. 'community translator'. Role text only: never a personal name or contact. */
   reviewedBy?: string;
+  /** ISO date (YYYY-MM-DD) of the check. The app says "Checked by a speaker" only when both `reviewedBy` and `reviewedOn` are set. */
+  reviewedOn?: string;
   /** Only the keys this language has translated; the rest fall back to English. */
   messages: Partial<Record<MessageKey, string>>;
   /** Food display names by id for this language; any id left out shows its English name. */

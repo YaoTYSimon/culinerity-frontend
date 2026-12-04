@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CRAVING_TYPES, FILTER_GROUPS, en, type LangCode } from '@culinerity/core';
+import { CRAVING_TYPES, FILTER_GROUPS, LANGUAGES, en, type LangCode } from '@culinerity/core';
 import { Header } from '../ui/Header';
+import { DraftNote } from './LanguageSwitcher';
 import { GROUPS } from '../ui/Menu';
 import { Welcome } from '../ui/Welcome';
 import { Dock, DOCK_ITEMS } from '../ui/Dock';
@@ -121,6 +122,39 @@ describe('switcher', () => {
       const { unmount } = render(<I18nProvider store={memory(code)}><Header view="swaps" onNavigate={() => {}} /></I18nProvider>);
       expect(screen.getByRole('note'), code).toBeInTheDocument();
       unmount();
+    }
+  });
+
+  it('no language currently shows "Checked by a speaker"', () => {
+    for (const l of LANGUAGES.filter((l) => l.code !== 'en')) {
+      const { unmount } = render(<I18nProvider store={memory(l.code)}><DraftNote /></I18nProvider>);
+      expect(screen.getByRole('note'), l.code).toHaveTextContent('Draft, not yet checked by a speaker');
+      expect(screen.getByRole('note'), l.code).not.toHaveTextContent('Checked by a speaker');
+      unmount();
+    }
+  });
+
+  it('switches to "Checked by a speaker on DATE" only when both a role and a date are set', () => {
+    const viet = LANGUAGES.find((l) => l.code === 'vi')!;
+    const original = { reviewed: viet.reviewed, reviewedBy: viet.reviewedBy, reviewedOn: viet.reviewedOn };
+    const show = () => {
+      const { unmount } = render(<I18nProvider store={memory('vi')}><DraftNote /></I18nProvider>);
+      const text = screen.getByRole('note').textContent;
+      unmount();
+      return text;
+    };
+    try {
+      viet.reviewedBy = 'community translator';
+      expect(show()).toContain('Draft, not yet checked');
+      viet.reviewedBy = undefined;
+      viet.reviewedOn = '2027-01-15';
+      expect(show()).toContain('Draft, not yet checked');
+      viet.reviewedBy = 'community translator';
+      expect(show()).toContain('Draft, not yet checked'); // not marked reviewed
+      viet.reviewed = true;
+      expect(show()).toBe('Checked by a speaker on 2027-01-15');
+    } finally {
+      Object.assign(viet, original);
     }
   });
 
