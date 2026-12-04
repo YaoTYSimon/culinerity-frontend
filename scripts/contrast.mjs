@@ -49,6 +49,12 @@ export function checkThemes(css) {
       pair('accent-ink on accent (button text)', 'accent-ink', 'accent', TEXT),
       pair('accent (primary fill) on bg', 'accent', 'bg', CONTROL),
       // Focus ring, selected-dot ring and the dot outline are drawn in ink (or muted) against the ground.
+      // The focus ring (focus-ring: ring-2 ring-ink) is drawn outside the control's edge, so it meets the page ground
+      // (bg) or the panel tone (surface), never the control's own fill. Same pairs as the control-edge rows below.
+      pair('focus ring (ink) vs bg', 'ink', 'bg', CONTROL),
+      pair('focus ring (ink) vs surface', 'ink', 'surface', CONTROL),
+      // A selected control (the language pill, the current dock item) is accent against the surface tone around it.
+      pair('accent (selected control) on surface', 'accent', 'surface', CONTROL),
       pair('ink on bg as control edge', 'ink', 'bg', CONTROL),
       pair('ink on surface as control edge', 'ink', 'surface', CONTROL),
       pair('muted on bg as control edge', 'muted', 'bg', CONTROL),

@@ -9,6 +9,9 @@ import { ThemeSwatches } from './ThemeSwatches';
 import { DeleteDialog, GuestAvatar, ProfileBlock } from './ProfileMenu';
 import type { NavTarget, View } from './views';
 
+/** What the Menu lists: everything except the accessibility statement, which is reached from Data and policy. */
+type MenuTarget = Exclude<NavTarget, 'accessibility'>;
+
 interface Props {
   current: View;
   /** Controlled open state (optional; the Menu keeps its own otherwise). */
@@ -19,7 +22,7 @@ interface Props {
   onCreateProfile?: () => void;
 }
 
-export const GROUPS: { id: string; heading: string; items: { to: NavTarget; label: string }[] }[] = [
+export const GROUPS: { id: string; heading: string; items: { to: MenuTarget; label: string }[] }[] = [
   {
     id: 'today',
     heading: 'Today',
@@ -269,7 +272,7 @@ function DestinationButton({
   buttonRef,
   onPick,
 }: {
-  to: NavTarget;
+  to: MenuTarget;
   t: TFunction;
   current: boolean;
   buttonRef?: RefObject<HTMLButtonElement | null>;

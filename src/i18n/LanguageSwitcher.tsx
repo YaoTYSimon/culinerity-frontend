@@ -14,9 +14,14 @@ const Globe = () => (
  * per language, each written in its own script. The panel drops over the page like the Menu's (it is placed
  * against the nearest positioned ancestor, the header). Escape or a tap outside closes it.
  */
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ open: controlled, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void } = {}) {
   const { lang, language, setLang, t } = useI18n();
-  const [open, setOpen] = useState(false);
+  const [own, setOwn] = useState(false);
+  const open = controlled ?? own;
+  const setOpen = (next: boolean) => {
+    setOwn(next);
+    onOpenChange?.(next);
+  };
   const button = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const panelId = useId();

@@ -8,8 +8,9 @@ import { CravingSearch } from './ui/CravingSearch';
 import { BudgetDisclosure } from './ui/BudgetDisclosure';
 import { CreateProfile } from './ui/CreateProfile';
 import { Greeting } from './ui/Greeting';
+import { AccessibilityView } from './ui/AccessibilityView';
 import { Dock } from './ui/Dock';
-import { Header } from './ui/Header';
+import { Header, type Panel } from './ui/Header';
 import { MealsView } from './ui/MealsView';
 import { MyFood } from './ui/MyFood';
 import { PillButton } from './ui/PillButton';
@@ -79,6 +80,7 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
   });
   // A guest making a profile from the header: shown in place of the page, so there is still one h1.
   const [creating, setCreating] = useState(false);
+  const [panel, setPanel] = useState<Panel>(null);
   // Welcome's food button opens the setup even if settings exist; any other navigation resets it.
   const [foodWizard, setFoodWizard] = useState(false);
   // A swap's 'Cook it' opens that recipe on Cook; CookView reads it once when it opens.
@@ -102,6 +104,7 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
   const food = profile.foodProfile;
   const activeOccasion = food ? occasionsOn(calendar(), food.occasions, food.dismissed, clockNow)[0] : undefined;
   const go = (to: NavTarget) => {
+    setPanel(null);
     setCreating(false);
     setFoodWizard(false);
     setView(to === 'home' ? homeFor(profile) : to);
@@ -121,7 +124,7 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
         >
           {t('shell.skip')}
         </a>
-        <Header view={view} onNavigate={go} onCreateProfile={() => setCreating(true)} />
+        <Header view={view} onNavigate={go} onCreateProfile={() => setCreating(true)} panel={panel} onPanelChange={setPanel} />
         {/* A delete that left data behind and signed the person out of their last profile lands here. */}
         {auth && auth.current === null && auth.removeNotice && (
           <div className="px-4 pb-2">
@@ -248,7 +251,9 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
 
           {!creating && view === 'foodsafety' && <FoodSafetyView />}
 
-          {!creating && view === 'policy' && <PolicyView now={clockNow} />}
+          {!creating && view === 'policy' && <PolicyView now={clockNow} onOpenAccessibility={() => go('accessibility')} />}
+
+          {!creating && view === 'accessibility' && <AccessibilityView onBack={() => go('policy')} />}
 
           {!creating && view === 'support' && (
             <SupportPanel suburb={profile.suburb} />

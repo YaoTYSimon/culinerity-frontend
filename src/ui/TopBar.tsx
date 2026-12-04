@@ -6,13 +6,13 @@ import { DraftNote, LanguageSwitcher } from '../i18n/LanguageSwitcher';
  * the page can still change it) and whatever the screen adds (the Menu). The draft line sits under it.
  * The row is `relative` so the switcher's and the Menu's panels drop over the page from its bottom edge.
  */
-export function TopBar({ children }: { children?: ReactNode }) {
+export function TopBar({ children, langOpen, onLangOpenChange }: { children?: ReactNode; langOpen?: boolean; onLangOpenChange?: (open: boolean) => void }) {
   return (
     <header className="relative">
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2">
         <p className="text-base font-extrabold tracking-tight">Culinerity</p>
         <div className="ms-auto flex items-center gap-2">
-          <LanguageSwitcher />
+          <LanguageSwitcher open={langOpen} onOpenChange={onLangOpenChange} />
           {children}
         </div>
       </div>

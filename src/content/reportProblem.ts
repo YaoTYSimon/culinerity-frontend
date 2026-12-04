@@ -13,3 +13,9 @@ export function reportProblemHref(place: Pick<BulkPlace, 'id' | 'name'>, contact
   const body = `Place id: ${place.id}\nName: ${place.name}\nWhat is wrong (closed, moved, wrong, other): `;
   return `mailto:${contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+/** A mailto for an accessibility problem, from the same owner-set contact. Nothing about the person is added. Null until the contact is set. */
+export function reportAccessibilityHref(contact: string = REPORT_PROBLEM_CONTACT): string | null {
+  if (!contact) return null;
+  return `mailto:${contact}?subject=${encodeURIComponent('Accessibility problem')}&body=${encodeURIComponent('Which page, and what got in the way: ')}`;
+}
