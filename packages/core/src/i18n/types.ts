@@ -1,7 +1,7 @@
 import type { MessageKey } from './en';
 
 /** The languages the app can show. `en` is the source of truth; the rest are drafts until a speaker signs off. */
-export type LangCode = 'en' | 'zh-Hans' | 'vi' | 'ar' | 'pa' | 'el' | 'hi' | 'yue';
+export type LangCode = 'en' | 'zh-Hans' | 'vi' | 'ar' | 'pa' | 'el' | 'hi' | 'yue' | 'it' | 'es' | 'si' | 'ur' | 'tr' | 'ta';
 
 export interface Language {
   code: LangCode;

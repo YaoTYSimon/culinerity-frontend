@@ -10,7 +10,7 @@ describe('catalogue completeness', () => {
   it('English is first, left to right, and the only language not marked as a draft', () => {
     expect(LANGUAGES[0].code).toBe('en');
     expect(LANGUAGES[0].dir).toBe('ltr');
-    expect(LANGUAGES.filter((l) => !l.reviewed).map((l) => l.code)).toEqual(['zh-Hans', 'vi', 'ar', 'pa', 'el', 'hi', 'yue']);
+    expect(LANGUAGES.filter((l) => !l.reviewed).map((l) => l.code)).toEqual(['zh-Hans', 'vi', 'ar', 'pa', 'el', 'hi', 'yue', 'it', 'es', 'si', 'ur', 'tr', 'ta']);
   });
 
   it('no language is marked reviewed without a named reviewer', () => {
@@ -134,11 +134,15 @@ describe('language choice', () => {
     expect(detectLang(['yue'])).toBe('yue');
     expect(detectLang(['ar-EG'])).toBe('ar');
     expect(detectLang(['fr-FR', 'el'])).toBe('el');
+    expect(detectLang(['ur-PK'])).toBe('ur');
+    expect(detectLang(['si-LK', 'en'])).toBe('si');
+    expect(detectLang(['ta-LK'])).toBe('ta');
+    expect(detectLang(['tr', 'es'])).toBe('tr');
     expect(detectLang(['fr-FR'])).toBe(DEFAULT_LANG);
     expect(detectLang(undefined)).toBe(DEFAULT_LANG);
   });
 
-  it('only Arabic is right to left', () => {
-    expect(LANGUAGES.filter((l) => l.dir === 'rtl').map((l) => l.code)).toEqual(['ar']);
+  it('only Arabic and Urdu are right to left', () => {
+    expect(LANGUAGES.filter((l) => l.dir === 'rtl').map((l) => l.code)).toEqual(['ar', 'ur']);
   });
 });
