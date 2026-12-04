@@ -1,6 +1,8 @@
 import { useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { AuthContext } from '../auth/useAuth';
+import { keyOf, useT, type TFunction } from '../i18n/I18nProvider';
 import { Avatar } from './Avatar';
+import { DEST_ICONS } from './destinationIcons';
 import { GROUP_ICONS } from './menuIcons';
 import { PillButton } from './PillButton';
 import { ThemeSwatches } from './ThemeSwatches';
@@ -72,6 +74,7 @@ export const GROUPS: { id: string; heading: string; items: { to: NavTarget; labe
  * Escape closes it and focus returns to the button. Outside an AuthProvider there is no profile block.
  */
 export function Menu({ current, onNavigate, open: controlled, onOpenChange, onCreateProfile = () => {} }: Props) {
+  const t = useT();
   const auth = useContext(AuthContext);
   const [own, setOwn] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -116,10 +119,10 @@ export function Menu({ current, onNavigate, open: controlled, onOpenChange, onCr
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => (open ? close() : setOpen(true))}
-        className={auth ? 'gap-2 pl-1.5 pr-4' : 'px-4'}
+        className={auth ? 'gap-2 ps-1.5 pe-4' : 'px-4'}
       >
         {auth && (person ? <Avatar name={person.name} colour={person.colour} size={36} /> : <GuestAvatar />)}
-        Menu
+        {t('shell.menu')}
       </PillButton>
       {open && (
         <div id={panelId} className="absolute inset-x-0 top-full z-10 grid max-h-[calc(100dvh-7rem-var(--dock-h))] content-start gap-2 overflow-y-auto overscroll-contain bg-surface px-4 pb-4 pt-1">
@@ -169,6 +172,7 @@ function MenuGroups({
   homeItem: RefObject<HTMLButtonElement | null>;
   onPick: (to: NavTarget) => void;
 }) {
+  const t = useT();
   const [opened, setOpened] = useState<Set<string>>(() => new Set(['today', groupOf(current) ?? 'today']));
   const toggle = (id: string) =>
     setOpened((prev) => {
@@ -177,29 +181,27 @@ function MenuGroups({
       return next;
     });
   return (
-    <nav aria-label="Menu" className="grid gap-1">
-      {GROUPS.map(({ id, heading, items }) => (
+    <nav aria-label={t('shell.menu')} className="grid gap-1">
+      {GROUPS.map(({ id, items }) => (
         <div key={id}>
-          <GroupToggle id={id} heading={heading} panelId={panelId} isOpen={opened.has(id)} onToggle={toggle} />
-          <ul id={`${panelId}-${id}-list`} hidden={!opened.has(id)} aria-labelledby={`${panelId}-${id}`} className="grid grid-cols-2 items-start gap-x-1">
-            {items.map(({ to, label }) => (
+          <GroupToggle id={id} heading={t(keyOf('group', id))} panelId={panelId} isOpen={opened.has(id)} onToggle={toggle} />
+          <ul id={`${panelId}-${id}-list`} hidden={!opened.has(id)} aria-labelledby={`${panelId}-${id}`} className="grid grid-cols-3 items-start gap-x-1 gap-y-2 pb-2">
+            {items.map(({ to }) => (
               <li key={to}>
-                <button
-                  ref={to === 'home' ? homeItem : undefined}
-                  type="button"
-                  aria-current={to === current || (to === 'home' && current === 'number') ? 'page' : undefined}
-                  onClick={() => onPick(to)}
-                  className="focus-ring motion-colors flex min-h-11 w-full items-center rounded-full px-4 text-left text-base font-semibold leading-tight hover:bg-bg aria-[current=page]:bg-bg"
-                >
-                  {label}
-                </button>
+                <DestinationButton
+                  to={to}
+                  t={t}
+                  current={to === current || (to === 'home' && current === 'number')}
+                  buttonRef={to === 'home' ? homeItem : undefined}
+                  onPick={onPick}
+                />
               </li>
             ))}
           </ul>
         </div>
       ))}
       <div>
-        <GroupToggle id="colours" heading="Colours" panelId={panelId} isOpen={opened.has('colours')} onToggle={toggle} />
+        <GroupToggle id="colours" heading={t('group.colours')} panelId={panelId} isOpen={opened.has('colours')} onToggle={toggle} />
         <div id={`${panelId}-colours-list`} hidden={!opened.has('colours')} role="group" aria-labelledby={`${panelId}-colours`}>
           <ThemeSwatches />
         </div>
@@ -230,7 +232,7 @@ function GroupToggle({
       aria-expanded={isOpen}
       aria-controls={`${panelId}-${id}-list`}
       onClick={() => onToggle(id)}
-      className="focus-ring motion-colors flex min-h-11 w-full items-center justify-between gap-2 rounded-full px-4 text-left text-sm font-semibold text-muted hover:bg-bg"
+      className="focus-ring motion-colors flex min-h-11 w-full items-center justify-between gap-2 rounded-full px-4 text-start text-sm font-semibold text-muted hover:bg-bg"
     >
       <span className="flex items-center gap-2.5">
         <span aria-hidden className="grid size-6 place-items-center rounded-full bg-bg">
@@ -251,6 +253,43 @@ function GroupToggle({
           <path d="M2.5 4.5 6 8l3.5-3.5" />
         </svg>
       </span>
+    </button>
+  );
+}
+
+/**
+ * One destination: a large round icon with the name under it (the icon leads, the label is secondary). The
+ * current page's circle is the accent colour. The whole tile is one button, so the name is its accessible name.
+ */
+function DestinationButton({
+  to,
+  t,
+  current,
+  buttonRef,
+  onPick,
+}: {
+  to: NavTarget;
+  t: TFunction;
+  current: boolean;
+  buttonRef?: RefObject<HTMLButtonElement | null>;
+  onPick: (to: NavTarget) => void;
+}) {
+  const Icon = DEST_ICONS[to];
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      aria-current={current ? 'page' : undefined}
+      onClick={() => onPick(to)}
+      className="group focus-ring motion-colors flex min-h-11 w-full flex-col items-center gap-1.5 rounded-3xl px-1 py-1 text-center text-sm font-semibold leading-tight"
+    >
+      <span
+        aria-hidden="true"
+        className={`motion-colors grid size-14 place-items-center rounded-full ${current ? 'bg-accent text-accent-ink' : 'bg-bg text-ink group-hover:bg-accent group-hover:text-accent-ink'}`}
+      >
+        <Icon />
+      </span>
+      <span className="text-balance">{t(keyOf('dest', to))}</span>
     </button>
   );
 }

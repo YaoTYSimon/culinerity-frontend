@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { activeNotices, endsSoon, formatDistance, hoursSummary, noticeHeadline, priceLabel, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { keyOf, useT } from '../i18n/I18nProvider';
 import { ExternalLink } from './ExternalLink';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { AccessGlyph, Chevron, ClockGlyph, FitGlyph, KindGlyph, PriceDots, WarnGlyph } from './placeIcons';
@@ -14,8 +15,6 @@ export const KIND: Record<PlaceKind, string> = {
   takeaway: 'Takeaway',
   'cafe-restaurant': 'Cafe or restaurant',
 };
-const FIT: Record<PlaceFit, string> = { fresh: 'Fresh', packaged: 'Packaged', meals: 'Meals' };
-const ACCESS = { open: 'Walk in', referral: 'Referral', membership: 'Member' } as const;
 
 /** A stable id for a checked place's row, so the map can move focus to it. */
 export const nearbyRowId = (placeId: string) => `nearby-place-${placeId}`;
@@ -48,6 +47,7 @@ export function hourLines(hours: string): string[] {
  * The Maps link names the place only, never the person.
  */
 export function NearbyPlaceRow({ item, today, level = 2, source }: { item: RankedPlace; today?: string; level?: 2 | 3; source?: PlaceSourceRecord }) {
+  const t = useT();
   const Heading = level === 3 ? 'h3' : 'h2';
   const { place: p, metres } = item;
   const now = today ?? melbourneToday();
@@ -63,19 +63,19 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
           <Heading className="line-clamp-2 text-base font-semibold text-pretty break-words">{p.name}</Heading>
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <KindGlyph kind={p.kind} />
-            <span><span className="sr-only">{KIND[p.kind]}, </span>{p.suburb} · {formatDistance(metres)}</span>
+            <span><span className="sr-only">{t(keyOf('place.kind', p.kind))}, </span>{p.suburb} · {formatDistance(metres)}</span>
           </p>
         </div>
         <NearbyMapsLink name={p.name} address={p.address} compact />
       </div>
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
         <span className="inline-flex items-center gap-1.5"><PriceDots band={p.priceBand} />{priceLabel(p)}</span>
-        {p.fit.map((f) => <span key={f} className="inline-flex items-center gap-1"><FitGlyph fit={f} />{FIT[f]}</span>)}
-        <span className="inline-flex items-center gap-1"><AccessGlyph access={p.access} />{ACCESS[p.access]}</span>
+        {p.fit.map((f) => <span key={f} className="inline-flex items-center gap-1"><FitGlyph fit={f} />{t(keyOf('place.fit', f))}</span>)}
+        <span className="inline-flex items-center gap-1"><AccessGlyph access={p.access} />{t(keyOf('place.access', p.access))}</span>
       </p>
       <p className="flex items-center gap-1.5 text-sm">
         <ClockGlyph />
-        {p.hours ? <span><span className="sr-only">Hours, check before you go: </span>{hoursSummary(p.hours)}</span> : <span className="text-muted">Hours not listed</span>}
+        {p.hours ? <span><span className="sr-only">Hours, check before you go: </span>{hoursSummary(p.hours)}</span> : <span className="text-muted">{t('place.noHours')}</span>}
       </p>
       {soon && (
         <p className="flex items-center gap-1.5 text-sm font-semibold">
@@ -87,11 +87,11 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
         type="button"
         aria-expanded={open}
         aria-controls={detailsId}
-        aria-label={`Details for ${p.name}`}
+        aria-label={t('place.detailsFor', { name: p.name })}
         onClick={() => setOpen((o) => !o)}
         className="focus-ring motion-colors inline-flex min-h-11 items-center gap-2 justify-self-start rounded-full text-sm font-semibold"
       >
-        Details
+        {t('place.details')}
         <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface"><Chevron open={open} /></span>
       </button>
       <div id={detailsId} hidden={!open}>
@@ -111,11 +111,11 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
           ))}
           {p.hours && (
             <div className="grid gap-0.5">
-              <p className="font-semibold">Hours <span className="font-normal text-muted">(check before you go)</span></p>
+              <p className="font-semibold">{t('place.hours')} <span className="font-normal text-muted">{t('place.hoursCheck')}</span></p>
               {hourLines(p.hours).map((line) => <p key={line}>{line}</p>)}
             </div>
           )}
-          <p className="text-xs text-muted">Last checked {checkedOn(p.checked)}</p>
+          <p className="text-xs text-muted">{t('place.checked', { date: checkedOn(p.checked) })}</p>
           {source && <ExternalLink href={source.url}>{source.publisher}</ExternalLink>}
         </div>
       </div>

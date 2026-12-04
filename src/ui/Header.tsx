@@ -1,4 +1,5 @@
 import { Menu } from './Menu';
+import { TopBar } from './TopBar';
 import type { NavTarget, View } from './views';
 
 interface Props {
@@ -9,17 +10,13 @@ interface Props {
 }
 
 /**
- * Wordmark on the left; the one Menu button (avatar plus "Menu") on the right. The Menu panel (which also holds the Colours choice) drops down over the page.
+ * Wordmark on the left (the start in a right-to-left language); the language switcher and the one Menu
+ * button (avatar plus "Menu") beside it. The Menu panel (which also holds the Colours choice) drops down over the page.
  */
 export function Header({ view, onNavigate, onCreateProfile = () => {} }: Props) {
   return (
-    <header className="relative">
-      <div className="flex flex-wrap items-center justify-between gap-x-2 px-4 py-2">
-        <p className="text-base font-extrabold tracking-tight">Culinerity</p>
-        <div className="ml-auto flex items-center">
-          <Menu current={view} onNavigate={onNavigate} onCreateProfile={onCreateProfile} />
-        </div>
-      </div>
-    </header>
+    <TopBar>
+      <Menu current={view} onNavigate={onNavigate} onCreateProfile={onCreateProfile} />
+    </TopBar>
   );
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { AccountRecord, ProfileId, RemoveResult, SignInResult } from '@culinerity/core';
 import { useAuth } from '../auth/useAuth';
+import { useT } from '../i18n/I18nProvider';
 import { Avatar } from './Avatar';
 import { PageHeader } from './PageHeader';
 import { CreateProfile } from './CreateProfile';
@@ -9,9 +10,6 @@ import { INPUT_CLASS, Live } from './formParts';
 import { PillButton } from './PillButton';
 
 const MAX_SHOWN = 6;
-
-const HONESTY =
-  'A password locks this profile on this device. It is not encryption.';
 
 type Mode =
   | { kind: 'choose' }
@@ -40,6 +38,7 @@ const pauseMessage = (s: number) => `Too many tries. You can try again in ${plur
 /** "Who is this?": the profile chooser, the password step, and the delete / create side screens. */
 export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props) {
   const { accounts, signIn, remove, continueAsGuest } = useAuth();
+  const t = useT();
   const [mode, setMode] = useState<Mode>({ kind: 'choose' });
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -187,14 +186,14 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
         <div className="grid justify-items-start gap-4">
           <Avatar name={target.name} colour={target.colour} size={80} />
           <div className="grid gap-2">
-            <FocusHeading>{`Hi, ${target.name}.`}</FocusHeading>
-            <p className="text-base text-pretty text-muted">Enter your password to carry on.</p>
+            <FocusHeading>{t('signin.hi', { name: target.name })}</FocusHeading>
+            <p className="text-base text-pretty text-muted">{t('signin.enter')}</p>
           </div>
         </div>
         <form onSubmit={submitPasscode} className="grid gap-4" noValidate>
           <div className="grid gap-2">
             <label htmlFor="signin-passcode" className="text-base font-semibold">
-              Password
+              {t('signin.password')}
             </label>
             <div className="flex items-center gap-2">
               <input
@@ -212,25 +211,25 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
                 aria-pressed={showPasscode}
                 onClick={() => setShowPasscode((s) => !s)}
               >
-                Show
+                {t('signin.show')}
               </PillButton>
             </div>
           </div>
           <Live mode={pause?.ticked ? 'off' : 'assertive'}>{liveText}</Live>
           {/* Paused: aria-disabled (not disabled) keeps it fully readable; submit() ignores it meanwhile. */}
           <PillButton type="submit" disabled={busy} aria-disabled={paused || undefined} className="w-full">
-            {busy ? 'Checking…' : paused ? `Try again in ${pause.left} s` : 'Sign in'}
+            {busy ? t('signin.checking') : paused ? `Try again in ${pause.left} s` : t('signin.submit')}
           </PillButton>
         </form>
         <div className="grid justify-items-center gap-1">
           <PillButton variant="text" onClick={() => go({ kind: 'choose' })}>
-            Use a different profile
+            {t('signin.other')}
           </PillButton>
           <PillButton variant="text" onClick={() => go({ kind: 'delete', id: target.id })}>
             Forgot password? Delete this profile
           </PillButton>
         </div>
-        <p className="text-[13px] text-pretty text-muted">{HONESTY}</p>
+        <p className="text-[13px] text-pretty text-muted">{t('signin.honesty')}</p>
       </div>
     );
   } else if (mode.kind === 'delete' && target) {
@@ -281,7 +280,7 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
                 aria-label={`Sign in as ${a.name}`}
                 disabled={busy}
                 onClick={() => choose(a)}
-                className="focus-ring motion-colors flex min-h-11 w-full items-center gap-3 rounded-full bg-surface py-1.5 pr-6 pl-1.5 text-left font-semibold text-ink disabled:opacity-60"
+                className="focus-ring motion-colors flex min-h-11 w-full items-center gap-3 rounded-full bg-surface py-1.5 pe-6 ps-1.5 text-start font-semibold text-ink disabled:opacity-60"
               >
                 <Avatar name={a.name} colour={a.colour} size={36} />
                 <span className="min-w-0 [overflow-wrap:anywhere]">{a.name}</span>
@@ -303,8 +302,8 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
     body = (
       <div className="grid gap-6 pb-4 pt-2">
         <PageHeader photo="signin-cups" size={112}>
-          <FocusHeading>{accounts.length > 1 ? "Who's eating today?" : 'Welcome back.'}</FocusHeading>
-          <p className="text-base text-pretty text-muted">Pick your profile to carry on.</p>
+          <FocusHeading>{accounts.length > 1 ? t('signin.who') : t('signin.back')}</FocusHeading>
+          <p className="text-base text-pretty text-muted">{t('signin.pick')}</p>
         </PageHeader>
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-5">
           {shown.map((a) => (
@@ -333,11 +332,11 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
         <div className="grid justify-items-center gap-1">
           {accounts.length > MAX_SHOWN && (
             <PillButton variant="surface" onClick={() => go({ kind: 'more' })}>
-              More
+              {t('signin.more')}
             </PillButton>
           )}
           <PillButton variant="text" onClick={() => go({ kind: 'create' })}>
-            Create a profile
+            {t('start.create')}
           </PillButton>
           <PillButton
             variant="text"
@@ -346,10 +345,10 @@ export function SignIn({ now = Date.now, ticker = everySecond, onGuest }: Props)
               onGuest?.();
             }}
           >
-            Browse as a guest
+            {t('start.guest')}
           </PillButton>
         </div>
-        <p className="text-[13px] text-pretty text-muted">{HONESTY}</p>
+        <p className="text-[13px] text-pretty text-muted">{t('signin.honesty')}</p>
       </div>
     );
   }

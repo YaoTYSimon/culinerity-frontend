@@ -1,6 +1,8 @@
-import { bandHeadline, rankNudge, scoreBand, SUPPORT_BELOW, trendSummary, type Profile, type RankNudge } from '@culinerity/core';
+import { rankNudge, scoreBand, SUPPORT_BELOW, trendSummary, type Profile, type RankNudge } from '@culinerity/core';
+import { useT, keyOf, type TFunction } from '../i18n/I18nProvider';
+import { ActionPill } from './ActionPill';
 import { BudgetDisclosure } from './BudgetDisclosure';
-import { PillButton } from './PillButton';
+import { DEST_ICONS } from './destinationIcons';
 import { Plate } from './Plate';
 import { RoundPhoto } from './RoundPhoto';
 
@@ -16,73 +18,61 @@ interface Props {
   onChange: (next: Profile) => void;
 }
 
-const NUDGES: Record<RankNudge, { title: string; reason: string; photo: string; button: string }> = {
-  cheapest: {
-    title: 'Cheapest swaps first',
-    reason: 'Because food is heavy right now',
-    photo: 'burger',
-    button: 'See cheaper swaps',
-  },
-  balanced: {
-    title: 'A balance of cheap and healthy',
-    reason: 'Because there is a little room to choose',
-    photo: 'pizza',
-    button: 'See cheaper swaps',
-  },
-  healthiest: {
-    title: 'Healthiest swaps first',
-    reason: 'Because you have room to pick what sits well',
-    photo: 'hot-chips',
-    button: 'See healthier swaps',
-  },
-};
+const NUDGE_PHOTO: Record<RankNudge, string> = { cheapest: 'burger', balanced: 'pizza', healthiest: 'hot-chips' };
 
 /** "Up 9 since your first check-in: 33, 35, 36, 40, 42"; never "Up 0". */
-function trendLine(profile: Profile): string | null {
+function trendLine(profile: Profile, t: TFunction): string | null {
   const trend = trendSummary(profile.scoreHistory);
   if (!trend) return null;
-  const word = trend.delta > 0 ? `Up ${trend.delta}` : trend.delta < 0 ? `Down ${-trend.delta}` : 'Steady';
-  return `${word} since your first check-in: ${trend.scores.join(', ')}`;
+  const scores = trend.scores.join(', ');
+  if (trend.delta > 0) return t('number.up', { n: trend.delta, scores });
+  if (trend.delta < 0) return t('number.down', { n: -trend.delta, scores });
+  return t('number.steady', { scores });
 }
 
 /** Home once there is a score: the number, where it has been, and one clear next step. */
 export function NumberScreen({ profile, onSeeSwaps, onCheckIn, onOpenSupport, onOpenBudget, onChange }: Props) {
   const score = profile.score as number;
-  const nudge = NUDGES[rankNudge(score)];
-  const trend = trendLine(profile);
+  const t = useT();
+  const kind = rankNudge(score);
+  const trend = trendLine(profile, t);
+  const SwapsIcon = DEST_ICONS.swaps;
+  const CheckIcon = DEST_ICONS.checkin;
+  const SupportIcon = DEST_ICONS.support;
+  const SpendIcon = DEST_ICONS.budget;
 
   return (
     <div className="grid gap-6 pb-2">
-      <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{bandHeadline(score)}</h1>
+      <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t(keyOf('band', scoreBand(score)))}</h1>
       <Plate score={score} band={scoreBand(score)} animate className="mx-auto" />
       <div className="grid gap-1 text-sm text-pretty text-muted">
-        <p>100 is secure, 0 is critical.</p>
+        <p>{t('number.scale')}</p>
         {trend && <p>{trend}</p>}
       </div>
 
       <div className="flex items-center gap-3">
-        <RoundPhoto itemId={nudge.photo} size={52} />
+        <RoundPhoto itemId={NUDGE_PHOTO[kind]} size={52} />
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-semibold">{nudge.title}</p>
-          <p className="text-sm text-muted">{nudge.reason}</p>
+          <p className="text-[15px] font-semibold">{t(keyOf('number', `${kind}.title`))}</p>
+          <p className="text-sm text-muted">{t(keyOf('number', `${kind}.reason`))}</p>
         </div>
       </div>
 
-      <div className="grid justify-items-center gap-2">
-        <PillButton onClick={onSeeSwaps} className="w-full">{nudge.button}</PillButton>
-        <PillButton variant="text" onClick={onCheckIn}>Check in again</PillButton>
+      <div className="grid gap-2">
+        <ActionPill tone="primary" icon={<SwapsIcon />} onClick={onSeeSwaps}>{t(keyOf('number', `${kind}.button`))}</ActionPill>
+        <ActionPill icon={<CheckIcon />} onClick={onCheckIn}>{t('number.again')}</ActionPill>
       </div>
 
       {score < SUPPORT_BELOW && (
-        <div className="grid gap-1">
-          <p className="text-sm text-muted">If money is tight this week, there is free food close by.</p>
-          <PillButton variant="surface" onClick={onOpenSupport} className="w-full">Free food near you</PillButton>
+        <div className="grid gap-2">
+          <p className="text-sm text-muted">{t('number.supportLine')}</p>
+          <ActionPill icon={<SupportIcon />} onClick={onOpenSupport}>{t('number.supportButton')}</ActionPill>
         </div>
       )}
 
       <div className="grid gap-1">
         <BudgetDisclosure value={profile} onChange={onChange} />
-        {onOpenBudget && <PillButton variant="text" className="-ml-3 justify-self-start" onClick={onOpenBudget}>See this week's spending</PillButton>}
+        {onOpenBudget && <ActionPill icon={<SpendIcon />} onClick={onOpenBudget}>{t('number.spending')}</ActionPill>}
       </div>
     </div>
   );
