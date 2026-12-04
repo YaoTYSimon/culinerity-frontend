@@ -4324,6 +4324,118 @@ export const placeData: PlaceData = {
       "url": "https://lezzet.com.au/",
       "licence": "Operator page, rights not stated; facts only (Lezzet: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "wers-emergency-relief-box-hill",
+      "publisher": "Whitehorse Emergency Relief and Support Inc",
+      "title": "WERS Eligibility Criteria page (wers.org.au/eligibility-criteria: 'Our services are free of charge and you don't need an appointment', 'to receive food or financial assistance you must: Live in the City of Whitehorse, and Be in financial distress', 'Whitehorse Emergency Support & Relief Inc. 1/27 Bank Street Box Hill, VIC 3128, Hours Monday, Wednesday, Friday 11:00AM - 03:00PM (Closed on public holidays), Phone (03) 9191 5333') and Emergency Relief page (wers.org.au/emergency-relief: food parcels in two sizes, food vouchers, toiletries, prescription vouchers). Pages read 2026-12-05; the home page's WordPress modified field reads 2026-03-19. Coordinates: the point 27 BANK STREET BOX HILL 3128 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05 (the unit 1/27 shares that point); the pages give no map coordinate",
+      "url": "https://wers.org.au/eligibility-criteria/",
+      "licence": "Operator pages (Whitehorse Emergency Relief and Support), rights not stated; facts only (name, address, days, hours, eligibility, services, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "wynlife-food-bank-manor-lakes",
+      "publisher": "WynLife Church",
+      "title": "WynLife What's On page ('Food Bank - Manor Lakes ... We provide free food relief to those in need in the Manor Lakes area', 'When 2nd & 4th Wednesdays of the month (except school holidays)', 'Time 12:00 PM - 1:15 PM (Registration from 10:00 AM)', 'Location 86 Manor Lakes Blvd, Manor Lakes VIC 3024', 'Priority for concession cardholders. First come, first served. Bring your own shopping bag'; HTTP Last-Modified 18 October 2026), read 2026-12-05. The City of Wyndham events page (wyndham.vic.gov.au/whats-on/food-bank-manor-lakes-1) agrees on address and days and names Manor Lakes Community Learning Centre; it says 12pm to 1:30pm. Coordinates: the range point 86-100 MANOR LAKES BOULEVARD MANOR LAKES 3024 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05 (Vicmap has no point for 86 alone); the page gives no map",
+      "url": "https://www.wynlife.com.au/whats-on/",
+      "licence": "Operator page (WynLife Church What's On), rights not stated; facts only (name, address, days, hours, cost, conditions). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "watsonia-neighbourhood-house-community-lunch",
+      "publisher": "Watsonia Neighbourhood House",
+      "title": "Community Lunch page (watsonianh.org.au/whats-on/community-lunch: 'An informal shared lunch, free and open to everyone. Most meals are vegetarian.', 'When Tuesdays, 12:00pm-1:00pm', 'Cost Free', 'Where Watsonia Neighbourhood House 47 Lambourn Rd, Watsonia VIC 3087'); the Support page says 'Community lunch is free, every Tuesday'; Contact page: 47 Lambourn Road, Watsonia VIC 3087, 03 9434 6717, Monday to Thursday 9:30am to 3:00pm. News items on the home page are dated up to 9 September 2026 and the footer is current. Pages read 2026-12-05. Coordinates: the point 47 LAMBOURN ROAD WATSONIA 3087 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no map coordinate",
+      "url": "https://www.watsonianh.org.au/whats-on/community-lunch",
+      "licence": "Operator page (Watsonia Neighbourhood House), rights not stated; facts only (name, address, day, hours, cost, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "jukjut-footscray-src",
+      "publisher": "JukJut",
+      "title": "Operator page (the venue's own website) (4 Droop St, Footscray VIC 3011; dishes named on the page: Chicken Ribs (5 pcs), Pad Thai, Caramelised Salmon Cubes). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 4 DROOP STREET FOOTSCRAY 3011, 3 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "url": "https://jukjut.com/menu",
+      "licence": "Operator page, rights not stated; facts only (JukJut: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "amatrice-rooftop-restaurant-cremorne-src",
+      "publisher": "Amatrice Rooftop Restaurant",
+      "title": "Operator page (the venue's own website) (Level 10/16 Stephenson St, Cremorne VIC 3121; dishes named on the page: Beef Tartare, Spaghettoni, Pork Cotoletta). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 301/16 STEPHENSON STREET CREMORNE 3121, 1 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "url": "https://amatrice.com.au/rooftop-menu",
+      "licence": "Operator page, rights not stated; facts only (Amatrice Rooftop Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "ms-parker-richmond-src",
+      "publisher": "Ms Parker",
+      "title": "Operator page (the venue's own website) (205 Bridge Rd, Richmond VIC 3121; dishes named on the page: French Toast, Witlof Salad). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 203-205 BRIDGE ROAD RICHMOND 3121, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "url": "https://msparker3121.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Ms Parker: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "our-terroir-wine-bar-and-store-richmond-src",
+      "publisher": "Our Terroir Wine Bar and Store",
+      "title": "Operator page (the venue's own website) (281 Bridge Rd, Richmond VIC 3121; dishes named on the page: Steak & Chips; prices as printed on the page). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 281 BRIDGE ROAD RICHMOND 3121, 2 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "url": "https://www.ourterroir.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Our Terroir Wine Bar and Store: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "new-quarter-richmond-src",
+      "publisher": "New Quarter",
+      "title": "Operator page (the venue's own website) (79 Swan St, Richmond VIC 3121; dishes named on the page: Black Pepper Pork Cutlet, Smoked Lamb Curry, Chilli Tiger Prawn Noodle). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 79 SWAN STREET RICHMOND 3121, 21 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "url": "https://newquarter.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (New Quarter: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "gunpowder-social-indian-diner-bar-and-terrace-glen-waverley-src",
+      "publisher": "Gunpowder Social Indian Diner Bar & Terrace",
+      "title": "Operator page (the venue's own website) (Level 3, 73/75 Kingsway, Glen Waverley VIC 3150; dishes named on the page: Gunpowder Chicken, Lamb Dum Biryani). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 75 KINGSWAY GLEN WAVERLEY 3150, 9 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "url": "https://www.gunpowdersocial.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Gunpowder Social Indian Diner Bar & Terrace: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "jay-bhavani-pakenham-indian-vegetarian-restaurant-pakenham-src",
+      "publisher": "Jay Bhavani Pakenham - Indian Vegetarian Restaurant",
+      "title": "Operator page (the venue's own website) (18 Station St, Pakenham VIC 3810; dishes named on the page: Butter Vadapav, Chilli Garlic Noodles (Spicy)). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 18 STATION STREET PAKENHAM 3810, 4 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "url": "https://jaybhavani.com.au/pakenham/",
+      "licence": "Operator page, rights not stated; facts only (Jay Bhavani Pakenham - Indian Vegetarian Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "christ-church-mission-open-house-st-kilda",
+      "publisher": "Christ Church Mission Inc",
+      "title": "Activities page ('Open House: Every Thursday evening we offer a sit down 3 course meal in our dining room, from 5.30pm to 7pm') and home page ('Open House meals program: The Community Centre provides a free three course meal every Thursday evening', 'Open house - free community meal: 5.30pm - 7pm Thursday'). Christ Church Mission Community Centre pages (ccm.org.au home, /activities and /help, Wix sitemap lastmod 2026-09-02; 14 Acland Street, St Kilda 3182, phone 03 9534 9250; the parish site christchurchstkilda.org.au/community-service agrees on the address and says the centre offers a 'weekly free community meal, emergency support'). Pages read 2026-12-05. Coordinates: the unit points 1/14, 2/14 and 3/14 ACLAND STREET ST KILDA 3182 (all the same point; Vicmap has no base point for 14) in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no coordinate",
+      "url": "https://www.ccm.org.au/activities",
+      "licence": "Operator pages (Christ Church Mission), rights not stated; facts only (name, address, days, hours, services, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "christ-church-mission-emergency-relief-st-kilda",
+      "publisher": "Christ Church Mission Inc",
+      "title": "Home page ('Emergency relief and food parcels: 10.30am - 2.30pm Monday to Friday (closed between 12.30 - 1pm)', 'The Little Pantry: Anyone can help themselves to non-perishable food and toiletries at any time, day or night') and Activities page ('Emergency Support ... open Monday to Friday from 10.30 to 2.30', 'The Little Pantry ... offers non-perishable food and toiletries for anyone in need'). Christ Church Mission Community Centre pages (ccm.org.au home, /activities and /help, Wix sitemap lastmod 2026-09-02; 14 Acland Street, St Kilda 3182, phone 03 9534 9250; the parish site christchurchstkilda.org.au/community-service agrees on the address and says the centre offers a 'weekly free community meal, emergency support'). Pages read 2026-12-05. Coordinates: the unit points 1/14, 2/14 and 3/14 ACLAND STREET ST KILDA 3182 (all the same point; Vicmap has no base point for 14) in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no coordinate",
+      "url": "https://www.ccm.org.au/",
+      "licence": "Operator pages (Christ Church Mission), rights not stated; facts only (name, address, days, hours, services, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "ashburton-baptist-hub-community-meal",
+      "publisher": "Ashburton Baptist Church",
+      "title": "Home page ('HUB - Community Meal - Thursdays in school term times ... Come along to Hub an informal community meal on Thursday nights during school terms from 6pm to 7pm. 2026 DATES Term 3 : 23 July - 10 September Term 4 : 15 October - 10 December'; '10am 8 Y Street, Ashburton'; parking at the Marquis Street car park at the rear). Page read 2026-12-05; it lists 2026 term dates, so it is current. Coordinates: the point 8 Y STREET ASHBURTON 3147 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the page gives no coordinate",
+      "url": "https://www.ashburtonbaptist.org.au/",
+      "licence": "Operator page (Ashburton Baptist Church home page), rights not stated; facts only (name, address, day, hours, cost wording). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "id": "brunswick-baptist-renew-monday-lunch",
+      "publisher": "Brunswick Baptist Church",
+      "title": "Home page ('Monday Lunches: Every Monday we share a community meal ... Lunch is usually 12.30, but you're welcome to come from 11 for a coffee and a chat') and Renew page ('Renew will be on Mondays from 11-2 ... cook and eat together'; 'food relief support to Asylum Seekers from Baptcare Sanctuary, this is strictly limited'); Contact page: '491 Sydney Road, Brunswick Vic 3056'. Wix sitemap lastmod 2026-09-01. Pages read 2026-12-05. Coordinates: the point 491 SYDNEY ROAD BRUNSWICK 3056 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no coordinate",
+      "url": "https://www.brunswickbaptistchurch.org.au/",
+      "licence": "Operator page (Brunswick Baptist Church home, Renew and Contact pages), rights not stated; facts only (name, address, day, hours, cost wording). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-05"
     }
   ],
   "places": [
@@ -17186,6 +17298,279 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "lezzet-elwood-src",
       "verification": "primary"
+    },
+    {
+      "id": "wers-emergency-relief-box-hill",
+      "name": "Whitehorse Emergency Relief and Support (WERS), Box Hill",
+      "kind": "food-relief",
+      "lat": -37.81961171225456,
+      "lng": 145.12661813825136,
+      "address": "1/27 Bank Street, Box Hill VIC 3128",
+      "suburb": "Box Hill",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "referral",
+      "hours": "Monday, Wednesday and Friday 11am to 3pm, closed public holidays. For food or financial help you must live in the City of Whitehorse and be in financial distress; no appointment needed",
+      "note": "The page says the services are free of charge and gives food parcels (single or family size), supermarket food vouchers, toiletries and prescription vouchers, with limits on how often help can be given. Bring bank statements, bills, a rental agreement or a Centrelink statement if you have them. Phone (03) 9191 5333. Run entirely by volunteers.",
+      "checked": "2026-12-05",
+      "sourceId": "wers-emergency-relief-box-hill",
+      "verification": "primary"
+    },
+    {
+      "id": "wynlife-food-bank-manor-lakes",
+      "name": "WynLife Church Food Bank, Manor Lakes",
+      "kind": "food-relief",
+      "lat": -37.87638568532846,
+      "lng": 144.60483258222624,
+      "address": "86 Manor Lakes Boulevard, Manor Lakes VIC 3024 (pin is the Vicmap range point 86-100)",
+      "suburb": "Manor Lakes",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "hours": "2nd and 4th Wednesdays of the month, 12pm to 1:15pm (registration from 10am), except school holidays",
+      "note": "WynLife Church's page says free food relief for people in need in the Manor Lakes area, with priority for concession cardholders, first come first served, and to bring your own shopping bag. The City of Wyndham events page lists the same address and days (at Manor Lakes Community Learning Centre, phone 03 8734 8934) but gives 12pm to 1:30pm, so check the time before you go.",
+      "checked": "2026-12-05",
+      "sourceId": "wynlife-food-bank-manor-lakes",
+      "verification": "primary"
+    },
+    {
+      "id": "watsonia-neighbourhood-house-community-lunch",
+      "name": "Watsonia Neighbourhood House Tuesday community lunch",
+      "kind": "community-meal",
+      "lat": -37.7120393469323,
+      "lng": 145.0784300620953,
+      "address": "Watsonia Neighbourhood House, 47 Lambourn Road, Watsonia VIC 3087",
+      "suburb": "Watsonia",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Tuesdays 12pm to 1pm, free",
+      "note": "The house's own page says an informal shared lunch, free and open to everyone, with most meals vegetarian and support workers welcome. It cannot cater for all food allergies, so ring 03 9434 6717 to check (house phone hours Monday to Thursday 9:30am to 3pm). The page gives no Christmas or term dates, so check over the holidays.",
+      "checked": "2026-12-05",
+      "sourceId": "watsonia-neighbourhood-house-community-lunch",
+      "verification": "primary"
+    },
+    {
+      "id": "jukjut-footscray",
+      "name": "JukJut",
+      "kind": "cafe-restaurant",
+      "lat": -37.7989579593066,
+      "lng": 144.89923946431355,
+      "address": "4 Droop St, Footscray VIC 3011",
+      "suburb": "Footscray",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Chicken Ribs (5 pcs), Pad Thai, Caramelised Salmon Cubes. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-05",
+      "sourceId": "jukjut-footscray-src",
+      "verification": "primary"
+    },
+    {
+      "id": "amatrice-rooftop-restaurant-cremorne",
+      "name": "Amatrice Rooftop Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -37.82594715320604,
+      "lng": 144.9925530621928,
+      "address": "Level 10/16 Stephenson St, Cremorne VIC 3121",
+      "suburb": "Cremorne",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Beef Tartare, Spaghettoni, Pork Cotoletta. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-05",
+      "sourceId": "amatrice-rooftop-restaurant-cremorne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "ms-parker-richmond",
+      "name": "Ms Parker",
+      "kind": "cafe-restaurant",
+      "lat": -37.81810512431959,
+      "lng": 144.99655603325226,
+      "address": "205 Bridge Rd, Richmond VIC 3121",
+      "suburb": "Richmond",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names French Toast, Witlof Salad. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-05",
+      "sourceId": "ms-parker-richmond-src",
+      "verification": "primary"
+    },
+    {
+      "id": "our-terroir-wine-bar-and-store-richmond",
+      "name": "Our Terroir Wine Bar and Store",
+      "kind": "cafe-restaurant",
+      "lat": -37.81836503381396,
+      "lng": 144.99885943221835,
+      "address": "281 Bridge Rd, Richmond VIC 3121",
+      "suburb": "Richmond",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Steak & Chips. Prices and opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Steak & Chips",
+            "price": "$27"
+          }
+        ],
+        "sourceId": "our-terroir-wine-bar-and-store-richmond-src",
+        "checked": "2026-12-05"
+      },
+      "checked": "2026-12-05",
+      "sourceId": "our-terroir-wine-bar-and-store-richmond-src",
+      "verification": "primary"
+    },
+    {
+      "id": "new-quarter-richmond",
+      "name": "New Quarter",
+      "kind": "cafe-restaurant",
+      "lat": -37.82503518414055,
+      "lng": 144.99373242529504,
+      "address": "79 Swan St, Richmond VIC 3121",
+      "suburb": "Richmond",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Black Pepper Pork Cutlet, Smoked Lamb Curry, Chilli Tiger Prawn Noodle. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-05",
+      "sourceId": "new-quarter-richmond-src",
+      "verification": "primary"
+    },
+    {
+      "id": "gunpowder-social-indian-diner-bar-and-terrace-glen-waverley",
+      "name": "Gunpowder Social Indian Diner Bar & Terrace",
+      "kind": "cafe-restaurant",
+      "lat": -37.880457674346324,
+      "lng": 145.16337284015344,
+      "address": "Level 3, 73/75 Kingsway, Glen Waverley VIC 3150",
+      "suburb": "Glen Waverley",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Gunpowder Chicken, Lamb Dum Biryani. Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-05",
+      "sourceId": "gunpowder-social-indian-diner-bar-and-terrace-glen-waverley-src",
+      "verification": "primary"
+    },
+    {
+      "id": "jay-bhavani-pakenham-indian-vegetarian-restaurant-pakenham",
+      "name": "Jay Bhavani Pakenham - Indian Vegetarian Restaurant",
+      "kind": "cafe-restaurant",
+      "lat": -38.07906579708277,
+      "lng": 145.48412272811612,
+      "address": "18 Station St, Pakenham VIC 3810",
+      "suburb": "Pakenham",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Butter Vadapav, Chilli Garlic Noodles (Spicy). Prices and opening hours are not recorded here: check the venue before you go.",
+      "checked": "2026-12-05",
+      "sourceId": "jay-bhavani-pakenham-indian-vegetarian-restaurant-pakenham-src",
+      "verification": "primary"
+    },
+    {
+      "id": "christ-church-mission-open-house-st-kilda",
+      "name": "Open House free community meal (Christ Church Mission), St Kilda",
+      "kind": "community-meal",
+      "lat": -37.86393956092658,
+      "lng": 144.975683182654,
+      "address": "Christ Church Mission Community Centre, 14 Acland Street, St Kilda VIC 3182",
+      "suburb": "St Kilda",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Thursdays 5:30pm to 7pm, a free sit-down three course meal in the dining room",
+      "note": "The centre's own pages say the Open House meal is free and run by volunteers. They do not say whether it pauses over Christmas, so check before you go. Phone 03 9534 9250.",
+      "checked": "2026-12-05",
+      "sourceId": "christ-church-mission-open-house-st-kilda",
+      "verification": "primary"
+    },
+    {
+      "id": "christ-church-mission-emergency-relief-st-kilda",
+      "name": "Christ Church Mission emergency relief and Little Pantry, St Kilda",
+      "kind": "food-relief",
+      "lat": -37.86393956092658,
+      "lng": 144.975683182654,
+      "address": "Christ Church Mission Community Centre, 14 Acland Street, St Kilda VIC 3182",
+      "suburb": "St Kilda",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "fresh",
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Emergency relief and food parcels Monday to Friday 10:30am to 2:30pm, closed 12:30pm to 1pm. The Little Pantry on the Acland Street fence is open day and night for non-perishable food and toiletries",
+      "note": "Cost not stated. The pages say the emergency support pantry has basic groceries, some perishable foods and toiletries (fresh fruit and vegetables from SecondBite, items from Foodbank and meals from partner charities), and that anyone can help themselves from the Little Pantry. They state no eligibility rules. Phone 03 9534 9250.",
+      "checked": "2026-12-05",
+      "sourceId": "christ-church-mission-emergency-relief-st-kilda",
+      "verification": "primary"
+    },
+    {
+      "id": "ashburton-baptist-hub-community-meal",
+      "name": "Hub community meal (Ashburton Baptist Church), Ashburton",
+      "kind": "community-meal",
+      "lat": -37.86209140797599,
+      "lng": 145.0792693095562,
+      "address": "Ashburton Baptist Church, 8 Y Street, Ashburton VIC 3147",
+      "suburb": "Ashburton",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Thursday nights in school terms, 6pm to 7pm. Term 4 2026 runs 15 October to 10 December",
+      "notices": [
+        {
+          "text": "Last meal for 2026 is Thursday 10 December; 2027 term dates are not yet on the page.",
+          "until": "2026-12-10"
+        }
+      ],
+      "endsOn": "2026-12-10",
+      "note": "Cost not stated. The church's page calls Hub an informal community meal and gives only 2026 term dates, so check when it restarts in 2027.",
+      "checked": "2026-12-05",
+      "sourceId": "ashburton-baptist-hub-community-meal",
+      "verification": "primary"
+    },
+    {
+      "id": "brunswick-baptist-renew-monday-lunch",
+      "name": "Brunswick Baptist Church Monday community lunch (Renew), Brunswick",
+      "kind": "community-meal",
+      "lat": -37.76550328626027,
+      "lng": 144.96221859088018,
+      "address": "Brunswick Baptist Church, 491 Sydney Road, Brunswick VIC 3056",
+      "suburb": "Brunswick",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Mondays, Renew 11am to 2pm; lunch is usually 12:30pm, and you can come from 11am for a coffee and a chat",
+      "note": "Cost not stated. The church's home page says every Monday they share a community meal; its Renew page says Renew runs Mondays 11am to 2pm with a community garden and cooking, and a strictly limited food relief for asylum seekers from Baptcare Sanctuary. Neither page gives Christmas dates. Office hours Monday to Friday 9am to 5pm.",
+      "checked": "2026-12-05",
+      "sourceId": "brunswick-baptist-renew-monday-lunch",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -17301,6 +17686,7 @@ export const placeData: PlaceData = {
     "Pass 54d (read 2026-12-02), single-word and name-plus-word domain guesses on the 1,450 names still unmatched: 36 more sites printed a matching street address (23 in the CBD, 13 across Collingwood, Richmond, South Yarra, Windsor and Brunswick); 3 added with printed prices (Peshawri Brunswick, Rare Steakhouse Uptown, Scugnizzo Ristorante). Left out: pages with no dish text or only PDFs, price lines not tied to one dish (Pho Nung, Fruscolino, Coda), prices not in dollars (Red Cliff shows A$ values with odd cents), buffet or set-menu prices (Paroro), shopping-centre or relocated shard points (Entrecote now at 142-144 Greville Street, Prahran, so the Domain Road shard point is stale). Nine web searches (Acca Roni, Bistrot Bisou, Biang Biang, Bamboo House, Entrecote, Maha East, Agapi, Fina's, Lady Nelson's) returned only aggregators, directories and menu PDFs from other cities, so search was stopped under the one-venue-per-eight-searches rule. About 1,400 no-website names remain unmatched.",
     "Pass 55a (read 2026-12-05), own-site address matching for Overture candidates with a website in Preston, Reservoir, Northcote, Thornbury, Coburg, Fitzroy, Carlton, North Melbourne, Sunshine, St Kilda, Elwood, Camberwell, Hawthorn, Dandenong, Springvale, Clayton, Doncaster, Werribee and Craigieburn: 80 sites printed the same address, 13 added with dish names (no prices; price lines not on the address page or not tied to dishes). Left out: pages without dish text, chains with shared location pages, Vicmap matches over 50 m (Local Hero Singapore, Yassas, Mitch's Pizza, Rashays).",
     "Pass 55b (read 2026-12-05), name-based own-domain guesses (bare and www, .com, .com.au, name plus cafe, restaurant, bar, kitchen, melbourne) on about 1,580 Overture cafe-restaurant names with no website in Werribee, Sunshine, North Melbourne, Carlton, Coburg, Craigieburn, Fitzroy, Northcote, Thornbury, Preston, Reservoir, Doncaster, Hawthorn, Camberwell, Clayton, Springvale and Dandenong: about 190 sites printed a matching street address so far; 28 added with dish names (Jackson Dodds with printed prices). Left out: pages whose street address is only on a separate contact page, pages without dish text, Vicmap match over 50 m (Kampung Story).",
-    "Pass 55c (read 2026-12-05), the last of the pass 55b hits (198 sites printed a matching street address in all) plus 11 sites whose street address is on a separate contact or locations page of the same own site: 11 added with dish names. Left out: sites with no dish text, chains, Vicmap match over 50 m (Kampung Story)."
+    "Pass 55c (read 2026-12-05), the last of the pass 55b hits (198 sites printed a matching street address in all) plus 11 sites whose street address is on a separate contact or locations page of the same own site: 11 added with dish names. Left out: sites with no dish text, chains, Vicmap match over 50 m (Kampung Story).",
+    "Pass 56a (read 2026-12-05), community meals and relief from the organisations' own pages: left out Hope City Mission Croydon (still no Vicmap point for 51 Lusher Road), Mernda Neighbourhood House community lunch and dinner nights (booking pages with no times or address on the program page), Ivanhoe Baptist weekly meal (no details on its pages), Whitehorse council directory entries (menu text only), Casey community food directory (2023 edition, licence unclear). Restaurant hits left out: pages whose address is only on another page than the menu (Smash Masters, AT43), Amalfi Pakenham (no Vicmap point within 50 m), Tandoori Grill Frankston (duplicate address)."
   ]
 };
