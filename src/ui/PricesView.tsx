@@ -3,6 +3,7 @@ import {
   addPrice, basketTotal, cpiFoodTrend, isPriceEntry, itemKey, itemSummaries, PRICE_STORES, removePrice, restorePrice,
   type ItemSummary, type PriceEntry,
 } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { defaultId, localDay } from './AddSpend';
 import { Disclosure } from './Disclosure';
 import { EmptyPlate } from './illustrations/EmptyPlate';
@@ -11,12 +12,11 @@ import { LineSpark } from './LineSpark';
 import { formatDollars } from './money';
 import { noBreak } from './noBreak';
 import { PageHeader } from './PageHeader';
+import { ActionPill } from './ActionPill';
+import { ACTION_ICONS } from './destinationIcons';
 import { PillButton } from './PillButton';
 import { PriceAdd } from './PriceAdd';
-import {
-  ABOUT, ABOUT_LINES, ADD, BASKET, BASKET_NOTE, CHEAPEST, CPI_ABOUT, CPI_LINES, CPI_TITLE, EMPTY, INTRO, LABEL, longDay,
-  monthLabel, NO_OPEN_PRICES, statusRemoved, statusSaved, TITLE,
-} from './pricesCopy';
+import { longDay, monthLabel } from './pricesCopy';
 
 interface Props {
   entries: PriceEntry[] | undefined;
@@ -40,20 +40,21 @@ function DownIcon() {
 }
 
 function Item({ item, rows, onAgain, onRemove }: { item: ItemSummary; rows: PriceEntry[]; onAgain: (name: string) => void; onRemove: (e: PriceEntry) => void }) {
+  const t = useT();
   const cents = item.series.map((p) => p.cents);
   const first = item.series[0];
   const last = item.series[item.series.length - 1];
-  const asText = `${item.name}: ${dollars(first.cents)} on ${dayLabel(first.day)}, ${dollars(last.cents)} on ${dayLabel(last.day)}`;
+  const asText = t('prices.trend', { name: item.name, a: dollars(first.cents), dayA: dayLabel(first.day), b: dollars(last.cents), dayB: dayLabel(last.day) });
   const all = PRICE_STORES.flatMap((s) => (item.latest[s] ? [item.latest[s]!] : []));
   return (
     <li className="grid gap-3">
       <div className="flex items-center gap-2">
         <h3 className="min-w-0 flex-1 font-display text-xl break-words text-balance">{item.name}</h3>
-        <PillButton variant="text" className="shrink-0 text-sm" aria-label={`Log ${item.name} again`} onClick={() => onAgain(item.name)}>
-          + Add
+        <PillButton variant="text" className="shrink-0 text-sm" aria-label={t('prices.logAgain', { name: item.name })} onClick={() => onAgain(item.name)}>
+          {t('prices.addShort')}
         </PillButton>
       </div>
-      <ul aria-label={`${item.name} by store`} className="flex flex-wrap gap-2">
+      <ul aria-label={t('prices.byStore', { name: item.name })} className="flex flex-wrap gap-2">
         {all.map((e) => {
           const cheapest = item.cheapest.includes(e.store);
           return (
@@ -61,7 +62,7 @@ function Item({ item, rows, onAgain, onRemove }: { item: ItemSummary; rows: Pric
               {cheapest && <DownIcon />}
               <span>{e.store}</span>
               <span>{dollars(e.cents)}</span>
-              {cheapest && <span className="sr-only">{CHEAPEST}</span>}
+              {cheapest && <span className="sr-only">{t('prices.cheapest')}</span>}
               <span className="sr-only">{`, ${dayLabel(e.day)}`}</span>
             </li>
           );
@@ -74,20 +75,20 @@ function Item({ item, rows, onAgain, onRemove }: { item: ItemSummary; rows: Pric
             label={asText} width={160} height={44}
           />
           <p className="text-sm text-muted">
-            {`${dollars(Math.min(...cents))} to ${dollars(Math.max(...cents))}`}
+            {t('prices.range', { low: dollars(Math.min(...cents)), high: dollars(Math.max(...cents)) })}
           </p>
         </div>
       )}
-      <Disclosure summary={`${item.series.length} ${item.series.length === 1 ? 'entry' : 'entries'}`} printOpen={false}>
-        <ul aria-label={`${item.name} entries`} className="grid pb-2">
+      <Disclosure summary={t('prices.entries', { n: item.series.length })} printOpen={false}>
+        <ul aria-label={t('prices.entriesOf', { name: item.name })} className="grid pb-2">
           {rows.map((e) => (
             <li key={e.id} className="flex min-h-11 items-center gap-2 py-1">
               <span className="min-w-0 flex-1 text-base">
                 <span className="font-semibold">{`${e.store} ${dollars(e.cents)}`}</span>
                 <span className="text-muted">{` · `}{noBreak(dayLabel(e.day))}</span>
               </span>
-              <PillButton variant="text" className="shrink-0 text-sm" aria-label={`Remove ${e.item}, ${e.store} ${dollars(e.cents)}, ${dayLabel(e.day)}`} onClick={() => onRemove(e)}>
-                Remove
+              <PillButton variant="text" className="shrink-0 text-sm" aria-label={t('prices.removeLabel', { name: e.item, store: e.store, price: dollars(e.cents), day: dayLabel(e.day) })} onClick={() => onRemove(e)}>
+                {t('common.remove')}
               </PillButton>
             </li>
           ))}
@@ -98,6 +99,7 @@ function Item({ item, rows, onAgain, onRemove }: { item: ItemSummary; rows: Pric
 }
 
 function Cpi() {
+  const t = useT();
   const cpi = cpiFoodTrend();
   const mel = cpi.melbourne;
   const aus = cpi.australia;
@@ -106,26 +108,27 @@ function Cpi() {
   const sign = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(1)}%`;
   return (
     <section aria-labelledby="cpi-h" className="grid gap-3">
-      <h2 id="cpi-h" className="font-display text-xl text-balance">{CPI_TITLE}</h2>
+      <h2 id="cpi-h" className="font-display text-xl text-balance">{t('prices.cpiTitle')}</h2>
       <div className="flex items-center gap-4">
         <LineSpark
           values={mel.map((p) => p.pct)}
-          label={`Melbourne food prices, change over 12 months, ${monthLabel(mel[0].month)} to ${monthLabel(lastMel.month)}: from ${sign(mel[0].pct)} to ${sign(lastMel.pct)}`}
+          label={t('prices.cpiChart', { from: monthLabel(mel[0].month), to: monthLabel(lastMel.month), a: sign(mel[0].pct), b: sign(lastMel.pct) })}
           width={200} height={56}
         />
         <p className="grid text-base">
           <span className="font-display text-2xl">{sign(lastMel.pct)}</span>
-          <span className="text-muted">{`Melbourne, ${monthLabel(lastMel.month)}`}</span>
-          <span className="text-muted">{`Australia ${sign(lastAus.pct)}`}</span>
+          <span className="text-muted">{t('prices.cpiMel', { month: monthLabel(lastMel.month) })}</span>
+          <span className="text-muted">{t('prices.cpiAus', { pct: sign(lastAus.pct) })}</span>
         </p>
       </div>
-      <p className="text-sm text-muted">{`ABS · CC BY 4.0 · checked ${longDay(cpi.checked)}`}</p>
-      <Disclosure summary={CPI_ABOUT} printOpen={false}>
+      <p className="text-sm text-muted">{t('prices.cpiSource', { date: longDay(cpi.checked) })}</p>
+      <Disclosure summary={t('prices.cpiAbout')} printOpen={false}>
         <div className="grid gap-2 pb-2 text-base text-pretty">
-          {CPI_LINES.map((l) => <p key={l}>{l}</p>)}
+          <p>{t('prices.cpi1')}</p>
+          <p>{t('prices.cpi2')}</p>
           <p>
-            {`${cpi.publisher}, ${cpi.title}. Series ${cpi.seriesId}. Licence: ${cpi.licence}. Checked ${longDay(cpi.checked)}. `}
-            <a className="focus-ring rounded-full underline underline-offset-4" href={cpi.url} rel="noreferrer noopener" target="_blank">ABS page</a>
+            {`${t('prices.cpiRef', { publisher: cpi.publisher, title: cpi.title, series: cpi.seriesId, licence: cpi.licence, date: longDay(cpi.checked) })} `}
+            <a className="focus-ring rounded-full underline underline-offset-4" href={cpi.url} rel="noreferrer noopener" target="_blank">{t('prices.absPage')}</a>
           </p>
         </div>
       </Disclosure>
@@ -135,6 +138,7 @@ function Cpi() {
 
 /** My prices: what the person logged, the cheapest store from those entries only, and the official food CPI for context. */
 export function PricesView({ entries, now, onChange, clock, newId = defaultId }: Props) {
+  const t = useT();
   const all = (entries ?? []).filter(isPriceEntry);
   const items = itemSummaries(all);
   const basket = basketTotal(items);
@@ -155,13 +159,13 @@ export function PricesView({ entries, now, onChange, clock, newId = defaultId }:
     onChange(next);
     setUndo(null);
     setAgain('');
-    setStatus(statusSaved(entry.item, dollars(entry.cents), entry.store));
+    setStatus(t('prices.saved', { item: entry.item, price: dollars(entry.cents), store: entry.store }));
   };
   const remove = (e: PriceEntry) => {
     const { entries: next } = removePrice(entries, e.id);
     onChange(next);
     setUndo(e);
-    setStatus(statusRemoved(e.item));
+    setStatus(t('prices.removed', { item: e.item }));
   };
   const undoRemove = () => {
     if (!undo) return;
@@ -174,15 +178,15 @@ export function PricesView({ entries, now, onChange, clock, newId = defaultId }:
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-2">
       <PageHeader photo="budget-harvest">
-        <h1 ref={heading} tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{TITLE}</h1>
-        <p className="text-base text-pretty text-muted">{INTRO}</p>
+        <h1 ref={heading} tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t('prices.title')}</h1>
+        <p className="text-base text-pretty text-muted">{t('prices.intro')}</p>
       </PageHeader>
 
-      <p className="inline-flex min-h-11 w-fit items-center rounded-full bg-surface px-4 text-sm font-semibold">{LABEL}</p>
+      <p className="inline-flex min-h-11 w-fit items-center rounded-full bg-surface px-4 text-sm font-semibold">{t('prices.label')}</p>
 
       <div role="status" aria-live="polite" className="flex flex-wrap items-center gap-2 text-base font-semibold empty:hidden">
         {status}
-        {undo && <PillButton variant="text" onClick={undoRemove}>Undo</PillButton>}
+        {undo && <PillButton variant="text" onClick={undoRemove}>{t('common.undo')}</PillButton>}
       </div>
 
       {adding ? (
@@ -195,26 +199,26 @@ export function PricesView({ entries, now, onChange, clock, newId = defaultId }:
           onCancel={() => { setAdding(false); setAgain(''); }}
         />
       ) : (
-        <div><PillButton onClick={() => setAdding(true)}>{ADD}</PillButton></div>
+        <ActionPill tone="primary" icon={<ACTION_ICONS.add />} onClick={() => setAdding(true)}>{t('prices.add')}</ActionPill>
       )}
 
       {all.length === 0 ? (
-        <div className="flex items-center gap-4"><EmptyPlate size={72} /><p className="font-display text-xl">{EMPTY}</p></div>
+        <div className="flex items-center gap-4"><EmptyPlate size={72} /><p className="font-display text-xl">{t('prices.empty')}</p></div>
       ) : (
         <>
           <section aria-labelledby="basket-h" className="grid gap-2">
-            <h2 id="basket-h" className="text-sm font-medium text-muted">{BASKET}</h2>
+            <h2 id="basket-h" className="text-sm font-medium text-muted">{t('prices.basket')}</h2>
             <p className="font-display text-4xl">{dollars(basket.lowestCents)}</p>
-            <p className="text-sm text-muted">{`${BASKET_NOTE} · ${basket.itemCount} ${basket.itemCount === 1 ? 'item' : 'items'}`}</p>
+            <p className="text-sm text-muted">{`${t('prices.basketNote')} · ${t('prices.items', { n: basket.itemCount })}`}</p>
             {lowest.length > 0 && (
-              <ul aria-label="Whole basket at one store" className="flex flex-wrap gap-2">
+              <ul aria-label={t('prices.basketOne')} className="flex flex-wrap gap-2">
                 {lowest.map(([store, cents]) => (
-                  <li key={store} className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-base font-semibold">{`All at ${store} ${dollars(cents)}`}</li>
+                  <li key={store} className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-base font-semibold">{t('prices.allAt', { store, price: dollars(cents) })}</li>
                 ))}
               </ul>
             )}
           </section>
-          <ul aria-label="Prices by item" className="grid gap-8">
+          <ul aria-label={t('prices.byItem')} className="grid gap-8">
             {items.map((i) => <Item key={i.key} item={i} rows={all.filter((e) => itemKey(e.item) === i.key).reverse()} onAgain={(n) => { setAgain(n); setAdding(true); }} onRemove={remove} />)}
           </ul>
         </>
@@ -222,10 +226,12 @@ export function PricesView({ entries, now, onChange, clock, newId = defaultId }:
 
       <Cpi />
 
-      <Disclosure summary={ABOUT} printOpen={false}>
+      <Disclosure summary={t('prices.about')} printOpen={false}>
         <div className="grid gap-2 pb-2 text-base text-pretty">
-          {ABOUT_LINES.map((l) => <p key={l}>{l}</p>)}
-          <p className="text-muted">{NO_OPEN_PRICES}</p>
+          <p>{t('prices.about1')}</p>
+          <p>{t('prices.about2')}</p>
+          <p>{t('prices.about3')}</p>
+          <p className="text-muted">{t('prices.noOpen')}</p>
         </div>
       </Disclosure>
     </div>

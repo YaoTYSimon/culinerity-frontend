@@ -3,9 +3,10 @@ import {
   addItem, pantryIngredients, removeItem, setStaple, STARTER_IDS, updateItem,
   type ItemEdit, type PantryItem, type PantryState, type Profile, type ShoppingEntry, clearPantry, DEFAULT_SERVES,
 } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { defaultId } from './AddSpend';
 import { FocusHeading } from './FocusHeading';
-import { ADD_ERRORS, EMPTY_PANTRY, INTRO, SHARED_DEVICE, STAPLE_IDS, STAPLES_HINT, STAPLES_LABEL } from './pantryCopy';
+import { STAPLE_IDS } from './pantryCopy';
 import { PantryAdd } from './PantryAdd';
 import { PantryList } from './PantryList';
 import { withPantry, withShopping } from './pantryProfile';
@@ -30,6 +31,7 @@ type Message = { text: string; restore: ((p: Profile) => Profile) | null };
 
 /** My pantry: what the person has, in two taps or a few words. Everything stays on this device. */
 export function PantryView({ profile, onProfile, now, onNavigate, newId = defaultId }: Props) {
+  const t = useT();
   const pantry = profile.pantry ?? EMPTY;
   const shopping = profile.shoppingList ?? [];
   const ingredients = useMemo(() => pantryIngredients(), []);
@@ -71,31 +73,31 @@ export function PantryView({ profile, onProfile, now, onNavigate, newId = defaul
   const add = (entry: { ingredientId?: string; name: string }): boolean => {
     const r = addItem(pantry, entry, now, newId);
     if (r.error) {
-      say(ADD_ERRORS[r.error]);
+      say(t(`pantry.err.${r.error}`));
       return false;
     }
-    changePantry(r.state, `Added ${entry.name}.`);
+    changePantry(r.state, t('pantry.added', { name: entry.name }));
     return true;
   };
   const toggleStarter = (ingredientId: string, name: string, on: boolean) => {
     if (on) return void add({ ingredientId, name });
-    changePantry({ ...pantry, items: pantry.items.filter((i) => i.ingredientId !== ingredientId || i.date !== undefined) }, `Removed ${name}.`);
+    changePantry({ ...pantry, items: pantry.items.filter((i) => i.ingredientId !== ingredientId || i.date !== undefined) }, t('pantry.removed', { name }));
   };
   const remove = (item: PantryItem, neighbour: string | null) => {
     focusAfter.current = { id: neighbour };
-    changePantry(removeItem(pantry, item.id).state, `Removed ${item.name}.`);
+    changePantry(removeItem(pantry, item.id).state, t('pantry.removed', { name: item.name }));
   };
   const edit = (id: string, change: ItemEdit) => {
     const r = updateItem(pantry, id, change, now);
     if (r.error) return r.error;
     const name = pantry.items.find((i) => i.id === id)?.name ?? '';
-    changePantry(r.state, `Saved ${name}.`);
+    changePantry(r.state, t('pantry.savedItem', { name }));
     return undefined;
   };
   const undo = () => {
     if (!message?.restore) return;
     onProfile(message.restore(profile));
-    say('Put back.');
+    say(t('common.putBack'));
     listHeading.current?.focus();
   };
 
@@ -103,34 +105,34 @@ export function PantryView({ profile, onProfile, now, onNavigate, newId = defaul
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-2">
       <div className="grid gap-3">
-        <FocusHeading>My pantry</FocusHeading>
-        <p className="text-base text-pretty text-muted">{INTRO}</p>
+        <FocusHeading>{t('pantry.title')}</FocusHeading>
+        <p className="text-base text-pretty text-muted">{t('pantry.intro')}</p>
       </div>
 
       <PantryAdd ingredients={ingredients} starters={starters} isOn={(id) => pantry.items.some((i) => i.ingredientId === id && i.date === undefined)} onAdd={add} onToggleStarter={toggleStarter} />
-      <p className="text-sm text-pretty text-muted">{SHARED_DEVICE}</p>
+      <p className="text-sm text-pretty text-muted">{t('pantry.shared')}</p>
 
       <UndoStatus text={message?.text ?? null} onUndo={message?.restore ? undo : null} />
 
       <section aria-labelledby="pantry-list" className="grid gap-2">
-        <h2 id="pantry-list" ref={listHeading} tabIndex={-1} className="font-display text-[24px] outline-none">Your pantry</h2>
+        <h2 id="pantry-list" ref={listHeading} tabIndex={-1} className="font-display text-[24px] outline-none">{t('pantry.yours')}</h2>
         <div ref={list}>
           {empty ? (
-            <p className="text-base text-pretty text-muted">{EMPTY_PANTRY}</p>
+            <p className="text-base text-pretty text-muted">{t('pantry.empty')}</p>
           ) : (
             <PantryList items={pantry.items} now={now} highRisk={highRisk} onRemove={remove} onEdit={edit} />
           )}
         </div>
         {!(empty && pantry.staples.length === 0) && (
           <div>
-            <PillButton variant="text" className="-ml-3" onClick={() => changePantry(clearPantry(pantry).state, 'Your pantry is cleared.')}>Clear my pantry</PillButton>
+            <PillButton variant="text" className="-ms-3" onClick={() => changePantry(clearPantry(pantry).state, t('pantry.cleared'))}>{t('pantry.clear')}</PillButton>
           </div>
         )}
       </section>
 
       <section aria-labelledby="pantry-staples" className="grid gap-2">
-        <h2 id="pantry-staples" className="font-display text-[24px]">{STAPLES_LABEL}</h2>
-        <p className="text-sm text-pretty text-muted">{STAPLES_HINT}</p>
+        <h2 id="pantry-staples" className="font-display text-[24px]">{t('pantry.staples')}</h2>
+        <p className="text-sm text-pretty text-muted">{t('pantry.staplesHint')}</p>
         <div role="group" aria-labelledby="pantry-staples" className="flex flex-wrap gap-2">
           {staples.map((id) => {
             const on = pantry.staples.includes(id);

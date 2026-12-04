@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ingredientName, priceTable, recipeCostPerServeCents, safetyLines, type Recipe, type RecipeMatch } from '@culinerity/core';
 import { useMemo } from 'react';
+import { useT } from '../i18n/I18nProvider';
 import { dollars, gramsFor, ingredientStatus, timeAndServes } from './cookNotes';
 import { FocusHeading } from './FocusHeading';
 import { FoodFitNotes } from './FoodFitNotes';
@@ -28,26 +29,27 @@ const grams1 = (n: number): string => `${Math.round(n * 10) / 10} g`;
 
 /** The recipe: steps and safety lines exactly as the dataset has them; nothing here invents a time or a temperature. */
 export function RecipePage({ recipe, match, serves, onBack, onAddMissing, notes = [], servesControl, status }: Props) {
+  const t = useT();
   const prices = useMemo(() => priceTable(), []);
   const perServeCents = recipeCostPerServeCents(recipe, prices);
   const safety = safetyLines(recipe);
   const n = recipe.nutrition.perServe;
-  const facts: Array<[string, string]> = [['Energy', kj(n.energyKj)], ['Protein', grams1(n.proteinG)], ['Fibre', grams1(n.fibreG)], ['Sugars', grams1(n.sugarG)]];
+  const facts: Array<[string, string]> = [[t('recipe.energy'), kj(n.energyKj)], [t('recipe.protein'), grams1(n.proteinG)], [t('recipe.fibre'), grams1(n.fibreG)], [t('recipe.sugars'), grams1(n.sugarG)]];
   return (
     <article className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-2">
       <div className="grid justify-items-start gap-3">
-        <PillButton variant="text" className="-ml-3" onClick={onBack}>Back to recipes</PillButton>
+        <PillButton variant="text" className="-ms-3" onClick={onBack}>{t('recipe.back')}</PillButton>
         <RecipeImage recipeId={recipe.id} size="lg" />
         <FocusHeading>{recipe.name}</FocusHeading>
         <p className="text-base text-pretty text-muted">{recipe.blurb}</p>
-        <p className="text-base font-semibold">{timeAndServes(recipe, serves)}</p>
+        <p className="text-base font-semibold">{timeAndServes(recipe, serves, t)}</p>
         {servesControl}
         {notes.map((line) => <p key={line} className="text-sm text-pretty text-muted">{line}</p>)}
         <div><FoodFitNotes note={match} /></div>
       </div>
 
       <section aria-labelledby="recipe-ingredients" className="grid gap-2">
-        <h2 id="recipe-ingredients" className="font-display text-[24px]">Ingredients</h2>
+        <h2 id="recipe-ingredients" className="font-display text-[24px]">{t('recipe.ingredients')}</h2>
         <ul aria-label="Ingredients" className="grid">
           {recipe.ingredients.map((row) => (
             <li key={row.ingredient} className="grid py-1">
@@ -63,7 +65,7 @@ export function RecipePage({ recipe, match, serves, onBack, onAddMissing, notes 
       </section>
 
       <section aria-labelledby="recipe-steps" className="grid gap-2">
-        <h2 id="recipe-steps" className="font-display text-[24px]">Steps</h2>
+        <h2 id="recipe-steps" className="font-display text-[24px]">{t('recipe.steps')}</h2>
         <ol aria-label="Steps" className="grid list-decimal gap-2 pl-6 text-base text-pretty marker:font-semibold">
           {recipe.steps.map((s, i) => <li key={i} className="pl-1">{s}</li>)}
         </ol>
@@ -80,7 +82,7 @@ export function RecipePage({ recipe, match, serves, onBack, onAddMissing, notes 
       )}
 
       <section aria-labelledby="recipe-nutrition" className="grid gap-2">
-        <h2 id="recipe-nutrition" className="font-display text-[24px]">Nutrition</h2>
+        <h2 id="recipe-nutrition" className="font-display text-[24px]">{t('recipe.nutrition')}</h2>
         <dl role="group" aria-label="Per serve" className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
           {facts.map(([label, value]) => (
             <div key={label}>

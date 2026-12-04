@@ -1,4 +1,5 @@
-import { ingredientName, scaledGrams, type FoodProfile, type MissingItem, type PantryItem, type Recipe, type RecipeIngredient, type RecipeMatch } from '@culinerity/core';
+import { translate, ingredientName, scaledGrams, type FoodProfile, type MissingItem, type PantryItem, type Recipe, type RecipeIngredient, type RecipeMatch } from '@culinerity/core';
+import type { TFunction } from '../i18n/I18nProvider';
 import { BEST_BEFORE_CHECK } from './pantryCopy';
 import { dayLabel, hasFoodRules } from './foodCopy';
 
@@ -6,12 +7,14 @@ export { hasFoodRules };
 /** Dollars from cents, always two places: "$1.30". */
 export const dollars = (cents: number): string => `$${(cents / 100).toFixed(2)}`;
 
-export const timeAndServes = (recipe: Recipe, serves: number): string => `About ${recipe.minutes} min (estimate) · serves ${serves}`;
+const english: TFunction = (key, params) => translate('en', key, params);
+
+export const timeAndServes = (recipe: Recipe, serves: number, t: TFunction = english): string => t('cook.time', { min: recipe.minutes, serves });
 
 /** "Need one more thing: Tomatoes, tinned (about $0.50, sample price)". The price clause is left out when any price is unknown. */
-export function statusLine(label: string, match: RecipeMatch): string {
+export function statusLine(label: string, match: RecipeMatch, t: TFunction = english): string {
   const names = match.missing.map((m) => ingredientName(m.ingredient)).join('; ');
-  return match.missingCostCents === null ? `${label}: ${names}` : `${label}: ${names} (about ${dollars(match.missingCostCents)}, sample price)`;
+  return match.missingCostCents === null ? t('cook.status', { label, names }) : t('cook.statusPrice', { label, names, price: dollars(match.missingCostCents) });
 }
 
 const dateWords = { 'use-by': 'use by', 'best-before': 'best before' } as const;

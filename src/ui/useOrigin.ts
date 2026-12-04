@@ -1,5 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { matchAddress, roundOrigin, type AddressMatch, type AddressPrecision, type Gazetteer, type LatLng } from '@culinerity/core';
+import { matchAddress, roundOrigin, translate, type AddressMatch, type AddressPrecision, type Gazetteer, type LatLng } from '@culinerity/core';
+import type { TFunction } from '../i18n/I18nProvider';
 import { useGazetteerSource } from '../location/gazetteerSource';
 import { useLocationProvider } from '../location/LocationContext';
 
@@ -8,7 +9,8 @@ export type Origin = LatLng & { label?: string; precision?: AddressPrecision };
 export type GazetteerPhase = 'idle' | 'loading' | 'ready' | 'failed';
 
 /** How the origin is described under the list: street matches are "near", the rest are the middle of a suburb or postcode. */
-export const originPhrase = (o: Origin) => (o.precision === 'street' ? `near ${o.label}` : `from the middle of ${o.label}`);
+export const originPhrase = (o: Origin, t: TFunction = (k, p) => translate('en', k, p)) =>
+  t(o.precision === 'street' ? 'nearby.near' : 'nearby.middleOf', { label: o.label ?? '' });
 export type LocatePhase = { kind: 'idle' } | { kind: 'locating' } | { kind: 'failed'; reason: 'denied' | 'unavailable' | 'timeout' };
 
 /**

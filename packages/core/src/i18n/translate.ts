@@ -37,5 +37,14 @@ export function translate(lang: LangCode, key: MessageKey, params?: Params): str
   return text.replace(/\{(\w+)\}/g, (whole, name: string) => (name in params ? String(params[name]) : whole));
 }
 
+/**
+ * The display name for a food id in a language. An id the language has no name for (or leaves empty) shows the
+ * English name the data gives, so a new food is never blank.
+ */
+export function foodName(lang: LangCode, id: string, english: string): string {
+  const own = languageOf(lang).names?.[id];
+  return typeof own === 'string' && own.trim() !== '' ? own : english;
+}
+
 /** The ids of every language, English first. */
 export const LANG_CODES: readonly LangCode[] = LANGUAGES.map((l) => l.code);

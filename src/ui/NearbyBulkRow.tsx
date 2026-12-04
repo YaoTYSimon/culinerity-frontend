@@ -1,5 +1,6 @@
 import { createElement, useId, useState } from 'react';
 import { bulkKindLabel, formatDistance, type RankedBulk } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { REPORT_PROBLEM_CONTACT, reportProblemHref } from '../content/reportProblem';
 import { ExternalLink } from './ExternalLink';
 import { NearbyMapsLink } from './NearbyMapsLink';
@@ -21,6 +22,7 @@ function siteHost(url: string | undefined): { href: string; host: string } | nul
  * that hours and prices are not checked; the address, website and Report a problem sit behind Details.
  */
 export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, level = 3, showDetails }: { item: RankedBulk; reportContact?: string; level?: 3 | 4; showDetails?: boolean }) {
+  const t = useT();
   const { place: p, distanceM } = item;
   const report = reportProblemHref(p, reportContact);
   const site = siteHost(p.website);
@@ -30,7 +32,7 @@ export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, le
   const open = controlled ? showDetails : ownOpen;
   const detailsId = useId();
   const hasDetails = Boolean(p.address || site || report);
-  const kind = p.kind === 'food-relief' ? 'Food relief' : bulkKindLabel(p.kind);
+  const kind = p.kind === 'food-relief' ? t('bulk.relief') : bulkKindLabel(p.kind);
   return (
     <li className="grid gap-1">
       <div className="flex items-start justify-between gap-3">
@@ -49,11 +51,11 @@ export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, le
             type="button"
             aria-expanded={open}
             aria-controls={detailsId}
-            aria-label={`Details for ${p.name}`}
+            aria-label={t('place.detailsFor', { name: p.name })}
             onClick={() => setOpen((o) => !o)}
             className="focus-ring motion-colors inline-flex min-h-11 items-center gap-2 justify-self-start rounded-full text-sm font-semibold"
           >
-            Details
+            {t('place.details')}
             <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface"><Chevron open={open} /></span>
           </button>}
           <div id={detailsId} hidden={!open}>
@@ -62,7 +64,7 @@ export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, le
               {site && <ExternalLink href={site.href}>{site.host}</ExternalLink>}
               {report && (
                 <a href={report} className="focus-ring motion-colors inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4">
-                  Report a problem
+                  {t('bulk.report')}
                 </a>
               )}
             </div>

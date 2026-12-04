@@ -1,8 +1,8 @@
 import { useId, useState, type KeyboardEvent } from 'react';
 import { cleanName, searchIngredients, type IngredientRow } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { INPUT_CLASS } from './formParts';
 import { PillButton } from './PillButton';
-import { STARTERS_LABEL } from './pantryCopy';
 
 interface Props {
   ingredients: IngredientRow[];
@@ -16,6 +16,7 @@ interface Props {
 
 /** The add field with its suggestions, and the starter pills. */
 export function PantryAdd({ ingredients, starters, isOn, onAdd, onToggleStarter }: Props) {
+  const t = useT();
   const id = useId();
   const [text, setText] = useState('');
   const [active, setActive] = useState(-1);
@@ -47,15 +48,15 @@ export function PantryAdd({ ingredients, starters, isOn, onAdd, onToggleStarter 
   return (
     <div className="grid min-w-0 gap-3">
       <div className="grid gap-2">
-        <label htmlFor={`${id}-q`} className="text-base font-semibold">Add something you have</label>
+        <label htmlFor={`${id}-q`} className="text-base font-semibold">{t('pantry.addLabel')}</label>
         <input
           id={`${id}-q`} type="text" role="combobox" autoComplete="off" maxLength={500} className={INPUT_CLASS} value={text}
           aria-expanded={found.length > 0} aria-controls={`${id}-list`} aria-autocomplete="list"
           aria-activedescendant={active >= 0 && found[active] ? `${id}-o${active}` : undefined}
           onChange={(e) => { setText(e.target.value); setActive(-1); }} onKeyDown={onKeyDown}
         />
-        <div aria-live="polite" className="sr-only">{text && found.length > 0 ? `${found.length} ${found.length === 1 ? 'match' : 'matches'}` : ''}</div>
-        <div id={`${id}-list`} role="listbox" aria-label="Matches" hidden={found.length === 0} className="grid gap-1">
+        <div aria-live="polite" className="sr-only">{text && found.length > 0 ? t('pantry.matches', { n: found.length }) : ''}</div>
+        <div id={`${id}-list`} role="listbox" aria-label={t('pantry.matchesLabel')} hidden={found.length === 0} className="grid gap-1">
           {found.map((row, i) => (
             <div
               key={row.id} id={`${id}-o${i}`} role="option" aria-selected={i === active}
@@ -68,12 +69,12 @@ export function PantryAdd({ ingredients, starters, isOn, onAdd, onToggleStarter 
         </div>
         {clean !== '' && (
           <div>
-            <PillButton variant="surface" className="max-w-full break-words" onClick={() => add({ name: clean })}>{`Add "${clean}" anyway`}</PillButton>
+            <PillButton variant="surface" className="max-w-full break-words" onClick={() => add({ name: clean })}>{t('pantry.addAnyway', { name: clean })}</PillButton>
           </div>
         )}
       </div>
       <div className="grid gap-2">
-        <h2 id={`${id}-starters`} className="text-base font-semibold">{STARTERS_LABEL}</h2>
+        <h2 id={`${id}-starters`} className="text-base font-semibold">{t('pantry.starters')}</h2>
         <div role="group" aria-labelledby={`${id}-starters`} className="flex flex-wrap gap-2">
           {starters.map((sid) => {
             const on = isOn(sid);

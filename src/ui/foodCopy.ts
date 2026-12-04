@@ -1,4 +1,5 @@
 import type { DietRule, FoodProfile } from '@culinerity/core';
+import { formatCalendarDay, isEnglishDates } from '../i18n/dateLocale';
 
 /** Said on every setup screen. */
 export const PRIVACY_LINE = 'Optional. On this device; clear any time.';
@@ -26,6 +27,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 /** "Mon 8 Feb" from a calendar day (YYYY-MM-DD), the same in every time zone. */
 export function dayLabel(iso: string): string {
+  if (!isEnglishDates()) return formatCalendarDay(iso, { weekday: 'short', day: 'numeric', month: 'short' });
   const [y, m, d] = iso.split('-').map(Number);
   return `${DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${MONTHS[m - 1]}`;
 }

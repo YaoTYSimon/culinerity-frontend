@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { parseMoney as parseDollars, type Profile } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { FIELD_EDGE } from './formParts';
 
 interface Props {
@@ -23,6 +24,7 @@ function useSynced(external: number | string | undefined, parse: (t: string) => 
 }
 
 export function FinanceForm({ value, onChange }: Props) {
+  const t = useT();
   const [budget, setBudget] = useSynced(value.foodBudgetWeekly, parseMoney);
   const [income, setIncome] = useSynced(value.incomeWeekly, parseMoney);
   const [suburb, setSuburb] = useSynced(value.suburb, (t) => (t.trim() === '' ? undefined : t));
@@ -30,19 +32,19 @@ export function FinanceForm({ value, onChange }: Props) {
   // Open on first render when optional details already exist; after that only the person toggles it.
   const [more, setMore] = useState(() => value.incomeWeekly !== undefined || Boolean(value.suburb));
 
-  const bad = (t: string) => t.trim() !== '' && parseMoney(t) === undefined;
-  const hint = (id: string, t: string) =>
-    bad(t) ? (
-      <p id={id} className="mt-1 px-5 text-xs text-ink">Enter an amount of 0 or more, using numbers only.</p>
+  const bad = (text: string) => text.trim() !== '' && parseMoney(text) === undefined;
+  const hint = (id: string, text: string) =>
+    bad(text) ? (
+      <p id={id} className="mt-1 px-5 text-xs text-ink">{t('fin.badAmount')}</p>
     ) : null;
 
   return (
     <form className="grid gap-4" onSubmit={(e) => e.preventDefault()}>
       <p className="text-sm text-pretty text-muted">
-        These help us suggest swaps that fit your week. Everything is optional and stays on this device.
+        {t('fin.intro')}
       </p>
       <div>
-        <label htmlFor="fin-budget" className="mb-2 block text-sm font-medium">Weekly food budget ($)</label>
+        <label htmlFor="fin-budget" className="mb-2 block text-sm font-medium">{t('budget.field')}</label>
         <input
           id="fin-budget" type="text" inputMode="decimal" className={input} value={budget}
           aria-invalid={bad(budget)} aria-describedby={bad(budget) ? 'fin-budget-hint' : undefined}
@@ -52,13 +54,13 @@ export function FinanceForm({ value, onChange }: Props) {
       </div>
       <details className="group grid gap-4" open={more} onToggle={(e) => setMore(e.currentTarget.open)}>
         <summary className="focus-ring flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full text-sm font-semibold text-ink underline underline-offset-4 [&::-webkit-details-marker]:hidden">
-          <span>More about your week</span>
+          <span>{t('fin.more')}</span>
           <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 motion-safe:transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3.5 6l4.5 4.5L12.5 6" />
           </svg>
         </summary>
         <div>
-          <label htmlFor="fin-income" className="mb-2 block text-sm font-medium">Weekly income ($, optional)</label>
+          <label htmlFor="fin-income" className="mb-2 block text-sm font-medium">{t('fin.income')}</label>
           <input
             id="fin-income" type="text" inputMode="decimal" className={input} value={income}
             aria-invalid={bad(income)} aria-describedby={bad(income) ? 'fin-income-hint' : undefined}
@@ -67,7 +69,7 @@ export function FinanceForm({ value, onChange }: Props) {
           {hint('fin-income-hint', income)}
         </div>
         <div>
-          <label htmlFor="fin-suburb" className="mb-2 block text-sm font-medium">Suburb (optional)</label>
+          <label htmlFor="fin-suburb" className="mb-2 block text-sm font-medium">{t('fin.suburb')}</label>
           <input
             id="fin-suburb" type="text" autoComplete="address-level2" className={input} value={suburb}
             onChange={(e) => { setSuburb(e.target.value); onChange({ ...value, suburb: e.target.value.trim() === '' ? undefined : e.target.value }); }}

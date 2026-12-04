@@ -4,6 +4,7 @@ import { ActionPill } from './ActionPill';
 import { BudgetDisclosure } from './BudgetDisclosure';
 import { DEST_ICONS } from './destinationIcons';
 import { Plate } from './Plate';
+import { SpeakButton } from './SpeakButton';
 import { RoundPhoto } from './RoundPhoto';
 
 interface Props {
@@ -43,7 +44,10 @@ export function NumberScreen({ profile, onSeeSwaps, onCheckIn, onOpenSupport, on
 
   return (
     <div className="grid gap-6 pb-2">
-      <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t(keyOf('band', scoreBand(score)))}</h1>
+      <div className="flex items-start justify-between gap-3">
+        <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t(keyOf('band', scoreBand(score)))}</h1>
+        <SpeakButton text={`${score} ${t('plate.outOf')}. ${t(keyOf('band', scoreBand(score)))}`} />
+      </div>
       <Plate score={score} band={scoreBand(score)} animate className="mx-auto" />
       <div className="grid gap-1 text-sm text-pretty text-muted">
         <p>{t('number.scale')}</p>

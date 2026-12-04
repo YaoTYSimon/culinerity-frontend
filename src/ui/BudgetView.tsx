@@ -14,7 +14,9 @@ import {
   type Profile,
   type SpendEntry,
 } from '@culinerity/core';
-import { AddSpend, categoryLabel, dayText, localDay } from './AddSpend';
+import { useT, type TFunction } from '../i18n/I18nProvider';
+import { dateLocale } from '../i18n/dateLocale';
+import { AddSpend, categoryKey, dayText, localDay } from './AddSpend';
 import { BenchmarkRows } from './BenchmarkRows';
 import { BudgetDisclosure } from './BudgetDisclosure';
 import { Disclosure } from './Disclosure';
@@ -22,8 +24,11 @@ import { BudgetPlate } from './BudgetPlate';
 import { EmptyPlate } from './illustrations/EmptyPlate';
 import { INPUT_CLASS } from './formParts';
 import { formatDollars } from './money';
+import { SpeakButton } from './SpeakButton';
 import { PageHeader } from './PageHeader';
 import { noBreak } from './noBreak';
+import { ActionPill } from './ActionPill';
+import { ACTION_ICONS, DEST_ICONS } from './destinationIcons';
 import { PillButton } from './PillButton';
 
 interface Props {
@@ -44,19 +49,20 @@ const UNDO_MS = 6000;
 const ADDED_MS = 4000;
 const PAST_WEEKS = 12;
 
-const PACE_TEXT: Record<Exclude<Pace, 'no-budget'>, string> = {
-  'on-track': "You're on track.",
-  'a-bit-fast': "You're spending a bit faster than the week.",
-  over: "Over this week's budget. That's okay.",
-};
+const PACE_KEY = {
+  'on-track': 'budget.pace.on-track',
+  'a-bit-fast': 'budget.pace.a-bit-fast',
+  over: 'budget.pace.over',
+} as const satisfies Record<Exclude<Pace, 'no-budget'>, string>;
 
-const weekOfText = (iso: string): string => {
+const weekOfText = (iso: string, t: TFunction): string => {
   const [y, m, d] = iso.split('-').map(Number);
-  return `Week of ${new Date(y, m - 1, d).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}`;
+  return t('budget.weekOf', { date: new Date(y, m - 1, d).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' }) });
 };
 
 /** A single field asking for the weekly budget; Skip lets the tracker run on spending alone. */
 function AskBudget({ onSave, onSkip }: { onSave: (n: number) => void; onSkip: () => void }) {
+  const t = useT();
   const [text, setText] = useState('');
   const [error, setError] = useState(false);
   return (
@@ -70,9 +76,9 @@ function AskBudget({ onSave, onSkip }: { onSave: (n: number) => void; onSkip: ()
         else onSave(n);
       }}
     >
-      <p className="text-base text-pretty text-muted">Set a weekly food budget, or skip.</p>
+      <p className="text-base text-pretty text-muted">{t('budget.askIntro')}</p>
       <div>
-        <label htmlFor="ask-budget" className="mb-2 block text-sm font-medium">Weekly food budget ($)</label>
+        <label htmlFor="ask-budget" className="mb-2 block text-sm font-medium">{t('budget.field')}</label>
         <input
           id="ask-budget" type="text" inputMode="decimal" className={INPUT_CLASS} value={text}
           aria-invalid={error} aria-describedby={error ? 'ask-budget-error' : undefined}
@@ -80,13 +86,13 @@ function AskBudget({ onSave, onSkip }: { onSave: (n: number) => void; onSkip: ()
         />
         {error && (
           <p id="ask-budget-error" className="mt-2 px-5 text-sm font-semibold">
-            Enter an amount in dollars, above zero and up to {formatDollars(MAX_SPEND_AMOUNT)}.
+            {t('budget.amountError', { max: formatDollars(MAX_SPEND_AMOUNT) })}
           </p>
         )}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <PillButton type="submit">Save budget</PillButton>
-        <PillButton variant="text" onClick={onSkip}>Skip</PillButton>
+        <ActionPill type="submit" tone="primary" icon={<ACTION_ICONS.save />}>{t('budget.save')}</ActionPill>
+        <PillButton variant="text" onClick={onSkip}>{t('common.skip')}</PillButton>
       </div>
     </form>
   );
@@ -99,6 +105,7 @@ export function BudgetView({ profileId, ...props }: Props) {
 
 /** What was spent on food this week, how the week is going, and sourced context. Everything stays on this device. */
 function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, onOpenWhatIf }: Omit<Props, 'profileId'>) {
+  const t = useT();
   const [adding, setAdding] = useState(false);
   const [skipped, setSkipped] = useState(false);
   /** Removed rows that can still be undone, latest last. */
@@ -146,7 +153,7 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
     const next = addSpend(profile.spendEntries, entry, current());
     if (next === profile.spendEntries) return;
     onChange({ ...profile, spendEntries: next });
-    setAdded(`Added ${formatDollars(entry.amount)}.`);
+    setAdded(t('budget.added', { amount: formatDollars(entry.amount) }));
     clearTimeout(addedTimer.current);
     addedTimer.current = setTimeout(() => setAdded(''), ADDED_MS);
     closeForm();
@@ -173,12 +180,13 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
   };
   const undo = undos[undos.length - 1];
 
-  const entryName = (e: SpendEntry) => e.note ?? categoryLabel(e.category);
+  const entryName = (e: SpendEntry) => e.note ?? t(categoryKey(e.category));
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-2">
       <PageHeader photo="budget-harvest">
-        <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">This week's food.</h1>
+        <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t('budget.title')}</h1>
+        <SpeakButton text={`${t('budget.title')} ${summary.pace === 'no-budget' ? '' : t(PACE_KEY[summary.pace])}`} />
       </PageHeader>
 
       {asking ? (
@@ -189,22 +197,22 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
             <BudgetPlate summary={summary} budget={hasBudget ? budget : undefined} />
             <p className="text-base text-muted">
               {hasBudget
-                ? `of ${formatDollars(budget)} · ${summary.daysLeft} ${summary.daysLeft === 1 ? 'day' : 'days'} left`
-                : `${summary.daysLeft} ${summary.daysLeft === 1 ? 'day' : 'days'} left in the week`}
+                ? t('budget.ofLeft', { budget: formatDollars(budget), n: summary.daysLeft })
+                : t('budget.daysLeft', { n: summary.daysLeft })}
             </p>
           </div>
           {summary.pace !== 'no-budget' && (
             <div className="grid justify-items-start gap-2">
-              <p className="text-lg font-semibold text-pretty">{PACE_TEXT[summary.pace]}</p>
-              {summary.pace === 'over' && onSeeSwaps && <PillButton variant="surface" onClick={onSeeSwaps}>See cheaper swaps</PillButton>}
+              <p className="text-lg font-semibold text-pretty">{t(PACE_KEY[summary.pace])}</p>
+              {summary.pace === 'over' && onSeeSwaps && <ActionPill icon={<DEST_ICONS.swaps />} onClick={onSeeSwaps}>{t('budget.seeSwaps')}</ActionPill>}
               {summary.perDayLeft !== null && (
-                <p className="text-base text-pretty text-muted">About {formatDollars(summary.perDayLeft)} a day for the rest of the week.</p>
+                <p className="text-base text-pretty text-muted">{t('budget.perDay', { amount: formatDollars(summary.perDayLeft) })}</p>
               )}
             </div>
           )}
           {!hasBudget && (
             <div>
-              <PillButton variant="text" className="-ml-3" onClick={() => setSkipped(false)}>Set a weekly budget</PillButton>
+              <PillButton variant="text" className="-ms-3" onClick={() => setSkipped(false)}>{t('budget.set')}</PillButton>
             </div>
           )}
         </>
@@ -215,10 +223,10 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
         {undo && (
           <div className="flex flex-wrap items-center gap-1">
             <p className="text-base font-semibold">
-              Removed {formatDollars(undo.amount)} ({entryName(undo)}).
-              {undos.length > 1 && ' An earlier removal can also be undone.'}
+              {t('budget.removed', { amount: formatDollars(undo.amount), name: entryName(undo) })}
+              {undos.length > 1 && ` ${t('budget.earlierUndo')}`}
             </p>
-            <PillButton variant="text" onClick={onUndo}>Undo</PillButton>
+            <PillButton variant="text" onClick={onUndo}>{t('common.undo')}</PillButton>
           </div>
         )}
       </div>
@@ -227,28 +235,28 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
         <AddSpend now={now} clock={clock} onAdd={onAdd} onCancel={closeForm} />
       ) : (
         <div>
-          <PillButton ref={addButton} onClick={() => setAdding(true)} className="min-w-32">Add</PillButton>
+          <ActionPill ref={addButton} tone="primary" icon={<ACTION_ICONS.add />} onClick={() => setAdding(true)}>{t('common.add')}</ActionPill>
         </div>
       )}
 
       <section aria-labelledby="week-list" className="grid gap-2">
-        <h2 id="week-list" ref={heading} tabIndex={-1} className="font-display text-[24px] outline-none">Logged this week</h2>
+        <h2 id="week-list" ref={heading} tabIndex={-1} className="font-display text-[24px] outline-none">{t('budget.logged')}</h2>
         {rows.length === 0 ? (
           <div className="flex items-center gap-4 py-1">
             <EmptyPlate size={72} />
-            <p className="min-w-0 text-base text-pretty text-muted">Nothing logged yet this week.</p>
+            <p className="min-w-0 text-base text-pretty text-muted">{t('budget.nothing')}</p>
           </div>
         ) : (
-          <ul ref={list} aria-label="This week's spending" className="grid">
+          <ul ref={list} aria-label={t('budget.listLabel')} className="grid">
             {rows.map((e) => (
               <li key={e.id} className="flex min-h-11 items-center gap-2 py-1">
                 <span className="min-w-0 flex-1">
                   <span className="block break-words text-base font-semibold">{entryName(e)}</span>
-                  <span className="block text-sm text-muted">{note(e)}</span>
+                  <span className="block text-sm text-muted">{note(e, t)}</span>
                 </span>
                 <span className="shrink-0 text-base font-extrabold">{formatDollars(e.amount)}</span>
-                <PillButton variant="text" data-remove-id={e.id} className="shrink-0 text-sm" aria-label={`Remove ${entryName(e)}, ${formatDollars(e.amount)}`} onClick={() => onRemove(e)}>
-                  Remove
+                <PillButton variant="text" data-remove-id={e.id} className="shrink-0 text-sm" aria-label={t('budget.removeLabel', { name: entryName(e), amount: formatDollars(e.amount) })} onClick={() => onRemove(e)}>
+                  {t('common.remove')}
                 </PillButton>
               </li>
             ))}
@@ -258,31 +266,31 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
 
       {saved > 0 && (
         <div className="flex flex-wrap items-center gap-x-2">
-          <p className="text-base">Saved with swaps this week: {formatDollars(saved)}</p>
-          {onOpenWeek && <PillButton variant="text" className="-ml-3" onClick={onOpenWeek}>My week</PillButton>}
+          <p className="text-base">{t('budget.saved', { amount: formatDollars(saved) })}</p>
+          {onOpenWeek && <PillButton variant="text" className="-ms-3" onClick={onOpenWeek}>{t('dest.week')}</PillButton>}
         </div>
       )}
 
       {onOpenWhatIf && (
         <div>
-          <PillButton variant="text" className="-ml-3" onClick={onOpenWhatIf}>Try a what if</PillButton>
+          <PillButton variant="text" className="-ms-3" onClick={onOpenWhatIf}>{t('budget.whatIf')}</PillButton>
         </div>
       )}
 
       {share !== null && summary.spent > 0 && (
         <p className="text-base text-pretty">
-          {formatDollars(summary.spent)} logged is {share}% of your weekly income of {formatDollars(profile.incomeWeekly as number)}.
+          {t('budget.share', { spent: formatDollars(summary.spent), pct: share, income: formatDollars(profile.incomeWeekly as number) })}
         </p>
       )}
 
-      <Disclosure summary="Past weeks">
+      <Disclosure summary={t('budget.past')}>
         {past.length === 0 ? (
-          <p className="pt-2 text-base text-muted">Nothing logged in earlier weeks.</p>
+          <p className="pt-2 text-base text-muted">{t('budget.pastNone')}</p>
         ) : (
           <ul className="grid pt-2">
             {past.map((w) => (
               <li key={w.weekStart} className="flex min-h-11 items-center justify-between gap-2">
-                <span className="text-base">{weekOfText(w.weekStart)}</span>
+                <span className="text-base">{weekOfText(w.weekStart, t)}</span>
                 <span className="text-base font-extrabold">{formatDollars(w.total)}</span>
               </li>
             ))}
@@ -297,7 +305,7 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
   );
 }
 
-function note(e: SpendEntry): string {
+function note(e: SpendEntry, t: TFunction): string {
   const when = noBreak(dayText(localDay(new Date(e.at))));
-  return e.note ? `${categoryLabel(e.category)} · ${when}` : when;
+  return e.note ? `${t(categoryKey(e.category))} · ${when}` : when;
 }

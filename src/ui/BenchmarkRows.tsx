@@ -1,3 +1,4 @@
+import { useT } from '../i18n/I18nProvider';
 import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 import { isOlderData, StaticBenchmarkSource, verificationLabel, type BenchmarkSource, type Indicator, type Source } from '@culinerity/core';
@@ -40,6 +41,7 @@ export function previousText(i: Indicator): string | null {
 export function BenchmarkRow({ indicator, source, now, figure: showFigure = true }: { indicator: Indicator; source?: Source; now: Date; figure?: boolean }) {
   const figure = figureParts(indicator);
   const earlier = previousText(indicator);
+  const t = useT();
   return (
     <li className="grid gap-1 py-3">
       <p className="text-base font-semibold text-pretty">{indicator.label}</p>
@@ -49,10 +51,10 @@ export function BenchmarkRow({ indicator, source, now, figure: showFigure = true
           {figure.unit && <span className="block text-base font-semibold text-pretty">{figure.unit}</span>}
         </p>
       )}
-      {isOlderData(indicator, now) && <p className="text-sm font-semibold text-pretty">Older data</p>}
-      <Disclosure summary="About this figure">
+      {isOlderData(indicator, now) && <p className="text-sm font-semibold text-pretty">{t('bench.older')}</p>}
+      <Disclosure summary={t('bench.about')}>
         <div className="grid gap-1 pb-2 text-sm text-pretty text-muted">
-          {earlier && <p>Earlier: {earlier}.</p>}
+          {earlier && <p>{t('bench.earlier', { text: earlier })}</p>}
           <p>
             {indicator.scope}. {periodText(indicator)}.
             {indicator.measure ? ` ${indicator.measure}.` : ''}
@@ -68,6 +70,7 @@ export function BenchmarkRow({ indicator, source, now, figure: showFigure = true
 
 /** Sourced context for a food budget. Values, links and labels come from the dataset; nothing is typed in here. */
 export function BenchmarkRows({ now, source = DEFAULT_SOURCE }: Props) {
+  const t = useT();
   const sources = source.sources();
   const all = source.indicators('budget');
   const headline = HEADLINE_IDS.flatMap((id) => all.find((i) => i.id === id) ?? []);
@@ -82,28 +85,28 @@ export function BenchmarkRows({ now, source = DEFAULT_SOURCE }: Props) {
   );
   return (
     <section aria-labelledby="compares" className="grid gap-3">
-      <h2 id="compares" className="font-display text-[24px]">How this compares</h2>
-      <Disclosure summary="Show published figures">
+      <h2 id="compares" className="font-display text-[24px]">{t('bench.title')}</h2>
+      <Disclosure summary={t('bench.show')}>
       <div className="grid gap-3 pt-1">
-      <p className="text-sm text-pretty text-muted">Published figures. Not added together.</p>
+      <p className="text-sm text-pretty text-muted">{t('bench.published')}</p>
       {rows(headline)}
-      <p className="text-sm text-pretty">{POVERTY_LINE_NOTE}</p>
+      <p className="text-sm text-pretty">{t('bench.povertyNote')}</p>
       {more.length > 0 && (
-        <Disclosure summary="More figures">
+        <Disclosure summary={t('bench.more')}>
           {rows(more)}
         </Disclosure>
       )}
       {gaps.length > 0 && (
-        <Disclosure summary="Not found">
+        <Disclosure summary={t('bench.notFound')}>
           <div className="grid gap-1">
-            <p className="text-sm text-muted">No number is shown for these.</p>
+            <p className="text-sm text-muted">{t('bench.noNumber')}</p>
             <ul className="grid list-disc gap-1 pl-5 text-sm text-pretty text-muted">
               {gaps.map((g) => <li key={g}>{g}</li>)}
             </ul>
           </div>
         </Disclosure>
       )}
-      <p className="text-sm text-muted">General information, not financial advice.</p>
+      <p className="text-sm text-muted">{t('bench.general')}</p>
       </div>
       </Disclosure>
     </section>

@@ -80,8 +80,8 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
     if (ranked.some((r) => r.metres < NEAR_M)) return { rows: ranked, note: '', paged: true };
     const closest = [...ranked].sort((a, b) => a.metres - b.metres).slice(0, FALLBACK_COUNT);
     const far = closest[0].metres > FAR_M;
-    return { rows: closest, note: `Nothing in our list within 10 km.${far ? ' Our starter list covers Melbourne for now.' : ''}`, paged: false };
-  }, [origin, running, score, filter]);
+    return { rows: closest, note: `${t('nearby.noneIn10')}${far ? ` ${t('nearby.starterOnly')}` : ''}`, paged: false };
+  }, [origin, running, score, filter, t]);
 
   const bulkState = useBulkPlaces(origin, bulkSource);
   const bulk = useMemo(
@@ -143,7 +143,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
             onClear={() => { setFilter(NO_FILTERS); setShown(PAGE); }}
             status={<LiveCount text={nothing ? t('nearby.nothing') : t('nearby.count', { n: rows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '')} />}
           />
-          {origin.label && <p className="text-sm text-muted">{originPhrase(origin)}</p>}
+          {origin.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
           {dots.length > 0 && <NearbyViewSwitch value={mapOn ? 'map' : 'list'} onChange={setMode} />}
           {mapOn && origin && <NearbyMap dots={dots} origin={origin} onShowInList={showInList} />}
           {!mapOn && tiered && rows.length > 0 && <h2 className="mt-2 font-display text-2xl leading-tight font-bold text-balance">{t('nearby.checkedTier')}</h2>}
@@ -164,9 +164,9 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
       )}
 
       {stats && stats.count > 0 && (
-        <Disclosure summary="About this list">
+        <Disclosure summary={t('nearby.aboutList')}>
           <div className="grid gap-1 pb-2 text-sm text-pretty text-muted">
-            <p>A starter list of {stats.count} places we could check. It is not every place.</p>
+            <p>{t('nearby.aboutCount', { n: stats.count })}</p>
             <p>{rankSentence(score)}</p>
           </div>
         </Disclosure>
@@ -179,15 +179,15 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
         )}
       </div>
 
-      <Disclosure summary="Where this comes from">
+      <Disclosure summary={t('nearby.whereFrom')}>
         <ul className="grid gap-3 pb-2 text-sm text-pretty text-muted">
           {sources.map((s) => (
             <li key={s.id}>
-              <span className="font-semibold text-ink">{s.publisher}</span>, checked {s.accessed}. <span>{s.licence}</span>
+              <span className="font-semibold text-ink">{s.publisher}</span> · {t('nearby.checkedOn', { date: s.accessed })} <span>{s.licence}</span>
             </li>
           ))}
           <li>
-            <span className="font-semibold text-ink">{centroidTable.source.publisher}</span> (suburb and postcode positions), checked {centroidTable.source.accessed}. <span>{centroidTable.source.licence}</span>
+            <span className="font-semibold text-ink">{centroidTable.source.publisher}</span> · {t('nearby.centroids', { date: centroidTable.source.accessed })} <span>{centroidTable.source.licence}</span>
           </li>
         </ul>
       </Disclosure>

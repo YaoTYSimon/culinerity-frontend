@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { clearList, listTotalCents, priceTable, removeEntry, type ShoppingEntry } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { formatDollars } from './money';
 import { PillButton } from './PillButton';
 import type { NavTarget } from './views';
@@ -13,25 +14,26 @@ interface Props {
 
 /** What the person chose to buy. Device only; the sample total shows only when every entry is priced. */
 export function ShoppingList({ list, onChange, onNavigate }: Props) {
+  const t = useT();
   const prices = useMemo(() => priceTable(), []);
   const total = listTotalCents(list, prices);
   return (
     <section aria-labelledby="shopping-list" className="grid gap-2">
-      <h2 id="shopping-list" className="font-display text-[24px]">Shopping list</h2>
-      <ul aria-label="Shopping list" className="grid">
+      <h2 id="shopping-list" className="font-display text-[24px]">{t('shopping.title')}</h2>
+      <ul aria-label={t('shopping.title')} className="grid">
         {list.map((e) => (
           <li key={e.id} className="flex min-h-11 items-center gap-2 py-1">
             <span className="min-w-0 flex-1 break-words text-base font-semibold [overflow-wrap:anywhere]">{e.name}</span>
-            <PillButton variant="text" className="shrink-0 text-sm" aria-label={`Remove ${e.name} from the list`} onClick={() => onChange(removeEntry(list, e.id).list, `Removed ${e.name} from the list.`)}>Remove</PillButton>
+            <PillButton variant="text" className="shrink-0 text-sm" aria-label={t('shopping.removeLabel', { name: e.name })} onClick={() => onChange(removeEntry(list, e.id).list, t('shopping.removed', { name: e.name }))}>{t('common.remove')}</PillButton>
           </li>
         ))}
       </ul>
-      {total !== null && <p className="text-base font-semibold">{`Total: about ${formatDollars(total / 100)} (sample data)`}</p>}
-      <div><PillButton variant="text" className="-ml-3" onClick={() => onChange(clearList(list).list, 'Your list is cleared.')}>Clear list</PillButton></div>
+      {total !== null && <p className="text-base font-semibold">{t('shopping.total', { amount: formatDollars(total / 100) })}</p>}
+      <div><PillButton variant="text" className="-ms-3" onClick={() => onChange(clearList(list).list, t('shopping.cleared'))}>{t('shopping.clear')}</PillButton></div>
       <p className="flex flex-wrap items-center gap-x-1 text-base text-muted">
-        Looking for something cheaper?
-        <PillButton variant="text" onClick={() => onNavigate('swaps')}>See swaps</PillButton>
-        <PillButton variant="text" onClick={() => onNavigate('budget')}>Budget</PillButton>
+        {t('shopping.cheaper')}
+        <PillButton variant="text" onClick={() => onNavigate('swaps')}>{t('week.seeSwaps')}</PillButton>
+        <PillButton variant="text" onClick={() => onNavigate('budget')}>{t('dest.budget')}</PillButton>
       </p>
     </section>
   );
