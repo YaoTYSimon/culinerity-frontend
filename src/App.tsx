@@ -33,13 +33,14 @@ const CookView = lazyWithRetry(() => import('./ui/CookView').then((m) => ({ defa
 const PantryView = lazyWithRetry(() => import('./ui/PantryView').then((m) => ({ default: m.PantryView })));
 const TradeoffsView = lazyWithRetry(() => import('./ui/TradeoffsView').then((m) => ({ default: m.TradeoffsView })));
 const WhatIfView = lazyWithRetry(() => import('./ui/WhatIfView').then((m) => ({ default: m.WhatIfView })));
+const PricesView = lazyWithRetry(() => import('./ui/PricesView').then((m) => ({ default: m.PricesView })));
 const FoodSafetyView = lazyWithRetry(() => import('./ui/FoodSafetyView').then((m) => ({ default: m.FoodSafetyView })));
 const PolicyView = lazyWithRetry(() => import('./ui/PolicyView').then((m) => ({ default: m.PolicyView })));
 const Nearby = lazyWithRetry(() => import('./ui/Nearby').then((m) => ({ default: m.Nearby })));
 import { useNow } from './ui/useNow';
 
 /** The profile with one optional field set, or with the key removed when there is nothing to keep. */
-function withOptional<K extends 'foodProfile' | 'culturalMeals' | 'tradeoffs'>(profile: Profile, key: K, value: Profile[K] | undefined): Profile {
+function withOptional<K extends 'foodProfile' | 'culturalMeals' | 'tradeoffs' | 'prices'>(profile: Profile, key: K, value: Profile[K] | undefined): Profile {
   const { [key]: _dropped, ...rest } = profile;
   return value === undefined ? rest : { ...rest, [key]: value };
 }
@@ -199,6 +200,16 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
               onChange={(next) => update(withOptional(profile, 'tradeoffs', next.length > 0 ? next : undefined))}
               onOpenBudget={() => go('budget')}
               onOpenSupport={() => go('support')}
+            />
+          )}
+
+          {!creating && view === 'prices' && (
+            <PricesView
+              key={auth?.current?.id ?? 'guest'}
+              entries={profile.prices}
+              now={clockNow}
+              clock={() => new Date(now())}
+              onChange={(next) => update(withOptional(profile, 'prices', next.length > 0 ? next : undefined))}
             />
           )}
 

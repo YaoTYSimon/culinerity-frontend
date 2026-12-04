@@ -88,3 +88,7 @@ export * from './foodsafety/source';
 export * from './map/project';
 export * from './map/outline.generated';
 export * from './map/view';
+export * from './prices/types';
+export * from './prices/entries';
+export * from './prices/summary';
+export * from './prices/cpi';

@@ -1,5 +1,6 @@
 import type { CulturalMeal, FoodProfile } from '../food/types';
 import type { PantryState, ShoppingEntry } from '../pantry/types';
+import type { PriceEntry } from '../prices/types';
 import type { TradeoffEntry } from '../tradeoffs/types';
 import type { SavedWhatIf } from '../whatif/saved';
 
@@ -51,6 +52,8 @@ export interface Profile {
   /** Optional, self-declared, device-only. Absent when empty. */
   pantry?: PantryState;
   shoppingList?: ShoppingEntry[];
+  /** Prices the person typed in (item, price, store, day). Optional, device-only. Absent when empty. */
+  prices?: PriceEntry[];
   /** Saved what-if changes (inputs only). Optional, device-only. Absent when empty. */
   whatIfScenarios?: SavedWhatIf[];
 }

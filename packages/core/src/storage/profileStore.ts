@@ -4,6 +4,7 @@ import type { Aud, Profile } from '../domain/types';
 import { sanitizeMeals } from '../food/meals';
 import { sanitizeFoodProfile } from '../food/sanitize';
 import { sanitizePantry, sanitizeShopping } from '../pantry/sanitize';
+import { sanitizePrices } from '../prices/entries';
 import { sanitizeTradeoffs } from '../tradeoffs/entries';
 import { LIMITS } from '../whatif/scenario';
 import { sanitizeWhatIfs } from '../whatif/saved';
@@ -63,6 +64,10 @@ export function sanitizeProfile(value: unknown): Profile {
   if (pantry) out.pantry = pantry;
   const shoppingList = sanitizeShopping(v.shoppingList);
   if (shoppingList) out.shoppingList = shoppingList;
+  if (Array.isArray(v.prices)) {
+    const prices = sanitizePrices(v.prices);
+    if (prices.length > 0) out.prices = prices;
+  }
   if (Array.isArray(v.whatIfScenarios)) {
     const scenarios = sanitizeWhatIfs(v.whatIfScenarios);
     if (scenarios.length > 0) out.whatIfScenarios = scenarios;
