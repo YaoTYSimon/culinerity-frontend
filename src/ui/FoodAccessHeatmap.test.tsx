@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { THEME_TOKENS } from '../theme/tokens';
 import { contrastRatio } from '../../scripts/contrast.mjs';
 import { FoodAccessHeatmap } from './FoodAccessHeatmap';
-import type { Place } from '@culinerity/core';
+import { GAP_RULE, en, type Place } from '@culinerity/core';
 
 const NOW = new Date(2026, 11, 5, 12, 0, 0);
 const place = (id: string, lat: number, lng: number, kind: Place['kind'] = 'grocer'): Place => ({
@@ -64,6 +64,66 @@ describe('FoodAccessHeatmap privacy', () => {
   it('the component source has no network, storage or tile code', () => {
     const src = readFileSync(resolve(__dirname, 'FoodAccessHeatmap.tsx'), 'utf8');
     expect(src).not.toMatch(/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB)\b|tile/i);
+  });
+});
+
+describe('Need vs places', () => {
+  const SEIFA = { MELBOURNE: { decile: 8, score: 1017 }, FRANKSTON: { decile: 7, score: 1003 } };
+  it('is off without SEIFA figures', () => {
+    render(<FoodAccessHeatmap now={NOW} places={PLACES} seifa={{}} />);
+    expect(screen.queryByRole('button', { name: 'Need vs places' })).toBeNull();
+  });
+  it('ranks the real figures lowest decile first, with the rule, the caveat and a number on every area', () => {
+    const { container } = render(<FoodAccessHeatmap now={NOW} places={PLACES} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Need vs places' }));
+    expect(screen.getByRole('button', { name: 'Need vs places' })).toHaveAttribute('aria-pressed', 'true');
+    const items = within(screen.getByRole('list', { name: 'Most disadvantaged, fewest places first' })).getAllByRole('listitem');
+    expect(items).toHaveLength(31);
+    expect(items[0]).toHaveTextContent(/Decile 2/);
+    expect(items[0]).toHaveTextContent(/per 10,000/);
+    expect(screen.getByText(en['heat.gapRule'])).toBeInTheDocument();
+    expect(screen.getByText(/not all provision/i)).toBeInTheDocument();
+    expect(container.querySelectorAll('svg text')).toHaveLength(31);
+    expect(screen.getByRole('list', { name: 'Legend' })).toHaveTextContent('Decile 1 to 2');
+  });
+  it('keeps the English rule identical to the core rule', () => {
+    expect(en['heat.gapRule']).toBe(GAP_RULE);
+  });
+  it('is off when any council lacks a decile, rather than guessing', () => {
+    render(<FoodAccessHeatmap now={NOW} places={PLACES} seifa={SEIFA} />);
+    expect(screen.queryByRole('button', { name: 'Need vs places' })).toBeNull();
+  });
+});
+
+describe('Download summary (CSV)', () => {
+  afterEach(() => vi.restoreAllMocks());
+  it('saves one English row per council from memory, with sources in a header comment, and makes no request', async () => {
+    const f = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('no network'));
+    const x = vi.spyOn(XMLHttpRequest.prototype, 'open');
+    const beacon = vi.fn();
+    Object.defineProperty(navigator, 'sendBeacon', { value: beacon, configurable: true });
+    let blob: Blob | null = null;
+    Object.defineProperty(URL, 'createObjectURL', { value: (b: Blob) => { blob = b; return 'blob:x'; }, configurable: true });
+    Object.defineProperty(URL, 'revokeObjectURL', { value: () => {}, configurable: true });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    render(<FoodAccessHeatmap now={NOW} places={PLACES} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Download summary (CSV)' }));
+    expect(click).toHaveBeenCalledTimes(1);
+    const text = await (blob as unknown as Blob).text();
+    const lines = text.trim().split('\r\n');
+    const comments = lines.filter((l) => l.startsWith('# '));
+    expect(comments.join('\n')).toMatch(/CC BY 4\.0/);
+    expect(comments.join('\n')).toMatch(/Socio-Economic Indexes for Areas/);
+    expect(comments.join('\n')).toMatch(/Checked 5 December 2026/);
+    const rest = lines.slice(comments.length);
+    expect(rest[0]).toMatch(/^Council,Residents,Food relief,.*SEIFA 2021 IRSD decile/);
+    expect(rest).toHaveLength(32);
+    const mel = rest.find((l) => l.startsWith('Melbourne,'))!.split(',');
+    expect(mel.slice(2, 8)).toEqual(['1', '0', '0', '1', '0', '0']);
+    expect(mel[8]).toBe('2');
+    expect(f).not.toHaveBeenCalled();
+    expect(x).not.toHaveBeenCalled();
+    expect(beacon).not.toHaveBeenCalled();
   });
 });
 
