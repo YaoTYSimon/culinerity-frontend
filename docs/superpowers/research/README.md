@@ -150,6 +150,7 @@ Context figures are never arithmetic defaults. Legal review of the What if notic
 - Cravings batch 3 (2026-12-02): twelve more cravings, two new Health and Wellbeing Queensland credits (vegetarian sushi and smoothie bowl; the shepherd's pie and smashed potatoes pages were also read, then dropped with their cravings) and no new AFCD rows (the workbook was not available, so only rows already in the file were used). Sources, drops and estimates are in `2026-12-02-craving-batch-3.md`.
 - Cravings batch 4 (2026-12-05): ten more cravings, no new sources, no new AFCD rows and no new recipe credits (existing swap foods and rows only). Sources, drops and estimates are in `2026-12-05-craving-batch-4.md`.
 - Cravings batch 5 (2026-12-05): eleven more cravings, no new sources, no new AFCD rows and no new recipe credits (existing swap foods and rows only). Sources, drops and estimates are in `2026-12-05-craving-batch-5.md`.
+- Cravings batch 6 (2026-12-05): ten more cravings and nine new AFCD Release 3 rows read from the official FSANZ Nutrient profiles workbook (CC BY 4.0), no new recipe credits. Sources, drops and estimates are in `2026-12-05-craving-batch-6.md`.
 - Refresh: edit the JSON, run `npm run build:cultural`, commit both files. A test regenerates the file in memory and fails if the committed copy is out of date.
 
 ### Refreshing the cultural calendar

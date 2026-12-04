@@ -3213,6 +3213,156 @@ export const culturalData: CulturalData = {
         ],
         "unitLabel": "1 large bowl (about 500 g with broth)",
         "kind": "craving"
+      },
+      {
+        "id": "hot-dog",
+        "name": "Hot dog or sausage sizzle",
+        "category": "takeaway meal",
+        "keywords": [
+          "hot dog",
+          "hotdog",
+          "sausage sizzle",
+          "sausage in bread",
+          "snag in bread",
+          "sausage and onion"
+        ],
+        "unitLabel": "1 hot dog (about 150 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "hot-cross-buns",
+        "name": "Hot cross bun (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "hot cross bun",
+          "hot cross buns",
+          "fruit bun",
+          "easter bun",
+          "bun"
+        ],
+        "unitLabel": "1 bun (about 85 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "jam-cream-biscuits",
+        "name": "Jam and cream biscuits (Monte Carlo or Iced VoVo style)",
+        "category": "packaged snack",
+        "keywords": [
+          "iced vovo",
+          "iced vo-vo",
+          "vovo",
+          "monte carlo",
+          "jam biscuit",
+          "cream and jam biscuit",
+          "sandwich biscuit"
+        ],
+        "unitLabel": "2 biscuits (about 36 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "flavoured-milk",
+        "name": "Flavoured milk (carton or bottle)",
+        "category": "drink",
+        "keywords": [
+          "flavoured milk",
+          "chocolate milk",
+          "iced chocolate",
+          "strawberry milk",
+          "dairy drink",
+          "milk drink",
+          "big m",
+          "milo"
+        ],
+        "unitLabel": "1 bottle (about 500 ml)",
+        "kind": "craving"
+      },
+      {
+        "id": "cheesecake",
+        "name": "Cheesecake slice (cafe)",
+        "category": "bakery",
+        "keywords": [
+          "cheesecake",
+          "baked cheesecake",
+          "new york cheesecake",
+          "cheesecake slice",
+          "cafe cheesecake"
+        ],
+        "unitLabel": "1 slice (about 150 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "calamari",
+        "name": "Calamari (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "calamari",
+          "salt and pepper calamari",
+          "fried calamari",
+          "calamari rings",
+          "squid rings",
+          "fried squid"
+        ],
+        "unitLabel": "1 box (about 160 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "katsu-curry",
+        "name": "Chicken katsu curry (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "katsu",
+          "chicken katsu",
+          "katsu curry",
+          "katsu chicken",
+          "japanese curry",
+          "curry katsu"
+        ],
+        "unitLabel": "1 plate (about 450 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "chicken-wrap",
+        "name": "Chicken wrap (cafe or takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "chicken wrap",
+          "wrap",
+          "wraps",
+          "chicken caesar wrap",
+          "salad wrap",
+          "tortilla wrap"
+        ],
+        "unitLabel": "1 wrap (about 250 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "schnitzel-roll",
+        "name": "Chicken schnitzel roll (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "schnitzel",
+          "chicken schnitzel",
+          "schnitzel roll",
+          "schnitty",
+          "schnitzel sandwich",
+          "crumbed chicken roll"
+        ],
+        "unitLabel": "1 roll (about 250 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "apple-pie",
+        "name": "Apple pie (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "apple pie",
+          "sweet pie",
+          "fruit pie",
+          "apple turnover",
+          "baked apple pie"
+        ],
+        "unitLabel": "1 pie (about 120 g)",
+        "kind": "craving"
       }
     ],
     "prices": [
@@ -5263,6 +5413,166 @@ export const culturalData: CulturalData = {
         "unitLabel": "1 large bowl (about 500 g with broth)",
         "observedAt": "2026-10-28",
         "isSample": true
+      },
+      {
+        "itemId": "hot-dog",
+        "store": "Coles",
+        "pricePerServe": 5,
+        "unitLabel": "1 hot dog (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "hot-dog",
+        "store": "Woolworths",
+        "pricePerServe": 5,
+        "unitLabel": "1 hot dog (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "hot-cross-buns",
+        "store": "Coles",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 bun (about 85 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "hot-cross-buns",
+        "store": "Woolworths",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 bun (about 85 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "jam-cream-biscuits",
+        "store": "Coles",
+        "pricePerServe": 0.9,
+        "unitLabel": "2 biscuits (about 36 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "jam-cream-biscuits",
+        "store": "Woolworths",
+        "pricePerServe": 0.9,
+        "unitLabel": "2 biscuits (about 36 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "flavoured-milk",
+        "store": "Coles",
+        "pricePerServe": 3.8,
+        "unitLabel": "1 bottle (about 500 ml)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "flavoured-milk",
+        "store": "Woolworths",
+        "pricePerServe": 3.8,
+        "unitLabel": "1 bottle (about 500 ml)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cheesecake",
+        "store": "Coles",
+        "pricePerServe": 7,
+        "unitLabel": "1 slice (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cheesecake",
+        "store": "Woolworths",
+        "pricePerServe": 7,
+        "unitLabel": "1 slice (about 150 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "calamari",
+        "store": "Coles",
+        "pricePerServe": 11,
+        "unitLabel": "1 box (about 160 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "calamari",
+        "store": "Woolworths",
+        "pricePerServe": 11,
+        "unitLabel": "1 box (about 160 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "katsu-curry",
+        "store": "Coles",
+        "pricePerServe": 13,
+        "unitLabel": "1 plate (about 450 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "katsu-curry",
+        "store": "Woolworths",
+        "pricePerServe": 13,
+        "unitLabel": "1 plate (about 450 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "chicken-wrap",
+        "store": "Coles",
+        "pricePerServe": 9,
+        "unitLabel": "1 wrap (about 250 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "chicken-wrap",
+        "store": "Woolworths",
+        "pricePerServe": 9,
+        "unitLabel": "1 wrap (about 250 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "schnitzel-roll",
+        "store": "Coles",
+        "pricePerServe": 9,
+        "unitLabel": "1 roll (about 250 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "schnitzel-roll",
+        "store": "Woolworths",
+        "pricePerServe": 9,
+        "unitLabel": "1 roll (about 250 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "apple-pie",
+        "store": "Coles",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 pie (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "apple-pie",
+        "store": "Woolworths",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 pie (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
       }
     ],
     "nutrition": [
@@ -6366,6 +6676,86 @@ export const culturalData: CulturalData = {
         "fibreG": 2.8,
         "sugarG": 1.5,
         "sodiumMg": 38
+      },
+      {
+        "itemId": "hot-dog",
+        "energyKj": 1424,
+        "proteinG": 15.9,
+        "fibreG": 3.8,
+        "sugarG": 6,
+        "sodiumMg": 915
+      },
+      {
+        "itemId": "hot-cross-buns",
+        "energyKj": 942,
+        "proteinG": 6.1,
+        "fibreG": 3.5,
+        "sugarG": 17.8,
+        "sodiumMg": 196
+      },
+      {
+        "itemId": "jam-cream-biscuits",
+        "energyKj": 711,
+        "proteinG": 1.4,
+        "fibreG": 0.6,
+        "sugarG": 12.1,
+        "sodiumMg": 94
+      },
+      {
+        "itemId": "flavoured-milk",
+        "energyKj": 1320,
+        "proteinG": 16.5,
+        "fibreG": 0,
+        "sugarG": 43,
+        "sodiumMg": 230
+      },
+      {
+        "itemId": "cheesecake",
+        "energyKj": 2371,
+        "proteinG": 10.3,
+        "fibreG": 1.1,
+        "sugarG": 29.9,
+        "sodiumMg": 437
+      },
+      {
+        "itemId": "calamari",
+        "energyKj": 1318,
+        "proteinG": 22.5,
+        "fibreG": 0.6,
+        "sugarG": 0.5,
+        "sodiumMg": 342
+      },
+      {
+        "itemId": "katsu-curry",
+        "energyKj": 2992,
+        "proteinG": 38.8,
+        "fibreG": 4,
+        "sugarG": 8.3,
+        "sodiumMg": 746
+      },
+      {
+        "itemId": "chicken-wrap",
+        "energyKj": 2100,
+        "proteinG": 35.6,
+        "fibreG": 3.3,
+        "sugarG": 9.2,
+        "sodiumMg": 829
+      },
+      {
+        "itemId": "schnitzel-roll",
+        "energyKj": 2369,
+        "proteinG": 35.2,
+        "fibreG": 3.9,
+        "sugarG": 7.5,
+        "sodiumMg": 639
+      },
+      {
+        "itemId": "apple-pie",
+        "energyKj": 1271,
+        "proteinG": 3.6,
+        "fibreG": 1.6,
+        "sugarG": 18.1,
+        "sodiumMg": 240
       }
     ],
     "swaps": [
@@ -7203,6 +7593,181 @@ export const culturalData: CulturalData = {
         "cravingId": "pho",
         "alternativeId": "beef-pho",
         "note": "Thin beef cooked in a ginger and onion broth, served over rice noodles with fresh herbs."
+      },
+      {
+        "cravingId": "hot-dog",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "Beef and vegetable mix in a roll of pastry, baked at home."
+      },
+      {
+        "cravingId": "hot-dog",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "hot-dog",
+        "alternativeId": "pizza-scrolls",
+        "note": "Soft scrolls of dough with tomato paste, cheese and vegetables, baked in a tray."
+      },
+      {
+        "cravingId": "hot-dog",
+        "alternativeId": "chicken-veg-nuggets",
+        "note": "Oven-baked chicken and vegetable nuggets."
+      },
+      {
+        "cravingId": "hot-cross-buns",
+        "alternativeId": "banana-bread-slice",
+        "note": "Banana, wholemeal flour and dates baked in a loaf and sliced."
+      },
+      {
+        "cravingId": "hot-cross-buns",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, carrot and dates baked into a soft biscuit."
+      },
+      {
+        "cravingId": "hot-cross-buns",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Pan-cooked pikelets with banana and blueberries."
+      },
+      {
+        "cravingId": "jam-cream-biscuits",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, carrot and dates baked into a soft biscuit."
+      },
+      {
+        "cravingId": "jam-cream-biscuits",
+        "alternativeId": "banana-bread-slice",
+        "note": "Banana, wholemeal flour and dates baked in a loaf and sliced."
+      },
+      {
+        "cravingId": "jam-cream-biscuits",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Pan-cooked pikelets with banana and blueberries."
+      },
+      {
+        "cravingId": "flavoured-milk",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Milk blended with banana and blueberries."
+      },
+      {
+        "cravingId": "flavoured-milk",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries blended with milk and yoghurt."
+      },
+      {
+        "cravingId": "cheesecake",
+        "alternativeId": "banana-bread-slice",
+        "note": "Banana, wholemeal flour and dates baked in a loaf and sliced."
+      },
+      {
+        "cravingId": "cheesecake",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, carrot and dates baked into a soft biscuit."
+      },
+      {
+        "cravingId": "cheesecake",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Yoghurt and fruit frozen into small bites."
+      },
+      {
+        "cravingId": "cheesecake",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Pan-cooked pikelets with banana and blueberries."
+      },
+      {
+        "cravingId": "calamari",
+        "alternativeId": "baked-fish-capsicum",
+        "note": "Fish fillets baked with capsicum instead of being deep fried."
+      },
+      {
+        "cravingId": "calamari",
+        "alternativeId": "chicken-veg-nuggets",
+        "note": "Oven-baked chicken and vegetable nuggets."
+      },
+      {
+        "cravingId": "calamari",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked."
+      },
+      {
+        "cravingId": "katsu-curry",
+        "alternativeId": "ginger-chicken-veg-stir-fry",
+        "note": "Chicken and vegetables stir-fried with ginger and served with rice."
+      },
+      {
+        "cravingId": "katsu-curry",
+        "alternativeId": "chicken-veg-nuggets",
+        "note": "Oven-baked chicken and vegetable nuggets."
+      },
+      {
+        "cravingId": "katsu-curry",
+        "alternativeId": "chicken-pesto-pasta",
+        "note": "Chicken and pesto tossed through pasta."
+      },
+      {
+        "cravingId": "katsu-curry",
+        "alternativeId": "chicken-avocado-soft-tacos",
+        "note": "Soft tortillas filled with shredded chicken, beans, avocado, salad and a little cheese."
+      },
+      {
+        "cravingId": "chicken-wrap",
+        "alternativeId": "chicken-avocado-soft-tacos",
+        "note": "Soft tortillas filled with shredded chicken, beans, avocado, salad and a little cheese."
+      },
+      {
+        "cravingId": "chicken-wrap",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "chicken-wrap",
+        "alternativeId": "san-choy-bow",
+        "note": "Savoury mince with vegetables spooned into lettuce cups."
+      },
+      {
+        "cravingId": "chicken-wrap",
+        "alternativeId": "beef-taco-roll",
+        "note": "Beef mince with beans and taco seasoning in a soft roll."
+      },
+      {
+        "cravingId": "schnitzel-roll",
+        "alternativeId": "chicken-veg-nuggets",
+        "note": "Oven-baked chicken and vegetable nuggets."
+      },
+      {
+        "cravingId": "schnitzel-roll",
+        "alternativeId": "chicken-avocado-soft-tacos",
+        "note": "Soft tortillas filled with shredded chicken, beans, avocado, salad and a little cheese."
+      },
+      {
+        "cravingId": "schnitzel-roll",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "schnitzel-roll",
+        "alternativeId": "beef-taco-roll",
+        "note": "Beef mince with beans and taco seasoning in a soft roll."
+      },
+      {
+        "cravingId": "apple-pie",
+        "alternativeId": "banana-bread-slice",
+        "note": "Banana, wholemeal flour and dates baked in a loaf and sliced."
+      },
+      {
+        "cravingId": "apple-pie",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, carrot and dates baked into a soft biscuit."
+      },
+      {
+        "cravingId": "apple-pie",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Pan-cooked pikelets with banana and blueberries."
+      },
+      {
+        "cravingId": "apple-pie",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Yoghurt and fruit frozen into small bites."
       }
     ],
     "foodInfo": [
@@ -10219,6 +10784,202 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": true
         }
+      },
+      {
+        "itemId": "hot-dog",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "hot-cross-buns",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "jam-cream-biscuits",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "flavoured-milk",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "cheesecake",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "milk",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "calamari",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "yes",
+          "allergens": [
+            "mollusc",
+            "wheat"
+          ],
+          "allergensKnown": true,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "katsu-curry",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "chicken-wrap",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "schnitzel-roll",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      },
+      {
+        "itemId": "apple-pie",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
       }
     ],
     "cravingIds": [
@@ -10273,7 +11034,17 @@ export const culturalData: CulturalData = {
       "nasi-goreng",
       "custard-tart",
       "hot-chocolate",
-      "pho"
+      "pho",
+      "hot-dog",
+      "hot-cross-buns",
+      "jam-cream-biscuits",
+      "flavoured-milk",
+      "cheesecake",
+      "calamari",
+      "katsu-curry",
+      "chicken-wrap",
+      "schnitzel-roll",
+      "apple-pie"
     ]
   },
   "notFound": [
@@ -10300,6 +11071,7 @@ export const culturalData: CulturalData = {
     "[catalogue] Lemon, lime and lemon-juice are not counted in any recipe: the AFCD 'Juice, lemon' row is a recipe row that repeats the whole-lemon fibre, and squeezed citrus is seasoning.",
     "[catalogue] Cultural home recipes add no salt, so their sodium is not modelled (sodiumModelled false): it is scored as a neutral stand-in in the health score and is never shown or compared.",
     "[catalogue] Halal and vegan are unknown for processed or packaged ingredients (canned or tinned goods, passata, olives, coconut milk, cocoa, tamarind, tea, sparkling water, tofu, tahini, jar sauces, bread, noodles, rice paper, cheese) because no read source covers those product types; the 19 existing alternatives use guessed ingredient lists, so they can exclude but never qualify.",
-    "[catalogue] Existing alternatives: the repo has 19 hand-entered alternatives (not 20); their ingredient lists come from each dish's name and note only, with names and flags, no nutrition change."
+    "[catalogue] Existing alternatives: the repo has 19 hand-entered alternatives (not 20); their ingredient lists come from each dish's name and note only, with names and flags, no nutrition change.",
+    "[catalogue] Batch 6 (2026-12-05): nine AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05; the same file reproduced two existing rows exactly): hot dog F004389, hot cross bun F009792, sweet sandwich biscuit F001233, chocolate milk F005587, cream cheese F002444, squid F008828, breadcrumbs F001683, wrap bread F001415, apple pie F006679. Not added: iced coffee (no honest credited swap), jelly, cordial and energy drink (no credited swap passes the rules or none exists), croissant and danish (already found under the pastry craving), ramen (no broth row)."
   ]
 };

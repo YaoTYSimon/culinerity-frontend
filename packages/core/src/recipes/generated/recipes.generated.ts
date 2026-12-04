@@ -5653,6 +5653,295 @@ export const recipesData: RecipesData = {
       "basis": "Cornflour (maize starch)"
     },
     {
+      "id": "hot-dog-roll",
+      "name": "Hot dog in a bread roll with frankfurt and sauce",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F004389",
+      "nutritionName": "Hot dog, bread roll, frankfurt & sauce filling",
+      "per100g": {
+        "energyKj": 949,
+        "proteinG": 10.6,
+        "fibreG": 2.5,
+        "sugarG": 4,
+        "sodiumMg": 610
+      },
+      "vegetarian": "no",
+      "vegan": "no",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "vegetarian": "wikipedia-vegetarianism",
+        "vegan": "vegan-australia-pledge",
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought hot dog: a frankfurt (meat) in a wheat roll with sauce, so gluten yes; the meat type and other allergens are not known here"
+    },
+    {
+      "id": "hot-cross-bun",
+      "name": "Hot cross bun, with dried fruit",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F009792",
+      "nutritionName": "Bun, sweet, hot cross bun, with dried fruit",
+      "per100g": {
+        "energyKj": 1108,
+        "proteinG": 7.2,
+        "fibreG": 4.1,
+        "sugarG": 21,
+        "sodiumMg": 230
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought hot cross bun: wheat (gluten yes), other ingredients (egg, milk) not known here"
+    },
+    {
+      "id": "jam-cream-biscuit",
+      "name": "Sweet sandwich biscuit, cream and jam filling",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001233",
+      "nutritionName": "Biscuit, sweet, sandwich, cream & jam filling",
+      "per100g": {
+        "energyKj": 1974,
+        "proteinG": 4,
+        "fibreG": 1.8,
+        "sugarG": 33.5,
+        "sodiumMg": 260
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought sandwich biscuit: wheat (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "chocolate-milk-reduced",
+      "name": "Chocolate milk, reduced fat",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F005587",
+      "nutritionName": "Milk, cow, fluid, flavoured, chocolate, reduced fat",
+      "per100g": {
+        "energyKj": 264,
+        "proteinG": 3.3,
+        "fibreG": 0,
+        "sugarG": 8.6,
+        "sodiumMg": 46
+      },
+      "vegetarian": "yes",
+      "vegan": "no",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "no",
+      "pork": "no",
+      "alcohol": "no",
+      "gluten": "unknown",
+      "allergens": [
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "vegetarian": "wikipedia-vegetarianism",
+        "vegan": "vegan-australia-pledge",
+        "beef": "afcd-r3",
+        "pork": "afcd-r3",
+        "alcohol": "afcd-r3",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought chocolate milk: cow milk with cocoa and sugar; malt (gluten) and other additions not known here"
+    },
+    {
+      "id": "cream-cheese",
+      "name": "Cream cheese, plain",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F002444",
+      "nutritionName": "Cheese, cream, plain",
+      "per100g": {
+        "energyKj": 1420,
+        "proteinG": 8.5,
+        "fibreG": 0,
+        "sugarG": 0.2,
+        "sodiumMg": 320
+      },
+      "vegetarian": "unknown",
+      "vegan": "no",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": [
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "vegan": "vegan-australia-pledge",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Cream cheese: dairy; animal rennet is possible, so most flags stay unknown"
+    },
+    {
+      "id": "squid-raw",
+      "name": "Squid or calamari, raw",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F008828",
+      "nutritionName": "Squid or calamari, raw",
+      "per100g": {
+        "energyKj": 328,
+        "proteinG": 16.7,
+        "fibreG": 0,
+        "sugarG": 0,
+        "sodiumMg": 284
+      },
+      "vegetarian": "no",
+      "vegan": "no",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "no",
+      "pork": "no",
+      "alcohol": "no",
+      "gluten": "no",
+      "allergens": [
+        "mollusc"
+      ],
+      "attributeSources": {
+        "vegetarian": "wikipedia-vegetarianism",
+        "vegan": "vegan-australia-pledge",
+        "beef": "afcd-r3",
+        "pork": "afcd-r3",
+        "alcohol": "afcd-r3",
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Raw squid: a mollusc (shellfish allergen list); whether it is halal or kosher is not decided here"
+    },
+    {
+      "id": "breadcrumbs-white",
+      "name": "Breadcrumbs, white",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001683",
+      "nutritionName": "Breadcrumbs, white",
+      "per100g": {
+        "energyKj": 1598,
+        "proteinG": 14,
+        "fibreG": 4.7,
+        "sugarG": 4.6,
+        "sodiumMg": 650
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought white breadcrumbs: wheat (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "wrap-bread",
+      "name": "Wrap bread, white",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001415",
+      "nutritionName": "Bread, wrap, white, commercial",
+      "per100g": {
+        "energyKj": 1266,
+        "proteinG": 7.8,
+        "fibreG": 3,
+        "sugarG": 5.3,
+        "sodiumMg": 610
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought wrap: wheat flatbread (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "apple-pie",
+      "name": "Apple pie, commercial",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F006679",
+      "nutritionName": "Pie, sweet, apple, commercial",
+      "per100g": {
+        "energyKj": 1059,
+        "proteinG": 3,
+        "fibreG": 1.3,
+        "sugarG": 15.1,
+        "sodiumMg": 200
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought apple pie: wheat pastry (gluten yes), other ingredients not known here"
+    },
+    {
       "id": "tuna-canned",
       "name": "Tuna, canned",
       "nutritionSourceId": "afcd-r3",
