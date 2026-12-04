@@ -424,8 +424,21 @@ describe('generated catalogue', () => {
     // Each shows a swap with no tradition chosen, so each has a recipe-credited swap.
     const credited = new Set(c.foodInfo.filter((f: any) => f.recipe).map((f: any) => f.itemId));
     for (const id of Object.keys(expected)) expect(c.swaps.some((s: any) => s.cravingId === id && credited.has(s.alternativeId)), id).toBe(true);
-    // Never added: pho (no credited swap passes the rules), iced coffee (no coffee row and no honest coffee swap), hot dog and popcorn (no AFCD row), chicken parmigiana (no sourced data, over the price ceiling).
-    for (const id of ['pho', 'iced-coffee', 'hot-dog', 'popcorn', 'chicken-parmigiana']) expect(c.items.some((i: any) => i.id === id), id).toBe(false);
+    // Never added: iced coffee (no coffee row and no honest coffee swap), hot dog and popcorn (no AFCD row), chicken parmigiana (no sourced data, over the price ceiling).
+    for (const id of ['iced-coffee', 'hot-dog', 'popcorn', 'chicken-parmigiana']) expect(c.items.some((i: any) => i.id === id), id).toBe(false);
+  });
+  it('has the batch 5 cravings, each with a recipe-credited swap, and the dropped swaps absent', () => {
+    const c = built();
+    const expected: Record<string, number> = { lamington: 4, 'cinnamon-scroll': 3, 'hash-browns': 1, 'loaded-fries': 4, 'fish-burger': 4, 'curry-puffs': 3, bao: 3, 'nasi-goreng': 3, 'custard-tart': 4, 'hot-chocolate': 2, pho: 4 };
+    for (const [id, n] of Object.entries(expected)) expect(c.swaps.filter((s: any) => s.cravingId === id).length, id).toBe(n);
+    const credited = new Set(c.foodInfo.filter((f: any) => f.recipe).map((f: any) => f.itemId));
+    for (const id of Object.keys(expected)) expect(c.swaps.some((s: any) => s.cravingId === id && credited.has(s.alternativeId)), id).toBe(true);
+    // Dropped by the generator's swap rules, never tuned.
+    const has = (a: string, b: string) => c.swaps.some((s: any) => s.cravingId === a && s.alternativeId === b);
+    expect(has('hash-browns', 'mini-omelettes')).toBe(false);
+    expect(has('bao', 'chicken-cabbage-dumplings')).toBe(false);
+    expect(has('pho', 'san-choy-bow')).toBe(false);
+    expect(has('nasi-goreng', 'tofu-noodle-veg-stir-fry')).toBe(false);
   });
   it('has the batch 3 cravings, each with a swap, and the dropped ones absent', () => {
     const c = built();
@@ -433,8 +446,8 @@ describe('generated catalogue', () => {
     for (const [id, n] of Object.entries(expected)) expect(c.swaps.filter((s: any) => s.cravingId === id).length, id).toBe(n);
     const credited = new Map(c.foodInfo.filter((f: any) => f.recipe).map((f: any) => [f.itemId, f.recipe]));
     for (const id of ['vegetarian-sushi', 'smoothie-bowl']) expect(credited.has(id), id).toBe(true);
-    // Never added: dim sims (swap worse on sugars by more than 5 g), lamington and potato gems (no matching photo), shepherd's pie (worse on sugars than a meat pie).
-    for (const id of ['dim-sim', 'lamington', 'potato-gems', 'smashed-potatoes-herb-salsa', 'vegetable-shepherds-pie']) expect(c.items.some((i: any) => i.id === id), id).toBe(false);
+    // Never added: dim sims (swap worse on sugars by more than 5 g), shepherd's pie (worse on sugars than a meat pie).
+    for (const id of ['dim-sim', 'smashed-potatoes-herb-salsa', 'vegetable-shepherds-pie']) expect(c.items.some((i: any) => i.id === id), id).toBe(false);
   });
   it('every cultural price is sample-flagged and between 0.2 and 15', () => {
     const c = built();
