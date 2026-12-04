@@ -26,6 +26,7 @@ export const el: Language['messages'] = {
   'dest.budget': 'Προϋπολογισμός',
   'dest.whatif': 'Τι θα γινόταν αν',
   'dest.tradeoffs': 'Τι στερηθήκαμε',
+  'dest.prices': 'Οι τιμές μου',
   'dest.cook': 'Μαγείρεψε με ό,τι έχεις',
   'dest.cookShort': 'Μαγείρεμα',
   'dest.pantry': 'Το ντουλάπι μου',

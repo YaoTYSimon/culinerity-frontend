@@ -26,6 +26,7 @@ export const zhHans: Language['messages'] = {
   'dest.budget': '预算',
   'dest.whatif': '如果',
   'dest.tradeoffs': '取舍',
+  'dest.prices': '我的价格',
   'dest.cook': '用现有食材做饭',
   'dest.cookShort': '做饭',
   'dest.pantry': '我的食品柜',

@@ -26,6 +26,7 @@ export const pa: Language['messages'] = {
   'dest.budget': 'ਬਜਟ',
   'dest.whatif': 'ਜੇ ਇੰਝ ਹੋਵੇ',
   'dest.tradeoffs': 'ਕੀ ਛੱਡਣਾ ਪਿਆ',
+  'dest.prices': 'ਮੇਰੀਆਂ ਕੀਮਤਾਂ',
   'dest.cook': 'ਜੋ ਹੈ ਉਸ ਨਾਲ ਪਕਾਓ',
   'dest.cookShort': 'ਪਕਾਓ',
   'dest.pantry': 'ਮੇਰੀ ਰਸਦ',

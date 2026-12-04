@@ -35,6 +35,7 @@ export const en = {
   'dest.budget': 'Budget',
   'dest.whatif': 'What if',
   'dest.tradeoffs': 'Trade-offs',
+  'dest.prices': 'My prices',
   'dest.cook': 'Cook with what you have',
   'dest.cookShort': 'Cook',
   'dest.pantry': 'My pantry',

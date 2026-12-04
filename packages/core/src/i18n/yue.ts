@@ -26,6 +26,7 @@ export const yue: Language['messages'] = {
   'dest.budget': '預算',
   'dest.whatif': '如果',
   'dest.tradeoffs': '要放棄啲乜',
+  'dest.prices': '我嘅價錢',
   'dest.cook': '用現有嘅嘢煮',
   'dest.cookShort': '煮嘢食',
   'dest.pantry': '我嘅食物櫃',

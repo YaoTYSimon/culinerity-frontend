@@ -26,6 +26,7 @@ export const hi: Language['messages'] = {
   'dest.budget': 'बजट',
   'dest.whatif': 'अगर ऐसा हो',
   'dest.tradeoffs': 'क्या छोड़ना पड़ा',
+  'dest.prices': 'मेरी कीमतें',
   'dest.cook': 'जो है उससे पकाएँ',
   'dest.cookShort': 'पकाएँ',
   'dest.pantry': 'मेरी रसद',

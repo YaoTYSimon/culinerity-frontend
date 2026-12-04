@@ -29,6 +29,7 @@ export const ar: Language['messages'] = {
   'dest.budget': 'الميزانية',
   'dest.whatif': 'ماذا لو',
   'dest.tradeoffs': 'ما تنازلنا عنه',
+  'dest.prices': 'أسعاري',
   'dest.cook': 'اطبخ مما لديك',
   'dest.cookShort': 'اطبخ',
   'dest.pantry': 'مخزني',

@@ -26,6 +26,7 @@ export const vi: Language['messages'] = {
   'dest.budget': 'Ngân sách',
   'dest.whatif': 'Nếu như',
   'dest.tradeoffs': 'Điều phải bỏ',
+  'dest.prices': 'Giá của tôi',
   'dest.cook': 'Nấu với những gì đang có',
   'dest.cookShort': 'Nấu ăn',
   'dest.pantry': 'Tủ thực phẩm',
