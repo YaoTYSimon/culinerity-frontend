@@ -170,3 +170,82 @@ export function coreViewBox(shapes: ReadonlyArray<CouncilShape> = SHAPES, pad = 
   for (const s of shapes) for (const r of s.rings) for (const [x, y] of r) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
   return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
 }
+
+export interface CouncilNeed extends CouncilAccess {
+  /** SEIFA IRSD decile within Australia, 1 (most disadvantaged) to 10; null when the council has none. */
+  decile: number | null;
+  /** SEIFA IRSD score; null when the council has none. */
+  score: number | null;
+}
+
+/** Adds the published SEIFA decile and score to each council. */
+export function withNeed(rows: ReadonlyArray<CouncilAccess>, seifa: Readonly<Record<string, { decile: number; score: number }>>): CouncilNeed[] {
+  return rows.map((r) => ({ ...r, decile: seifa[r.name]?.decile ?? null, score: seifa[r.name]?.score ?? null }));
+}
+
+/**
+ * The gap rule, in one sentence: areas are listed from the most disadvantaged SEIFA decile (1) to the least (10), and within a decile from the fewest checked places per 10,000 residents to the most.
+ * There is no cut-off: the top of the list is where high disadvantage and few checked places meet. Areas missing a decile or a population figure go last.
+ */
+export const GAP_RULE = 'Areas are listed from the most disadvantaged SEIFA decile (1) to the least (10), and within a decile from the fewest checked places per 10,000 residents to the most.';
+
+export function rankGap(rows: ReadonlyArray<CouncilNeed>): CouncilNeed[] {
+  const d = (r: CouncilNeed) => r.decile ?? 99;
+  const p = (r: CouncilNeed) => r.per10k ?? Infinity;
+  return [...rows].sort((a, b) => d(a) - d(b) || p(a) - p(b) || a.count - b.count || a.name.localeCompare(b.name));
+}
+
+/** Checked places per council by kind, among the access kinds. Every core council is listed. */
+export function countKindsByCouncil(
+  places: ReadonlyArray<Pick<Place, 'lat' | 'lng' | 'kind'>>,
+  councils: ReadonlyArray<MapCouncilPath> = MAP_COUNCILS,
+  shapes: ReadonlyArray<CouncilShape> = SHAPES,
+): Map<string, Record<string, number>> {
+  const empty = () => Object.fromEntries(ACCESS_KINDS.map((k) => [k, 0]));
+  const out = new Map<string, Record<string, number>>();
+  for (const c of councils) if (c.core) out.set(c.name, empty());
+  for (const p of places) {
+    if (!ACCESS_KINDS.includes(p.kind)) continue;
+    const name = councilAt(p.lat, p.lng, shapes);
+    const row = name ? out.get(name) : undefined;
+    if (row) row[p.kind] += 1;
+  }
+  return out;
+}
+
+const KIND_HEAD: Record<string, string> = {
+  'food-relief': 'Food relief',
+  'community-meal': 'Community meals',
+  market: 'Markets',
+  grocer: 'Grocers',
+  'social-supermarket': 'Social supermarkets',
+  'co-op': 'Co-ops',
+};
+
+const cell = (v: string | number | null): string => {
+  if (v === null) return '';
+  const s = String(v);
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+/** The council summary as CSV text (English, one row per council), led by `#` comment lines for sources, licences and dates. Pure. */
+export function buildAccessCsv(
+  rows: ReadonlyArray<CouncilNeed>,
+  kinds: ReadonlyMap<string, Record<string, number>>,
+  headerLines: ReadonlyArray<string>,
+): string {
+  const head = ['Council', 'Residents', ...ACCESS_KINDS.map((k) => KIND_HEAD[k] ?? k), 'Checked places (all kinds)', 'Checked places per 10,000 residents', 'SEIFA 2021 IRSD decile (1 = most disadvantaged)', 'SEIFA 2021 IRSD score'];
+  const lines = headerLines.flatMap((l) => l.split(/\r?\n/)).map((l) => `# ${l}`);
+  const body = [...rows].sort((a, b) => a.name.localeCompare(b.name)).map((r) =>
+    [
+      councilLabel(r.name),
+      r.residents,
+      ...ACCESS_KINDS.map((k) => kinds.get(r.name)?.[k] ?? 0),
+      r.count,
+      r.per10k === null ? null : r.per10k.toFixed(1),
+      r.decile,
+      r.score,
+    ].map(cell).join(','),
+  );
+  return [...lines, head.map(cell).join(','), ...body].join('\r\n') + '\r\n';
+}

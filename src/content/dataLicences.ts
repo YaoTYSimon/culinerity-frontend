@@ -37,6 +37,12 @@ export function buildDataLicences(overtureRelease: string | null): DataLicence[]
       url: 'https://data.api.abs.gov.au/rest/data/ABS,ABS_ANNUAL_ERP_LGA2025,1.0.0',
     },
     {
+      id: 'abs-seifa',
+      label: 'Area disadvantage',
+      text: 'Australian Bureau of Statistics, Socio-Economic Indexes for Areas (SEIFA) 2021, Index of Relative Socio-economic Disadvantage by Local Government Area (decile within Australia), CC BY 4.0. Used to set need beside checked places. Checked 5 December 2026.',
+      url: 'https://data.api.abs.gov.au/rest/data/ABS,ABS_SEIFA2021_LGA,1.1.0',
+    },
+    {
       id: 'vicmap-address',
       label: 'Street list',
       text: 'Vicmap Address, State of Victoria (Department of Transport and Planning), CC BY 4.0. A sample of address points reduced to one point per street and suburb, so a typed address is matched to a street, not a house. Checked 2 December 2026.',
