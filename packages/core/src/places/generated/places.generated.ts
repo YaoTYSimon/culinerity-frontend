@@ -3884,6 +3884,30 @@ export const placeData: PlaceData = {
       "url": "https://fiftyacres.net.au/",
       "licence": "Operator page, rights not stated; facts only (Fifty Acres: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "peshawri-brunswick-brunswick-src",
+      "publisher": "Peshawri Brunswick",
+      "title": "Operator page (the venue's own website) (868 Sydney Rd, Brunswick VIC 3056; dishes named on the page: Butter Chicken, Lamb Biryani, Daal Mash; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 868 SYDNEY ROAD BRUNSWICK 3056, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://peshawri.com.au/",
+      "licence": "Operator page, rights not stated; facts only (Peshawri Brunswick: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "rare-steakhouse-uptown-melbourne-src",
+      "publisher": "Rare Steakhouse Uptown",
+      "title": "Operator page (the venue's own website) (6/61 Little Collins Street, Melbourne VIC 3000; dishes named on the page: 200G Eye Fillet, 300G Scotch Fillet, 300G Portoro Porterhouse; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 5/61 LITTLE COLLINS STREET MELBOURNE 3000, 12 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://raresteakhouse.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Rare Steakhouse Uptown: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": "scugnizzo-ristorante-melbourne-src",
+      "publisher": "Scugnizzo Ristorante",
+      "title": "Operator page (the venue's own website) (558 Little Bourke St, Melbourne VIC 3000; dishes named on the page: Casarecce alla Campagnola, Cotolletta alla Milanese, Margherita; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 558 LITTLE BOURKE STREET MELBOURNE 3000, 28 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "url": "https://scugnizzo.com.au/italain-menu/",
+      "licence": "Operator page, rights not stated; facts only (Scugnizzo Ristorante: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-02"
     }
   ],
   "places": [
@@ -15739,6 +15763,111 @@ export const placeData: PlaceData = {
       "checked": "2026-12-02",
       "sourceId": "fifty-acres-richmond-src",
       "verification": "primary"
+    },
+    {
+      "id": "peshawri-brunswick-brunswick",
+      "name": "Peshawri Brunswick",
+      "kind": "cafe-restaurant",
+      "lat": -37.756158523101874,
+      "lng": 144.9641965913043,
+      "address": "868 Sydney Rd, Brunswick VIC 3056",
+      "suburb": "Brunswick",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Butter Chicken, Lamb Biryani, Daal Mash. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Butter Chicken",
+            "price": "$13.90"
+          },
+          {
+            "name": "Lamb Biryani",
+            "price": "$20.00"
+          },
+          {
+            "name": "Daal Mash",
+            "price": "$13.90"
+          }
+        ],
+        "sourceId": "peshawri-brunswick-brunswick-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "peshawri-brunswick-brunswick-src",
+      "verification": "primary"
+    },
+    {
+      "id": "rare-steakhouse-uptown-melbourne",
+      "name": "Rare Steakhouse Uptown",
+      "kind": "cafe-restaurant",
+      "lat": -37.81298128319587,
+      "lng": 144.97169764340262,
+      "address": "6/61 Little Collins Street, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "pricier",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names 200G Eye Fillet, 300G Scotch Fillet, 300G Portoro Porterhouse. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "200G Eye Fillet",
+            "price": "$61"
+          },
+          {
+            "name": "300G Scotch Fillet",
+            "price": "$61"
+          },
+          {
+            "name": "300G Portoro Porterhouse",
+            "price": "$66"
+          }
+        ],
+        "sourceId": "rare-steakhouse-uptown-melbourne-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "rare-steakhouse-uptown-melbourne-src",
+      "verification": "primary"
+    },
+    {
+      "id": "scugnizzo-ristorante-melbourne",
+      "name": "Scugnizzo Ristorante",
+      "kind": "cafe-restaurant",
+      "lat": -37.815023438242605,
+      "lng": 144.95611183010405,
+      "address": "558 Little Bourke St, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "mid",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "note": "Sources undated: operator page only. Menu names Casarecce alla Campagnola, Cotolletta alla Milanese, Margherita. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Casarecce alla Campagnola",
+            "price": "$35"
+          },
+          {
+            "name": "Cotolletta alla Milanese",
+            "price": "$53"
+          },
+          {
+            "name": "Margherita",
+            "price": "$28"
+          }
+        ],
+        "sourceId": "scugnizzo-ristorante-melbourne-src",
+        "checked": "2026-12-02"
+      },
+      "checked": "2026-12-02",
+      "sourceId": "scugnizzo-ristorante-melbourne-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -15850,6 +15979,7 @@ export const placeData: PlaceData = {
     "Pass 53 (read 2026-12-02): about 100 existing places without printed prices had their own site tried again at the usual menu paths; 7 now print exact dollar prices. Left unrecorded: combo and deal-only pages (Papa Joes, Dingley-style deals), placeholder template menus (Khaomai Eatery, Aladhins Kebabs & Pizza), pages where only some dishes could be tied to a price (Peking Duck Dynasty, Wagyu Bowl). About 260 candidates whose domain did not resolve were retried once with and without www: none resolved.",
     "Pass 54a (read 2026-12-02), Overture candidates with no website in the CBD, Southbank, Docklands, South Yarra, Prahran, Richmond, Collingwood, Brunswick, Footscray, Box Hill and Glen Waverley (about 1,860 names): the venue's own domain was found by trying name-based .com.au and .com addresses (4 web searches were also tried and returned only aggregators), and accepted only where that site's own page printed the same street address. About 280 sites matched; those with printed dollar prices for dishes were added. Left out: pages with no dish prices in text, menus only as images or PDFs, prices with one decimal place (such as $14.9), a Vicmap point more than 50 m from the candidate or none for the address (My Goodness 637 Lonsdale Street, 10 Hoff Cafe, Baci Restaurant, Saffron Delights), and chain shops whose page gave no outlet address.",
     "Pass 54b (read 2026-12-02), the 20 unpriced CBD, Brunswick, Collingwood and Richmond venues with a menu page of dish names but no dollar prices: 19 added (dish names checked against the page text). Xinjiang Lamian left out (its gallery page does not print the street address). Also removed three pass 54a venues (Paper Plate Restaurant, Sublime Cafe and Caterers, Snow Monkey Ramen) because the menu page cited for their prices does not itself print the street address. Not added from the same sweep: pages with only gallery images or PDFs, a hijacked domain (Restaurant 1903 now serves casino spam), prices written without a dollar sign (Pizze Societe, Workshop Bros), and menus behind a single-page app.",
-    "Pass 54c (read 2026-12-02), widened own-domain guesses (bare and www hosts, .com, .com.au, .net.au, .melbourne, name plus cafe, restaurant or cbd) for the same suburbs: 26 more sites matched an address; 7 added (printed prices for French Fix, Roselle, La Majestic and Thirty Eight Chairs). Left out: Coda and Tonka (price lines not tied to a dish name), Philippe (Christmas pre-order page only), pages with no menu text."
+    "Pass 54c (read 2026-12-02), widened own-domain guesses (bare and www hosts, .com, .com.au, .net.au, .melbourne, name plus cafe, restaurant or cbd) for the same suburbs: 26 more sites matched an address; 7 added (printed prices for French Fix, Roselle, La Majestic and Thirty Eight Chairs). Left out: Coda and Tonka (price lines not tied to a dish name), Philippe (Christmas pre-order page only), pages with no menu text.",
+    "Pass 54d (read 2026-12-02), single-word and name-plus-word domain guesses on the 1,450 names still unmatched: 36 more sites printed a matching street address (23 in the CBD, 13 across Collingwood, Richmond, South Yarra, Windsor and Brunswick); 3 added with printed prices (Peshawri Brunswick, Rare Steakhouse Uptown, Scugnizzo Ristorante). Left out: pages with no dish text or only PDFs, price lines not tied to one dish (Pho Nung, Fruscolino, Coda), prices not in dollars (Red Cliff shows A$ values with odd cents), buffet or set-menu prices (Paroro), shopping-centre or relocated shard points (Entrecote now at 142-144 Greville Street, Prahran, so the Domain Road shard point is stale). Nine web searches (Acca Roni, Bistrot Bisou, Biang Biang, Bamboo House, Entrecote, Maha East, Agapi, Fina's, Lady Nelson's) returned only aggregators, directories and menu PDFs from other cities, so search was stopped under the one-venue-per-eight-searches rule. About 1,400 no-website names remain unmatched."
   ]
 };
