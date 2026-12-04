@@ -94,7 +94,7 @@ To refresh the data, edit `docs/superpowers/research/2026-10-26-food-security-da
 
 ## Photo credits
 
-The 90 photographs (cravings, swaps and home-cooked dishes, plus the welcome, check-in and support screens) come from Wikimedia Commons (CC0, 19 photos) and Pixabay (Pixabay Content Licence, 71 photos). A craving with no honest photo shows a drawn icon instead. The full list with authors and licence links is under "Photo credits (90)" at the foot of every screen (source: `src/assets/photos/credits.ts`).
+The 97 photographs (cravings, swaps and home-cooked dishes, plus the welcome, check-in and support screens) come from Wikimedia Commons (CC0, 19 photos) and Pixabay (Pixabay Content Licence, 78 photos). A craving with no honest photo shows a drawn icon instead. The full list with authors and licence links is under "Photo credits (97)" at the foot of every screen (source: `src/assets/photos/credits.ts`).
 
 ## Design and plan
 
