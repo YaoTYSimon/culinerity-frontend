@@ -33,6 +33,7 @@ export const GROUPS: { id: string; heading: string; items: { to: NavTarget; labe
     heading: 'Money',
     items: [
       { to: 'budget', label: 'Budget' },
+      { to: 'prices', label: 'My prices' },
       { to: 'whatif', label: 'What if' },
       { to: 'tradeoffs', label: 'Trade-offs' },
     ],

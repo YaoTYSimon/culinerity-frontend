@@ -90,3 +90,7 @@ export * from './map/outline.generated';
 export * from './map/view';
 export * from './map/access';
 export * from './map/population.generated';
+export * from './prices/types';
+export * from './prices/entries';
+export * from './prices/summary';
+export * from './prices/cpi';

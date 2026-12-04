@@ -6,7 +6,7 @@ import { GROUP_ICONS } from './menuIcons';
 
 const GROUPS: Record<string, string[]> = {
   Today: ['Home', 'Swaps', 'Check-in', 'My week'],
-  Money: ['Budget', 'What if', 'Trade-offs'],
+  Money: ['Budget', 'My prices', 'What if', 'Trade-offs'],
   Food: ['Cook with what you have', 'My pantry', 'My food', 'Meals that felt like home', 'Food safety'],
   'Find food': ['Nearby', 'Food support'],
   About: ['Welcome', 'Data and policy'],
