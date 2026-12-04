@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { CRAVING_TYPES, cravingTypeOf, recipeById, type FoodItem, type Profile, type ProfiledSwap, type RecipeCredit, cravingsForTraditions, swapService, traditions, shownForTraditions, traditionsWithFoods } from '@culinerity/core';
+import { cravingTypeOf, recipeById, type FoodItem, type Profile, type ProfiledSwap, type RecipeCredit, cravingsForTraditions, swapService, traditions, shownForTraditions, traditionsWithFoods } from '@culinerity/core';
+import { keyOf, useT } from '../i18n/I18nProvider';
 import { useCatalogueStatus, useServices } from '../services/ServicesContext';
 import { hasFoodRules } from './foodCopy';
 import { SwapResults, type SwapNote, type WeekSwapInput } from './SwapResults';
@@ -55,13 +56,14 @@ type SwapsOutcomeData = Extract<Outcome, { kind: 'swaps' }>;
 
 function SwapsOutcome({ outcome, rulesOn, profileSuburb, onAddToWeek, onChangeFoodRules, onCook }: { outcome: SwapsOutcomeData; rulesOn: boolean; profileSuburb?: string; onAddToWeek: (swap: WeekSwapInput) => void; onChangeFoodRules?: () => void; onCook?: (recipeId: string) => void }) {
   const { craving, profiled, hidden } = outcome;
+  const t = useT();
   const { catalogue } = useServices();
   const swaps = profiled.map((p) => p.swap);
   // Nothing fits the person's rules: say so kindly and list nothing else.
   if (swaps.length === 0 && hidden > 0) return (
       <div className="grid justify-items-start gap-1">
-        <p className="text-base font-semibold text-pretty">{NO_FIT_LINE}</p>
-        {onChangeFoodRules && <PillButton variant="text" className="-ml-3" onClick={onChangeFoodRules}>Change my food rules</PillButton>}
+        <p className="text-base font-semibold text-pretty">{t('swaps.noFit')}</p>
+        {onChangeFoodRules && <PillButton variant="text" className="-ml-3" onClick={onChangeFoodRules}>{t('swaps.changeRules')}</PillButton>}
       </div>
     );
   const notes: Record<string, SwapNote> = Object.fromEntries(
@@ -79,16 +81,16 @@ function SwapsOutcome({ outcome, rulesOn, profileSuburb, onAddToWeek, onChangeFo
         <RoundPhoto itemId={craving.id} size={48} eager className="row-span-2" />
         <h2 className="col-start-2 text-xl font-semibold text-balance">
           {swaps.length === 0
-            ? `No swaps found for ${craving.name} yet.`
-            : `${swaps.length} ${swaps.length === 1 ? 'swap' : 'swaps'} for ${craving.name}`}
+            ? t('swaps.none', { name: craving.name })
+            : t('swaps.heading', { n: swaps.length, name: craving.name })}
         </h2>
         {outcome.cravingCost !== null && swaps.length > 0 && (
-          <p className="col-start-2 text-xs text-muted">Your craving: about ${outcome.cravingCost.toFixed(2)} per serve</p>
+          <p className="col-start-2 text-xs text-muted">{t('swaps.yourCraving', { cost: outcome.cravingCost.toFixed(2) })}</p>
         )}
       </div>
       {swaps.length === 0 && (
         <p className="text-sm text-pretty text-muted">
-          We do not have a cheaper or healthier idea for this one yet. Try another craving.
+          {t('swaps.noneBody')}
         </p>
       )}
       {swaps.length > 0 && (
@@ -103,6 +105,7 @@ function SwapsOutcome({ outcome, rulesOn, profileSuburb, onAddToWeek, onChangeFo
 
 export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook }: { profile: Profile; onAddToWeek: (swap: WeekSwapInput) => void; onChangeFoodRules?: () => void; onCook?: (recipeId: string) => void }) {
   const services = useServices();
+  const t = useT();
   const catalogue = useCatalogueStatus();
   const [text, setText] = useState('');
   const [outcome, setOutcome] = useState<Outcome>({ kind: 'none' });
@@ -191,18 +194,18 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
   // Popular cravings show only before a search, as a grid of round photos.
   const showGrid = outcome.kind === 'none' && !loading;
   const popularBlock = popular.length === 0 ? (
-    <section aria-label="Popular cravings" className="grid gap-3">
+    <section aria-label={t('swaps.popular')} className="grid gap-3">
       {catalogue.status === 'loading' && (
         <>
-          <p className="sr-only">Loading cravings…</p>
+          <p className="sr-only">{t('swaps.loading')}</p>
           <SkeletonRows />
         </>
       )}
       {catalogue.status === 'unavailable' && (
         <div role="alert" className="grid justify-items-start gap-3 text-sm text-ink">
-          <p className="text-base font-semibold">We can't reach the swap server right now.</p>
-          <p className="text-pretty text-muted">Your cravings will load as soon as it's back.</p>
-          <PillButton onClick={catalogue.retry}>Try again</PillButton>
+          <p className="text-base font-semibold">{t('swaps.unavailable')}</p>
+          <p className="text-pretty text-muted">{t('swaps.unavailableBody')}</p>
+          <PillButton onClick={catalogue.retry}>{t('swaps.retry')}</PillButton>
         </div>
       )}
     </section>
@@ -211,8 +214,8 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
     <section aria-labelledby="popular-h" className="grid gap-3">
       <CravingTypePills value={type} onChange={setType} />
       <div className="flex items-baseline gap-2">
-        <h2 id="popular-h" className="text-base font-semibold">{type === 'all' ? 'Popular cravings' : CRAVING_TYPES.find((t) => t.id === type)?.label}</h2>
-        {type !== 'all' && <p className="text-sm text-muted">{ofType.length} {ofType.length === 1 ? 'craving' : 'cravings'}</p>}
+        <h2 id="popular-h" className="text-base font-semibold">{type === 'all' ? t('swaps.popular') : t(keyOf('swaps.type', type))}</h2>
+        {type !== 'all' && <p className="text-sm text-muted">{t('swaps.count', { n: ofType.length })}</p>}
       </div>
       {type === 'all' ? (
         <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
@@ -235,14 +238,14 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-4">
       <form role="search" className="grid gap-2" onSubmit={submit}>
-        <label htmlFor="craving-q" className="sr-only">What are you craving?</label>
+        <label htmlFor="craving-q" className="sr-only">{t('swaps.label')}</label>
         <div className="flex gap-2">
           <input
             ref={inputRef} id="craving-q" type="search" value={text} onChange={(e) => setText(e.target.value)}
-            placeholder="Try burger or chips"
+            placeholder={t('swaps.placeholder')}
             className={`min-h-12 w-0 min-w-0 flex-1 rounded-full bg-surface px-5 text-base text-ink placeholder:text-muted focus-ring ${FIELD_EDGE}`}
           />
-          <PillButton type="submit" className="min-h-12 shrink-0">Find swaps</PillButton>
+          <PillButton type="submit" className="min-h-12 shrink-0">{t('swaps.find')}</PillButton>
         </div>
       </form>
 
@@ -255,20 +258,20 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
         {popularBlock}
         {loading && (
           <>
-            <p className="sr-only">Finding swaps…</p>
+            <p className="sr-only">{t('swaps.finding')}</p>
             <SkeletonRows />
           </>
         )}
         {!loading && outcome.kind === 'error' && (
           <div role="alert" className="grid gap-1 text-sm">
-            <p className="text-base font-semibold">That did not work.</p>
-            <p className="text-pretty text-muted">Something went wrong finding swaps. Please try again.</p>
+            <p className="text-base font-semibold">{t('swaps.failTitle')}</p>
+            <p className="text-pretty text-muted">{t('swaps.failBody')}</p>
           </div>
         )}
         {!loading && outcome.kind === 'no-match' && (
           <div className="grid gap-3">
-            <p className="text-pretty text-base font-semibold">No exact match for “{outcome.text}”.</p>
-            <p className="text-sm text-muted">Try a similar kind of food:</p>
+            <p className="text-pretty text-base font-semibold">{t('swaps.noMatch', { text: outcome.text })}</p>
+            <p className="text-sm text-muted">{t('swaps.similar')}</p>
             <div className="flex flex-wrap gap-2">
               {categories.map((c) => (
                 <PillButton key={c.id} variant="surface" className="text-sm" onClick={() => pick(c)}>

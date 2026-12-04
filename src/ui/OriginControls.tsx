@@ -1,12 +1,9 @@
+import { useT } from '../i18n/I18nProvider';
 import type { OriginState } from './useOrigin';
 import { INPUT_CLASS } from './formParts';
 import { PillButton } from './PillButton';
 
-const MESSAGE = {
-  denied: 'Location is off for this site. You can type a suburb instead, or turn it on in your browser settings.',
-  unavailable: "We couldn't work out where you are. Type a suburb instead.",
-  timeout: 'That took too long. Try again, or type a suburb.',
-} as const;
+const MESSAGE = { denied: 'origin.denied', unavailable: 'origin.unavailable', timeout: 'origin.timeout' } as const;
 
 const PRECISION = { street: 'street', suburb: 'suburb', postcode: 'postcode' } as const;
 
@@ -19,6 +16,7 @@ interface Props {
 
 /** "Use my location", a typed address, suburb or postcode matched on the device, and the calm messages for each way it can go wrong. */
 export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
+  const t = useT();
   const locating = o.phase.kind === 'locating';
   const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
   const fieldId = `${idPrefix}-suburb`;
@@ -27,23 +25,23 @@ export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
-        <PillButton ref={o.locateButton} aria-disabled={locating} onClick={o.locate}>Use my location</PillButton>
-        {locating && <PillButton variant="surface" onClick={o.stopLocating}>Cancel</PillButton>}
-        {o.origin && <PillButton variant="text" className="-ml-3" onClick={o.clear}>Clear my location</PillButton>}
+        <PillButton ref={o.locateButton} aria-disabled={locating} onClick={o.locate}>{t('origin.use')}</PillButton>
+        {locating && <PillButton variant="surface" onClick={o.stopLocating}>{t('origin.cancel')}</PillButton>}
+        {o.origin && <PillButton variant="text" className="-ms-3" onClick={o.clear}>{t('origin.clear')}</PillButton>}
       </div>
 
       <div aria-live="polite" className="empty:hidden grid justify-items-start gap-3 text-base font-semibold text-pretty">
-        {locating && <p>Finding you…</p>}
+        {locating && <p>{t('origin.finding')}</p>}
         {o.phase.kind === 'failed' && (
           <>
-            <p>{MESSAGE[o.phase.reason]}{o.phase.reason === 'unavailable' && offline ? ' You also look to be offline; the list still works.' : ''}</p>
+            <p>{t(MESSAGE[o.phase.reason])}{o.phase.reason === 'unavailable' && offline ? ' You also look to be offline; the list still works.' : ''}</p>
             {o.phase.reason === 'timeout' && <PillButton variant="surface" onClick={o.locate}>Try again</PillButton>}
           </>
         )}
       </div>
 
       <form onSubmit={o.onSubmit} className="grid gap-2">
-        <label htmlFor={fieldId} className="text-sm font-semibold text-muted">Your address or suburb</label>
+        <label htmlFor={fieldId} className="text-sm font-semibold text-muted">{t('origin.label')}</label>
         <div className="flex gap-2">
           <input
             id={fieldId}
@@ -67,11 +65,11 @@ export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
             onBlur={() => o.setOpen(false)}
             className={INPUT_CLASS}
           />
-          <PillButton type="submit" variant="surface" className="shrink-0">Use this</PillButton>
+          <PillButton type="submit" variant="surface" className="shrink-0">{t('origin.useThis')}</PillButton>
         </div>
         <p id={privateId} className="flex items-center gap-2 text-sm text-muted">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-4 shrink-0"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3" /></svg>
-          Stays on this device
+          {t('origin.private')}
         </p>
         {o.listOpen && (
           <ul id={listId} role="listbox" aria-label="Matches" className="grid gap-1">
@@ -95,7 +93,7 @@ export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
           <p className="text-sm text-muted">Press Use this to see places near it.</p>
         )}
         <div aria-live="polite" className="empty:hidden grid gap-2 text-base text-pretty">
-          {o.noMatch && <p className="font-semibold">We don't have that suburb yet. Try one nearby.</p>}
+          {o.noMatch && <p className="font-semibold">{t('origin.noMatch')}</p>}
           {o.note && <p className="font-semibold">{o.note}</p>}
           {o.listOpen && !o.noMatch && <p className="text-sm text-muted">{o.options.length === 1 ? '1 match' : `${o.options.length} matches`}</p>}
         </div>

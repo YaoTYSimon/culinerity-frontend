@@ -94,3 +94,4 @@ export * from './prices/types';
 export * from './prices/entries';
 export * from './prices/summary';
 export * from './prices/cpi';
+export * from './i18n';

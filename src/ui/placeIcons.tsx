@@ -29,7 +29,7 @@ const Icon = ({ d, className = 'size-5' }: { d: string; className?: string }) =>
   <svg {...SVG} className={`${className} shrink-0`}><path d={d} /></svg>
 );
 
-export const KindGlyph = ({ kind }: { kind: PlaceKind }) => <Icon d={KIND[kind]} />;
+export const KindGlyph = ({ kind, className }: { kind: PlaceKind; className?: string }) => <Icon d={KIND[kind]} className={className} />;
 export const BulkKindGlyph = ({ kind }: { kind: BulkKind }) => <Icon d={BULK[kind]} />;
 export const FitGlyph = ({ fit }: { fit: PlaceFit }) => <Icon d={FIT[fit]} className="size-4" />;
 export const AccessGlyph = ({ access }: { access: PlaceAccess }) => <Icon d={ACCESS[access]} className="size-4" />;

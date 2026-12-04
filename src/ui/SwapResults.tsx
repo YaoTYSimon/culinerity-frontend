@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { type RankedSwap, type RecipeCredit, healthLabel } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { savingVsCraving } from './savings';
 import { noBreak } from './noBreak';
 import { FoodFitNotes } from './FoodFitNotes';
@@ -57,6 +58,7 @@ function formatDate(iso: string): string | null {
 }
 
 export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies = [], nutritionNote = false, cravingHealth = null, cravingCost = null, recipes, cookable, onCook, cravingId, profileSuburb, onAddToWeek }: Props) {
+  const t = useT();
   const [added, setAdded] = useState<Record<string, number>>({});
   const anySample = swaps.some((s) => s.price?.isSample);
   return (
@@ -82,12 +84,12 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
               <RoundPhoto itemId={alternative.id} size={58} />
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-semibold leading-snug text-balance">{alternative.name}</p>
-                <p className="text-xs text-muted">{s.price ? `${s.price.store} · per serve` : note}</p>
+                <p className="text-xs text-muted">{s.price ? t('swaps.perServe', { store: s.price.store }) : note}</p>
                 {food && <FoodFitNotes note={food} />}
-                {saving !== null && <p className="mt-1.5 text-sm font-semibold">Saves ${saving.toFixed(2)}</p>}
+                {saving !== null && <p className="mt-1.5 text-sm font-semibold">{t('swaps.saves', { amount: saving.toFixed(2) })}</p>}
                 <p className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted empty:hidden">
                   {health && <span>{health}</span>}
-                  {s.withinBudget !== null && <span>{s.withinBudget ? 'Within budget' : 'Over budget'}</span>}
+                  {s.withinBudget !== null && <span>{s.withinBudget ? t('swaps.within') : t('swaps.over')}</span>}
                 </p>
                 {date && <p className="text-xs text-muted">Price seen {date}</p>}
                 {recipe && (
@@ -99,23 +101,23 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
                 )}
                 {onCook && cookable?.has(alternative.id) && (
                   <p className="text-xs">
-                    <button type="button" onClick={() => onCook(alternative.id)} className="focus-ring rounded-full font-semibold underline underline-offset-2" aria-label={`Cook it: ${alternative.name}`}>Cook it</button>
+                    <button type="button" onClick={() => onCook(alternative.id)} className="focus-ring rounded-full font-semibold underline underline-offset-2" aria-label={`${t('swaps.cookIt')}: ${alternative.name}`}>{t('swaps.cookIt')}</button>
                   </p>
                 )}
                 <span role="status" className="block text-xs font-semibold empty:hidden">
-                  {added[alternative.id] ? (added[alternative.id] > 1 ? `Added to your week (${added[alternative.id]})` : 'Added to your week') : ''}
+                  {added[alternative.id] ? (added[alternative.id] > 1 ? t('swaps.addedN', { n: added[alternative.id] }) : t('swaps.added')) : ''}
                 </span>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-2">
                 {s.cost === null || !s.price ? (
-                  <p className="max-w-24 text-right text-sm text-muted">Price unavailable</p>
+                  <p className="max-w-24 text-end text-sm text-muted">{t('swaps.priceNA')}</p>
                 ) : (
                   <p className="text-[22px] font-extrabold leading-none tracking-tight">${s.cost.toFixed(2)}</p>
                 )}
                 {saving !== null && (
                   <PillButton
                     size="icon"
-                    aria-label={`Add ${alternative.name} to my week`}
+                    aria-label={t('swaps.add', { name: alternative.name })}
                     onClick={() => {
                       onAddToWeek?.({ itemId: alternative.id, name: alternative.name, saving });
                       setAdded((prev) => ({ ...prev, [alternative.id]: (prev[alternative.id] ?? 0) + 1 }));
@@ -135,8 +137,8 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
       {nutritionNote && <p className="text-xs text-muted">{NUTRITION_NOTE}</p>}
       {anySample && (
         <p className="text-xs text-muted">
-          <span className="font-semibold text-ink">Sample data</span>
-          <span className="ml-2">Prices here are examples, not live shelf prices.</span>
+          <span className="font-semibold text-ink">{t('swaps.sample')}</span>
+          <span className="ms-2">{t('swaps.sampleBody')}</span>
         </p>
       )}
     </div>

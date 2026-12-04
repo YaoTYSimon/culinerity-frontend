@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import { photoUrl } from '../assets/photos';
+import { useT } from '../i18n/I18nProvider';
+import { ActionPill } from '../ui/ActionPill';
 import { CreateProfile } from '../ui/CreateProfile';
 import { FocusHeading } from '../ui/FocusHeading';
-import { PillButton } from '../ui/PillButton';
 import { RoundPhoto } from '../ui/RoundPhoto';
 import { SignIn } from '../ui/SignIn';
+import { TopBar } from '../ui/TopBar';
 import { useAuth } from './useAuth';
 
 interface Props {
@@ -36,7 +38,7 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-surface">
       <div className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col bg-bg text-ink">
-        <p className="px-4 py-3 text-base font-extrabold tracking-tight">Culinerity</p>
+        <TopBar />
         <main id="main" className="flex-1 px-4 py-4">
           {children}
         </main>
@@ -51,6 +53,7 @@ function Shell({ children }: { children: ReactNode }) {
  */
 export function StartScreen({ onGuest }: Props) {
   const { accounts } = useAuth();
+  const t = useT();
   const [mode, setMode] = useState<'start' | 'signin' | 'create'>('start');
 
   if (mode === 'signin' && accounts.length > 0) {
@@ -68,23 +71,20 @@ export function StartScreen({ onGuest }: Props) {
     );
   }
   const actions: { label: string; icon: ReactNode; variant: 'primary' | 'surface'; run: () => void }[] = [];
-  if (accounts.length > 0) actions.push({ label: 'Sign in', icon: <SignInIcon />, variant: 'surface', run: () => setMode('signin') });
-  actions.push({ label: 'Create a profile', icon: <CreateIcon />, variant: 'primary', run: () => setMode('create') });
-  actions.push({ label: 'Browse as a guest', icon: <GuestIcon />, variant: 'surface', run: onGuest });
+  if (accounts.length > 0) actions.push({ label: t('start.signin'), icon: <SignInIcon />, variant: 'surface', run: () => setMode('signin') });
+  actions.push({ label: t('start.create'), icon: <CreateIcon />, variant: 'primary', run: () => setMode('create') });
+  actions.push({ label: t('start.guest'), icon: <GuestIcon />, variant: 'surface', run: onGuest });
   return (
     <Shell>
       <div className="grid justify-items-center gap-6 pb-4 pt-2 text-center">
         <RoundPhoto src={photoUrl('welcome-soup')} size={160} eager />
         <div className="grid gap-2">
-          <FocusHeading>Welcome to Culinerity.</FocusHeading>
-          <p className="text-base text-pretty text-muted">Profiles stay on this device.</p>
+          <FocusHeading>{t('start.title')}</FocusHeading>
+          <p className="text-base text-pretty text-muted">{t('start.body')}</p>
         </div>
         <div className="grid w-full gap-3">
           {actions.map((a) => (
-            <PillButton key={a.label} variant={a.variant} onClick={a.run} className="min-h-14 w-full gap-3 text-lg">
-              {a.icon}
-              {a.label}
-            </PillButton>
+            <ActionPill key={a.label} tone={a.variant} icon={a.icon} onClick={a.run}>{a.label}</ActionPill>
           ))}
         </div>
       </div>

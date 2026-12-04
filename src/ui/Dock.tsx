@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
+import { useT } from '../i18n/I18nProvider';
 import { BudgetIcon, CookIcon, HomeIcon, NearbyIcon } from './dockIcons';
 import type { NavTarget, View } from './views';
 
 /** The four dock items, in order. The one place to change which destinations the dock holds. */
-export const DOCK_ITEMS: { to: NavTarget; label: string; icon: ReactNode }[] = [
-  { to: 'home', label: 'Home', icon: <HomeIcon /> },
-  { to: 'nearby', label: 'Nearby', icon: <NearbyIcon /> },
-  { to: 'budget', label: 'Budget', icon: <BudgetIcon /> },
-  { to: 'cook', label: 'Cook', icon: <CookIcon /> },
+export const DOCK_ITEMS: { to: NavTarget; label: string; labelKey: 'dest.home' | 'dest.nearby' | 'dest.budget' | 'dest.cookShort'; icon: ReactNode }[] = [
+  { to: 'home', label: 'Home', labelKey: 'dest.home', icon: <HomeIcon /> },
+  { to: 'nearby', label: 'Nearby', labelKey: 'dest.nearby', icon: <NearbyIcon /> },
+  { to: 'budget', label: 'Budget', labelKey: 'dest.budget', icon: <BudgetIcon /> },
+  { to: 'cook', label: 'Cook', labelKey: 'dest.cookShort', icon: <CookIcon /> },
 ];
 
 interface Props {
@@ -25,13 +26,14 @@ const isCurrent = (to: NavTarget, current: View) => to === current || (to === 'h
  * Separation from the page is tone (surface on bg) plus a faint ring of the muted token, no shadow.
  */
 export function Dock({ current, onNavigate }: Props) {
+  const t = useT();
   return (
     <nav
-      aria-label="Main"
+      aria-label={t('shell.main')}
       className="pointer-events-none fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[520px] justify-center pb-[calc(12px+env(safe-area-inset-bottom))]"
     >
       <ul className="pointer-events-auto flex items-center gap-2 rounded-full bg-surface p-1.5 ring-2 ring-muted/40">
-        {DOCK_ITEMS.map(({ to, label, icon }) => {
+        {DOCK_ITEMS.map(({ to, labelKey, icon }) => {
           const active = isCurrent(to, current);
           return (
             <li key={to}>
@@ -46,10 +48,10 @@ export function Dock({ current, onNavigate }: Props) {
                 {icon}
                 <span
                   className={`overflow-hidden whitespace-nowrap motion-safe:transition-[max-width,margin,opacity] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                    active ? 'ml-2 max-w-24 opacity-100' : 'ml-0 max-w-0 opacity-0'
+                    active ? 'ms-2 max-w-24 opacity-100' : 'ms-0 max-w-0 opacity-0'
                   }`}
                 >
-                  {label}
+                  {t(labelKey)}
                 </span>
               </button>
             </li>

@@ -1,4 +1,5 @@
 import { EQUIPMENT, equipmentPhrase, type EquipmentId } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { Disclosure } from './Disclosure';
 import { EquipmentIcon } from './equipmentIcons';
 
@@ -9,6 +10,7 @@ interface Props {
 
 /** "My kitchen": a closed row of round toggle pills, one per kind of equipment. Nothing ticked means nothing is filtered. */
 export function KitchenPicker({ have, onChange }: Props) {
+  const t = useT();
   const toggle = (id: EquipmentId) => {
     const next = new Set(have);
     if (!next.delete(id)) next.add(id);
@@ -20,7 +22,7 @@ export function KitchenPicker({ have, onChange }: Props) {
       className="w-full"
       summary={
         <span className="inline-flex items-center gap-2">
-          My kitchen
+          {t('cook.kitchen')}
           {chosen.map((e) => <EquipmentIcon key={e.id} id={e.id} className="size-4 text-muted" />)}
           {chosen.length > 0 && <span className="sr-only">{chosen.map((e) => e.label).join(', ')}</span>}
         </span>

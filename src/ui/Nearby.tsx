@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  CHECKED_TIER_LABEL, NO_FILTERS, buildMapDots, centroidTable, coverage, hasActiveFilters, rankPlaces, runningPlaces, rankSentence,
+  NO_FILTERS, buildMapDots, centroidTable, coverage, hasActiveFilters, rankPlaces, runningPlaces, rankSentence,
   type Place, type PlaceFilters, type PlaceSourceRecord,
 } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
 import { useServices } from '../services/ServicesContext';
 import { Disclosure } from './Disclosure';
@@ -32,8 +33,6 @@ function LiveCount({ text }: { text: string }) {
   return <div aria-live="polite" className="text-base font-semibold">{said}</div>;
 }
 
-const NOTHING_TEXT = 'Nothing matches';
-const plural = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`;
 
 interface Props {
   score?: number;
@@ -45,6 +44,7 @@ interface Props {
 }
 
 export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
+  const t = useT();
   const { places: source } = useServices();
   const bulkSource = useBulkSource();
   const o = useOrigin(profileSuburb);
@@ -117,22 +117,22 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
   return (
     <section aria-labelledby="nearby-h" className="grid gap-5">
       <PageHeader photo="nearby-market">
-        <h1 id="nearby-h" tabIndex={-1} className="font-display text-[30px] leading-tight font-bold text-balance outline-none">Close to you.</h1>
-        <p className="text-base text-pretty text-muted">Your location stays on this device.</p>
+        <h1 id="nearby-h" tabIndex={-1} className="font-display text-[30px] leading-tight font-bold text-balance outline-none">{t('nearby.title')}</h1>
+        <p className="text-base text-pretty text-muted">{t('nearby.private')}</p>
       </PageHeader>
 
       <OriginControls state={o} idPrefix="nearby" profileSuburb={profileSuburb} />
 
-      {places === null && !loadFailed && <p role="status" className="text-base text-muted">Loading places…</p>}
+      {places === null && !loadFailed && <p role="status" className="text-base text-muted">{t('nearby.loading')}</p>}
       {loadFailed && (
         <div role="alert" className="grid justify-items-start gap-3">
-          <p className="text-base font-semibold text-pretty">We can't load the list just now. Please try again.</p>
-          <PillButton onClick={() => setAttempt((n) => n + 1)}>Try again</PillButton>
+          <p className="text-base font-semibold text-pretty">{t('nearby.loadFail')}</p>
+          <PillButton onClick={() => setAttempt((n) => n + 1)}>{t('nearby.retry')}</PillButton>
         </div>
       )}
 
       {places && !origin && (
-        <p className="text-base text-pretty">Use your location, or type an address or suburb.</p>
+        <p className="text-base text-pretty">{t('nearby.useLocation')}</p>
       )}
 
       {places && origin && (
@@ -141,22 +141,22 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
             value={filter}
             onChange={(v) => { setFilter(v); setShown(PAGE); }}
             onClear={() => { setFilter(NO_FILTERS); setShown(PAGE); }}
-            status={<LiveCount text={nothing ? NOTHING_TEXT : plural(rows.length) + (bulk.mode === 'shown' ? `, ${bulk.ranked.length} not checked by us` : '')} />}
+            status={<LiveCount text={nothing ? t('nearby.nothing') : t('nearby.count', { n: rows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '')} />}
           />
           {origin.label && <p className="text-sm text-muted">{originPhrase(origin)}</p>}
           {dots.length > 0 && <NearbyViewSwitch value={mapOn ? 'map' : 'list'} onChange={setMode} />}
           {mapOn && origin && <NearbyMap dots={dots} origin={origin} onShowInList={showInList} />}
-          {!mapOn && tiered && rows.length > 0 && <h2 className="mt-2 font-display text-2xl leading-tight font-bold text-balance">{CHECKED_TIER_LABEL}</h2>}
+          {!mapOn && tiered && rows.length > 0 && <h2 className="mt-2 font-display text-2xl leading-tight font-bold text-balance">{t('nearby.checkedTier')}</h2>}
           {!mapOn && view?.note && <p className="text-base font-semibold text-pretty">{view.note}</p>}
           {!mapOn && rows.length > 0 && (
             <>
-              <ul aria-label="Places near you" className="grid gap-7">
+              <ul aria-label={t('nearby.listLabel')} className="grid gap-7">
                 {visible.map((r) => <NearbyPlaceRow key={r.place.id} item={r} level={tiered ? 3 : 2} source={sourceById.get(r.place.sourceId)} />)}
               </ul>
               {view?.paged && visible.length < rows.length && (
-                <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">Show more</PillButton>
+                <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
               )}
-              <p className="text-sm text-muted">Straight-line distances. Check hours before you go.</p>
+              <p className="text-sm text-muted">{t('nearby.straight')}</p>
             </>
           )}
           {!mapOn && <div className={tiered ? 'mt-8' : undefined}><NearbyBulk view={bulk} /></div>}
@@ -173,9 +173,9 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
       )}
 
       <div className="grid gap-1">
-        <ExternalLink href="https://findfood.foodbank.org.au/?state=vic">More help from Foodbank</ExternalLink>
+        <ExternalLink href="https://findfood.foodbank.org.au/?state=vic">{t('nearby.foodbank')}</ExternalLink>
         {onNavigate && (
-          <PillButton variant="text" onClick={() => onNavigate('support')} className="-ml-3 justify-self-start">Free food and meals</PillButton>
+          <PillButton variant="text" onClick={() => onNavigate('support')} className="-ms-3 justify-self-start">{t('nearby.freeFood')}</PillButton>
         )}
       </div>
 

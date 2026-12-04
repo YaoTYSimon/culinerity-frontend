@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { addMissingToList, allRecipes, allSubstitutions, DEFAULT_SERVES, equipmentPhrase, ingredientName, matchRecipes, pantryIngredients, priceTable, suggestAdditions, type EquipmentId, type PantryState, type Profile, type RecipeMatch } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { defaultId } from './AddSpend';
 import { Disclosure } from './Disclosure';
 import { KitchenPicker } from './KitchenPicker';
 import { hasFoodRules, noteLines } from './cookNotes';
 import { FocusHeading } from './FocusHeading';
 import { PageHeader } from './PageHeader';
-import {
-  COOK_ALL_HIDDEN, COOK_BLOCKED, COOK_FREE_TEXT_ONLY, COOK_NO_PANTRY, COOK_NOTHING_CLOSE, COOK_NOTHING_KITCHEN, COOK_NOTHING_NOW, COOK_RULES_LINE, SECTION_LABELS,
-} from './pantryCopy';
+import { COOK_RULES_LINE } from './pantryCopy';
 import { withPantry, withShopping } from './pantryProfile';
 import { PillButton } from './PillButton';
 import { RecipePage } from './RecipePage';
@@ -32,6 +31,7 @@ interface Props {
 
 const EMPTY: PantryState = { items: [], staples: [], serves: DEFAULT_SERVES };
 const TIERS = ['now', 'one', 'few'] as const;
+const TIER_KEY = { now: 'cook.now', one: 'cook.one', few: 'cook.few' } as const;
 
 /** A calm sentence with one link; never a blank screen. */
 function Nothing({ text, linkLabel, onLink }: { text: string; linkLabel: string; onLink: () => void }) {
@@ -45,6 +45,7 @@ function Nothing({ text, linkLabel, onLink }: { text: string; linkLabel: string;
 
 /** Cook with what you have: recipes ranked by what the pantry covers, and the recipe page. All matching happens on this device. */
 export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = null, onOpened, newId = defaultId }: Props) {
+  const t = useT();
   const pantry = profile.pantry ?? EMPTY;
   const shopping = profile.shoppingList ?? [];
   const food = profile.foodProfile;
@@ -122,8 +123,8 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
   const goPantry = () => onNavigate('pantry');
   const setEquipment = (equipment: EquipmentId[]) => onProfile(withPantry(profile, { ...pantry, equipment }));
   const blocked = result.blocked.length > 0 && (
-    <section aria-label={COOK_BLOCKED}>
-      <Disclosure printOpen={false} summary={<>{COOK_BLOCKED} <span className="font-normal text-muted">{result.blocked.length}</span></>}>
+    <section aria-label={t('cook.blocked')}>
+      <Disclosure printOpen={false} summary={<>{t('cook.blocked')} <span className="font-normal text-muted">{result.blocked.length}</span></>}>
         <ul className="grid">
           {result.blocked.map((m) => (
             <RecipeRow key={m.recipeId} recipe={byId.get(m.recipeId)!} match={m} serves={pantry.serves} notes={[`Needs ${equipmentPhrase(m.lacks)}`, ...notesFor(m)]} onOpen={setOpenId} />
@@ -134,26 +135,26 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
   );
 
   let body;
-  if (noPantry) body = <Nothing text={COOK_NO_PANTRY} linkLabel="Go to My pantry" onLink={goPantry} />;
-  else if (freeTextOnly) body = <Nothing text={COOK_FREE_TEXT_ONLY} linkLabel="Search the ingredient list" onLink={goPantry} />;
-  else if (result.matches.length === 0 && result.blocked.length > 0) body = <p className="text-base text-pretty">{COOK_NOTHING_KITCHEN}</p>;
+  if (noPantry) body = <Nothing text={t('cook.noPantry')} linkLabel={t('cook.goPantry')} onLink={goPantry} />;
+  else if (freeTextOnly) body = <Nothing text={t('cook.freeText')} linkLabel={t('cook.searchList')} onLink={goPantry} />;
+  else if (result.matches.length === 0 && result.blocked.length > 0) body = <p className="text-base text-pretty">{t('cook.nothingKitchen')}</p>;
   else if (result.matches.length === 0) {
     body = result.hidden > 0
-      ? <Nothing text={COOK_ALL_HIDDEN} linkLabel="Change my food settings" onLink={() => onNavigate('food')} />
-      : <Nothing text={COOK_NOTHING_CLOSE} linkLabel="Go to My pantry" onLink={goPantry} />;
+      ? <Nothing text={t('cook.allHidden')} linkLabel={t('cook.changeFood')} onLink={() => onNavigate('food')} />
+      : <Nothing text={t('cook.nothingClose')} linkLabel={t('cook.goPantry')} onLink={goPantry} />;
   } else {
     body = (
       <>
         {!hasNow && (suggestions.length > 0
-          ? <p className="text-base text-pretty">{`${COOK_NOTHING_NOW} Adding one or two more things would help: ${suggestions.join('; ')}.`}</p>
-          : <Nothing text={`${COOK_NOTHING_NOW} Add a few more things to My pantry and we will look again.`} linkLabel="Go to My pantry" onLink={goPantry} />)}
+          ? <p className="text-base text-pretty">{`${t('cook.nothingNow')} ${t('cook.addHelp', { list: suggestions.join('; ') })}`}</p>
+          : <Nothing text={t('cook.nothingNowAdd')} linkLabel={t('cook.goPantry')} onLink={goPantry} />)}
         <RecipePicks matches={result.matches} byId={byId} onOpen={setOpenId} />
         {TIERS.map((tier) => {
           const rows = result.matches.filter((m) => m.tier === tier);
           if (rows.length === 0) return null;
           return (
             <section key={tier} aria-labelledby={`cook-${tier}`} className="grid gap-1">
-              <h2 id={`cook-${tier}`} className="font-display text-[24px]">{SECTION_LABELS[tier]}</h2>
+              <h2 id={`cook-${tier}`} className="font-display text-[24px]">{t(TIER_KEY[tier])}</h2>
               <ul className="grid">
                 {rows.map((m) => (
                   <RecipeRow key={m.recipeId} recipe={byId.get(m.recipeId)!} match={m} serves={pantry.serves} notes={notesFor(m)} onOpen={setOpenId} />
@@ -170,7 +171,7 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
     <div ref={root} className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-2">
       <PageHeader photo="budget-harvest">
         <div className="grid justify-items-start gap-3">
-          <FocusHeading>Cook with what you have</FocusHeading>
+          <FocusHeading>{t('cook.title')}</FocusHeading>
           {stepper}
         </div>
       </PageHeader>

@@ -1,4 +1,5 @@
 import { CRAVING_TYPES, type CravingTypeId, type FoodItem } from '@culinerity/core';
+import { keyOf, useT } from '../i18n/I18nProvider';
 import { photoFor } from '../assets/photos';
 import { CRAVING_ICON, CravingTypeIcon } from './cravingTypeIcons';
 import { RecipeIcon, iconKindFor } from './recipeIcons';
@@ -10,9 +11,10 @@ const pill = 'focus-ring motion-colors inline-flex min-h-11 shrink-0 items-cente
 
 /** A horizontally scrollable row of round type pills, "All" first. State lives in the caller. */
 export function CravingTypePills({ value, onChange }: { value: CravingTypeChoice; onChange: (v: CravingTypeChoice) => void }) {
-  const items: Array<{ id: CravingTypeChoice; label: string }> = [{ id: 'all', label: 'All' }, ...CRAVING_TYPES];
+  const t = useT();
+  const items: Array<{ id: CravingTypeChoice; label: string }> = [{ id: 'all', label: t('swaps.typeAll') }, ...CRAVING_TYPES.map((c) => ({ id: c.id, label: t(keyOf('swaps.type', c.id)) }))];
   return (
-    <div role="group" aria-label="Craving types" className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div role="group" aria-label={t('swaps.types')} className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {items.map((t) => (
         <button
           key={t.id} type="button" aria-pressed={value === t.id} onClick={() => onChange(t.id)}

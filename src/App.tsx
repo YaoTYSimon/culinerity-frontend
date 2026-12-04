@@ -1,5 +1,6 @@
 import { Suspense, useContext, useRef, useState } from 'react';
 import { addWeekSwap, appendScore, calendar, dismissOccasion, occasionsOn, removeOneWeekSwap, sanitizeMeals, sanitizeTradeoffs, type CulturalMeal, type FoodProfile, type Profile } from '@culinerity/core';
+import { useT } from './i18n/I18nProvider';
 import { useServices } from './services/ServicesContext';
 import { RemoveNoteBanner } from './auth/RemoveNoteBanner';
 import { AuthContext } from './auth/useAuth';
@@ -67,6 +68,7 @@ function pruneTradeoffs(profile: Profile, now: Date): Profile {
 /** `now` gives the current ISO time; injected in tests. */
 export default function App({ now = () => new Date().toISOString() }: { now?: () => string } = {}) {
   const { profiles } = useServices();
+  const t = useT();
   const auth = useContext(AuthContext);
   const clockNow = useNow(now);
   const [profile, setProfile] = useState<Profile>(() => {
@@ -117,7 +119,7 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
           href="#main"
           className="sr-only focus-visible:not-sr-only focus-visible:m-4 focus-visible:rounded-full focus-visible:bg-accent focus-visible:px-4 focus-visible:py-2 focus-visible:text-accent-ink focus-ring"
         >
-          Skip to main content
+          {t('shell.skip')}
         </a>
         <Header view={view} onNavigate={go} onCreateProfile={() => setCreating(true)} />
         {/* A delete that left data behind and signed the person out of their last profile lands here. */}
@@ -282,9 +284,9 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
           {!creating && view === 'swaps' && (
             <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
               <Greeting />
-              <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">Cheaper, healthier swaps for what you crave</h1>
+              <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t('swaps.title')}</h1>
               <p className="text-base text-pretty text-muted">
-                Pick a craving to see what costs less and sits better.
+                {t('swaps.intro')}
               </p>
               <OccasionLine
                 active={activeOccasion}
@@ -303,15 +305,15 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
         <Dock current={view} onNavigate={go} />
 
         <footer className="pb-[calc(1.5rem+var(--dock-h))] px-4 text-[13px] text-muted">
-          Not medical advice. Sample prices and places.
+          {t('shell.footer')}
           <PhotoCredits />
           <details>
-            <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-full focus-ring">Data credits</summary>
+            <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-full focus-ring">{t('shell.credits')}</summary>
             <NutritionCredit />
             <HebcalCredit />
           </details>
-          <PillButton variant="text" onClick={() => go('policy')} className="-ml-3 mt-2">
-            Data and policy
+          <PillButton variant="text" onClick={() => go('policy')} className="-ms-3 mt-2">
+            {t('dest.policy')}
           </PillButton>
         </footer>
       </div>

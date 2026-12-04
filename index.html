@@ -18,6 +18,15 @@
             document.querySelector('meta[name="theme-color"]').setAttribute('content', themes[id]);
           }
         } catch (e) {}
+        // Language: the saved choice sets lang and dir before paint (the app sets them again once it loads). Keep in step with languageStore.ts and @culinerity/core i18n.
+        try {
+          var langs = { 'zh-Hans': ['zh-Hans', 'ltr'], vi: ['vi', 'ltr'], ar: ['ar', 'rtl'], pa: ['pa', 'ltr'], el: ['el', 'ltr'], hi: ['hi', 'ltr'], yue: ['yue-Hant', 'ltr'] };
+          var code = localStorage.getItem('culinerity.lang.v1');
+          if (Object.prototype.hasOwnProperty.call(langs, code)) {
+            document.documentElement.lang = langs[code][0];
+            document.documentElement.dir = langs[code][1];
+          }
+        } catch (e) {}
       })();
     </script>
   </head>
