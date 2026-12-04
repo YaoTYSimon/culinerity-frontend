@@ -140,3 +140,33 @@ export function heatStep(value: number | null, max: number, steps = 5): number {
 export function councilLabel(name: string): string {
   return name.toLowerCase().replace(/(^|[ ])([a-z])/g, (_m, s: string, c: string) => s + c.toUpperCase());
 }
+
+function ringArea(r: Ring): number {
+  let a = 0;
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += r[j][0] * r[i][1] - r[i][0] * r[j][1];
+  return a / 2;
+}
+
+/** Where to put a council's label: the centroid of its largest ring, in map units. Null for an unknown council. */
+export function councilAnchor(name: string, shapes: ReadonlyArray<CouncilShape> = SHAPES): { x: number; y: number } | null {
+  const s = shapes.find((c) => c.name === name);
+  if (!s || s.rings.length === 0) return null;
+  const ring = [...s.rings].sort((a, b) => Math.abs(ringArea(b)) - Math.abs(ringArea(a)))[0];
+  const a = ringArea(ring);
+  if (a === 0) return { x: ring[0][0], y: ring[0][1] };
+  let cx = 0;
+  let cy = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const f = ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+    cx += (ring[j][0] + ring[i][0]) * f;
+    cy += (ring[j][1] + ring[i][1]) * f;
+  }
+  return { x: cx / (6 * a), y: cy / (6 * a) };
+}
+
+/** A viewBox around all core councils, with a little room. */
+export function coreViewBox(shapes: ReadonlyArray<CouncilShape> = SHAPES, pad = 12): { x: number; y: number; w: number; h: number } {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const s of shapes) for (const r of s.rings) for (const [x, y] of r) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { placeData } from '../places/source';
-import { ACCESS_KINDS, councilAt, councilLabel, countByCouncil, heatStep, pathRings, rankAccess } from './access';
+import { ACCESS_KINDS, councilAnchor, coreViewBox, councilAt, councilLabel, countByCouncil, heatStep, pathRings, rankAccess } from './access';
 import { MAP_COUNCILS } from './outline.generated';
 import { COUNCIL_POPULATION } from './population.generated';
 
@@ -77,5 +77,19 @@ describe('rankAccess and heatStep', () => {
   it('labels names for display', () => {
     expect(councilLabel('GLEN EIRA')).toBe('Glen Eira');
     expect(councilLabel('MERRI-BEK')).toBe('Merri-bek');
+  });
+});
+
+describe('councilAnchor and coreViewBox', () => {
+  it('anchors each core council inside the core box', () => {
+    const vb = coreViewBox();
+    for (const c of MAP_COUNCILS.filter((x) => x.core)) {
+      const a = councilAnchor(c.name)!;
+      expect(a.x).toBeGreaterThan(vb.x);
+      expect(a.x).toBeLessThan(vb.x + vb.w);
+      expect(a.y).toBeGreaterThan(vb.y);
+      expect(a.y).toBeLessThan(vb.y + vb.h);
+    }
+    expect(councilAnchor('NOWHERE')).toBeNull();
   });
 });

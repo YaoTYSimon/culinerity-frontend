@@ -9,6 +9,7 @@ import { BarRows, type Bar } from './BarRows';
 import { figureParts, POVERTY_LINE_NOTE } from './BenchmarkRows';
 import { CompactRows } from './CompactRows';
 import { Disclosure } from './Disclosure';
+import { FoodAccessHeatmap } from './FoodAccessHeatmap';
 import { ExternalLink } from './ExternalLink';
 import { PageHeader } from './PageHeader';
 import { ScaleRows } from './ScaleRows';
@@ -165,6 +166,12 @@ export function PolicyView({ now, source = DEFAULT_SOURCE }: Props) {
     </Section>
   );
 
+  const sectionAccess = (
+    <Section id="access" title="Food access by council">
+      <FoodAccessHeatmap now={now} />
+    </Section>
+  );
+
   const sectionHelps = (
     <Section id="helps" title="What helps (evidence)">
       <p className="text-sm text-pretty text-muted">
@@ -260,6 +267,7 @@ export function PolicyView({ now, source = DEFAULT_SOURCE }: Props) {
       {sectionWho}
       {sectionStudents}
       {sectionAreas}
+      {sectionAccess}
       {sectionHelps}
       {sectionCost}
       {sectionAbout}
