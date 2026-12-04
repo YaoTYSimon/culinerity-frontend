@@ -29,6 +29,7 @@ export const CRAVING_TYPE_OF: Readonly<Record<string, CravingTypeId>> = {
   laksa: 'hot-meals', dumplings: 'hot-meals',
   'hot-dog': 'fast-food', calamari: 'fast-food', 'chicken-wrap': 'fast-food', 'schnitzel-roll': 'fast-food', 'katsu-curry': 'hot-meals',
   'hot-cross-buns': 'bakery', 'apple-pie': 'bakery', 'jam-cream-biscuits': 'sweet', cheesecake: 'sweet', 'flavoured-milk': 'drinks',
+  'iced-coffee': 'drinks', 'energy-drink': 'drinks', croissant: 'bakery', danish: 'bakery', bagel: 'bakery', ramen: 'hot-meals', popcorn: 'salty-crunchy',
   'bubble-tea': 'drinks', 'soft-drink': 'drinks', milkshake: 'drinks', 'fruit-smoothie': 'drinks',
   pastry: 'bakery', 'sausage-roll': 'bakery', 'pancakes-and-donuts': 'bakery', 'garlic-bread': 'bakery', 'meat-pie': 'bakery', 'cafe-muffin': 'bakery', 'banana-bread-cafe': 'bakery', 'chocolate-cake': 'bakery', scones: 'bakery', 'vanilla-slice': 'bakery',
 };

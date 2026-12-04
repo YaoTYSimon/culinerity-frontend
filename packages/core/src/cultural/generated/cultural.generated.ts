@@ -3363,6 +3363,110 @@ export const culturalData: CulturalData = {
         ],
         "unitLabel": "1 pie (about 120 g)",
         "kind": "craving"
+      },
+      {
+        "id": "iced-coffee",
+        "name": "Iced coffee (cafe)",
+        "category": "drink",
+        "keywords": [
+          "iced coffee",
+          "ice coffee",
+          "iced latte",
+          "iced coffee with ice cream",
+          "cold coffee",
+          "cafe iced coffee"
+        ],
+        "unitLabel": "1 large glass (about 400 ml)",
+        "kind": "craving"
+      },
+      {
+        "id": "energy-drink",
+        "name": "Energy drink (can)",
+        "category": "drink",
+        "keywords": [
+          "energy drink",
+          "energy drinks",
+          "red bull",
+          "v energy",
+          "monster",
+          "caffeine drink",
+          "can of energy"
+        ],
+        "unitLabel": "1 can (250 ml)",
+        "kind": "craving"
+      },
+      {
+        "id": "croissant",
+        "name": "Croissant (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "croissant",
+          "croissants",
+          "butter croissant",
+          "plain croissant",
+          "french pastry"
+        ],
+        "unitLabel": "1 croissant (about 70 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "danish",
+        "name": "Danish pastry (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "danish",
+          "danish pastry",
+          "fruit danish",
+          "custard danish",
+          "cheese danish",
+          "apricot danish"
+        ],
+        "unitLabel": "1 pastry (about 110 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "ramen",
+        "name": "Ramen (takeaway)",
+        "category": "takeaway meal",
+        "keywords": [
+          "ramen",
+          "ramen noodles",
+          "ramen bowl",
+          "tonkotsu ramen",
+          "miso ramen",
+          "japanese noodle soup"
+        ],
+        "unitLabel": "1 large bowl (about 500 g with broth)",
+        "kind": "craving"
+      },
+      {
+        "id": "popcorn",
+        "name": "Popcorn (bag)",
+        "category": "packaged snack",
+        "keywords": [
+          "popcorn",
+          "butter popcorn",
+          "salted popcorn",
+          "microwave popcorn",
+          "cinema popcorn",
+          "pop corn"
+        ],
+        "unitLabel": "1 bag (about 40 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "bagel",
+        "name": "Bagel with cream cheese",
+        "category": "bakery",
+        "keywords": [
+          "bagel",
+          "bagels",
+          "cream cheese bagel",
+          "bagel with cream cheese",
+          "toasted bagel"
+        ],
+        "unitLabel": "1 bagel (about 130 g)",
+        "kind": "craving"
       }
     ],
     "prices": [
@@ -5573,6 +5677,118 @@ export const culturalData: CulturalData = {
         "unitLabel": "1 pie (about 120 g)",
         "observedAt": "2026-10-28",
         "isSample": true
+      },
+      {
+        "itemId": "iced-coffee",
+        "store": "Coles",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 large glass (about 400 ml)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "iced-coffee",
+        "store": "Woolworths",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 large glass (about 400 ml)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "energy-drink",
+        "store": "Coles",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 can (250 ml)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "energy-drink",
+        "store": "Woolworths",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 can (250 ml)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "croissant",
+        "store": "Coles",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 croissant (about 70 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "croissant",
+        "store": "Woolworths",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 croissant (about 70 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "danish",
+        "store": "Coles",
+        "pricePerServe": 5,
+        "unitLabel": "1 pastry (about 110 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "danish",
+        "store": "Woolworths",
+        "pricePerServe": 5,
+        "unitLabel": "1 pastry (about 110 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "ramen",
+        "store": "Coles",
+        "pricePerServe": 15,
+        "unitLabel": "1 large bowl (about 500 g with broth)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "ramen",
+        "store": "Woolworths",
+        "pricePerServe": 15,
+        "unitLabel": "1 large bowl (about 500 g with broth)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "popcorn",
+        "store": "Coles",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 bag (about 40 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "popcorn",
+        "store": "Woolworths",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 bag (about 40 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "bagel",
+        "store": "Coles",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 bagel (about 130 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "bagel",
+        "store": "Woolworths",
+        "pricePerServe": 6.5,
+        "unitLabel": "1 bagel (about 130 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
       }
     ],
     "nutrition": [
@@ -6756,6 +6972,62 @@ export const culturalData: CulturalData = {
         "fibreG": 1.6,
         "sugarG": 18.1,
         "sodiumMg": 240
+      },
+      {
+        "itemId": "iced-coffee",
+        "energyKj": 1089,
+        "proteinG": 11.6,
+        "fibreG": 0,
+        "sugarG": 21.1,
+        "sodiumMg": 126
+      },
+      {
+        "itemId": "energy-drink",
+        "energyKj": 455,
+        "proteinG": 0.3,
+        "fibreG": 0,
+        "sugarG": 27,
+        "sodiumMg": 178
+      },
+      {
+        "itemId": "croissant",
+        "energyKj": 1054,
+        "proteinG": 7,
+        "fibreG": 1.9,
+        "sugarG": 3.6,
+        "sodiumMg": 323
+      },
+      {
+        "itemId": "danish",
+        "energyKj": 1430,
+        "proteinG": 8.3,
+        "fibreG": 4.1,
+        "sugarG": 18,
+        "sodiumMg": 290
+      },
+      {
+        "itemId": "ramen",
+        "energyKj": 1482,
+        "proteinG": 20.4,
+        "fibreG": 1.8,
+        "sugarG": 1,
+        "sodiumMg": 648
+      },
+      {
+        "itemId": "popcorn",
+        "energyKj": 821,
+        "proteinG": 3.6,
+        "fibreG": 3.5,
+        "sugarG": 0.2,
+        "sodiumMg": 250
+      },
+      {
+        "itemId": "bagel",
+        "energyKj": 1535,
+        "proteinG": 13,
+        "fibreG": 3.1,
+        "sugarG": 6.3,
+        "sodiumMg": 586
       }
     ],
     "swaps": [
@@ -7768,6 +8040,116 @@ export const culturalData: CulturalData = {
         "cravingId": "apple-pie",
         "alternativeId": "tropical-frozen-yoghurt-bites",
         "note": "Yoghurt and fruit frozen into small bites."
+      },
+      {
+        "cravingId": "iced-coffee",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "iced-coffee",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "energy-drink",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "energy-drink",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "croissant",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "croissant",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "Beef mince and grated veg baked in puff pastry, made as a batch for the freezer."
+      },
+      {
+        "cravingId": "croissant",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "croissant",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "danish",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "danish",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "danish",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "danish",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "ramen",
+        "alternativeId": "chicken-pho",
+        "note": "Chicken simmered with ginger and onion, served over rice noodles with fresh herbs."
+      },
+      {
+        "cravingId": "ramen",
+        "alternativeId": "beef-pho",
+        "note": "Thin beef cooked in a ginger and onion broth, served over rice noodles with fresh herbs."
+      },
+      {
+        "cravingId": "ramen",
+        "alternativeId": "creamy-vegetable-pasta",
+        "note": "Penne in a milk and sour cream sauce with grated vegetables, made as one big batch."
+      },
+      {
+        "cravingId": "ramen",
+        "alternativeId": "vegetarian-sushi",
+        "note": "Sushi rice rolled with carrot, cucumber, capsicum and avocado, with a yoghurt and mustard spread in place of mayo."
+      },
+      {
+        "cravingId": "popcorn",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "popcorn",
+        "alternativeId": "spiced-mixed-nuts",
+        "note": "Raw nuts tossed in honey and cinnamon and baked until crisp."
+      },
+      {
+        "cravingId": "bagel",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "bagel",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "bagel",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "bagel",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
       }
     ],
     "foodInfo": [
@@ -10980,6 +11362,137 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": false
         }
+      },
+      {
+        "itemId": "iced-coffee",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "energy-drink",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "croissant",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "danish",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "ramen",
+        "traditions": [],
+        "flags": {
+          "halal": "no",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "yes",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "popcorn",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "bagel",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
       }
     ],
     "cravingIds": [
@@ -11044,7 +11557,14 @@ export const culturalData: CulturalData = {
       "katsu-curry",
       "chicken-wrap",
       "schnitzel-roll",
-      "apple-pie"
+      "apple-pie",
+      "iced-coffee",
+      "energy-drink",
+      "croissant",
+      "danish",
+      "ramen",
+      "popcorn",
+      "bagel"
     ]
   },
   "notFound": [
@@ -11072,6 +11592,7 @@ export const culturalData: CulturalData = {
     "[catalogue] Cultural home recipes add no salt, so their sodium is not modelled (sodiumModelled false): it is scored as a neutral stand-in in the health score and is never shown or compared.",
     "[catalogue] Halal and vegan are unknown for processed or packaged ingredients (canned or tinned goods, passata, olives, coconut milk, cocoa, tamarind, tea, sparkling water, tofu, tahini, jar sauces, bread, noodles, rice paper, cheese) because no read source covers those product types; the 19 existing alternatives use guessed ingredient lists, so they can exclude but never qualify.",
     "[catalogue] Existing alternatives: the repo has 19 hand-entered alternatives (not 20); their ingredient lists come from each dish's name and note only, with names and flags, no nutrition change.",
-    "[catalogue] Batch 6 (2026-12-05): nine AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05; the same file reproduced two existing rows exactly): hot dog F004389, hot cross bun F009792, sweet sandwich biscuit F001233, chocolate milk F005587, cream cheese F002444, squid F008828, breadcrumbs F001683, wrap bread F001415, apple pie F006679. Not added: iced coffee (no honest credited swap), jelly, cordial and energy drink (no credited swap passes the rules or none exists), croissant and danish (already found under the pastry craving), ramen (no broth row)."
+    "[catalogue] Batch 6 (2026-12-05): nine AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05; the same file reproduced two existing rows exactly): hot dog F004389, hot cross bun F009792, sweet sandwich biscuit F001233, chocolate milk F005587, cream cheese F002444, squid F008828, breadcrumbs F001683, wrap bread F001415, apple pie F006679. Not added: iced coffee (no honest credited swap), jelly, cordial and energy drink (no credited swap passes the rules or none exists), croissant and danish (already found under the pastry craving), ramen (no broth row).",
+    "[catalogue] Batch 7 (2026-12-06): seven AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05): latte F009796, energy drink F008421, croissant F003305, danish F010173, instant wheat noodles boiled undrained F006054, popcorn F006844, bagel F000233. Not added: jelly and cordial (no credited swap passes the rules), chicken parmigiana (a takeaway parmigiana with chips is over the $15 price ceiling and no sourced price exists)."
   ]
 };

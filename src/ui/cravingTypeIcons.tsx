@@ -36,4 +36,5 @@ export const CRAVING_ICON: Record<string, IconKind> = {
   bao: 'plate', 'nasi-goreng': 'rice', 'custard-tart': 'plate', 'hot-chocolate': 'bowl', pho: 'noodles',
   'hot-dog': 'sandwich', 'hot-cross-buns': 'plate', 'jam-cream-biscuits': 'plate', 'flavoured-milk': 'bowl', cheesecake: 'plate', calamari: 'tray',
   'katsu-curry': 'rice', 'chicken-wrap': 'sandwich', 'schnitzel-roll': 'sandwich', 'apple-pie': 'plate',
+  'iced-coffee': 'bowl', 'energy-drink': 'bowl', croissant: 'plate', danish: 'plate', ramen: 'noodles', popcorn: 'tray', bagel: 'sandwich',
 };
