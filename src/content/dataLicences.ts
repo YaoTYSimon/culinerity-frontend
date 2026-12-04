@@ -31,6 +31,12 @@ export function buildDataLicences(overtureRelease: string | null): DataLicence[]
       url: 'https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/10',
     },
     {
+      id: 'abs-erp',
+      label: 'Council population',
+      text: 'Australian Bureau of Statistics, Regional population, Estimated Resident Population by Local Government Area (2025), as at 30 June 2025, CC BY 4.0. Used to show checked places per 10,000 residents. Checked 5 December 2026.',
+      url: 'https://data.api.abs.gov.au/rest/data/ABS,ABS_ANNUAL_ERP_LGA2025,1.0.0',
+    },
+    {
       id: 'vicmap-address',
       label: 'Street list',
       text: 'Vicmap Address, State of Victoria (Department of Transport and Planning), CC BY 4.0. A sample of address points reduced to one point per street and suburb, so a typed address is matched to a street, not a house. Checked 2 December 2026.',

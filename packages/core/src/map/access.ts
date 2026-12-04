@@ -1,0 +1,142 @@
+/** Food access by council area: counts of checked places per council, by point-in-polygon on the bundled outline. Pure and platform-free. */
+import type { Place, PlaceKind } from '../places/types';
+import { MAP_COUNCILS, type MapCouncilPath } from './outline.generated';
+import { projectPoint } from './project';
+
+/** The kinds of checked place that count as food access. Takeaways, cafes and restaurants do not. */
+export const ACCESS_KINDS: ReadonlyArray<PlaceKind> = ['food-relief', 'community-meal', 'market', 'grocer', 'social-supermarket', 'co-op'];
+
+type Ring = ReadonlyArray<readonly [number, number]>;
+
+/** Parses the outline's own path format (absolute `M`, relative `l`, `z`) into rings of absolute points. */
+export function pathRings(d: string): Ring[] {
+  const out: [number, number][][] = [];
+  let cur: [number, number][] = [];
+  let cmd = '';
+  let nums: number[] = [];
+  let x = 0;
+  let y = 0;
+  const flush = () => {
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      if (cmd === 'M' && i === 0) { x = nums[0]; y = nums[1]; } else if (cmd === 'M') { x = nums[i]; y = nums[i + 1]; } else { x += nums[i]; y += nums[i + 1]; }
+      cur.push([x, y]);
+    }
+    nums = [];
+  };
+  for (const t of d.match(/[MlzZ]|-?\d*\.?\d+/g) ?? []) {
+    if (/[MlzZ]/.test(t)) {
+      flush();
+      if (t === 'z' || t === 'Z') {
+        if (cur.length >= 3) out.push(cur);
+        cur = [];
+      }
+      cmd = t;
+    } else nums.push(Number(t));
+  }
+  flush();
+  return out;
+}
+
+function inRing(px: number, py: number, ring: Ring): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function segmentDistance(px: number, py: number, a: readonly [number, number], b: readonly [number, number]): number {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const len = dx * dx + dy * dy;
+  const t = len === 0 ? 0 : Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / len));
+  return Math.hypot(a[0] + t * dx - px, a[1] + t * dy - py);
+}
+
+export interface CouncilShape {
+  name: string;
+  rings: Ring[];
+}
+
+const SHAPES: CouncilShape[] = (() => {
+  const byName = new Map<string, Ring[]>();
+  for (const c of MAP_COUNCILS) {
+    if (!c.core) continue;
+    byName.set(c.name, [...(byName.get(c.name) ?? []), ...pathRings(c.d)]);
+  }
+  return [...byName].map(([name, rings]) => ({ name, rings }));
+})();
+
+/** How far outside a simplified outline (map units, about 400 m) a coastal point may sit and still count for that council. */
+const COAST_SLACK = 3;
+
+/** The core council a point falls in, or null (outside Greater Melbourne). Even-odd across a council's rings; a point just off the simplified coast goes to the nearest council. */
+export function councilAt(lat: number, lng: number, shapes: ReadonlyArray<CouncilShape> = SHAPES): string | null {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  const { x, y } = projectPoint(lat, lng);
+  for (const s of shapes) {
+    let inside = false;
+    for (const r of s.rings) if (inRing(x, y, r)) inside = !inside;
+    if (inside) return s.name;
+  }
+  let best: string | null = null;
+  let bestD = COAST_SLACK;
+  for (const s of shapes) {
+    for (const r of s.rings) {
+      for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+        const d = segmentDistance(x, y, r[j], r[i]);
+        if (d < bestD) { bestD = d; best = s.name; }
+      }
+    }
+  }
+  return best;
+}
+
+export interface CouncilAccess {
+  name: string;
+  count: number;
+  /** Checked places per 10,000 residents; null when the council has no population figure. */
+  per10k: number | null;
+  residents: number | null;
+}
+
+export type AccessMeasure = 'per10k' | 'count';
+
+/** Counts the checked food-access places in each council. Every core council is listed, with 0 when none. */
+export function countByCouncil(
+  places: ReadonlyArray<Pick<Place, 'lat' | 'lng' | 'kind'>>,
+  population: Readonly<Record<string, number>> = {},
+  councils: ReadonlyArray<MapCouncilPath> = MAP_COUNCILS,
+  shapes: ReadonlyArray<CouncilShape> = SHAPES,
+): CouncilAccess[] {
+  const counts = new Map<string, number>();
+  for (const c of councils) if (c.core) counts.set(c.name, 0);
+  for (const p of places) {
+    if (!ACCESS_KINDS.includes(p.kind)) continue;
+    const name = councilAt(p.lat, p.lng, shapes);
+    if (name && counts.has(name)) counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  return [...counts].map(([name, count]) => {
+    const residents = population[name] ?? null;
+    return { name, count, residents, per10k: residents ? (count / residents) * 10000 : null };
+  });
+}
+
+/** Most first by the chosen measure; ties by count, then name. Councils without the measure go last. */
+export function rankAccess(rows: ReadonlyArray<CouncilAccess>, measure: AccessMeasure): CouncilAccess[] {
+  const value = (r: CouncilAccess) => (measure === 'per10k' ? r.per10k : r.count);
+  return [...rows].sort((a, b) => (value(b) ?? -1) - (value(a) ?? -1) || b.count - a.count || a.name.localeCompare(b.name));
+}
+
+/** Heat step 0 (lowest) to `steps - 1` (highest) by equal share of the top value; 0 stays at step 0. */
+export function heatStep(value: number | null, max: number, steps = 5): number {
+  if (value === null || !(max > 0) || !(value > 0)) return 0;
+  return Math.max(1, Math.min(steps - 1, Math.ceil((value / max) * (steps - 1))));
+}
+
+/** Title-cases an outline name for display ("GLEN EIRA" to "Glen Eira", "MERRI-BEK" to "Merri-bek"). */
+export function councilLabel(name: string): string {
+  return name.toLowerCase().replace(/(^|[ ])([a-z])/g, (_m, s: string, c: string) => s + c.toUpperCase());
+}
