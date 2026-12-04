@@ -6,6 +6,7 @@ import { noBreak } from './noBreak';
 import { FoodFitNotes } from './FoodFitNotes';
 import { PillButton } from './PillButton';
 import { RoundPhoto } from './RoundPhoto';
+import { CREDIT_LINK } from './creditLink';
 import { WhereToGet } from './WhereToGet';
 
 export interface WeekSwapInput {
@@ -96,7 +97,7 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
                 {date && <p className="text-xs text-muted">Price seen {date}</p>}
                 {recipe && (
                   <p className="text-xs text-muted">
-                    <a href={recipe.url} target="_blank" rel="noopener noreferrer" className="focus-ring rounded-full underline underline-offset-2 hover:text-ink" aria-label={`Recipe: ${recipe.title} (${recipe.publisher}), opens in a new tab`}>
+                    <a href={recipe.url} target="_blank" rel="noopener noreferrer" className={CREDIT_LINK} aria-label={`Recipe: ${recipe.title} (${recipe.publisher}), opens in a new tab`}>
                       Recipe: {recipe.title} ({recipe.publisher})
                     </a>
                   </p>

@@ -1,4 +1,4 @@
 export { en, type MessageKey, type Messages } from './en';
-export { DEFAULT_LANG, LANGUAGES, detectLang, languageOf, parseLang } from './languages';
+export { DEFAULT_LANG, LANGUAGES, detectLang, isSpeakerChecked, languageOf, parseLang } from './languages';
 export { LANG_CODES, foodName, translate } from './translate';
 export type { LangCode, Language, Names, Params } from './types';
