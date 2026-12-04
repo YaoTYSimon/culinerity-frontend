@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { DOMAINS, FIES_QUESTIONS } from '../domain/scoring/questionnaire';
 import { SEED_DATA } from '../sources/mock/seedData';
+import { culturalData } from '../cultural/generated/cultural.generated';
+import { DIET_RULES } from '../food/types';
+import { TRADEOFF_CATEGORIES } from '../tradeoffs/types';
+import { EQUIPMENT } from '../recipes/equipment';
+import { allRecipes } from '../recipes/source';
 import { DEFAULT_LANG, LANGUAGES, detectLang, foodName, languageOf, parseLang, translate, en, type MessageKey } from './index';
 
 const enKeys = Object.keys(en) as MessageKey[];
@@ -64,10 +69,10 @@ describe('catalogue completeness', () => {
   });
 });
 
-const foodIds = [...new Set(SEED_DATA.swaps.flatMap((s) => [s.cravingId, s.alternativeId]))];
+const foodIds = [...new Set([...SEED_DATA.swaps.flatMap((s) => [s.cravingId, s.alternativeId]), ...allRecipes().map((r) => r.id)])];
 
 describe('food names', () => {
-  it.each(LANGUAGES.filter((l) => l.code !== 'en').map((l) => [l.code, l] as const))('%s: has a name for every craving and swap food, none empty, none unknown', (_code, lang) => {
+  it.each(LANGUAGES.filter((l) => l.code !== 'en').map((l) => [l.code, l] as const))('%s: has a name for every craving, swap food and Cook recipe, none empty, none unknown', (_code, lang) => {
     const names = lang.names ?? {};
     expect(foodIds.filter((id) => !(id in names))).toEqual([]);
     for (const [id, text] of Object.entries(names)) {
@@ -86,6 +91,32 @@ describe('food names', () => {
     expect(foodName('vi', 'burger', 'Takeaway burger')).toBe('Takeaway burger');
     names['burger'] = saved;
     expect(foodName('vi', 'burger', 'Takeaway burger')).toBe(saved);
+  });
+});
+
+/** Every id the data can hold has a message, so a new tradition, rule, occasion or category cannot ship untranslated. */
+describe('id-keyed message families', () => {
+  const families: [string, string[]][] = [
+    ['tradition', [...culturalData.traditions.map((t) => t.id), 'other']],
+    ['occasion', culturalData.occasions.map((o) => o.id)],
+    ['rule.label', DIET_RULES.map((r) => `${r}.label`)],
+    ['rule.meaning', DIET_RULES.map((r) => `${r}.meaning`)],
+    ['tradeoff.cat', [...TRADEOFF_CATEGORIES]],
+    ['equip', EQUIPMENT.map((e) => e.id)],
+    ['equip.need', EQUIPMENT.map((e) => e.id)],
+    ['day', [0, 1, 2, 3, 4, 5, 6].map(String)],
+    ['day.initial', [0, 1, 2, 3, 4, 5, 6].map(String)],
+  ];
+  it.each(LANGUAGES.map((l) => [l.code, l] as const))('%s: has every id', (_code, lang) => {
+    const own = lang.code === 'en' ? en : lang.messages;
+    const missing: string[] = [];
+    for (const [prefix, ids] of families) {
+      for (const id of ids) {
+        const key = prefix === 'rule.label' || prefix === 'rule.meaning' ? `rule.${id}` : `${prefix}.${id}`;
+        if (!(key in own)) missing.push(key);
+      }
+    }
+    expect(missing).toEqual([]);
   });
 });
 

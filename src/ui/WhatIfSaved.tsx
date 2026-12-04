@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { MAX_SAVED_WHATIFS, MAX_WHATIF_NAME, type SavedWhatIf } from '@culinerity/core';
+import { useI18n } from '../i18n/I18nProvider';
 import { INPUT_CLASS } from './formParts';
 import { PillButton } from './PillButton';
-import { WHATIF_COPY } from './whatIfCopy';
+import { whatIfCopy, type WhatIfCopy } from './whatIfCopy';
 
 interface Props {
   list: SavedWhatIf[];
@@ -16,10 +17,10 @@ interface Props {
 }
 
 /** Why a name can't be used, in plain words, or null. */
-function nameProblem(name: string): string | null {
+function nameProblem(c: WhatIfCopy, name: string): string | null {
   const t = name.trim();
-  if (t === '') return WHATIF_COPY.nameEmpty;
-  return t.length > MAX_WHATIF_NAME ? WHATIF_COPY.nameTooLong : null;
+  if (t === '') return c.nameEmpty;
+  return t.length > MAX_WHATIF_NAME ? c.nameTooLong : null;
 }
 
 function NameField({ label, value, error, onChange, inputRef }: {
@@ -40,6 +41,8 @@ function NameField({ label, value, error, onChange, inputRef }: {
 }
 
 function Row({ item, onRename, onRemove, onOpen }: { item: SavedWhatIf } & Pick<Props, 'onRename' | 'onRemove' | 'onOpen'>) {
+  const { t, language } = useI18n();
+  const WHATIF_COPY = whatIfCopy(t, language.tag);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(item.name);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +61,7 @@ function Row({ item, onRename, onRemove, onOpen }: { item: SavedWhatIf } & Pick<
         noValidate className="grid gap-3"
         onSubmit={(e) => {
           e.preventDefault();
-          const problem = nameProblem(name);
+          const problem = nameProblem(WHATIF_COPY, name);
           setError(problem);
           if (problem) return;
           onRename(item.id, name.trim());
@@ -76,10 +79,10 @@ function Row({ item, onRename, onRemove, onOpen }: { item: SavedWhatIf } & Pick<
   return (
     <>
       <p data-name className="text-base font-semibold text-pretty break-words">{item.name}</p>
-      <div className="-ml-3 flex flex-wrap items-center">
-        <PillButton variant="text" data-open-id={item.id} aria-label={`Open ${item.name}`} onClick={() => onOpen(item)}>Open</PillButton>
-        <PillButton ref={renameButton} variant="text" aria-label={`Rename ${item.name}`} onClick={() => { setName(item.name); setEditing(true); }}>Rename</PillButton>
-        <PillButton variant="text" data-remove-id={item.id} aria-label={`Remove ${item.name}`} onClick={() => onRemove(item.id)}>Remove</PillButton>
+      <div className="-ms-3 flex flex-wrap items-center">
+        <PillButton variant="text" data-open-id={item.id} aria-label={t('wi.openLabel', { name: item.name })} onClick={() => onOpen(item)}>{t('wi.open')}</PillButton>
+        <PillButton ref={renameButton} variant="text" aria-label={t('wi.renameLabel', { name: item.name })} onClick={() => { setName(item.name); setEditing(true); }}>{t('wi.rename')}</PillButton>
+        <PillButton variant="text" data-remove-id={item.id} aria-label={t('tag.remove', { text: item.name })} onClick={() => onRemove(item.id)}>{t('common.remove')}</PillButton>
       </div>
     </>
   );
@@ -87,12 +90,14 @@ function Row({ item, onRename, onRemove, onOpen }: { item: SavedWhatIf } & Pick<
 
 /** Save the change just tried, and keep, open, rename or remove saved ones. Only the inputs are kept. */
 export function WhatIfSaved({ list, canSave, draftName, onSave, onRename, onRemove, onOpen, onClear }: Props) {
+  const { t, language } = useI18n();
+  const WHATIF_COPY = whatIfCopy(t, language.tag);
   const [name, setName] = useState(draftName);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { setName(draftName); setError(null); }, [draftName]);
 
   const submit = () => {
-    const problem = nameProblem(name) ?? (list.length >= MAX_SAVED_WHATIFS ? WHATIF_COPY.listFull : null);
+    const problem = nameProblem(WHATIF_COPY, name) ?? (list.length >= MAX_SAVED_WHATIFS ? WHATIF_COPY.listFull : null);
     setError(problem);
     if (problem) return;
     onSave(name.trim());
@@ -119,7 +124,7 @@ export function WhatIfSaved({ list, canSave, draftName, onSave, onRename, onRemo
               </li>
             ))}
           </ul>
-          <div className="-ml-3"><PillButton variant="text" onClick={onClear}>{WHATIF_COPY.clearAll}</PillButton></div>
+          <div className="-ms-3"><PillButton variant="text" onClick={onClear}>{WHATIF_COPY.clearAll}</PillButton></div>
         </>
       )}
     </section>

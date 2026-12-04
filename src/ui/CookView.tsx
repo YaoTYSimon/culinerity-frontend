@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { addMissingToList, allRecipes, allSubstitutions, DEFAULT_SERVES, equipmentPhrase, ingredientName, matchRecipes, pantryIngredients, priceTable, suggestAdditions, type EquipmentId, type PantryState, type Profile, type RecipeMatch } from '@culinerity/core';
-import { useT } from '../i18n/I18nProvider';
+import { addMissingToList, allRecipes, allSubstitutions, DEFAULT_SERVES, ingredientName, matchRecipes, pantryIngredients, priceTable, suggestAdditions, type EquipmentId, type PantryState, type Profile, type MessageKey, type RecipeMatch } from '@culinerity/core';
+import { useI18n } from '../i18n/I18nProvider';
+import { listNames } from '../i18n/labels';
 import { defaultId } from './AddSpend';
 import { Disclosure } from './Disclosure';
 import { KitchenPicker } from './KitchenPicker';
 import { hasFoodRules, noteLines } from './cookNotes';
 import { FocusHeading } from './FocusHeading';
 import { PageHeader } from './PageHeader';
-import { COOK_RULES_LINE } from './pantryCopy';
 import { withPantry, withShopping } from './pantryProfile';
 import { ActionPill } from './ActionPill';
 import { DEST_ICONS } from './destinationIcons';
@@ -48,7 +48,7 @@ function Nothing({ text, linkLabel, icon, onLink }: { text: string; linkLabel: s
 
 /** Cook with what you have: recipes ranked by what the pantry covers, and the recipe page. All matching happens on this device. */
 export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = null, onOpened, newId = defaultId }: Props) {
-  const t = useT();
+  const { t, language } = useI18n();
   const pantry = profile.pantry ?? EMPTY;
   const shopping = profile.shoppingList ?? [];
   const food = profile.foodProfile;
@@ -130,7 +130,7 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
       <Disclosure printOpen={false} summary={<>{t('cook.blocked')} <span className="font-normal text-muted">{result.blocked.length}</span></>}>
         <ul className="grid">
           {result.blocked.map((m) => (
-            <RecipeRow key={m.recipeId} recipe={byId.get(m.recipeId)!} match={m} serves={pantry.serves} notes={[`Needs ${equipmentPhrase(m.lacks)}`, ...notesFor(m)]} onOpen={setOpenId} />
+            <RecipeRow key={m.recipeId} recipe={byId.get(m.recipeId)!} match={m} serves={pantry.serves} notes={[t('cook.needs', { list: listNames(m.lacks.map((id) => t(`equip.need.${id}` as MessageKey)), language.tag) }), ...notesFor(m)]} onOpen={setOpenId} />
           ))}
         </ul>
       </Disclosure>
@@ -179,9 +179,9 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
         </div>
       </PageHeader>
       <div className="grid justify-items-start gap-3">
-        {hasFoodRules(food) && <p className="text-sm text-pretty text-muted">{COOK_RULES_LINE}</p>}
+        {hasFoodRules(food) && <p className="text-sm text-pretty text-muted">{t('cook.rules')}</p>}
         {result.hidden > 0 && result.matches.length > 0 && (
-          <p className="text-sm text-pretty text-muted">{`${result.hidden} ${result.hidden === 1 ? 'recipe is' : 'recipes are'} hidden because of what you told us to avoid.`}</p>
+          <p className="text-sm text-pretty text-muted">{t('cook.hidden', { n: result.hidden })}</p>
         )}
       </div>
       <KitchenPicker have={pantry.equipment ?? []} onChange={setEquipment} />

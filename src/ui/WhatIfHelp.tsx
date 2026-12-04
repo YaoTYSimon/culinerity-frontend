@@ -1,8 +1,8 @@
 import { WHATIF_HELP, type HelpLine } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import { ExternalLink } from './ExternalLink';
 import { PillButton } from './PillButton';
 import { TelLink } from './SupportCard';
-import { WHATIF_COPY } from './whatIfCopy';
 
 interface Props {
   /** One sentence of the person's own swap arithmetic, or null. */
@@ -16,9 +16,10 @@ interface Props {
 const telOf = (phone: string): string => phone.replace(/\s/g, '');
 const hostOf = (url: string): string => new URL(url).host;
 
+/** Official contact names and hours stay English (not machine translated); lang keeps screen readers right. */
 function Contact({ line }: { line: HelpLine }) {
   return (
-    <li className="grid justify-items-start gap-0.5 py-1">
+    <li lang="en" dir="ltr" className="grid justify-items-start gap-0.5 py-1 text-start">
       {line.phone && <p className="text-base font-semibold text-pretty">{line.label}</p>}
       {line.phone && <p className="text-base"><TelLink tel={telOf(line.phone)}>{line.phone}</TelLink>{line.hours ? `, ${line.hours}` : ''}</p>}
       <ExternalLink href={line.url}>{line.phone ? hostOf(line.url) : line.label}</ExternalLink>
@@ -28,16 +29,17 @@ function Contact({ line }: { line: HelpLine }) {
 
 /** Plain links to what the app can honestly offer, then the two verified contacts. Never instructions. */
 export function WhatIfHelp({ swapsLine, onSeeSwaps, onOpenBudget, onOpenSupport, onOpenNearby }: Props) {
+  const t = useT();
   const button = (label: string, onClick: () => void) => (
-    <li><PillButton variant="text" className="-ml-3" onClick={onClick}>{label}</PillButton></li>
+    <li><PillButton variant="text" className="-ms-3" onClick={onClick}>{label}</PillButton></li>
   );
   return (
-    <ul aria-label={WHATIF_COPY.helpHeading} className="grid">
-      {button('Cheaper swaps', onSeeSwaps)}
+    <ul aria-label={t('wi.helpHeading')} className="grid">
+      {button(t('wi.help.swaps'), onSeeSwaps)}
       {swapsLine && <li className="text-base text-pretty text-muted">{swapsLine}</li>}
-      {button('Budget', onOpenBudget)}
-      {button('Food support', onOpenSupport)}
-      {button('Nearby', onOpenNearby)}
+      {button(t('dest.budget'), onOpenBudget)}
+      {button(t('dest.support'), onOpenSupport)}
+      {button(t('dest.nearby'), onOpenNearby)}
       {WHATIF_HELP.map((l) => <Contact key={l.id} line={l} />)}
     </ul>
   );

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  addTradeoff, isTradeoffEntry, removeTradeoff, restoreTradeoff, tradeoffLabel, tradeoffWeeks, TRADEOFF_LABELS,
+  addTradeoff, isTradeoffEntry, removeTradeoff, restoreTradeoff, tradeoffWeeks, TRADEOFF_RETENTION_WEEKS,
   type TradeoffCategory, type TradeoffEntry,
 } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
+import { tradeoffCategoryLabel, tradeoffName } from '../i18n/labels';
 import { NoteForm, AddTradeoff } from './AddTradeoff';
 import { defaultId, instantDayText as dayText, localDay } from './AddSpend';
 import { Disclosure } from './Disclosure';
@@ -12,10 +14,6 @@ import { noBreak } from './noBreak';
 import { PageHeader } from './PageHeader';
 import { PillButton } from './PillButton';
 import { HelpDisclosure, SupportCard } from './SupportCard';
-import {
-  countSentence, DISCLAIMER, EMPTY_WEEK, INTRO, REFLECTION, RETENTION, SHARED_DEVICE, STATUS_CLEARED, STATUS_REMOVED,
-  statusAdded, TITLE,
-} from './tradeoffCopy';
 
 interface Props {
   entries: TradeoffEntry[] | undefined;
@@ -30,26 +28,26 @@ interface Props {
   newId?: () => string;
 }
 
-const [CLEARED_BEFORE, CLEARED_AFTER] = STATUS_CLEARED.split(' Undo ');
 type Added = { id: string; category: TradeoffCategory; text: string };
 /** One thing that can be undone: a single removal, or Clear all. */
 type Undo = { entries: TradeoffEntry[]; cleared: boolean };
 
 
 function Rows({ label, entries, onRemove }: { label: string; entries: TradeoffEntry[]; onRemove: (e: TradeoffEntry) => void }) {
+  const t = useT();
   return (
     <ul aria-label={label} className="grid">
       {entries.map((e) => (
         <li key={e.id} className="flex min-h-11 items-center gap-2 py-1">
           <span className="min-w-0 flex-1">
-            <span className="block break-words text-base font-semibold">{tradeoffLabel(e)}</span>
+            <span className="block break-words text-base font-semibold">{tradeoffName(t, e)}</span>
             <span className="block break-words text-sm text-muted">
               {noBreak(dayText(e.at))}
               {e.note && e.category !== 'other' ? ` · ${e.note}` : ''}
             </span>
           </span>
-          <PillButton variant="text" data-remove-id={e.id} className="shrink-0 text-sm" aria-label={`Remove ${tradeoffLabel(e)}, ${dayText(e.at)}`} onClick={() => onRemove(e)}>
-            Remove
+          <PillButton variant="text" data-remove-id={e.id} className="shrink-0 text-sm" aria-label={t('common.removeLabel', { name: tradeoffName(t, e), day: dayText(e.at) })} onClick={() => onRemove(e)}>
+            {t('common.remove')}
           </PillButton>
         </li>
       ))}
@@ -59,6 +57,7 @@ function Rows({ label, entries, onRemove }: { label: string; entries: TradeoffEn
 
 /** What we went without: a private record, added in two taps, removed with Undo. Nothing here is timed. */
 export function TradeoffsView({ entries, now, onChange, onOpenBudget, onOpenSupport, clock, newId = defaultId }: Props) {
+  const t = useT();
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState<Added | null>(null);
   const [noting, setNoting] = useState(false);
@@ -109,7 +108,7 @@ export function TradeoffsView({ entries, now, onChange, onOpenBudget, onOpenSupp
     if (!next.some((e) => e.id === entry.id)) return;
     onChange(next);
     setUndos([]);
-    setAdded({ id: entry.id, category, text: statusAdded(TRADEOFF_LABELS[category], day) });
+    setAdded({ id: entry.id, category, text: t('common.added', { label: tradeoffCategoryLabel(t, category), day }) });
     setSupport(category);
     setNoting(category === 'other');
     setAdding(false);
@@ -167,34 +166,34 @@ export function TradeoffsView({ entries, now, onChange, onOpenBudget, onOpenSupp
   return (
     <div ref={list} className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-2">
       <PageHeader photo="signin-cups">
-        <h1 ref={heading} tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{TITLE}</h1>
-        <p className="text-base text-pretty text-muted">{INTRO}</p>
+        <h1 ref={heading} tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t('tradeoff.title')}</h1>
+        <p className="text-base text-pretty text-muted">{t('tradeoff.intro')}</p>
       </PageHeader>
 
       <div className="grid gap-2">
-        <p className="font-display text-xl text-pretty">{count === 0 ? EMPTY_WEEK : countSentence(count)}</p>
-        <p className="text-base text-pretty text-muted">{DISCLAIMER}</p>
-        {count > 0 && <p className="text-base text-pretty">{REFLECTION}</p>}
+        <p className="font-display text-xl text-pretty">{count === 0 ? t('tradeoff.emptyWeek') : t('tradeoff.count', { n: count })}</p>
+        <p className="text-base text-pretty text-muted">{t('tradeoff.disclaimer')}</p>
+        {count > 0 && <p className="text-base text-pretty">{t('tradeoff.reflection')}</p>}
       </div>
 
       <div ref={statusLine} role="status" aria-live="polite" tabIndex={-1} className="grid justify-items-start gap-1 outline-none empty:hidden">
         {added && (
           <>
             <p className="text-base font-semibold">{added.text}</p>
-            <div className="-ml-3 flex flex-wrap items-center gap-x-1">
+            <div className="-ms-3 flex flex-wrap items-center gap-x-1">
               {!noting && all.find((e) => e.id === added.id)?.note === undefined && (
-                <PillButton ref={noteButton} variant="text" onClick={() => setNoting(true)}>Add a note</PillButton>
+                <PillButton ref={noteButton} variant="text" onClick={() => setNoting(true)}>{t('tradeoff.addNote')}</PillButton>
               )}
-              <PillButton variant="text" onClick={onUndoAdded}>Undo</PillButton>
+              <PillButton variant="text" onClick={onUndoAdded}>{t('common.undo')}</PillButton>
             </div>
           </>
         )}
         {latest && (
           <div className="flex flex-wrap items-center gap-x-1">
-            <p className="text-base font-semibold">{latest.cleared ? CLEARED_BEFORE : STATUS_REMOVED}</p>{' '}
-            <PillButton variant="text" onClick={onUndo}>Undo</PillButton>{' '}
-            {latest.cleared && <p className="text-base font-semibold">{CLEARED_AFTER}</p>}
-            {!latest.cleared && undos.length > 1 && <p className="text-base">An earlier removal can also be undone.</p>}
+            <p className="text-base font-semibold">{latest.cleared ? t('common.cleared') : t('common.removed')}</p>{' '}
+            <PillButton variant="text" onClick={onUndo}>{t('common.undo')}</PillButton>{' '}
+            {latest.cleared && <p className="text-base font-semibold">{t('tradeoff.clearedNote')}</p>}
+            {!latest.cleared && undos.length > 1 && <p className="text-base">{t('common.earlierUndo')}</p>}
           </div>
         )}
       </div>
@@ -214,38 +213,38 @@ export function TradeoffsView({ entries, now, onChange, onOpenBudget, onOpenSupp
       ) : (
         !noting && (
           <div>
-            <PillButton ref={addButton} onClick={() => setAdding(true)} className="min-w-40">Add a trade-off</PillButton>
+            <PillButton ref={addButton} onClick={() => setAdding(true)} className="min-w-40">{t('tradeoff.add')}</PillButton>
           </div>
         )
       )}
 
       <section aria-labelledby="tradeoffs-list" className="grid gap-2">
-        <h2 id="tradeoffs-list" tabIndex={-1} className="font-display text-[24px] outline-none">This week</h2>
+        <h2 id="tradeoffs-list" tabIndex={-1} className="font-display text-[24px] outline-none">{t('common.thisWeek')}</h2>
         <div>
           {week.thisWeek.length === 0 ? (
             <div className="flex items-center gap-4 py-1">
               <EmptyPlate size={72} />
-              <p className="min-w-0 text-base text-pretty text-muted">What you add will be listed here.</p>
+              <p className="min-w-0 text-base text-pretty text-muted">{t('tradeoff.listEmpty')}</p>
             </div>
           ) : (
-            <Rows label="This week's trade-offs" entries={week.thisWeek} onRemove={onRemove} />
+            <Rows label={t('tradeoff.thisWeekList')} entries={week.thisWeek} onRemove={onRemove} />
           )}
         </div>
       </section>
 
-      <Disclosure summary="Last week">
+      <Disclosure summary={t('common.lastWeek')}>
         {week.lastWeek.length === 0 ? (
-          <p className="pt-2 text-base text-muted">Nothing added for last week.</p>
+          <p className="pt-2 text-base text-muted">{t('meals.lastNone')}</p>
         ) : (
-          <div className="pt-2"><Rows label="Last week's trade-offs" entries={week.lastWeek} onRemove={onRemove} /></div>
+          <div className="pt-2"><Rows label={t('tradeoff.lastWeekList')} entries={week.lastWeek} onRemove={onRemove} /></div>
         )}
       </Disclosure>
 
       {week.earlier.length > 0 && (
-        <Disclosure summary="Earlier">
+        <Disclosure summary={t('common.earlier')}>
           <div className="grid gap-4 pt-2">
             {week.earlier.map((w) => {
-              const title = `Week of ${dayLabel(localDay(w.start))}`;
+              const title = t('tradeoff.weekOf', { day: dayLabel(localDay(w.start)) });
               return (
                 <section key={w.start.getTime()} aria-label={title} className="grid gap-1">
                   <h3 className="text-base font-semibold">{title}</h3>
@@ -259,20 +258,20 @@ export function TradeoffsView({ entries, now, onChange, onOpenBudget, onOpenSupp
 
       {count > 0 && (
         <div>
-          <PillButton variant="text" className="-ml-3" onClick={onOpenBudget}>See my food budget</PillButton>
+          <PillButton variant="text" className="-ms-3" onClick={onOpenBudget}>{t('tradeoff.seeBudget')}</PillButton>
         </div>
       )}
 
       <HelpDisclosure onOpenSupport={onOpenSupport} />
 
       <div className="grid gap-2 text-sm text-muted">
-        <p>{SHARED_DEVICE}</p>
-        <p>{RETENTION}</p>
+        <p>{t('common.sharedDevice')}</p>
+        <p>{t('tradeoff.retention', { weeks: TRADEOFF_RETENTION_WEEKS })}</p>
       </div>
 
       {all.length > 0 && (
         <div>
-          <PillButton variant="text" className="-ml-3" onClick={onClear}>Clear all my trade-offs</PillButton>
+          <PillButton variant="text" className="-ms-3" onClick={onClear}>{t('tradeoff.clearAll')}</PillButton>
         </div>
       )}
     </div>

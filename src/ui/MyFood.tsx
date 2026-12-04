@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { sanitizeFoodProfile, type CulturalMeal, type FoodProfile } from '@culinerity/core';
-import { PRIVACY_LINE } from './foodCopy';
+import { sanitizeFoodProfile, type CulturalMeal, type FoodProfile, type MessageKey } from '@culinerity/core';
+import { useT } from '../i18n/I18nProvider';
 import {
-  AllergiesStep, emptyDraft, OccasionsStep, REVIEW_STEP, ReviewStep, RulesStep, SECTION_STEP, STEP_TITLES, TraditionsStep,
+  AllergiesStep, emptyDraft, OccasionsStep, REVIEW_STEP, ReviewStep, RulesStep, SECTION_STEP, STEP_COUNT, TraditionsStep,
 } from './FoodSteps';
 import { FocusHeading } from './FocusHeading';
 import { FoodSummary, type Notice } from './FoodSummary';
@@ -29,6 +29,7 @@ type Mode = { kind: 'summary' } | { kind: 'wizard'; step: number; fromReview: bo
 
 /** Setup (one question per screen, like the check-in) and, once settings exist, a summary with clear controls. */
 export function MyFood({ value, now, onSave, onClear, onDone, startAtWizard = false, meals, onSaveMeals, onOpenMeals }: Props) {
+  const t = useT();
   const [mode, setMode] = useState<Mode>(() =>
     startAtWizard || !value ? { kind: 'wizard', step: 0, fromReview: false } : { kind: 'summary' });
   const [draft, setDraft] = useState<FoodProfile>(() => emptyDraft(value));
@@ -83,18 +84,18 @@ export function MyFood({ value, now, onSave, onClear, onDone, startAtWizard = fa
     const clean = sanitizeFoodProfile(draft);
     onSave(clean);
     setUndo(null);
-    setNotice({ kind: 'saved', text: clean ? 'Saved.' : 'Nothing chosen, so nothing was saved.' });
+    setNotice({ kind: 'saved', text: clean ? 'saved' : 'nothing' });
     setMode({ kind: 'summary' });
   };
   const stepProps = { draft, onDraft: setDraft };
 
   return (
-    <section aria-label="My food" className="flex min-h-[calc(100svh-9rem)] min-w-0 flex-col text-ink">
-      <StepProgress label="My food progress" noun="Step" step={step + 1} total={STEP_TITLES.length} />
+    <section aria-label={t('dest.food')} className="flex min-h-[calc(100svh-9rem)] min-w-0 flex-col text-ink">
+      <StepProgress label={t('food.progress')} noun={t('food.stepNoun')} step={step + 1} total={STEP_COUNT} />
       {/* Remounted per step so the new h1 takes focus. */}
       <div key={step} className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
-        <FocusHeading>{STEP_TITLES[step]}</FocusHeading>
-        <p className="text-sm text-muted">{PRIVACY_LINE}</p>
+        <FocusHeading>{t(`food.step.${step}` as MessageKey)}</FocusHeading>
+        <p className="text-sm text-muted">{t('food.privacy')}</p>
         {step === 0 && <TraditionsStep {...stepProps} />}
         {step === 1 && <RulesStep {...stepProps} />}
         {step === 2 && <AllergiesStep {...stepProps} />}
@@ -104,15 +105,15 @@ export function MyFood({ value, now, onSave, onClear, onDone, startAtWizard = fa
 
       <div className="mt-auto grid gap-2 pt-8">
         {last ? (
-          <PillButton onClick={save} className="w-full">Save</PillButton>
+          <PillButton onClick={save} className="w-full">{t('common.save')}</PillButton>
         ) : (
-          <PillButton onClick={() => goTo(fromReview ? REVIEW_STEP : step + 1)} className="w-full">Next</PillButton>
+          <PillButton onClick={() => goTo(fromReview ? REVIEW_STEP : step + 1)} className="w-full">{t('common.next')}</PillButton>
         )}
         <div className="flex items-center justify-between">
-          <PillButton variant="text" disabled={step === 0} onClick={() => goTo(Math.max(0, step - 1))} className="-ml-3">
-            Back
+          <PillButton variant="text" disabled={step === 0} onClick={() => goTo(Math.max(0, step - 1))} className="-ms-3">
+            {t('common.back')}
           </PillButton>
-          <PillButton variant="text" onClick={leaveWizard} className="-mr-3">Skip</PillButton>
+          <PillButton variant="text" onClick={leaveWizard} className="-me-3">{t('common.skip')}</PillButton>
         </div>
       </div>
     </section>

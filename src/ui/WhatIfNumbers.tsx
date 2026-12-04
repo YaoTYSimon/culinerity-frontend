@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { formatCents, LIMITS, parseMoney, toCents, toWeeklyCents, type Per, type Profile } from '@culinerity/core';
+import { useI18n } from '../i18n/I18nProvider';
+import type { MessageKey } from '@culinerity/core';
 import { Disclosure } from './Disclosure';
 import { PillButton } from './PillButton';
 import { PillRadio, TextField, type Option } from './WhatIfFields';
-import { WHATIF_COPY } from './whatIfCopy';
+import { whatIfCopy } from './whatIfCopy';
 
 type Key = 'incomeWeekly' | 'housingWeekly' | 'otherFixedWeekly' | 'foodBudgetWeekly';
 
-const FIELDS: { key: Key; label: string; limit: number }[] = [
-  { key: 'incomeWeekly', label: 'Income', limit: LIMITS.income },
-  { key: 'housingWeekly', label: 'Rent or housing', limit: LIMITS.housing },
-  { key: 'otherFixedWeekly', label: 'Other regular costs', limit: LIMITS.otherFixed },
-  { key: 'foodBudgetWeekly', label: 'Food budget', limit: LIMITS.food },
+const FIELDS: { key: Key; row: string; limit: number }[] = [
+  { key: 'incomeWeekly', row: 'income', limit: LIMITS.income },
+  { key: 'housingWeekly', row: 'housing', limit: LIMITS.housing },
+  { key: 'otherFixedWeekly', row: 'otherFixed', limit: LIMITS.otherFixed },
+  { key: 'foodBudgetWeekly', row: 'food', limit: LIMITS.food },
 ];
-const PER: Option<Per>[] = [{ value: 'week', label: 'per week' }, { value: 'fortnight', label: 'per fortnight' }, { value: 'month', label: 'per month' }];
 
 type Entry = { text: string; per: Per };
 const entriesFrom = (p: Profile): Record<Key, Entry> =>
@@ -28,6 +29,9 @@ interface Props {
 
 /** The four figures the sums use. Each is converted once to a weekly amount when saved; blank leaves a figure out. */
 export function WhatIfNumbers({ profile, onChange, onSaved }: Props) {
+  const { t, language } = useI18n();
+  const WHATIF_COPY = whatIfCopy(t, language.tag);
+  const PER: Option<Per>[] = (['week', 'fortnight', 'month'] as const).map((value) => ({ value, label: t(`wi.per.${value}`) }));
   const [entries, setEntries] = useState(() => entriesFrom(profile));
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
   const [failed, setFailed] = useState(0);
@@ -48,7 +52,7 @@ export function WhatIfNumbers({ profile, onChange, onSaved }: Props) {
       const n = parseMoney(text);
       if (n === null) { errs[key] = WHATIF_COPY.invalidMoney; continue; }
       const weekly = toWeeklyCents({ cents: toCents(n), per });
-      if (weekly > limit) { errs[key] = WHATIF_COPY.tooBig(`${formatCents(limit)} a week`); continue; }
+      if (weekly > limit) { errs[key] = WHATIF_COPY.tooBig(t('wi.limitWeek', { amount: formatCents(limit) })); continue; }
       next[key] = weekly / 100;
     }
     setErrors(errs);
@@ -63,19 +67,22 @@ export function WhatIfNumbers({ profile, onChange, onSaved }: Props) {
     <form ref={form} noValidate className="grid gap-5" onSubmit={(e) => { e.preventDefault(); save(); }}>
       <h2 className="font-display text-[24px]">{WHATIF_COPY.numbersHeading}</h2>
       <p className="text-base text-pretty text-muted">{WHATIF_COPY.numbersIntro}</p>
-      <Disclosure summary={hasAny ? "Change my numbers" : "Add my numbers"} defaultOpen={!hasAny}>
+      <Disclosure summary={t(hasAny ? 'wi.numbers.change' : 'wi.numbers.add')} defaultOpen={!hasAny}>
       <div className="grid gap-5 pt-2">
       <p id="whatif-numbers-hint" className="-mt-3 text-sm text-pretty text-muted">{WHATIF_COPY.numbersHint}</p>
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-x-6">
-      {FIELDS.map(({ key, label }) => (
+      {FIELDS.map(({ key, row }) => {
+        const label = t(`wi.row.${row}` as MessageKey);
+        return (
         <div key={key} className="grid content-start gap-2">
           <TextField
             label={label} hintId="whatif-numbers-hint" value={entries[key].text} error={errors[key]}
             onChange={(text) => setEntries((e) => ({ ...e, [key]: { ...e[key], text } }))}
           />
-          <PillRadio name={`${label}: enter as`} options={PER} value={entries[key].per} compact onChange={(per) => setEntries((e) => ({ ...e, [key]: { ...e[key], per } }))} />
+          <PillRadio name={t('wi.enterAs', { label })} options={PER} value={entries[key].per} compact onChange={(per) => setEntries((e) => ({ ...e, [key]: { ...e[key], per } }))} />
         </div>
-      ))}
+        );
+      })}
       </div>
       </div>
       </Disclosure>

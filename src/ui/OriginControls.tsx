@@ -34,8 +34,8 @@ export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
         {locating && <p>{t('origin.finding')}</p>}
         {o.phase.kind === 'failed' && (
           <>
-            <p>{t(MESSAGE[o.phase.reason])}{o.phase.reason === 'unavailable' && offline ? ' You also look to be offline; the list still works.' : ''}</p>
-            {o.phase.reason === 'timeout' && <PillButton variant="surface" onClick={o.locate}>Try again</PillButton>}
+            <p>{t(MESSAGE[o.phase.reason])}{o.phase.reason === 'unavailable' && offline ? ` ${t('origin.offline')}` : ''}</p>
+            {o.phase.reason === 'timeout' && <PillButton variant="surface" onClick={o.locate}>{t('nearby.retry')}</PillButton>}
           </>
         )}
       </div>
@@ -72,7 +72,7 @@ export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
           {t('origin.private')}
         </p>
         {o.listOpen && (
-          <ul id={listId} role="listbox" aria-label="Matches" className="grid gap-1">
+          <ul id={listId} role="listbox" aria-label={t('origin.matches')} className="grid gap-1">
             {o.options.map((m, i) => (
               <li
                 key={`${m.label}-${m.precision}`}
@@ -90,12 +90,12 @@ export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
           </ul>
         )}
         {o.typed !== '' && o.typed === profileSuburb && !o.used && (
-          <p className="text-sm text-muted">Press Use this to see places near it.</p>
+          <p className="text-sm text-muted">{t('origin.pressUse')}</p>
         )}
         <div aria-live="polite" className="empty:hidden grid gap-2 text-base text-pretty">
           {o.noMatch && <p className="font-semibold">{t('origin.noMatch')}</p>}
-          {o.note && <p className="font-semibold">{o.note}</p>}
-          {o.listOpen && !o.noMatch && <p className="text-sm text-muted">{o.options.length === 1 ? '1 match' : `${o.options.length} matches`}</p>}
+          {o.note && <p className="font-semibold">{t(o.note)}</p>}
+          {o.listOpen && !o.noMatch && <p className="text-sm text-muted">{t('origin.matchCount', { n: o.options.length })}</p>}
         </div>
       </form>
     </>

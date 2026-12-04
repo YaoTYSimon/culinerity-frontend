@@ -1,3 +1,7 @@
+import type { MessageKey } from '@culinerity/core';
+import { useI18n, type TFunction } from '../i18n/I18nProvider';
+import { listNames } from '../i18n/labels';
+
 interface Props {
   /** Seven flags, Monday first: true when that day has at least one meal. */
   days: boolean[];
@@ -11,19 +15,17 @@ const CENTRE = SIZE / 2;
 const ORBIT = 88;
 const DOT = 19;
 
-const joinNames = (names: string[]): string =>
-  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
-
 /** What a screen reader hears instead of the picture. */
-export function ringLabel(days: boolean[]): string {
-  const on = NAMES.filter((_, i) => days[i]);
-  return `Monday to Sunday: ${on.length === 0 ? 'no meals yet' : `meals on ${joinNames(on)}`}`;
+export function ringLabel(t: TFunction, lang: string, days: boolean[]): string {
+  const on = NAMES.map((_, i) => i).filter((i) => days[i]).map((i) => t(`day.${i}` as MessageKey));
+  return t('meals.ring', { state: on.length === 0 ? t('meals.ringNone') : t('meals.ringOn', { days: listNames(on, lang) }) });
 }
 
 /** Seven round dots in a ring on a plate, Monday at the top and going clockwise. Filled means a meal that day; an empty day has a visible ring (muted against the plate, 3:1 or better); today has an extra outer ring. */
 export function WeekRing({ days, todayIndex }: Props) {
+  const { t, language } = useI18n();
   return (
-    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} width="220" height="220" role="img" aria-label={ringLabel(days)} className="max-w-full">
+    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} width="220" height="220" role="img" aria-label={ringLabel(t, language.tag, days)} className="max-w-full">
       <circle cx={CENTRE} cy={CENTRE} r="118" className="fill-surface" />
       <circle cx={CENTRE} cy={CENTRE} r="58" className="fill-bg" />
       <g aria-hidden="true">
@@ -43,7 +45,7 @@ export function WeekRing({ days, todayIndex }: Props) {
                 <circle data-today={i} cx={x} cy={y} r={DOT + 5} fill="none" strokeWidth="3" className="stroke-ink" />
               )}
               <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="700" className={filled ? 'fill-bg' : 'fill-ink'}>
-                {name[0]}
+                {t(`day.initial.${i}` as MessageKey)}
               </text>
             </g>
           );

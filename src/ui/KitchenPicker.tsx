@@ -1,4 +1,4 @@
-import { EQUIPMENT, equipmentPhrase, type EquipmentId } from '@culinerity/core';
+import { EQUIPMENT, type EquipmentId, type MessageKey } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { Disclosure } from './Disclosure';
 import { EquipmentIcon } from './equipmentIcons';
@@ -24,11 +24,11 @@ export function KitchenPicker({ have, onChange }: Props) {
         <span className="inline-flex items-center gap-2">
           {t('cook.kitchen')}
           {chosen.map((e) => <EquipmentIcon key={e.id} id={e.id} className="size-4 text-muted" />)}
-          {chosen.length > 0 && <span className="sr-only">{chosen.map((e) => e.label).join(', ')}</span>}
+          {chosen.length > 0 && <span className="sr-only">{chosen.map((e) => t(`equip.${e.id}` as MessageKey)).join(', ')}</span>}
         </span>
       }
     >
-      <div role="group" aria-label="My kitchen equipment" className="flex flex-wrap gap-2 pb-2">
+      <div role="group" aria-label={t('kitchen.group')} className="flex flex-wrap gap-2 pb-2">
         {EQUIPMENT.map((e) => {
           const on = have.includes(e.id);
           return (
@@ -40,7 +40,7 @@ export function KitchenPicker({ have, onChange }: Props) {
               className={`focus-ring motion-colors inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-base font-semibold ${on ? 'bg-accent text-accent-ink' : 'bg-surface text-ink'}`}
             >
               <EquipmentIcon id={e.id} />
-              {e.label}
+              {t(`equip.${e.id}` as MessageKey)}
             </button>
           );
         })}

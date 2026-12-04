@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { addMeal, culturalWeek, labelFor, removeMeal, restoreMeal, type CulturalMeal } from '@culinerity/core';
+import { addMeal, culturalWeek, removeMeal, restoreMeal, type CulturalMeal } from '@culinerity/core';
+import { useT, type TFunction } from '../i18n/I18nProvider';
+import { traditionLabel } from '../i18n/labels';
 import { AddMeal, MealDetails, withText } from './AddMeal';
 import { defaultId, instantDayText as dayText } from './AddSpend';
 import { noBreak } from './noBreak';
@@ -27,21 +29,22 @@ const STATUS_MS = 6000;
 type Added = { id: string; text: string; detailed: boolean };
 
 /** The same "Wed 4 Nov" form My food uses, in the person's own time zone. */
-const mealName = (m: CulturalMeal): string => m.dish ?? labelFor(m.tradition);
-const mealNote = (m: CulturalMeal): string =>
-  [m.dish ? labelFor(m.tradition) : null, noBreak(dayText(m.at)), m.with ? withText(m.with) : null].filter(Boolean).join(' · ');
+const mealName = (t: TFunction, m: CulturalMeal): string => m.dish ?? traditionLabel(t, m.tradition);
+const mealNote = (t: TFunction, m: CulturalMeal): string =>
+  [m.dish ? traditionLabel(t, m.tradition) : null, noBreak(dayText(m.at)), m.with ? withText(t, m.with) : null].filter(Boolean).join(' · ');
 
 function MealRows({ label, meals, onRemove }: { label: string; meals: CulturalMeal[]; onRemove: (m: CulturalMeal) => void }) {
+  const t = useT();
   return (
     <ul aria-label={label} className="grid">
       {meals.map((m) => (
         <li key={m.id} className="flex min-h-11 items-center gap-2 py-1">
           <span className="min-w-0 flex-1">
-            <span className="block break-words text-base font-semibold">{mealName(m)}</span>
-            <span className="block text-sm text-muted">{mealNote(m)}</span>
+            <span className="block break-words text-base font-semibold">{mealName(t, m)}</span>
+            <span className="block text-sm text-muted">{mealNote(t, m)}</span>
           </span>
-          <PillButton variant="text" data-remove-id={m.id} className="shrink-0 text-sm" aria-label={`Remove ${mealName(m)}, ${dayText(m.at)}`} onClick={() => onRemove(m)}>
-            Remove
+          <PillButton variant="text" data-remove-id={m.id} className="shrink-0 text-sm" aria-label={t('common.removeLabel', { name: mealName(t, m), day: dayText(m.at) })} onClick={() => onRemove(m)}>
+            {t('common.remove')}
           </PillButton>
         </li>
       ))}
@@ -51,6 +54,7 @@ function MealRows({ label, meals, onRemove }: { label: string; meals: CulturalMe
 
 /** Meals that felt like home: add in two taps, see the week as a ring, remove with Undo. Everything stays on this device. */
 export function MealsView({ meals, traditions, now, onChange, onSetUpFood, clock, newId = defaultId }: Props) {
+  const t = useT();
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState<Added | null>(null);
   const [detailing, setDetailing] = useState(false);
@@ -101,7 +105,7 @@ export function MealsView({ meals, traditions, now, onChange, onSetUpFood, clock
     onChange(next);
     setUndos([]);
     setDetailing(false);
-    setAdded({ id: meal.id, text: `Added: ${labelFor(tradition)}, ${dayLabel}.`, detailed: false });
+    setAdded({ id: meal.id, text: t('common.added', { label: traditionLabel(t, tradition), day: dayLabel }), detailed: false });
     startTimer();
     setAdding(false);
   };
@@ -150,16 +154,14 @@ export function MealsView({ meals, traditions, now, onChange, onSetUpFood, clock
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-2">
       <PageHeader photo="policy-shared-meal">
-        <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">Meals that felt like home</h1>
-        <p className="text-base text-pretty text-muted">Add a meal when you like. It stays on this device.</p>
+        <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t('dest.meals')}</h1>
+        <p className="text-base text-pretty text-muted">{t('meals.lead')}</p>
       </PageHeader>
 
       <div className="grid justify-items-center gap-3 text-center">
         <WeekRing days={week.days} todayIndex={week.todayIndex} />
         <p className="text-lg font-semibold text-pretty">
-          {week.count === 0
-            ? 'Nothing here yet this week. Add a meal when you like.'
-            : `${week.count} ${week.count === 1 ? 'meal' : 'meals'} that felt like home this week`}
+          {week.count === 0 ? t('meals.empty') : t('meals.count', { n: week.count })}
         </p>
       </div>
 
@@ -168,15 +170,15 @@ export function MealsView({ meals, traditions, now, onChange, onSetUpFood, clock
           <div className="flex flex-wrap items-center gap-x-1">
             <p className="text-base font-semibold">{added.text}</p>
             {!added.detailed && !detailing && (
-              <PillButton ref={detailsButton} variant="text" onClick={() => { clearTimeout(statusTimer.current); setDetailing(true); }}>Add details</PillButton>
+              <PillButton ref={detailsButton} variant="text" onClick={() => { clearTimeout(statusTimer.current); setDetailing(true); }}>{t('meals.addDetails')}</PillButton>
             )}
-            <PillButton variant="text" onClick={onUndoAdded}>Undo</PillButton>
+            <PillButton variant="text" onClick={onUndoAdded}>{t('common.undo')}</PillButton>
           </div>
         )}
         {undos.length > 0 && (
           <div className="flex flex-wrap items-center gap-x-1">
-            <p className="text-base font-semibold">Removed.{undos.length > 1 && ' An earlier removal can also be undone.'}</p>
-            <PillButton variant="text" onClick={onUndoRemoved}>Undo</PillButton>
+            <p className="text-base font-semibold">{t('common.removed')}{undos.length > 1 && ` ${t('common.earlierUndo')}`}</p>
+            <PillButton variant="text" onClick={onUndoRemoved}>{t('common.undo')}</PillButton>
           </div>
         )}
       </div>
@@ -188,30 +190,30 @@ export function MealsView({ meals, traditions, now, onChange, onSetUpFood, clock
       ) : (
         !detailing && (
           <div>
-            <PillButton ref={addButton} onClick={() => setAdding(true)} className="min-w-40">Add a meal</PillButton>
+            <PillButton ref={addButton} onClick={() => setAdding(true)} className="min-w-40">{t('meals.add')}</PillButton>
           </div>
         )
       )}
 
       <section aria-labelledby="meals-list" className="grid gap-2">
-        <h2 id="meals-list" ref={heading} tabIndex={-1} className="font-display text-[24px] outline-none">This week</h2>
+        <h2 id="meals-list" ref={heading} tabIndex={-1} className="font-display text-[24px] outline-none">{t('common.thisWeek')}</h2>
         <div ref={list}>
           {week.thisWeek.length === 0 ? (
             <div className="flex items-center gap-4 py-1">
               <EmptyPlate size={72} />
-              <p className="min-w-0 text-base text-pretty text-muted">Meals you add will be listed here.</p>
+              <p className="min-w-0 text-base text-pretty text-muted">{t('meals.listEmpty')}</p>
             </div>
           ) : (
-            <MealRows label="This week's meals" meals={week.thisWeek} onRemove={onRemove} />
+            <MealRows label={t('meals.thisWeekList')} meals={week.thisWeek} onRemove={onRemove} />
           )}
         </div>
       </section>
 
-      <Disclosure summary="Last week">
+      <Disclosure summary={t('common.lastWeek')}>
         {week.lastWeek.length === 0 ? (
-          <p className="pt-2 text-base text-muted">Nothing added for last week.</p>
+          <p className="pt-2 text-base text-muted">{t('meals.lastNone')}</p>
         ) : (
-          <div className="pt-2"><MealRows label="Last week's meals" meals={week.lastWeek} onRemove={onRemove} /></div>
+          <div className="pt-2"><MealRows label={t('meals.lastWeekList')} meals={week.lastWeek} onRemove={onRemove} /></div>
         )}
       </Disclosure>
     </div>

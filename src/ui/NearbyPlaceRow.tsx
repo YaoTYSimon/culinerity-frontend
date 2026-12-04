@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { activeNotices, endsSoon, formatDistance, hoursSummary, noticeHeadline, priceLabel, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { activeNotices, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { distanceText, priceText, shortDate } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { ExternalLink } from './ExternalLink';
 import { NearbyMapsLink } from './NearbyMapsLink';
@@ -24,8 +25,7 @@ export function melbourneToday(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 
-const checkedOn = (iso: string) =>
-  new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${iso}T00:00:00Z`));
+const checkedOn = shortDate;
 
 /** Splits dense hours text at top-level semicolons (not those inside brackets) so each pattern gets its own short line. */
 export function hourLines(hours: string): string[] {
@@ -63,24 +63,24 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
           <Heading className="line-clamp-2 text-base font-semibold text-pretty break-words">{p.name}</Heading>
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <KindGlyph kind={p.kind} />
-            <span><span className="sr-only">{t(keyOf('place.kind', p.kind))}, </span>{p.suburb} · {formatDistance(metres)}</span>
+            <span><span className="sr-only">{t(keyOf('place.kind', p.kind))}, </span>{p.suburb} · {distanceText(t, metres)}</span>
           </p>
         </div>
         <NearbyMapsLink name={p.name} address={p.address} compact />
       </div>
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
-        <span className="inline-flex items-center gap-1.5"><PriceDots band={p.priceBand} />{priceLabel(p)}</span>
+        <span className="inline-flex items-center gap-1.5"><PriceDots band={p.priceBand} />{priceText(t, p)}</span>
         {p.fit.map((f) => <span key={f} className="inline-flex items-center gap-1"><FitGlyph fit={f} />{t(keyOf('place.fit', f))}</span>)}
         <span className="inline-flex items-center gap-1"><AccessGlyph access={p.access} />{t(keyOf('place.access', p.access))}</span>
       </p>
       <p className="flex items-center gap-1.5 text-sm">
         <ClockGlyph />
-        {p.hours ? <span><span className="sr-only">Hours, check before you go: </span>{hoursSummary(p.hours)}</span> : <span className="text-muted">{t('place.noHours')}</span>}
+        {p.hours ? <span><span className="sr-only">{t('place.hoursSr')} </span>{hoursSummary(p.hours)}</span> : <span className="text-muted">{t('place.noHours')}</span>}
       </p>
       {soon && (
         <p className="flex items-center gap-1.5 text-sm font-semibold">
           <WarnGlyph />
-          <span><span className="sr-only">Notice: </span>{noticeHeadline(soon.text)}</span>
+          <span><span className="sr-only">{t('place.notice')} </span>{noticeHeadline(soon.text)}</span>
         </p>
       )}
       <button
@@ -99,13 +99,13 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
           {p.note && <p>{p.note}</p>}
           {p.prices && priceState !== 'hidden' && (
             <p>
-              <span className="font-semibold">Menu: </span>{pricesText(p.prices)}{' '}
-              <span className="text-muted">(checked {checkedOn(p.prices.checked)}, venue&apos;s own page{priceState === 'old' ? '; may be out of date' : ''})</span>
+              <span className="font-semibold">{t('place.menu')} </span>{pricesText(p.prices)}{' '}
+              <span className="text-muted">{t(priceState === 'old' ? 'place.menuOld' : 'place.menuChecked', { date: checkedOn(p.prices.checked) })}</span>
             </p>
           )}
           {notices.map((n) => (
             <p key={n.text}>
-              <span className="font-bold">Until {checkedOn(n.until)}: </span>
+              <span className="font-bold">{t('place.until', { date: checkedOn(n.until) })} </span>
               <span className="font-semibold">{n.text}</span>
             </p>
           ))}

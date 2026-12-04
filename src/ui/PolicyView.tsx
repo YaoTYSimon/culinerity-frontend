@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { useT } from '../i18n/I18nProvider';
 import {
   areasByDisadvantage,
   StaticBenchmarkSource,
@@ -67,6 +68,7 @@ function Group({ title, caption, children }: { title: string; caption: ReactNode
 
 /** What the data says about food insecurity, where each figure comes from and what the evidence says helps. Read-only: no user data. */
 export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }: Props) {
+  const t = useT();
   const sources = source.sources();
   // Only the groups this page shows; the what-if figures belong to that view and never appear here.
   const all = [...source.indicators('policy'), ...source.indicators('budget')];
@@ -278,7 +280,7 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
       {sectionAbout}
       {onOpenAccessibility && (
         <PillButton variant="text" onClick={onOpenAccessibility} className="-ms-3 justify-self-start">
-          Accessibility statement
+          {t('a11y.link')}
         </PillButton>
       )}
     </div>
