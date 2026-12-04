@@ -15,6 +15,7 @@ const SECTIONS = [
   'Who is most affected',
   'Students and young people',
   'Melbourne areas',
+  'Food access by council',
   'What helps (evidence)',
   'Cost of living',
   'About this data',
