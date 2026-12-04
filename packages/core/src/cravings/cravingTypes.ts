@@ -18,12 +18,14 @@ export type CravingTypeId = (typeof CRAVING_TYPES)[number]['id'];
 export const CRAVING_TYPE_OF: Readonly<Record<string, CravingTypeId>> = {
   burger: 'fast-food', pizza: 'fast-food', 'fried-chicken': 'fast-food', kebab: 'fast-food',
   'fish-and-chips': 'fast-food', 'tacos-burritos': 'fast-food', sushi: 'fast-food',
+  'banh-mi': 'fast-food', gozleme: 'fast-food', pide: 'fast-food', 'roast-chicken-and-chips': 'fast-food', souvlaki: 'fast-food',
   chocolate: 'sweet', 'anzac-biscuits': 'sweet', 'ice-cream': 'sweet', 'tim-tams': 'sweet', 'acai-bowl': 'sweet', 'muesli-bar': 'sweet',
-  'hot-chips': 'salty-crunchy', nachos: 'salty-crunchy', 'chicken-nuggets': 'salty-crunchy', 'savoury-snacks': 'salty-crunchy', 'chiko-roll': 'salty-crunchy',
+  'hot-chips': 'salty-crunchy', nachos: 'salty-crunchy', 'chicken-nuggets': 'salty-crunchy', 'savoury-snacks': 'salty-crunchy', 'chiko-roll': 'salty-crunchy', 'spring-rolls': 'salty-crunchy',
   'instant-noodles': 'hot-meals', 'butter-chicken-jar-sauce': 'hot-meals', 'lasagne-frozen': 'hot-meals', 'chinese-takeaway': 'hot-meals',
   'pad-thai': 'hot-meals', 'takeaway-curry': 'hot-meals', 'creamy-pasta': 'hot-meals', 'bacon-and-egg-roll': 'hot-meals', 'cheese-toastie': 'hot-meals', 'mac-and-cheese': 'hot-meals', 'spaghetti-bolognese': 'hot-meals',
+  laksa: 'hot-meals', dumplings: 'hot-meals',
   'bubble-tea': 'drinks', 'soft-drink': 'drinks', milkshake: 'drinks', 'fruit-smoothie': 'drinks',
-  pastry: 'bakery', 'sausage-roll': 'bakery', 'pancakes-and-donuts': 'bakery', 'garlic-bread': 'bakery', 'meat-pie': 'bakery', 'cafe-muffin': 'bakery', 'banana-bread-cafe': 'bakery', 'chocolate-cake': 'bakery',
+  pastry: 'bakery', 'sausage-roll': 'bakery', 'pancakes-and-donuts': 'bakery', 'garlic-bread': 'bakery', 'meat-pie': 'bakery', 'cafe-muffin': 'bakery', 'banana-bread-cafe': 'bakery', 'chocolate-cake': 'bakery', scones: 'bakery', 'vanilla-slice': 'bakery',
 };
 
 export function cravingTypeOf(cravingId: string): CravingTypeId | undefined {

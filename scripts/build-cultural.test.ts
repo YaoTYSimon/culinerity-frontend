@@ -413,9 +413,19 @@ describe('generated catalogue', () => {
       for (const s of swaps) expect(credited.has(s.alternativeId), s.alternativeId).toBe(true);
     }
     // Dropped because the generator's rules say they are not better, or no recipe was recorded: never added, not tuned.
-    for (const id of ['chicken-parmigiana', 'chicken-wings', 'laksa', 'pad-thai-home', 'chicken-parmesan-home', 'miso-roast-chicken', 'spanish-chicken-veg-skewers', 'coconut-lentil-soup', 'bean-quesadillas']) {
+    for (const id of ['chicken-parmigiana', 'chicken-wings', 'pad-thai-home', 'chicken-parmesan-home', 'miso-roast-chicken', 'spanish-chicken-veg-skewers', 'coconut-lentil-soup', 'bean-quesadillas']) {
       expect(c.items.some((i: any) => i.id === id), id).toBe(false);
     }
+  });
+  it('has the batch 4 cravings, each with at least one swap', () => {
+    const c = built();
+    const expected: Record<string, number> = { 'banh-mi': 4, laksa: 4, gozleme: 2, scones: 3, 'vanilla-slice': 2, dumplings: 2, 'spring-rolls': 2, pide: 5, 'roast-chicken-and-chips': 4, souvlaki: 3 };
+    for (const [id, n] of Object.entries(expected)) expect(c.swaps.filter((s: any) => s.cravingId === id).length, id).toBe(n);
+    // Each shows a swap with no tradition chosen, so each has a recipe-credited swap.
+    const credited = new Set(c.foodInfo.filter((f: any) => f.recipe).map((f: any) => f.itemId));
+    for (const id of Object.keys(expected)) expect(c.swaps.some((s: any) => s.cravingId === id && credited.has(s.alternativeId)), id).toBe(true);
+    // Never added: pho (no credited swap passes the rules), iced coffee (no coffee row and no honest coffee swap), hot dog and popcorn (no AFCD row), chicken parmigiana (no sourced data, over the price ceiling).
+    for (const id of ['pho', 'iced-coffee', 'hot-dog', 'popcorn', 'chicken-parmigiana']) expect(c.items.some((i: any) => i.id === id), id).toBe(false);
   });
   it('has the batch 3 cravings, each with a swap, and the dropped ones absent', () => {
     const c = built();
