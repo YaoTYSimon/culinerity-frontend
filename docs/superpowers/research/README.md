@@ -212,3 +212,4 @@ Status: release 2026-11-18.0 shipped 2026-11-21 (first 19,959 places, 1,359 shar
 - Pass 54c (2026-12-02), wider own-domain matching: 7 venues added (printed prices for 4). Dataset now 483 places (244 cafe-restaurant, 51 takeaway; 175 with printed prices), 109 notFound entries.
 - Pass 54d (2026-12-02), further own-domain matching: 3 venues added with printed prices; search-driven discovery stopped (0 venues from 9 searches). Dataset now 486 places (247 cafe-restaurant, 51 takeaway; 178 with printed prices), 110 notFound entries.
 - Places pass 55a: own-site matching in northern, inner and eastern suburbs. Dataset now 499 places (260 cafe-restaurant, 51 takeaway; 178 with printed prices), 111 notFound entries.
+- Places pass 55b: name-based own-domain matching. Dataset now 527 places (288 cafe-restaurant, 51 takeaway; 179 with printed prices), 112 notFound entries.
