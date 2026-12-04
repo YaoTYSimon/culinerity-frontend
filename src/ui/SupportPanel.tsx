@@ -4,6 +4,7 @@ import { useT } from '../i18n/I18nProvider';
 import { photoUrl } from '../assets/photos';
 import { useServices } from '../services/ServicesContext';
 import { PillButton } from './PillButton';
+import { SpeakButton } from './SpeakButton';
 import { RoundPhoto } from './RoundPhoto';
 
 const directionsUrl = (p: SupportPlace) =>
@@ -53,6 +54,7 @@ export function SupportPanel({ suburb }: { suburb?: string }) {
         <div className="grid min-w-0 flex-1 gap-3">
           <h1 id="support-h" tabIndex={-1} className="font-display text-[30px] leading-tight font-bold text-balance outline-none">{t('support.title')}</h1>
           <p className="text-base text-pretty text-muted">{t('support.callAhead')}</p>
+          <div><SpeakButton text={`${t('support.title')} ${t('support.callAhead')}`} /></div>
         </div>
         <RoundPhoto src={photoUrl('welcome-pancakes')} size={132} eager className="mt-1" />
       </div>

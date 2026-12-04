@@ -2,6 +2,7 @@ import { photoUrl } from '../assets/photos';
 import { useT } from '../i18n/I18nProvider';
 import { ActionPill } from './ActionPill';
 import { DEST_ICONS } from './destinationIcons';
+import { SpeakButton } from './SpeakButton';
 import { PillButton } from './PillButton';
 import { Plate } from './Plate';
 import { RoundPhoto } from './RoundPhoto';
@@ -22,7 +23,10 @@ export function Welcome({ onFindNumber, onSkip, onFood }: Props) {
   return (
     <div className="grid gap-6 pb-4 pt-2">
       <div className="grid gap-3">
-        <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t('welcome.title')}</h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t('welcome.title')}</h1>
+          <SpeakButton text={`${t('welcome.title')} ${t('welcome.body')}`} />
+        </div>
         <p className="text-base text-pretty text-muted">
           {t('welcome.body')}
         </p>

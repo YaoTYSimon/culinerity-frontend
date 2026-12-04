@@ -4,6 +4,7 @@ import { useT } from '../i18n/I18nProvider';
 import { photoUrl } from '../assets/photos';
 import { PillButton } from './PillButton';
 import { RoundPhoto } from './RoundPhoto';
+import { SpeakButton } from './SpeakButton';
 import { StepProgress } from './StepProgress';
 
 interface Props {
@@ -87,7 +88,8 @@ export function Questionnaire({ onComplete, onSkip }: Props) {
         {t('checkin.question', { step: step + 1, total: TOTAL })}: {t(current.key)}
       </div>
 
-      <div className="mt-4 flex justify-end">
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <SpeakButton text={t(current.key)} />
         <RoundPhoto src={photoUrl('welcome-soup')} size={132} eager />
       </div>
 

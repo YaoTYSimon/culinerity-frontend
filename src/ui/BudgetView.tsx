@@ -24,6 +24,7 @@ import { BudgetPlate } from './BudgetPlate';
 import { EmptyPlate } from './illustrations/EmptyPlate';
 import { INPUT_CLASS } from './formParts';
 import { formatDollars } from './money';
+import { SpeakButton } from './SpeakButton';
 import { PageHeader } from './PageHeader';
 import { noBreak } from './noBreak';
 import { PillButton } from './PillButton';
@@ -183,6 +184,7 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-2">
       <PageHeader photo="budget-harvest">
         <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none">{t('budget.title')}</h1>
+        <SpeakButton text={`${t('budget.title')} ${summary.pace === 'no-budget' ? '' : t(PACE_KEY[summary.pace])}`} />
       </PageHeader>
 
       {asking ? (
