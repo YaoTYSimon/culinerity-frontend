@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { DOMAINS, FIES_QUESTIONS, type MessageKey, type Answers, type DomainId, computeScore } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { photoUrl } from '../assets/photos';
+import { ActionPill } from './ActionPill';
+import { ACTION_ICONS, LevelIcon } from './destinationIcons';
 import { PillButton } from './PillButton';
 import { RoundPhoto } from './RoundPhoto';
 import { SpeakButton } from './SpeakButton';
@@ -33,16 +35,12 @@ const empty = (): Answers => ({
   domains: Object.fromEntries(DOMAIN_IDS.map((id) => [id, DOMAINS[id].map(() => null)])) as Answers['domains'],
 });
 
-function Pill({ label, selected, onSelect }: { label: string; selected: boolean; onSelect: () => void }) {
+/** One answer: a large round icon first, the words after it. The chosen answer fills with the accent. */
+function Pill({ label, icon, selected, onSelect }: { label: string; icon: ReactNode; selected: boolean; onSelect: () => void }) {
   return (
-    <PillButton
-      variant={selected ? 'primary' : 'surface'}
-      aria-pressed={selected}
-      onClick={onSelect}
-      className="w-full"
-    >
+    <ActionPill tone={selected ? 'primary' : 'surface'} icon={icon} aria-pressed={selected} onClick={onSelect}>
       {label}
-    </PillButton>
+    </ActionPill>
   );
 }
 
@@ -113,12 +111,12 @@ export function Questionnaire({ onComplete, onSkip }: Props) {
       >
         {current.kind === 'fies' ? (
           <>
-            <Pill label={t('checkin.yes')} selected={value === true} onSelect={() => answerFies(true)} />
-            <Pill label={t('checkin.no')} selected={value === false} onSelect={() => answerFies(false)} />
+            <Pill icon={<ACTION_ICONS.yes />} label={t('checkin.yes')} selected={value === true} onSelect={() => answerFies(true)} />
+            <Pill icon={<ACTION_ICONS.no />} label={t('checkin.no')} selected={value === false} onSelect={() => answerFies(false)} />
           </>
         ) : (
           [0, 1, 2, 3, 4].map((v) => (
-            <Pill key={v} label={t(`freq.${v}` as MessageKey)} selected={value === v} onSelect={() => answerDomain(v)} />
+            <Pill key={v} icon={<LevelIcon level={v} />} label={t(`freq.${v}` as MessageKey)} selected={value === v} onSelect={() => answerDomain(v)} />
           ))
         )}
       </div>

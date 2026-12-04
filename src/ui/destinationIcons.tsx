@@ -4,7 +4,7 @@ import { GROUP_ICONS } from './menuIcons';
 import type { NavTarget } from './views';
 
 /** Simple 24-grid stroke glyphs, currentColor, round caps, decorative. The big round buttons carry them. */
-function Glyph({ d, circle }: { d: string; circle?: boolean }) {
+export function Glyph({ d, circle }: { d: string; circle?: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="shrink-0">
       {circle && <circle cx="12" cy="12" r="9" />}
@@ -40,3 +40,22 @@ export const DEST_ICONS: Record<NavTarget, () => ReactNode> = {
   policy: () => <Glyph d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6" />,
   number: Big(HomeIcon),
 };
+
+/** Round-button glyphs for actions that are not destinations. */
+export const ACTION_ICONS = {
+  add: () => <Glyph d="M5 12h14M12 5v14" />,
+  yes: () => <Glyph circle d="M8 12.5l2.7 2.7L16 9.5" />,
+  no: () => <Glyph circle d="M9 9l6 6M15 9l-6 6" />,
+  save: () => <Glyph d="M5 12.5l4.5 4.5L19 7.5" />,
+};
+
+/** Five answer levels as four bars, `level` of them filled (0 to 4): the check-in's "how often" answers. */
+export function LevelIcon({ level }: { level: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" className="shrink-0" strokeWidth="3" strokeLinecap="round">
+      {[0, 1, 2, 3].map((i) => (
+        <path key={i} d={`M${5 + i * 5} 19v${-(4 + i * 3)}`} stroke="currentColor" opacity={i < level ? 1 : 0.25} />
+      ))}
+    </svg>
+  );
+}

@@ -2,6 +2,8 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { isDay, MAX_ITEM, MAX_PRICE_CENTS, parseMoney, PRICE_STORES, type PriceEntry, type PriceStore } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { INPUT_CLASS } from './formParts';
+import { ActionPill } from './ActionPill';
+import { ACTION_ICONS } from './destinationIcons';
 import { PillButton } from './PillButton';
 
 interface Props {
@@ -85,7 +87,7 @@ export function PriceAdd({ today, known, item: initial = '', onSave, onCancel }:
         {errors.day && <p id={`${ids}-day-e`} className="mt-2 px-5 text-sm font-semibold">{errors.day}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <PillButton type="submit">{t('common.save')}</PillButton>
+        <ActionPill type="submit" tone="primary" icon={<ACTION_ICONS.save />}>{t('common.save')}</ActionPill>
         <PillButton variant="text" onClick={onCancel}>{t('common.cancel')}</PillButton>
       </div>
     </form>

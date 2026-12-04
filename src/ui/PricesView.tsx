@@ -12,6 +12,8 @@ import { LineSpark } from './LineSpark';
 import { formatDollars } from './money';
 import { noBreak } from './noBreak';
 import { PageHeader } from './PageHeader';
+import { ActionPill } from './ActionPill';
+import { ACTION_ICONS } from './destinationIcons';
 import { PillButton } from './PillButton';
 import { PriceAdd } from './PriceAdd';
 import { longDay, monthLabel } from './pricesCopy';
@@ -197,7 +199,7 @@ export function PricesView({ entries, now, onChange, clock, newId = defaultId }:
           onCancel={() => { setAdding(false); setAgain(''); }}
         />
       ) : (
-        <div><PillButton onClick={() => setAdding(true)}>{t('prices.add')}</PillButton></div>
+        <ActionPill tone="primary" icon={<ACTION_ICONS.add />} onClick={() => setAdding(true)}>{t('prices.add')}</ActionPill>
       )}
 
       {all.length === 0 ? (

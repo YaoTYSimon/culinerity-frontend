@@ -5,6 +5,8 @@ import { dateLocale } from '../i18n/dateLocale';
 import { dayLabel } from './foodCopy';
 import { INPUT_CLASS } from './formParts';
 import { formatDollars } from './money';
+import { ActionPill } from './ActionPill';
+import { ACTION_ICONS } from './destinationIcons';
 import { PillButton } from './PillButton';
 
 type Category = SpendEntry['category'];
@@ -118,7 +120,7 @@ export function AddSpend({ now, clock, onAdd, onCancel, newId = defaultId }: Pro
         {dateError && <p id={`${ids}-date-error`} className="mt-2 px-5 text-sm font-semibold text-ink">{dateError}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <PillButton type="submit">{t('common.save')}</PillButton>
+        <ActionPill type="submit" tone="primary" icon={<ACTION_ICONS.save />}>{t('common.save')}</ActionPill>
         <PillButton variant="text" onClick={onCancel}>{t('common.cancel')}</PillButton>
       </div>
     </form>

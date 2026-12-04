@@ -9,6 +9,8 @@ import { FocusHeading } from './FocusHeading';
 import { PageHeader } from './PageHeader';
 import { COOK_RULES_LINE } from './pantryCopy';
 import { withPantry, withShopping } from './pantryProfile';
+import { ActionPill } from './ActionPill';
+import { DEST_ICONS } from './destinationIcons';
 import { PillButton } from './PillButton';
 import { RecipePage } from './RecipePage';
 import { RecipePicks } from './RecipePicks';
@@ -34,11 +36,12 @@ const TIERS = ['now', 'one', 'few'] as const;
 const TIER_KEY = { now: 'cook.now', one: 'cook.one', few: 'cook.few' } as const;
 
 /** A calm sentence with one link; never a blank screen. */
-function Nothing({ text, linkLabel, onLink }: { text: string; linkLabel: string; onLink: () => void }) {
+function Nothing({ text, linkLabel, icon, onLink }: { text: string; linkLabel: string; icon: 'pantry' | 'food'; onLink: () => void }) {
+  const Icon = DEST_ICONS[icon];
   return (
-    <div className="grid justify-items-start gap-1">
+    <div className="grid gap-3">
       <p className="text-base text-pretty">{text}</p>
-      <PillButton variant="text" className="-ms-3" onClick={onLink}>{linkLabel}</PillButton>
+      <ActionPill icon={<Icon />} onClick={onLink}>{linkLabel}</ActionPill>
     </div>
   );
 }
@@ -135,19 +138,19 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
   );
 
   let body;
-  if (noPantry) body = <Nothing text={t('cook.noPantry')} linkLabel={t('cook.goPantry')} onLink={goPantry} />;
-  else if (freeTextOnly) body = <Nothing text={t('cook.freeText')} linkLabel={t('cook.searchList')} onLink={goPantry} />;
+  if (noPantry) body = <Nothing text={t('cook.noPantry')} linkLabel={t('cook.goPantry')} icon="pantry" onLink={goPantry} />;
+  else if (freeTextOnly) body = <Nothing text={t('cook.freeText')} linkLabel={t('cook.searchList')} icon="pantry" onLink={goPantry} />;
   else if (result.matches.length === 0 && result.blocked.length > 0) body = <p className="text-base text-pretty">{t('cook.nothingKitchen')}</p>;
   else if (result.matches.length === 0) {
     body = result.hidden > 0
-      ? <Nothing text={t('cook.allHidden')} linkLabel={t('cook.changeFood')} onLink={() => onNavigate('food')} />
-      : <Nothing text={t('cook.nothingClose')} linkLabel={t('cook.goPantry')} onLink={goPantry} />;
+      ? <Nothing text={t('cook.allHidden')} linkLabel={t('cook.changeFood')} icon="food" onLink={() => onNavigate('food')} />
+      : <Nothing text={t('cook.nothingClose')} linkLabel={t('cook.goPantry')} icon="pantry" onLink={goPantry} />;
   } else {
     body = (
       <>
         {!hasNow && (suggestions.length > 0
           ? <p className="text-base text-pretty">{`${t('cook.nothingNow')} ${t('cook.addHelp', { list: suggestions.join('; ') })}`}</p>
-          : <Nothing text={t('cook.nothingNowAdd')} linkLabel={t('cook.goPantry')} onLink={goPantry} />)}
+          : <Nothing text={t('cook.nothingNowAdd')} linkLabel={t('cook.goPantry')} icon="pantry" onLink={goPantry} />)}
         <RecipePicks matches={result.matches} byId={byId} onOpen={setOpenId} />
         {TIERS.map((tier) => {
           const rows = result.matches.filter((m) => m.tier === tier);

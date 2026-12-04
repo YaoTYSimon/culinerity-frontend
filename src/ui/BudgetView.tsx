@@ -27,6 +27,8 @@ import { formatDollars } from './money';
 import { SpeakButton } from './SpeakButton';
 import { PageHeader } from './PageHeader';
 import { noBreak } from './noBreak';
+import { ActionPill } from './ActionPill';
+import { ACTION_ICONS, DEST_ICONS } from './destinationIcons';
 import { PillButton } from './PillButton';
 
 interface Props {
@@ -89,7 +91,7 @@ function AskBudget({ onSave, onSkip }: { onSave: (n: number) => void; onSkip: ()
         )}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <PillButton type="submit">{t('budget.save')}</PillButton>
+        <ActionPill type="submit" tone="primary" icon={<ACTION_ICONS.save />}>{t('budget.save')}</ActionPill>
         <PillButton variant="text" onClick={onSkip}>{t('common.skip')}</PillButton>
       </div>
     </form>
@@ -202,7 +204,7 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
           {summary.pace !== 'no-budget' && (
             <div className="grid justify-items-start gap-2">
               <p className="text-lg font-semibold text-pretty">{t(PACE_KEY[summary.pace])}</p>
-              {summary.pace === 'over' && onSeeSwaps && <PillButton variant="surface" onClick={onSeeSwaps}>{t('budget.seeSwaps')}</PillButton>}
+              {summary.pace === 'over' && onSeeSwaps && <ActionPill icon={<DEST_ICONS.swaps />} onClick={onSeeSwaps}>{t('budget.seeSwaps')}</ActionPill>}
               {summary.perDayLeft !== null && (
                 <p className="text-base text-pretty text-muted">{t('budget.perDay', { amount: formatDollars(summary.perDayLeft) })}</p>
               )}
@@ -233,7 +235,7 @@ function BudgetViewFor({ profile, now, clock, onChange, onSeeSwaps, onOpenWeek, 
         <AddSpend now={now} clock={clock} onAdd={onAdd} onCancel={closeForm} />
       ) : (
         <div>
-          <PillButton ref={addButton} onClick={() => setAdding(true)} className="min-w-32">{t('common.add')}</PillButton>
+          <ActionPill ref={addButton} tone="primary" icon={<ACTION_ICONS.add />} onClick={() => setAdding(true)}>{t('common.add')}</ActionPill>
         </div>
       )}
 
