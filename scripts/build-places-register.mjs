@@ -36,6 +36,27 @@ export async function fetchRows(fetchFn = fetch) {
   }
 }
 
+const SMALL = new Set(['and', 'of', 'the', 'on', 'at', 'in', 'for', 'to', 'a', 'an', 'by', 'with', 'or']);
+const KEEP_UPPER = new Set(['BBQ', 'KFC', 'CBD', 'ATM', 'USA', 'UK', 'NYC', 'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'IX', 'XI', 'XII']);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+
+/**
+ * Display name. The council records some names in capitals ("LYNS KITCHEN"); a name with no lower-case letter becomes title
+ * case: small words stay lower (not first), "&" and known initialisms (BBQ, KFC, roman numerals) stay, "PAIK'S" is "Paik's",
+ * "O'CONNELL" is "O'Connell", "PTY. LTD." is "Pty. Ltd.". One short single word ("KFC", "CDMX", "BKK") is a brand and is
+ * left as recorded. A name with any lower-case letter is left exactly as the council wrote it.
+ */
+export function displayName(name) {
+  if (!/[A-Z]/.test(name) || /[a-z]/.test(name)) return name;
+  const words = name.split(' ');
+  if (words.length === 1 && name.replace(/[^A-Za-z]/g, '').length <= 4) return name;
+  return words.map((w, i) => {
+    if (KEEP_UPPER.has(w)) return w;
+    if (i > 0 && SMALL.has(w.toLowerCase())) return w.toLowerCase();
+    return w.split(/([-/(])/).map((part) => part.split("'").map((seg, j) => (j > 0 && seg.length === 1 ? seg.toLowerCase() : cap(seg))).join("'")).join('');
+  }).join(' ');
+}
+
 const ADDRESS = /^(.*?)\s+VIC\s+(\d{4})$/;
 
 /**
@@ -59,7 +80,7 @@ export function normaliseRows(rows) {
     const key = `${name.toLowerCase()}|${m[1].toLowerCase()}`;
     if (seen.has(key)) { counts.sameVenue++; continue; }
     seen.add(key);
-    kept.push({ property: String(r.property_id), name, address: m[1], postcode: m[2], lat, lng, kind });
+    kept.push({ property: String(r.property_id), name: displayName(name), address: m[1], postcode: m[2], lat, lng, kind });
   }
   kept.sort((a, b) => Number(a.property) - Number(b.property) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   const perProperty = new Map();

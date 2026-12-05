@@ -173,6 +173,7 @@ export const ur: Language['messages'] = {
   'nearby.nothing': 'کچھ نہیں ملا',
   'nearby.count': '{n} جگہ|{n} جگہیں',
   'nearby.notChecked': '{n} ہم نے نہیں جانچیں',
+  'nearby.register': '{n} کونسل کی مردم شماری میں، ہو سکتا ہے بند ہو چکے ہوں',
   'nearby.checkedTier': 'ہماری جانچی ہوئی',
   'nearby.listLabel': 'آپ کے قریب کی جگہیں',
   'nearby.more': 'مزید دکھائیں',

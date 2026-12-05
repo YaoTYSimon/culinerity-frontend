@@ -160,6 +160,7 @@ export const zhHans: Language['messages'] = {
   'nearby.nothing': '没有符合的',
   'nearby.count': '{n} 个地点',
   'nearby.notChecked': '{n} 个我们尚未核实',
+  'nearby.register': '议会普查中 {n} 个，可能已停业',
   'nearby.checkedTier': '我们已核实',
   'nearby.listLabel': '你附近的地点',
   'nearby.more': '显示更多',

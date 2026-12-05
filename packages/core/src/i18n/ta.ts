@@ -173,6 +173,7 @@ export const ta: Language['messages'] = {
   'nearby.nothing': 'பொருந்துவது எதுவும் இல்லை',
   'nearby.count': '{n} இடம்|{n} இடங்கள்',
   'nearby.notChecked': '{n} எங்களால் சரிபார்க்கப்படவில்லை',
+  'nearby.register': 'நகரசபை கணக்கெடுப்பில் {n}, மூடப்பட்டிருக்கலாம்',
   'nearby.checkedTier': 'எங்களால் சரிபார்க்கப்பட்டவை',
   'nearby.listLabel': 'உங்கள் அருகிலுள்ள இடங்கள்',
   'nearby.more': 'மேலும் காட்டு',

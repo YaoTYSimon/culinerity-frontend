@@ -53,6 +53,8 @@ function BulkTier({ view, reportContact }: { view: Shown; reportContact?: string
   const [shown, setShown] = useState(PAGE);
   const [reliefShown, setReliefShown] = useState(RELIEF_PAGE);
   const { ranked, old, failed, release } = view;
+  // A new position or filter is a new list: start again at the first page.
+  useEffect(() => { setShown(PAGE); setReliefShown(RELIEF_PAGE); }, [ranked]);
   // Ruling F2: food relief first, nearest first, then everything else by distance. No group, no heading, when there is none.
   const { relief, rest } = splitReliefFirst(ranked);
   const grouped = relief.length > 0;

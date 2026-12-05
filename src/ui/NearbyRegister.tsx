@@ -1,4 +1,4 @@
-import { createElement, useId, useState } from 'react';
+import { createElement, useEffect, useId, useState } from 'react';
 import { REGISTER_CENSUS_YEAR, type RankedRegister } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
@@ -62,6 +62,8 @@ function RegisterRow({ item, reportContact }: { item: RankedRegister; reportCont
 export function NearbyRegister({ rows, old, reportContact = REPORT_PROBLEM_CONTACT }: { rows: RankedRegister[]; old: boolean; reportContact?: string }) {
   const t = useT();
   const [shown, setShown] = useState(PAGE);
+  // A new position or filter is a new list: start again at the first page.
+  useEffect(() => { setShown(PAGE); }, [rows]);
   if (rows.length === 0) return null;
   return (
     <section aria-labelledby="nearby-register-h" data-testid="register-tier" className="mt-8 grid gap-4">
