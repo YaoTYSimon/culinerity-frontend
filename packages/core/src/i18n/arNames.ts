@@ -241,4 +241,7 @@ export const arNames: Names = {
   'coconut-dhal': 'دال بجوز الهند',
   'green-bean-coconut-curry': 'كاري الفاصوليا الخضراء بجوز الهند',
   'pumpkin-coconut-curry': 'كاري القرع بجوز الهند',
+  'shakshuka': 'شكشوكة',
+  'congee': 'جوي (عصيدة أرز صينية)',
+  'egg-and-veg-fried-rice': 'أرز مقلي بالبيض',
 };

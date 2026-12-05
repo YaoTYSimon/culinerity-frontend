@@ -6,7 +6,7 @@ import { groupedText } from '../i18n/format';
 import { listNames } from '../i18n/labels';
 import { dollars, gramsFor, ingredientStatus, timeAndServes } from './cookNotes';
 import { FocusHeading } from './FocusHeading';
-import { FoodFitNotes } from './FoodFitNotes';
+import { FoodFitNotes, type FitNote } from './FoodFitNotes';
 import { NutritionCredit } from './NutritionCredit';
 import { NSW_ATTRIBUTION } from './pantryCopy';
 import { PillButton } from './PillButton';
@@ -14,10 +14,15 @@ import { RecipeImage } from './RecipeImage';
 
 interface Props {
   recipe: Recipe;
-  match: RecipeMatch;
+  /** The pantry match. Left out on Home dishes, which has no pantry: then `fit` is given and no have/missing words or add button show. */
+  match?: RecipeMatch;
+  /** Home dishes: the food-rule notes only. */
+  fit?: FitNote;
   serves: number;
   onBack: () => void;
-  onAddMissing: () => void;
+  onAddMissing?: () => void;
+  /** Home dishes: where the ingredients can be bought, printed under the list. */
+  buyLine?: string;
   /** Lines from `noteLines` (uses soon, swaps, look-and-smell). */
   notes?: string[];
   /** The serves stepper, so grams can be rescaled here. */
@@ -30,7 +35,7 @@ const kj = (n: number): string => `${groupedText(Math.round(n))} kJ`;
 const grams1 = (n: number): string => `${Math.round(n * 10) / 10} g`;
 
 /** The recipe: steps and safety lines exactly as the dataset has them; nothing here invents a time or a temperature. */
-export function RecipePage({ recipe, match, serves, onBack, onAddMissing, notes = [], servesControl, status }: Props) {
+export function RecipePage({ recipe, match, fit, serves, onBack, onAddMissing, buyLine, notes = [], servesControl, status }: Props) {
   const { t, language, foodName } = useI18n();
   const prices = useMemo(() => priceTable(), []);
   const perServeCents = recipeCostPerServeCents(recipe, prices);
@@ -47,7 +52,7 @@ export function RecipePage({ recipe, match, serves, onBack, onAddMissing, notes 
         <p className="text-base font-semibold">{timeAndServes(recipe, serves, t)}</p>
         {servesControl}
         {notes.map((line) => <p key={line} className="text-sm text-pretty text-muted">{line}</p>)}
-        <div><FoodFitNotes note={match} /></div>
+        <div><FoodFitNotes note={(match ?? fit)!} /></div>
       </div>
 
       <section aria-labelledby="recipe-ingredients" className="grid gap-2">
@@ -56,13 +61,14 @@ export function RecipePage({ recipe, match, serves, onBack, onAddMissing, notes 
           {recipe.ingredients.map((row) => (
             <li key={row.ingredient} className="grid py-1">
               <span className="text-base font-semibold">{ingredientName(row.ingredient)}</span>
-              <span className="text-sm text-muted">{`${gramsFor(row, recipe, serves)} g · ${ingredientStatus(row, match, t)}`}</span>
+              <span className="text-sm text-muted">{match ? `${gramsFor(row, recipe, serves)} g · ${ingredientStatus(row, match, t)}` : `${gramsFor(row, recipe, serves)} g${row.optional ? ` · ${t('recipe.st.optional')}` : ''}`}</span>
             </li>
           ))}
         </ul>
         {recipe.seasonings.length > 0 && <p className="text-sm text-muted">{t('recipe.season', { list: listNames(recipe.seasonings, 'en') })}</p>}
         {recipe.uncounted && recipe.uncounted.length > 0 && <p className="text-sm text-muted">{t('recipe.also', { list: recipe.uncounted.map((id) => ingredientName(id).toLowerCase()).join(', ') })}</p>}
-        {match.missing.length > 0 && <div><PillButton variant="surface" onClick={onAddMissing}>{t('recipe.addMissing')}</PillButton></div>}
+        {match && onAddMissing && match.missing.length > 0 && <div><PillButton variant="surface" onClick={onAddMissing}>{t('recipe.addMissing')}</PillButton></div>}
+        {buyLine && <p className="text-sm text-pretty text-muted">{buyLine}</p>}
         {status}
       </section>
 

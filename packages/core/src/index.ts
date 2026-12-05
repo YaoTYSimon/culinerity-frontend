@@ -65,6 +65,7 @@ export * from './cultural/source';
 export * from './recipes/types';
 export * from './recipes/equipment';
 export * from './recipes/source';
+export * from './recipes/homeDishes';
 export * from './pantry/types';
 export * from './pantry/sanitize';
 export * from './pantry/items';

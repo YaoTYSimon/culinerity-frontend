@@ -25,6 +25,7 @@ export const DEST_ICONS: Record<Exclude<NavTarget, 'accessibility'>, () => React
   nearby: Big(NearbyIcon),
   budget: Big(BudgetIcon),
   cook: Big(CookIcon),
+  homedishes: () => <Glyph d="M3 12h18a9 9 0 01-18 0zM8 8.5c1.5-1 2.5 1 4 0s2.5 1 4 0" />,
   food: Big(GROUP_ICONS.about),
   swaps: () => <Glyph d="M4 8h13l-3-3M20 16H7l3 3" />,
   checkin: () => <Glyph circle d="M8 12.5l2.7 2.7L16 9.5" />,

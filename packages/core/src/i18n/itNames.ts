@@ -241,4 +241,7 @@ export const itNames: Names = {
   'coconut-dhal': 'Dhal al cocco',
   'green-bean-coconut-curry': 'Curry di fagiolini al cocco',
   'pumpkin-coconut-curry': 'Curry di zucca al cocco',
+  'shakshuka': 'Shakshuka',
+  'congee': 'Congee (riso in brodo cremoso)',
+  'egg-and-veg-fried-rice': 'Riso fritto con uova',
 };

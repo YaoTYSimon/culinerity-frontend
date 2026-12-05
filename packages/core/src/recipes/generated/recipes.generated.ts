@@ -71,6 +71,33 @@ export const recipesData: RecipesData = {
       "verification": "primary"
     },
     {
+      "id": "wikibooks-shakshuka",
+      "publisher": "Wikibooks Cookbook contributors",
+      "title": "Cookbook:Shakshuka (ingredient list only; page last edited 6 May 2026). Read 2026-12-05.",
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Shakshuka",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), stated on the page footer: \"Text is available under the Creative Commons Attribution-ShareAlike License\". Only the list of ingredients (facts) is used; weights are ours; the method is written by us. Credited here as the licence asks.",
+      "accessed": "2026-12-05",
+      "verification": "primary"
+    },
+    {
+      "id": "wikibooks-congee",
+      "publisher": "Wikibooks Cookbook contributors",
+      "title": "Cookbook:Chinese Rice Porridge (Congee) (ingredient list only; page last edited 6 August 2025). Read 2026-12-05.",
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Congee",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), stated on the page footer: \"Text is available under the Creative Commons Attribution-ShareAlike License\". Only the list of ingredients (facts) is used; weights are ours; the method is written by us. Credited here as the licence asks.",
+      "accessed": "2026-12-05",
+      "verification": "primary"
+    },
+    {
+      "id": "wikibooks-fried-rice",
+      "publisher": "Wikibooks Cookbook contributors",
+      "title": "Cookbook:Fried Rice (ingredient list only; page last edited 13 July 2025). Read 2026-12-05.",
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Fried_Rice",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), stated on the page footer: \"Text is available under the Creative Commons Attribution-ShareAlike License\". Only the list of ingredients (facts) is used; weights are ours; the method is written by us. Credited here as the licence asks.",
+      "accessed": "2026-12-05",
+      "verification": "primary"
+    },
+    {
       "id": "wikipedia-vegetarianism",
       "publisher": "Wikipedia",
       "title": "Vegetarianism: the practice of abstaining from the consumption of meat (red meat, poultry, seafood, freshwater fish, insects and the flesh of any other animal); may also exclude by-products of slaughter. Secondary: Vegetarian Victoria and Vegetarian Society pages could not be read.",
@@ -11692,6 +11719,276 @@ export const recipesData: RecipesData = {
           "alcohol": "no",
           "gluten": "unknown",
           "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
+      "id": "shakshuka",
+      "name": "Shakshuka",
+      "blurb": "Eggs set in a tomato and capsicum sauce, for scooping with bread.",
+      "traditions": [
+        "levantine"
+      ],
+      "serves": 3,
+      "minutes": 30,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "egg",
+          "grams": 240
+        },
+        {
+          "ingredient": "tomatoes-tinned",
+          "grams": 400
+        },
+        {
+          "ingredient": "onion",
+          "grams": 100
+        },
+        {
+          "ingredient": "capsicum-red",
+          "grams": 100
+        },
+        {
+          "ingredient": "garlic",
+          "grams": 10
+        },
+        {
+          "ingredient": "olive-oil",
+          "grams": 15
+        },
+        {
+          "ingredient": "cumin",
+          "grams": 2
+        },
+        {
+          "ingredient": "paprika",
+          "grams": 3
+        },
+        {
+          "ingredient": "feta",
+          "grams": 40,
+          "optional": true
+        }
+      ],
+      "seasonings": [
+        "salt",
+        "pepper"
+      ],
+      "steps": [
+        "Soften the chopped onion and capsicum in the oil, then stir in the garlic, cumin and paprika.",
+        "Add the tomatoes and let the sauce thicken a little.",
+        "Make small wells and crack in the eggs. Cover and cook until the whites are completely firm and the yolks have started to thicken.",
+        "Scatter over the feta if you have it. Serve with bread."
+      ],
+      "safety": [
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Cookbook:Shakshuka\", Wikibooks Cookbook contributors, https://en.wikibooks.org/wiki/Cookbook:Shakshuka, CC BY-SA 4.0. Method written by us.",
+      "safetySourceId": "nsw-fa-eggs",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 986,
+          "proteinG": 14.8,
+          "fibreG": 3.4,
+          "sugarG": 7.9,
+          "sodiumMg": 342
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "shakshuka",
+        "traditions": [
+          "levantine"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "egg",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
+      "id": "congee",
+      "name": "Congee (rice porridge)",
+      "blurb": "Rice simmered slowly in water until soft and creamy, with ginger and spring onion.",
+      "traditions": [
+        "chinese"
+      ],
+      "serves": 3,
+      "minutes": 60,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "rice",
+          "grams": 160
+        },
+        {
+          "ingredient": "ginger",
+          "grams": 20
+        },
+        {
+          "ingredient": "spring-onion",
+          "grams": 40
+        },
+        {
+          "ingredient": "soy-sauce-reduced",
+          "grams": 15
+        },
+        {
+          "ingredient": "sesame-oil",
+          "grams": 5
+        }
+      ],
+      "seasonings": [
+        "pepper"
+      ],
+      "steps": [
+        "Rinse the rice and put it in a large pot with about 1.5 litres of water and the sliced ginger.",
+        "Bring to the boil, then simmer gently, stirring now and then, until the rice breaks down into a thick porridge.",
+        "Add a little water if it gets too thick. Top with spring onion, soy sauce and a drop of sesame oil."
+      ],
+      "safety": [
+        "rice",
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Cookbook:Chinese Rice Porridge (Congee)\", Wikibooks Cookbook contributors, https://en.wikibooks.org/wiki/Cookbook:Congee, CC BY-SA 4.0. Method written by us.",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 856,
+          "proteinG": 4.4,
+          "fibreG": 0.9,
+          "sugarG": 0.8,
+          "sodiumMg": 200
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "congee",
+        "traditions": [
+          "chinese"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "sesame"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
+      "id": "egg-and-veg-fried-rice",
+      "name": "Egg fried rice",
+      "blurb": "Rice stir-fried with egg, peas and carrot. Good with rice left from last night.",
+      "traditions": [
+        "chinese"
+      ],
+      "serves": 2,
+      "minutes": 25,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "rice",
+          "grams": 150
+        },
+        {
+          "ingredient": "egg",
+          "grams": 120
+        },
+        {
+          "ingredient": "peas-frozen",
+          "grams": 80
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 80
+        },
+        {
+          "ingredient": "spring-onion",
+          "grams": 30
+        },
+        {
+          "ingredient": "canola-oil",
+          "grams": 15
+        },
+        {
+          "ingredient": "soy-sauce-reduced",
+          "grams": 15
+        }
+      ],
+      "seasonings": [
+        "pepper"
+      ],
+      "steps": [
+        "Cook the rice and let it cool (day-old rice from the fridge also works).",
+        "Scramble the eggs in a hot oiled pan until completely firm, then set them aside.",
+        "Stir-fry the grated carrot, peas and spring onion in the rest of the oil.",
+        "Add the rice and soy sauce and toss until hot all the way through, then fold the egg back in."
+      ],
+      "safety": [
+        "rice",
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Cookbook:Fried Rice\", Wikibooks Cookbook contributors, https://en.wikibooks.org/wiki/Cookbook:Fried_Rice, CC BY-SA 4.0. Method written by us.",
+      "safetySourceId": "nsw-fa-eggs",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 1861,
+          "proteinG": 15.9,
+          "fibreG": 4.6,
+          "sugarG": 4.5,
+          "sodiumMg": 409
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "egg-and-veg-fried-rice",
+        "traditions": [
+          "chinese"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "egg"
+          ],
           "allergensKnown": false,
           "certifiedMeat": false
         }

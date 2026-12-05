@@ -48,6 +48,7 @@ export const GROUPS: { id: string; heading: string; items: { to: MenuTarget; lab
     heading: 'Food',
     items: [
       { to: 'cook', label: 'Cook with what you have' },
+      { to: 'homedishes', label: 'Home dishes' },
       { to: 'pantry', label: 'My pantry' },
       { to: 'food', label: 'My food' },
       { to: 'meals', label: 'Meals that felt like home' },

@@ -32,6 +32,7 @@ import { useFocusOnViewChange } from './ui/useFocusOnViewChange';
 // Heavy views that are never the first screen load on demand as same-origin static chunks.
 const BudgetView = lazyWithRetry(() => import('./ui/BudgetView').then((m) => ({ default: m.BudgetView })));
 const CookView = lazyWithRetry(() => import('./ui/CookView').then((m) => ({ default: m.CookView })));
+const HomeDishesView = lazyWithRetry(() => import('./ui/HomeDishesView').then((m) => ({ default: m.HomeDishesView })));
 const PantryView = lazyWithRetry(() => import('./ui/PantryView').then((m) => ({ default: m.PantryView })));
 const TradeoffsView = lazyWithRetry(() => import('./ui/TradeoffsView').then((m) => ({ default: m.TradeoffsView })));
 const WhatIfView = lazyWithRetry(() => import('./ui/WhatIfView').then((m) => ({ default: m.WhatIfView })));
@@ -195,6 +196,8 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
           {!creating && view === 'cook' && (
             <CookView key={auth?.current?.id ?? 'guest'} profile={profile} onProfile={update} now={clockNow} onNavigate={go} openRecipeId={cookRecipeId} onOpened={() => setCookRecipeId(null)} />
           )}
+
+          {!creating && view === 'homedishes' && <HomeDishesView key={auth?.current?.id ?? 'guest'} profile={profile} />}
 
           {!creating && view === 'tradeoffs' && (
             <TradeoffsView

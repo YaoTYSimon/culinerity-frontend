@@ -241,4 +241,7 @@ export const siNames: Names = {
   'coconut-dhal': 'පොල් කිරි පරිප්පුව',
   'green-bean-coconut-curry': 'බෝංචි පොල් කිරි කරිය',
   'pumpkin-coconut-curry': 'වට්ටක්කා පොල් කිරි කරිය',
+  'shakshuka': 'ෂක්ෂුකා',
+  'congee': 'කොන්ජී (සහල් කැඳ)',
+  'egg-and-veg-fried-rice': 'බිත්තර බත් ෆ්‍රයිඩ් රයිස්',
 };

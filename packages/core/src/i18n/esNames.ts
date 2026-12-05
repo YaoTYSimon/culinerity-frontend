@@ -241,4 +241,7 @@ export const esNames: Names = {
   'coconut-dhal': 'Dhal de coco',
   'green-bean-coconut-curry': 'Curry de ejotes con coco',
   'pumpkin-coconut-curry': 'Curry de calabaza con coco',
+  'shakshuka': 'Shakshuka',
+  'congee': 'Congee (papilla de arroz)',
+  'egg-and-veg-fried-rice': 'Arroz frito con huevo',
 };

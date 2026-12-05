@@ -241,4 +241,7 @@ export const hiNames: Names = {
   'coconut-dhal': 'नारियल दाल',
   'green-bean-coconut-curry': 'फ्रेंच बीन्स नारियल करी',
   'pumpkin-coconut-curry': 'कद्दू नारियल करी',
+  'shakshuka': 'शक्शूका',
+  'congee': 'कॉन्जी (चावल का दलिया)',
+  'egg-and-veg-fried-rice': 'अंडा फ्राइड राइस',
 };

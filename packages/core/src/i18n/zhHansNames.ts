@@ -241,4 +241,7 @@ export const zhHansNames: Names = {
   'coconut-dhal': '椰香扁豆糊',
   'green-bean-coconut-curry': '四季豆椰香咖喱',
   'pumpkin-coconut-curry': '南瓜椰香咖喱',
+  'shakshuka': '沙克舒卡（番茄蛋）',
+  'congee': '白粥（粥）',
+  'egg-and-veg-fried-rice': '蛋炒饭',
 };
