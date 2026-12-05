@@ -6762,6 +6762,313 @@ export const recipesData: RecipesData = {
       "basis": "Bought cinnamon doughnut: wheat (gluten yes), other ingredients not known here"
     },
     {
+      "id": "bread-roll-cheese-bacon",
+      "name": "Bread roll, topped with cheese and bacon",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001373",
+      "nutritionName": "Bread roll, topped with cheese & bacon",
+      "per100g": {
+        "energyKj": 1173,
+        "proteinG": 16.6,
+        "fibreG": 1.8,
+        "sugarG": 2.3,
+        "sodiumMg": 765
+      },
+      "vegetarian": "no",
+      "vegan": "no",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "yes",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "vegetarian": "wikipedia-vegetarianism",
+        "vegan": "vegan-australia-pledge",
+        "pork": "afcd-r3",
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought cheese and bacon roll: wheat roll (gluten yes), cheese (milk) and bacon (pork), other ingredients not known here"
+    },
+    {
+      "id": "damper",
+      "name": "Damper (bush bread), homemade",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001387",
+      "nutritionName": "Bread, damper, from white flour, homemade",
+      "per100g": {
+        "energyKj": 1084,
+        "proteinG": 7.5,
+        "fibreG": 3.3,
+        "sugarG": 2.9,
+        "sodiumMg": 630
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Homemade damper: wheat flour (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "honeycomb-bar",
+      "name": "Honeycomb centre bar, milk chocolate-coated",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F000296",
+      "nutritionName": "Bar, honeycomb centre, milk chocolate-coated",
+      "per100g": {
+        "energyKj": 1772,
+        "proteinG": 2.6,
+        "fibreG": 0.3,
+        "sugarG": 64.2,
+        "sodiumMg": 260
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": [
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought honeycomb bar: milk chocolate coating (milk), other ingredients not known here, so gluten stays unknown"
+    },
+    {
+      "id": "fruit-salad-canned",
+      "name": "Fruit salad, canned in fruit juice",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F004141",
+      "nutritionName": "Fruit salad, canned in fruit juice",
+      "per100g": {
+        "energyKj": 200,
+        "proteinG": 0.7,
+        "fibreG": 1.4,
+        "sugarG": 9.8,
+        "sodiumMg": 4
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "attributeSources": {},
+      "basis": "Canned fruit salad: fruit and juice, other ingredients not known here, so every flag stays unknown"
+    },
+    {
+      "id": "custard",
+      "name": "Custard, vanilla, regular fat",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003442",
+      "nutritionName": "Custard, vanilla, regular fat",
+      "per100g": {
+        "energyKj": 411,
+        "proteinG": 3.2,
+        "fibreG": 1.2,
+        "sugarG": 12.3,
+        "sodiumMg": 54
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": [
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Vanilla custard: dairy (milk) and usually egg, but egg is not known here"
+    },
+    {
+      "id": "sultana-bran",
+      "name": "Sultana Bran (wheat bran cereal with sultanas)",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001823",
+      "nutritionName": "Breakfast cereal, wheat bran, flakes, sultanas, added vitamins & minerals (Kellogg's Sultana Bran)",
+      "per100g": {
+        "energyKj": 1391,
+        "proteinG": 9.8,
+        "fibreG": 14.8,
+        "sugarG": 24.5,
+        "sodiumMg": 269
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Wheat bran flakes with sultanas: wheat (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "rissole-beef",
+      "name": "Rissole, beef, commercial, cooked",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F005484",
+      "nutritionName": "Meatball or rissole, beef, commercial, cooked",
+      "per100g": {
+        "energyKj": 1243,
+        "proteinG": 20.9,
+        "fibreG": 1.4,
+        "sugarG": 0.4,
+        "sodiumMg": 716
+      },
+      "vegetarian": "no",
+      "vegan": "no",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "yes",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "attributeSources": {
+        "vegetarian": "wikipedia-vegetarianism",
+        "vegan": "vegan-australia-pledge",
+        "beef": "afcd-r3"
+      },
+      "basis": "Bought beef rissole: beef, with crumb or rusk (wheat) likely but not known here, so gluten stays unknown"
+    },
+    {
+      "id": "fish-finger",
+      "name": "Fish finger, crumbed, grilled",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003896",
+      "nutritionName": "Fish finger, crumbed, purchased frozen, grilled, no added fat",
+      "per100g": {
+        "energyKj": 1050,
+        "proteinG": 13.8,
+        "fibreG": 1.2,
+        "sugarG": 1.7,
+        "sodiumMg": 341
+      },
+      "vegetarian": "no",
+      "vegan": "no",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat",
+        "fish"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "vegetarian": "wikipedia-vegetarianism",
+        "vegan": "vegan-australia-pledge",
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Crumbed fish finger: fish and a wheat crumb (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "cupcake-iced",
+      "name": "Cupcake, sponge, commercial, iced",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F002088",
+      "nutritionName": "Cake or cupcake, sponge, plain, commercial, iced, unfilled",
+      "per100g": {
+        "energyKj": 1497,
+        "proteinG": 5,
+        "fibreG": 0.7,
+        "sugarG": 46.4,
+        "sodiumMg": 195
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought iced cupcake: wheat flour (gluten yes), egg and dairy likely but not known here"
+    },
+    {
+      "id": "fruit-cake",
+      "name": "Fruit cake, homemade, uniced",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F002150",
+      "nutritionName": "Cake, fruit, homemade, uniced",
+      "per100g": {
+        "energyKj": 1286,
+        "proteinG": 3.8,
+        "fibreG": 2.8,
+        "sugarG": 40.1,
+        "sodiumMg": 135
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Homemade fruit cake: wheat flour (gluten yes), dried fruit, nuts and alcohol possible but not known here"
+    },
+    {
       "id": "tuna-canned",
       "name": "Tuna, canned",
       "nutritionSourceId": "afcd-r3",
