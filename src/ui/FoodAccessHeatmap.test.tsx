@@ -4,7 +4,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { THEME_TOKENS } from '../theme/tokens';
 import { contrastRatio } from '../../scripts/contrast.mjs';
-import { FoodAccessHeatmap } from './FoodAccessHeatmap';
+import { FoodAccessHeatmap, needStep, rampFill } from './FoodAccessHeatmap';
 import { GAP_RULE, en, type Place } from '@culinerity/core';
 
 const NOW = new Date(2026, 11, 5, 12, 0, 0);
@@ -127,12 +127,59 @@ describe('Download summary (CSV)', () => {
   });
 });
 
+describe('heatmap date', () => {
+  const tz = process.env.TZ;
+  afterEach(() => { if (tz === undefined) delete process.env.TZ; else process.env.TZ = tz; });
+  it('uses the Melbourne calendar day, not the device day, to drop ended places', () => {
+    process.env.TZ = 'Pacific/Honolulu';
+    // 2026-12-05 20:00 UTC is already 2026-12-06 in Melbourne (UTC+11); a place ending 2026-12-05 has ended there.
+    const now = new Date(Date.UTC(2026, 11, 5, 20, 0, 0));
+    const ended = { ...place('x', -37.8136, 144.9631), endsOn: '2026-12-05' };
+    render(<FoodAccessHeatmap now={now} places={[ended]} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Places' }));
+    expect(screen.getByRole('list', { name: 'Ranked, most first' })).not.toHaveTextContent('1 place');
+  });
+});
+
 describe('heat ramp contrast', () => {
   // The top step is the accent itself; the number pills are ink on bg. Both must read in every theme.
   for (const [id, t] of Object.entries(THEME_TOKENS)) {
     it(`${id}: strongest step is 3:1 against the ground and pill text is 4.5:1`, () => {
       expect(contrastRatio(t.accent, t.bg)).toBeGreaterThanOrEqual(3);
       expect(contrastRatio(t.ink, t.bg)).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+});
+
+describe('one ramp for heat and need', () => {
+  it('draws the darkest need band with the same fill as the strongest heat step, and no decile as the land tone', () => {
+    expect(rampFill(needStep(1))).toBe(rampFill(4));
+    expect(rampFill(needStep(2))).toBe(rampFill(4));
+    expect(rampFill(needStep(9))).toBe(rampFill(0));
+    expect(rampFill(needStep(null))).toBe(rampFill(0));
+    expect(rampFill(4)).toContain('var(--accent) 100%');
+  });
+});
+
+describe('map label contrast on all nine themes', () => {
+  it('covers the nine themes', () => {
+    expect(Object.keys(THEME_TOKENS).sort()).toEqual(['clay', 'cream', 'ink', 'mono', 'sage', 'sand', 'sunrise', 'tobacco', 'walnut']);
+  });
+  it('sets every number label (ink) on a bg pill, never straight on a ramp fill', () => {
+    const { container } = render(<FoodAccessHeatmap now={NOW} places={PLACES} />);
+    const pills = container.querySelectorAll('svg g rect');
+    const labels = container.querySelectorAll('svg g text');
+    expect(pills).toHaveLength(31);
+    expect(labels).toHaveLength(31);
+    for (const r of pills) expect((r as SVGElement).style.fill).toBe('var(--bg)');
+    for (const l of labels) expect((l as SVGElement).style.fill).toBe('var(--ink)');
+  });
+  // The label is ink on its bg pill (4.5:1). Ink directly on the strongest steps would fail in several themes, which is why the pill exists;
+  // so what must hold is the pill pair and that the strongest step is distinct from the pill (3:1, as the accent is).
+  for (const [id, t] of Object.entries(THEME_TOKENS)) {
+    it(`${id}: label ink on its pill is 4.5:1 and the strongest fill (accent) is 3:1 against the pill`, () => {
+      expect(contrastRatio(t.ink, t.bg)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.accent, t.bg)).toBeGreaterThanOrEqual(3);
     });
   }
 });

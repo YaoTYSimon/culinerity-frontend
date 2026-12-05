@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DATA_LICENCES, buildDataLicences } from './dataLicences';
+import { buildDataLicences } from './dataLicences';
+
+const DATA_LICENCES = buildDataLicences(null);
 
 describe('data licences', () => {
   it('gives every entry an id, label, text and https url', () => {

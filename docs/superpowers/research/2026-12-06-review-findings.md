@@ -35,19 +35,19 @@ Scope: 74 commits, 325 files. Depth was uneven (see "Not covered").
   checked places and ABS ERP/SEIFA with credits.
 - Touch targets: PillButton has `min-h-11`; the raw buttons in LanguageSwitcher, SpeakButton, NearbyPlaceRow are 44px.
 
-## Needs a product decision (not changed)
+## Needs a product decision (resolved in feature/review-fixes-2; status per item below)
 
-1. `src/ui/SpeakButton.tsx:66-70`: the toggle changes its accessible name (Read aloud / Stop) AND sets `aria-pressed`. Screen readers announce
+1. FIXED (kept the changing name, dropped `aria-pressed`; test in `src/i18n/speech.test.tsx`). `src/ui/SpeakButton.tsx:66-70`: the toggle changes its accessible name (Read aloud / Stop) AND sets `aria-pressed`. Screen readers announce
    "Stop reading, pressed" (double state). Pick one: fixed name with `aria-pressed`, or changing name without it.
-2. `src/ui/FoodAccessHeatmap.tsx:77,110,114`: `runningPlaces` uses the device's local date (`iso(now)`), Nearby and Where to get it use
+2. FIXED (`melbourneToday(now)` for the filter, CSV date and file name; test with TZ Pacific/Honolulu). `src/ui/FoodAccessHeatmap.tsx:77,110,114`: `runningPlaces` uses the device's local date (`iso(now)`), Nearby and Where to get it use
    `melbourneToday()`. Differs for a person outside Melbourne's time zone around midnight.
-3. CSV header in `FoodAccessHeatmap.tsx:108-113` is English only. A file for councils, so probably intended; confirm. Includes the English
+3. VERIFIED, not changed (CSV stays English; button "Download summary (CSV)" and note "The file is in English." are in the catalogue in all 13 languages). CSV header in `FoodAccessHeatmap.tsx:108-113` is English only. A file for councils, so probably intended; confirm. Includes the English
    licence text.
-4. `src/content/dataLicences.ts:60` `DATA_LICENCES` is only used by tests (dead export outside tests).
-5. `needFill` and `heatFill` (`FoodAccessHeatmap.tsx:47,63`) are near duplicates (same colour-mix with a different ramp); fine unless the ramps should merge.
-6. Register staleness hides the tier 12 months after `REGISTER_FETCHED` (2026-12-06), i.e. on 2027-12-06, though the data are the 2024 census.
+4. FIXED (UI never read it; export removed, tests build their own via `buildDataLicences(null)`). `src/content/dataLicences.ts:60` `DATA_LICENCES` is only used by tests (dead export outside tests).
+5. FIXED (merged into `rampFill` plus `needStep`; test). `needFill` and `heatFill` (`FoodAccessHeatmap.tsx:47,63`) are near duplicates (same colour-mix with a different ramp); fine unless the ramps should merge.
+6. FIXED (hide rule unchanged; the census year was already in the Where to get it group heading and credit, now locked by a test). Register staleness hides the tier 12 months after `REGISTER_FETCHED` (2026-12-06), i.e. on 2027-12-06, though the data are the 2024 census.
    Decide if age should count from the census year instead.
-7. Contrast of heat ramp fills on all nine themes is not asserted by a test (map labels sit on `--bg` pills, so text is safe;
+7. FIXED (test added for all nine themes: labels are ink on bg pills at 4.5:1; strongest step 3:1 vs bg. Ink directly on fills at 72% and 100% accent is under 4.5:1 in most themes, e.g. 1.4:1 mono at 100%, so the pill is load-bearing and is asserted. No ramp or colour change needed). Contrast of heat ramp fills on all nine themes is not asserted by a test (map labels sit on `--bg` pills, so text is safe;
    the colour steps themselves are the only cue besides the printed numbers and ranked list).
 
 ## Not covered
