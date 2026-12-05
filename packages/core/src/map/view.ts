@@ -2,39 +2,64 @@
 import type { PlaceKind } from '../places/types';
 import type { RankedBulk } from '../places/bulk';
 import type { RankedPlace } from '../places/rank';
+import type { RankedRegister } from '../places/register';
 import { MAP_BOUNDS, MAP_VIEWBOX, isInsideMap, projectPoint, viewBoxAround, type ViewBox } from './project';
 
 export interface MapDot {
   id: string;
-  /** Checked by us (solid dot, can be focused) or not checked (small ring, decoration). */
+  /** Checked by us (solid dot, can be focused) or not checked (small ring, decoration). The register tier is not checked. */
   checked: boolean;
+  /** Which tier the dot is from: solid dot, hollow ring, or the council census diamond. */
+  tier: 'checked' | 'unchecked' | 'register';
   name: string;
   address: string;
   lat: number;
   lng: number;
   metres: number;
-  /** Only checked places have a kind. */
+  /** Checked and register places have a kind; not-checked places do not. */
   kind?: PlaceKind;
 }
 
 /** Not-checked dots drawn at most, nearest first, so a dense area stays quick. Checked dots are never capped. */
 export const MAX_UNCHECKED_DOTS = 300;
+/** Council census dots drawn at most, nearest first. */
+export const MAX_REGISTER_DOTS = 300;
 
 /**
  * The dots for the places the page is showing: every checked place (nearest first, so Tab order follows distance)
  * then the nearest not-checked places up to the cap. Places outside the map are left out, and do not use up the cap.
  */
-export function buildMapDots(checked: readonly RankedPlace[], unchecked: readonly RankedBulk[], cap = MAX_UNCHECKED_DOTS): MapDot[] {
+export function buildMapDots(checked: readonly RankedPlace[], unchecked: readonly RankedBulk[], cap = MAX_UNCHECKED_DOTS, register: readonly RankedRegister[] = [], registerCap = MAX_REGISTER_DOTS): MapDot[] {
   const solid = checked
     .filter((r) => isInsideMap(r.place.lat, r.place.lng))
-    .map((r): MapDot => ({ id: r.place.id, checked: true, name: r.place.name, address: r.place.address, lat: r.place.lat, lng: r.place.lng, metres: r.metres, kind: r.place.kind }))
+    .map((r): MapDot => ({ id: r.place.id, checked: true, tier: 'checked', name: r.place.name, address: r.place.address, lat: r.place.lat, lng: r.place.lng, metres: r.metres, kind: r.place.kind }))
     .sort((a, b) => a.metres - b.metres);
   const rings = unchecked
     .filter((r) => isInsideMap(r.place.lat, r.place.lng))
-    .map((r): MapDot => ({ id: r.place.id, checked: false, name: r.place.name, address: r.place.address, lat: r.place.lat, lng: r.place.lng, metres: r.distanceM }))
+    .map((r): MapDot => ({ id: r.place.id, checked: false, tier: 'unchecked', name: r.place.name, address: r.place.address, lat: r.place.lat, lng: r.place.lng, metres: r.distanceM }))
     .sort((a, b) => a.metres - b.metres)
     .slice(0, Math.max(0, cap));
-  return [...solid, ...rings];
+  const census = register
+    .filter((r) => isInsideMap(r.place.lat, r.place.lng))
+    .map((r): MapDot => ({
+      id: r.place.id, checked: false, tier: 'register', name: r.place.name, address: `${r.place.address} ${r.place.postcode}`,
+      lat: r.place.lat, lng: r.place.lng, metres: r.distanceM, kind: r.place.kind,
+    }))
+    .sort((a, b) => a.metres - b.metres || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    .slice(0, Math.max(0, registerCap));
+  return [...solid, ...rings, ...census];
+}
+
+/**
+ * Offsets, in dot radii, that fan `count` dots sharing one point into a tidy spiral (sunflower layout) so each stays
+ * visible and tappable. One dot stays put. No two centres are closer than two radii, i.e. the dots do not overlap.
+ */
+export function fanOut(count: number): Array<{ dx: number; dy: number }> {
+  const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+  return Array.from({ length: Math.max(0, count) }, (_, i) => {
+    const r = 2.6 * Math.sqrt(i);
+    return { dx: r * Math.cos(i * GOLDEN), dy: r * Math.sin(i * GOLDEN) };
+  });
 }
 
 const RATIO = MAP_VIEWBOX.w / MAP_VIEWBOX.h;

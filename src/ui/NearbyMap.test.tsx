@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { cellKey, type BulkManifest, type CellShard, type LocationProvider, type Place, type PlaceSource } from '@culinerity/core';
+import { cellKey, type RegisterPlace, type BulkManifest, type CellShard, type LocationProvider, type Place, type PlaceSource } from '@culinerity/core';
 import { BulkSourceContext } from '../location/BulkContext';
 import type { BulkSource } from '../location/cellFetcher';
 import { LocationProviderContext } from '../location/LocationContext';
@@ -32,12 +32,17 @@ const bulkSource = (count: number | null): BulkSource => ({
   cell: () => async (key) => (key === cellKey(CBD.lat, CBD.lng) ? shard(count ?? 0) : { release: RELEASE, places: [] }),
 });
 
-async function open(opts: { n?: number; bulk?: number | null; typed?: string; empty?: boolean; noPosition?: boolean } = {}) {
+const census = (n: number, same = false): RegisterPlace[] => Array.from({ length: n }, (_, i) => ({
+  id: `clue-${i}-1`, name: `Census ${i}`, kind: i % 2 ? 'takeaway' : 'cafe-restaurant', lat: CBD.lat + 0.004 + (same ? 0 : i * 0.0005), lng: CBD.lng + 0.001,
+  address: `${i} Census St MELBOURNE`, postcode: '3000',
+}));
+
+async function open(opts: { n?: number; bulk?: number | null; typed?: string; empty?: boolean; noPosition?: boolean; register?: RegisterPlace[]; today?: string } = {}) {
   const services = { ...createServices(), places: places(opts.empty ? 0 : (opts.n ?? 5)) };
   render(
     <ServicesProvider services={services}>
       <LocationProviderContext.Provider value={provider}>
-        <BulkSourceContext.Provider value={bulkSource(opts.bulk === undefined ? null : opts.bulk)}><Nearby today="2026-11-03" /></BulkSourceContext.Provider>
+        <BulkSourceContext.Provider value={bulkSource(opts.bulk === undefined ? null : opts.bulk)}><Nearby today={opts.today ?? "2026-11-03"} register={opts.register ?? []} /></BulkSourceContext.Provider>
       </LocationProviderContext.Provider>
     </ServicesProvider>,
   );
@@ -255,5 +260,73 @@ describe('zoom', () => {
     expect(viewBox()[0]).toBeGreaterThan(a[0]);
     fireEvent.keyDown(checkedDots()[0], { key: '+' });
     expect(viewBox()[2]).toBeLessThan(a[2]);
+  });
+});
+
+describe('council census dots', () => {
+  const regDots = () => [...document.querySelectorAll('[data-dot="register"]')];
+  it('draws a diamond, not a circle: a third look beside the solid dot and the hollow ring, hidden from assistive tech and not focusable', async () => {
+    await open({ n: 2, bulk: 2, register: census(3) });
+    const map = await toMap();
+    const d = regDots();
+    expect(d).toHaveLength(3);
+    d.forEach((el) => {
+      expect(el.tagName.toLowerCase()).toBe('path');
+      expect(el).toHaveAttribute('aria-hidden', 'true');
+      expect(el).not.toHaveAttribute('tabindex');
+      expect(el).toHaveAttribute('stroke', 'var(--ink)');
+    });
+    expect(map.querySelectorAll('[data-dot="unchecked"]')[0].tagName.toLowerCase()).toBe('circle');
+    expect(checkedDots()).toHaveLength(2);
+    expect(map).toHaveAccessibleName(/^7 places near you/);
+  });
+  it('shows name, tier and a Maps link on tap, with no Show in list', async () => {
+    await open({ n: 1, register: census(2) });
+    await toMap();
+    fireEvent.click(regDots()[0]);
+    expect(screen.getByRole('link', { name: 'Open Census 0 in Maps' })).toBeInTheDocument();
+    expect(screen.getAllByText('Council census 2024, may have closed').length).toBeGreaterThan(0);
+    expect(screen.queryByRole('button', { name: 'Show in list' })).toBeNull();
+    expect(decodeURIComponent(screen.getByRole('link', { name: 'Open Census 0 in Maps' }).getAttribute('href')!)).toContain('0 Census St MELBOURNE 3000');
+  });
+  it('spreads tenancies that share one point so every dot stays separate and tappable', async () => {
+    await open({ n: 1, register: census(6, true) });
+    await toMap();
+    const pts = regDots().map((el) => el.getAttribute('d'));
+    expect(new Set(pts).size).toBe(6);
+    fireEvent.click(regDots()[5]);
+    expect(screen.getByRole('link', { name: 'Open Census 5 in Maps' })).toBeInTheDocument();
+  });
+  it('has a map even when only the register has places, and a key to the three dot looks', async () => {
+    await open({ empty: true, register: census(2) });
+    await toMap();
+    const key = screen.getByRole('list', { name: 'Key to the dots' });
+    expect(within(key).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Council census 2024, may have closed']);
+  });
+  it('the key names every tier on the map', async () => {
+    await open({ n: 2, bulk: 2, register: census(2) });
+    await toMap();
+    const key = screen.getByRole('list', { name: 'Key to the dots' });
+    expect(within(key).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Places checked by us', 'Not checked by us', 'Council census 2024, may have closed']);
+  });
+  it('hides them under the same filters that hide the list tier, and keeps them under Cafes and takeaway', async () => {
+    await open({ n: 3, register: census(3) });
+    await toMap();
+    expect(regDots()).toHaveLength(3);
+    fireEvent.click(screen.getByRole('radio', { name: 'List' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Walk in' }));
+    await toMap();
+    expect(regDots()).toHaveLength(0);
+    fireEvent.click(screen.getByRole('radio', { name: 'List' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Markets' }));
+    await toMap();
+    expect(regDots()).toHaveLength(0);
+  });
+  it('leaves them out once the register is more than a year old', async () => {
+    await open({ n: 2, register: census(3), today: '2028-02-01' });
+    await toMap();
+    expect(regDots()).toHaveLength(0);
   });
 });

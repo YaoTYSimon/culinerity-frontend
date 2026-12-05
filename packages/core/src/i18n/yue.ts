@@ -1061,6 +1061,7 @@ export const yue: Language['messages'] = {
   'photo.sourceAria': '{host} 上嘅 {title}（會喺新分頁開啟）',
   'photo.licenceAria': '{title} 嘅 {licence} 授權（會喺新分頁開啟）',
   'map.notChecked': '我哋未檢查過',
+  'map.legend': '圓點圖例',
   'cook.needs': '需要 {list}',
   'equip.stove': '爐具',
   'equip.oven': '焗爐',

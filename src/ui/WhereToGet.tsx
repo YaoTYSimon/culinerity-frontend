@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { NO_FILTERS, placeData, whereToGet, type CheckedEatery, type RankedBulk } from '@culinerity/core';
+import { NO_FILTERS, REGISTER_CENSUS_YEAR, placeData, registerEateries, registerPlaces, registerStaleness, whereToGet, type CheckedEatery, type RankedBulk, type RankedRegister, type RegisterPlace } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
@@ -53,12 +53,36 @@ function CheckedGroup({ rows }: { rows: CheckedEatery[] }) {
   );
 }
 
+/** Council census places that fit the craving. Never called checked: the heading says it may be out of date. */
+function RegisterGroup({ rows }: { rows: RankedRegister[] }) {
+  const t = useT();
+  const id = useId();
+  if (rows.length === 0) return null;
+  return (
+    <div className="grid gap-3">
+      <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind="takeaway" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</h3>
+      <GroupNote text={t('bulk.groupText')} />
+      <ul aria-labelledby={id} className="grid gap-4">
+        {rows.map(({ place: p, distanceM }) => (
+          <li key={p.id} className="flex items-start justify-between gap-3">
+            <div className="grid min-w-0 gap-0.5">
+              <h4 className="line-clamp-2 text-base font-semibold text-pretty break-words">{p.name}</h4>
+              <p className="text-sm text-muted">{[p.postcode, distanceText(t, distanceM)].join(' · ')}</p>
+            </div>
+            <NearbyMapsLink name={p.name} address={`${p.address} ${p.postcode}`} compact />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /**
  * A collapsed "Where to get it" under a craving's swaps: the nearest supermarket of each brand and, for ready-made cravings,
  * the nearest takeaways, all from the "Not checked by us" list. Nothing loads until it is opened and a place is chosen;
  * the position stays on the device and shows as distance only once the person has chosen it.
  */
-export function WhereToGet({ cravingId, profileSuburb, today }: { cravingId: string; profileSuburb?: string; today?: string }) {
+export function WhereToGet({ cravingId, profileSuburb, today, register }: { cravingId: string; profileSuburb?: string; today?: string; register?: readonly RegisterPlace[] }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [details, setDetails] = useState(false);
@@ -71,7 +95,12 @@ export function WhereToGet({ cravingId, profileSuburb, today }: { cravingId: str
     [bulkState, origin, today],
   );
   const found = useMemo(() => (view.mode === 'shown' ? whereToGet(view.ranked, cravingId, undefined, { checked: placeData.places, origin: origin ?? undefined }) : null), [view, cravingId, origin]);
-  const any = found !== null && (found.supermarkets.length > 0 || found.eateries.length > 0 || found.checkedEateries.length > 0);
+  // Bundled with the app, so it needs no request and shows even when the not-checked list is off; hidden once a year old.
+  const census = useMemo(
+    () => (origin && registerStaleness(today ?? melbourneToday()) !== 'hidden' ? registerEateries(register ?? registerPlaces(), origin, cravingId) : []),
+    [origin, today, cravingId, register],
+  );
+  const any = (found !== null && (found.supermarkets.length > 0 || found.eateries.length > 0 || found.checkedEateries.length > 0)) || census.length > 0;
   return (
     <section aria-label={t('where.title')} className="grid gap-4">
       <PillButton
@@ -89,15 +118,16 @@ export function WhereToGet({ cravingId, profileSuburb, today }: { cravingId: str
           <>
             <OriginControls state={o} idPrefix={`where-${cravingId}`} profileSuburb={profileSuburb} />
             {origin?.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
-            {found && (
+            {(found || census.length > 0) && (
               <div className="grid gap-5">
-                <GroupNote text={t('bulk.tier')} />
+                {found && <GroupNote text={t('bulk.tier')} />}
                 {any ? (
                   <>
-                    <Group title={t('where.supermarkets')} kind="supermarket" rows={found.supermarkets} showDetails={details} />
-                    <CheckedGroup rows={found.checkedEateries} />
-                    <Group title={found.checkedEateries.length > 0 ? t('where.moreTakeaway') : t('where.takeaway')} kind="takeaway" rows={found.eateries} showDetails={details} />
-                    <button
+                    {found && <Group title={t('where.supermarkets')} kind="supermarket" rows={found.supermarkets} showDetails={details} />}
+                    {found && <CheckedGroup rows={found.checkedEateries} />}
+                    {found && <Group title={found.checkedEateries.length > 0 ? t('where.moreTakeaway') : t('where.takeaway')} kind="takeaway" rows={found.eateries} showDetails={details} />}
+                    <RegisterGroup rows={census} />
+                    {found && <button
                       type="button"
                       aria-expanded={details}
                       onClick={() => setDetails((d) => !d)}
@@ -105,7 +135,7 @@ export function WhereToGet({ cravingId, profileSuburb, today }: { cravingId: str
                     >
                       {details ? t('where.hide') : t('where.show')}
                       <Chevron open={details} />
-                    </button>
+                    </button>}
                   </>
                 ) : (
                   <p className="text-base font-semibold">{t('where.none')}</p>

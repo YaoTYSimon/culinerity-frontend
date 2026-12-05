@@ -1067,6 +1067,7 @@ export const zhHans: Language['messages'] = {
   'photo.sourceAria': '{host} 上的 {title}（在新标签页打开）',
   'photo.licenceAria': '{title} 的 {licence} 授权（在新标签页打开）',
   'map.notChecked': '我们尚未核实',
+  'map.legend': '圆点图例',
   'cook.needs': '需要{list}',
   'equip.stove': '炉灶',
   'equip.oven': '烤箱',

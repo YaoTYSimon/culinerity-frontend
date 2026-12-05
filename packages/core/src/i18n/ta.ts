@@ -1061,6 +1061,7 @@ export const ta: Language['messages'] = {
   'photo.sourceAria': '{host}-இல் {title} (புதிய தாவலில் திறக்கும்)',
   'photo.licenceAria': '{title}-க்கான {licence} உரிமம் (புதிய தாவலில் திறக்கும்)',
   'map.notChecked': 'நாங்கள் சரிபார்க்கவில்லை',
+  'map.legend': 'புள்ளிகளின் குறிப்பு',
   'cook.needs': 'தேவை: {list}',
   'equip.stove': 'அடுப்பு',
   'equip.oven': 'ஓவன்',

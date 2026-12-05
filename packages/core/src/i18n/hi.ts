@@ -1077,6 +1077,7 @@ export const hi: Language['messages'] = {
   'photo.sourceAria': '{host} पर {title} (नए टैब में खुलता है)',
   'photo.licenceAria': '{title} के लिए {licence} लाइसेंस (नए टैब में खुलता है)',
   'map.notChecked': 'हमने जाँचा नहीं',
+  'map.legend': 'बिंदुओं की कुंजी',
   'cook.needs': '{list} चाहिए',
   'equip.stove': 'चूल्हा',
   'equip.oven': 'ओवन',

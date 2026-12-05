@@ -1107,6 +1107,7 @@ export const en = {
   'photo.sourceAria': '{title} on {host} (opens in a new tab)',
   'photo.licenceAria': '{licence} licence for {title} (opens in a new tab)',
   'map.notChecked': 'Not checked by us',
+  'map.legend': 'Key to the dots',
   'cook.needs': 'Needs {list}',
   'equip.stove': 'Stove',
   'equip.oven': 'Oven',

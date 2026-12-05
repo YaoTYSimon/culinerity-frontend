@@ -71,3 +71,19 @@ describe('Nearby council census tier', () => {
     expect(screen.queryByTestId('register-tier')).toBeNull();
   });
 });
+
+describe('Nearby council census tier, accessibility and filters', () => {
+  it('tells a screen reader the kind of each row, not only by icon', async () => {
+    await open();
+    const tier = await screen.findByTestId('register-tier');
+    const first = within(tier).getAllByRole('listitem')[0];
+    expect(first.textContent).toMatch(/Cafe or restaurant|Takeaway/);
+  });
+  it('does not say "Nothing matches" while the tier it filtered to is on the page', async () => {
+    await open();
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Cafes and takeaway' }));
+    expect(await screen.findByTestId('register-tier')).toBeInTheDocument();
+    expect(screen.queryByText('Nothing matches')).toBeNull();
+  });
+});

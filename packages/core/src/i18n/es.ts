@@ -1061,6 +1061,7 @@ export const es: Language['messages'] = {
   'photo.sourceAria': '{title} en {host} (se abre en una pestaña nueva)',
   'photo.licenceAria': 'Licencia {licence} de {title} (se abre en una pestaña nueva)',
   'map.notChecked': 'No revisados por nosotros',
+  'map.legend': 'Leyenda de los puntos',
   'cook.needs': 'Necesita {list}',
   'equip.stove': 'Estufa',
   'equip.oven': 'Horno',

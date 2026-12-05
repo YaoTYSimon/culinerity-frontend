@@ -1061,6 +1061,7 @@ export const ur: Language['messages'] = {
   'photo.sourceAria': '{host} پر {title} (نئے ٹیب میں کھلتا ہے)',
   'photo.licenceAria': '{title} کے لیے {licence} لائسنس (نئے ٹیب میں کھلتا ہے)',
   'map.notChecked': 'ہماری جانچی ہوئی نہیں',
+  'map.legend': 'نقطوں کی کلید',
   'cook.needs': '{list} چاہیے',
   'equip.stove': 'چولہا',
   'equip.oven': 'اوون',

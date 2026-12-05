@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { rankBulk } from './bulk';
 import type { BulkKind, BulkPlace } from './tier';
 import type { Place } from './types';
-import { SUPERMARKET_BRANDS, brandOf, eateryKindsFor, whereToGet } from './whereToGet';
+import { SUPERMARKET_BRANDS, brandOf, eateryKindsFor, registerEateries, whereToGet } from './whereToGet';
 
 const here = { lat: -37.8136, lng: 144.9631 };
 const place = (id: string, name: string, kind: BulkKind, m: number): BulkPlace => ({
@@ -121,5 +121,18 @@ describe('whereToGet', () => {
   it('only matches a brand in the name for supermarket kind', () => {
     const r = rank([place('k', 'Coles Cafe', 'cafe-restaurant', 10)]);
     expect(whereToGet(r, 'kebab').supermarkets).toEqual([]);
+  });
+});
+
+describe('registerEateries', () => {
+  const o = { lat: -37.8136, lng: 144.9631 };
+  const mk = (id: string, name: string, lat: number) => ({ id, name, kind: 'takeaway' as const, lat, lng: o.lng, address: '1 A St MELBOURNE', postcode: '3000' });
+  const reg = [mk('clue-1-1', 'Pizza Palace', -37.815), mk('clue-2-1', 'Pizza Near', -37.8140), mk('clue-3-1', 'Noodle Bar', -37.8137), mk('clue-4-1', 'Pizza Far', -37.9)];
+  it('keeps only places whose name fits the craving, nearest first, inside the register radius', () => {
+    expect(registerEateries(reg, o, 'pizza').map((r) => r.place.id)).toEqual(['clue-2-1', 'clue-1-1']);
+  });
+  it('is empty for a shop-bought craving and respects the count', () => {
+    expect(registerEateries(reg, o, 'chocolate')).toEqual([]);
+    expect(registerEateries(reg, o, 'pizza', 1)).toHaveLength(1);
   });
 });

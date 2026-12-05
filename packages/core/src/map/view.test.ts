@@ -4,7 +4,8 @@ import type { RankedPlace } from '../places/rank';
 import type { BulkPlace } from '../places/tier';
 import type { Place } from '../places/types';
 import { MAP_VIEWBOX, projectPoint, viewBoxAround } from './project';
-import { LOCAL_MIN_WIDTH, MAX_RING_WIDTH, MIN_ZOOM_WIDTH, buildMapDots, countInView, dotRadius, localViewBox, panViewBox, ringsVisible, zoomViewBox } from './view';
+import type { RankedRegister } from '../places/register';
+import { LOCAL_MIN_WIDTH, MAX_RING_WIDTH, MIN_ZOOM_WIDTH, MAX_REGISTER_DOTS, buildMapDots, countInView, fanOut, dotRadius, localViewBox, panViewBox, ringsVisible, zoomViewBox } from './view';
 
 const checked = (id: string, metres: number, lat = -37.81, lng = 144.96): RankedPlace => ({
   place: { id, name: id, kind: 'market', lat, lng, address: '1 A St' } as Place,
@@ -31,6 +32,48 @@ describe('buildMapDots', () => {
   it('drops places off the map without spending the cap', () => {
     const dots = buildMapDots([checked('sydney', 1, -33.87, 151.2)], [bulk('off', 1, -33, 151), bulk('on', 2)], 1);
     expect(dots.map((d) => d.id)).toEqual(['on']);
+  });
+});
+
+const reg = (id: string, distanceM: number, lat = -37.81, lng = 144.96): RankedRegister => ({
+  place: { id, name: id, kind: 'takeaway', lat, lng, address: '3 C St MELBOURNE', postcode: '3000' },
+  distanceM,
+});
+
+describe('buildMapDots with the council register', () => {
+  it('adds register dots after the other two tiers, nearest first, marked as register and not checked', () => {
+    const dots = buildMapDots([checked('c', 500)], [bulk('u', 50)], 300, [reg('r2', 90), reg('r1', 10)]);
+    expect(dots.map((d) => d.id)).toEqual(['c', 'u', 'r1', 'r2']);
+    expect(dots.map((d) => d.tier)).toEqual(['checked', 'unchecked', 'register', 'register']);
+    const r = dots[2];
+    expect(r.checked).toBe(false);
+    expect(r.kind).toBe('takeaway');
+    expect(r.address).toBe('3 C St MELBOURNE 3000');
+  });
+  it('caps register dots on their own and drops those off the map without spending the cap', () => {
+    const many = Array.from({ length: MAX_REGISTER_DOTS + 20 }, (_, i) => reg(`r${i}`, i));
+    expect(buildMapDots([], [], 300, many).filter((d) => d.tier === 'register')).toHaveLength(MAX_REGISTER_DOTS);
+    expect(buildMapDots([], [], 300, [reg('off', 1, -33, 151), reg('on', 2)], 1).map((d) => d.id)).toEqual(['on']);
+  });
+  it('is unchanged when no register is passed', () => {
+    expect(buildMapDots([checked('c', 5)], []).map((d) => d.tier)).toEqual(['checked']);
+  });
+});
+
+describe('fanOut', () => {
+  it('leaves a single dot where it is', () => {
+    expect(fanOut(1)).toEqual([{ dx: 0, dy: 0 }]);
+    expect(fanOut(0)).toEqual([]);
+  });
+  it('spreads many tenancies of one building so no two sit closer than one dot width (offsets are in dot radii)', () => {
+    for (const n of [2, 3, 7, 32]) {
+      const o = fanOut(n);
+      expect(o).toHaveLength(n);
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) expect(Math.hypot(o[i].dx - o[j].dx, o[i].dy - o[j].dy)).toBeGreaterThanOrEqual(2);
+    }
+  });
+  it('is deterministic', () => {
+    expect(fanOut(9)).toEqual(fanOut(9));
   });
 });
 

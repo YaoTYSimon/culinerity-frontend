@@ -1061,6 +1061,7 @@ export const tr: Language['messages'] = {
   'photo.sourceAria': '{host} üzerinde {title} (yeni sekmede açılır)',
   'photo.licenceAria': '{title} için {licence} lisansı (yeni sekmede açılır)',
   'map.notChecked': 'Bizce kontrol edilmedi',
+  'map.legend': 'Noktaların anahtarı',
   'cook.needs': '{list} gerekir',
   'equip.stove': 'Ocak',
   'equip.oven': 'Fırın',

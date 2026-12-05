@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
-  MAP_COUNCILS, MAP_VIEWBOX, countInView, dotRadius, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomViewBox,
+  MAP_COUNCILS, MAP_VIEWBOX, REGISTER_CENSUS_YEAR, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomViewBox,
   type MapDot, type PlaceKind, type ViewBox,
 } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
@@ -19,6 +19,7 @@ interface Props {
 // Sizes are fractions of the window width, so a dot is the same size on screen at every zoom.
 const R_CHECKED = 0.015;
 const R_UNCHECKED = 0.012;
+const R_REGISTER = 0.014;
 const R_YOU = 0.02;
 const R_HIT = 0.062;
 const NEAREST = 25;
@@ -50,6 +51,19 @@ function KindIcon({ kind }: { kind: PlaceKind }) {
   return <svg viewBox="0 0 24 24" className="size-5 shrink-0" {...ICON}><path d={KIND_PATH[kind]} /></svg>;
 }
 
+/** A diamond with half-diagonal r: the council census look, apart from the solid dot and the round ring by shape. */
+const diamond = (x: number, y: number, r: number) => `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`;
+
+function Swatch({ shape }: { shape: 'checked' | 'unchecked' | 'register' }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4 shrink-0" aria-hidden="true">
+      {shape === 'checked' && <circle cx={12} cy={12} r={7} fill="currentColor" />}
+      {shape === 'unchecked' && <circle cx={12} cy={12} r={6} fill="none" stroke="currentColor" strokeWidth={2.5} />}
+      {shape === 'register' && <path d={diamond(12, 12, 8)} fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinejoin="round" />}
+    </svg>
+  );
+}
+
 function MapButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
   return (
     <PillButton variant="surface" size="icon" aria-label={label} onClick={onClick}>
@@ -63,6 +77,16 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
   const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
   const checkedDots = useMemo(() => dots.filter((d) => d.checked), [dots]);
+  const uncheckedDots = useMemo(() => dots.filter((d) => d.tier === 'unchecked'), [dots]);
+  const registerDots = useMemo(() => dots.filter((d) => d.tier === 'register'), [dots]);
+  // Tenancies in one building share a council point: fan each such group out (in dot radii), nearest first, so none hides another.
+  const registerFan = useMemo(() => {
+    const groups = new Map<string, MapDot[]>();
+    for (const d of registerDots) groups.set(`${d.lat},${d.lng}`, [...(groups.get(`${d.lat},${d.lng}`) ?? []), d]);
+    const out = new Map<string, { dx: number; dy: number }>();
+    for (const g of groups.values()) fanOut(g.length).forEach((o, i) => out.set(g[i].id, o));
+    return out;
+  }, [registerDots]);
   const fit = useMemo(() => localViewBox(youOn ? origin : null, checkedDots, NEAREST), [checkedDots, origin, youOn]);
   const fitKey = `${fit.x}|${fit.y}|${fit.w}`;
   const [moved, setMoved] = useState<{ key: string; vb: ViewBox } | null>(null);
@@ -119,6 +143,7 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
   const you2 = youOn ? projectPoint(origin.lat, origin.lng) : null;
   const rC = dotRadius(vb, R_CHECKED);
   const rU = dotRadius(vb, R_UNCHECKED);
+  const rR = dotRadius(vb, R_REGISTER);
   const rY = dotRadius(vb, R_YOU);
   const line = dotRadius(vb, 0.003);
   const ringLine = dotRadius(vb, 0.005);
@@ -139,7 +164,7 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
         >
           <svg role="img" aria-label={places + you} viewBox={viewBox} className="absolute inset-0 size-full">
             {councils}
-            {rings && dots.filter((d) => !d.checked).map((d) => {
+            {rings && uncheckedDots.map((d) => {
               const { x, y } = projectPoint(d.lat, d.lng);
               return (
                 <circle
@@ -148,8 +173,22 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
                 />
               );
             })}
+            {rings && registerDots.map((d) => {
+              const p = projectPoint(d.lat, d.lng);
+              const o = registerFan.get(d.id) ?? { dx: 0, dy: 0 };
+              return (
+                <path
+                  key={d.id} data-dot="register" d={diamond(p.x + o.dx * rR, p.y + o.dy * rR, rR)} fill="transparent" stroke="var(--ink)"
+                  strokeWidth={ringLine} strokeLinejoin="round" aria-hidden="true"
+                  onClick={() => { if (!wasDrag.current) setPickedId(d.id); }}
+                />
+              );
+            })}
             {picked && (() => {
-              const { x, y } = projectPoint(picked.lat, picked.lng);
+              const base = projectPoint(picked.lat, picked.lng);
+              const o = registerFan.get(picked.id) ?? { dx: 0, dy: 0 };
+              const x = base.x + o.dx * rR;
+              const y = base.y + o.dy * rR;
               return <circle data-testid="map-selected" cx={x} cy={y} r={rC * 2} fill="none" stroke="var(--ink)" strokeWidth={line * 1.5} aria-hidden="true" />;
             })()}
           </svg>
@@ -191,13 +230,21 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
         </div>
       </div>
 
+      <ul aria-label={t('map.legend')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+        {checkedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch shape="checked" />{t('map.places')}</li>}
+        {uncheckedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch shape="unchecked" />{t('map.notChecked')}</li>}
+        {registerDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch shape="register" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</li>}
+      </ul>
+
       <div aria-live="polite" className="empty:hidden">
         {picked && (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <p className="flex min-w-0 items-center gap-2 text-base font-semibold">
               {picked.kind ? <KindIcon kind={picked.kind} /> : <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-ink" />}
               <span className="break-words">{picked.name}</span>
-              <span className="sr-only">{picked.kind ? t(keyOf('place.kind', picked.kind)) : t('map.notChecked')}</span>
+              {picked.tier === 'register'
+                ? <span className="sr-only">{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</span>
+                : <span className="sr-only">{picked.kind ? t(keyOf('place.kind', picked.kind)) : t('map.notChecked')}</span>}
               <span className="shrink-0 font-normal text-muted">{distanceText(t, picked.metres)}</span>
             </p>
             <div className="flex flex-wrap items-center gap-2">
