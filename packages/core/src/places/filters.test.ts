@@ -33,7 +33,7 @@ describe('filter state', () => {
     expect(toggleFilter(a, 'checked', 'checked').checkedOnly).toBe(false);
   });
   it('names its groups with one-word labels and unique values', () => {
-    expect(FILTER_GROUPS.map((g) => g.label)).toEqual(['Type', 'Cost', 'Food', 'Access', 'Checked']);
+    expect(FILTER_GROUPS.map((g) => g.label)).toEqual(['Type', 'Cost', 'Food', 'Access', 'Diet', 'Checked']);
     for (const g of FILTER_GROUPS) expect(g.label).not.toMatch(/\s/);
   });
 });
@@ -117,5 +117,28 @@ describe('bulkCanMatch', () => {
     expect(bulkCanMatch(on({ checkedOnly: true }))).toBe(false);
     expect(bulkCanMatch(on({ type: ['market'] }))).toBe(false);
     expect(bulkCanMatch(on({ food: ['packaged'] }))).toBe(false);
+  });
+});
+
+describe('diet filter', () => {
+  const halal = place({ diet: { tags: ['halal', 'vegetarian'], sourceId: 's', checked: '2026-01-01' } });
+  it('toggles and counts as active', () => {
+    const a = toggleFilter(NO_FILTERS, 'diet', 'halal');
+    expect(a.diet).toEqual(['halal']);
+    expect(hasActiveFilters(a)).toBe(true);
+    expect(toggleFilter(a, 'diet', 'halal')).toEqual(NO_FILTERS);
+  });
+  it('matches only places whose own source states the diet (OR within the group)', () => {
+    expect(placeMatches(halal, on({ diet: ['halal'] }))).toBe(true);
+    expect(placeMatches(halal, on({ diet: ['vegan', 'vegetarian'] }))).toBe(true);
+    expect(placeMatches(halal, on({ diet: ['vegan'] }))).toBe(false);
+  });
+  it('treats "not stated" as no match, never as a no', () => {
+    expect(placeMatches(place(), on({ diet: ['halal'] }))).toBe(false);
+    expect(placeMatches(place(), NO_FILTERS)).toBe(true);
+  });
+  it('leaves unchecked bulk places out', () => {
+    expect(bulkMatches(bulk('supermarket'), on({ diet: ['halal'] }))).toBe(false);
+    expect(bulkCanMatch(on({ diet: ['halal'] }))).toBe(false);
   });
 });

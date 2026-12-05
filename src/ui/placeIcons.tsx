@@ -1,4 +1,4 @@
-import type { BulkKind, PlaceAccess, PlaceFit, PlaceKind, PriceBand } from '@culinerity/core';
+import type { BulkKind, DietTag, PlaceAccess, PlaceNoteKind, PlaceFit, PlaceKind, PriceBand } from '@culinerity/core';
 
 const SVG = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 
@@ -25,6 +25,19 @@ const ACCESS: Record<PlaceAccess, string> = {
   membership: 'M3 6h18v12H3zM3 10h18M7 15h4', // card
 };
 
+const DIET: Record<DietTag, string> = {
+  halal: 'M15 4a8 8 0 100 16 6.5 6.5 0 010-16zM18 8l.6 1.4L20 10l-1.4.6L18 12l-.6-1.4L16 10l1.4-.6z', // crescent and star
+  vegetarian: 'M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l7-7', // leaf
+  vegan: 'M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z', // sprout
+  'gluten-free': 'M12 21V8M12 8c-2-1-3-3-3-5 2 0 3 2 3 5zM12 8c2-1 3-3 3-5-2 0-3 2-3 5zM12 14c-2-1-3-2-4-4 2 0 4 1 4 4zM12 14c2-1 3-2 4-4-2 0-4 1-4 4zM4 4l16 16', // wheat, struck through
+  kosher: 'M12 3l7.5 13h-15zM12 21L4.5 8h15z', // two triangles
+};
+const NOTE: Record<PlaceNoteKind, string> = {
+  empty: 'M5 9h14v10H5zM8 9V6h8v3M9 14h6', // an empty shelf
+  fresh: FIT.fresh,
+  closed: 'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3', // padlock
+};
+
 const Icon = ({ d, className = 'size-5' }: { d: string; className?: string }) => (
   <svg {...SVG} className={`${className} shrink-0`}><path d={d} /></svg>
 );
@@ -33,6 +46,10 @@ export const KindGlyph = ({ kind, className }: { kind: PlaceKind; className?: st
 export const BulkKindGlyph = ({ kind }: { kind: BulkKind }) => <Icon d={BULK[kind]} />;
 export const FitGlyph = ({ fit }: { fit: PlaceFit }) => <Icon d={FIT[fit]} className="size-4" />;
 export const AccessGlyph = ({ access }: { access: PlaceAccess }) => <Icon d={ACCESS[access]} className="size-4" />;
+export const DietGlyph = ({ diet }: { diet: DietTag }) => <Icon d={DIET[diet]} className="size-4" />;
+export const NoteGlyph = ({ kind }: { kind: PlaceNoteKind }) => <Icon d={NOTE[kind]} className="size-4" />;
+/** A card with a person on it. */
+export const IdGlyph = () => <Icon d="M3 6h18v12H3zM8.5 10.5v.01M6 16c.5-1.5 1.5-2 2.5-2s2 .5 2.5 2M14 10h4M14 14h4" className="size-4" />;
 export const ClockGlyph = () => <Icon d="M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" className="size-4" />;
 export const PinGlyph = () => <Icon d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11zM12 12.5v.01" />;
 export const WarnGlyph = () => <Icon d="M12 4l9 16H3zM12 10v4M12 17v.01" className="size-4" />;

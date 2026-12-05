@@ -1,9 +1,10 @@
 import { useId, useState } from 'react';
-import { activeNotices, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { activeNotices, latestNoteFor, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
 import { distanceText, priceText, shortDate } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { ExternalLink } from './ExternalLink';
 import { NearbyMapsLink } from './NearbyMapsLink';
+import { DietList, IdNeeded, LatestNote, NoteControl } from './NearbyRelief';
 import { AccessGlyph, Chevron, ClockGlyph, FitGlyph, KindGlyph, PriceDots, WarnGlyph } from './placeIcons';
 
 export const KIND: Record<PlaceKind, string> = {
@@ -46,13 +47,29 @@ export function hourLines(hours: string): string[] {
  * and a round Maps button. Details opens the note, full hours, notices, the check date and the source.
  * The Maps link names the place only, never the person.
  */
-export function NearbyPlaceRow({ item, today, level = 2, source }: { item: RankedPlace; today?: string; level?: 2 | 3; source?: PlaceSourceRecord }) {
+/** Kinds where a visit note (empty, fresh produce, closed) makes sense. */
+const NOTE_KINDS: ReadonlySet<PlaceKind> = new Set(['food-relief', 'community-meal', 'social-supermarket', 'co-op']);
+
+interface RowProps {
+  item: RankedPlace;
+  today?: string;
+  level?: 2 | 3;
+  source?: PlaceSourceRecord;
+  /** The person's private visit notes (device only). With `onNotesChange` they can add and remove notes here. */
+  notes?: PlaceNote[];
+  onNotesChange?: (next: PlaceNote[]) => void;
+  newId?: () => string;
+}
+
+export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesChange, newId }: RowProps) {
   const t = useT();
   const Heading = level === 3 ? 'h3' : 'h2';
   const { place: p, metres } = item;
   const now = today ?? melbourneToday();
   const notices = activeNotices(p, now);
   const priceState = p.prices ? pricesState(p.prices, now) : 'hidden';
+  const myNote = latestNoteFor(notes, p.id);
+  const canNote = !!onNotesChange && NOTE_KINDS.has(p.kind);
   const soon = notices.find((n) => endsSoon(n, now));
   const [open, setOpen] = useState(false);
   const detailsId = useId();
@@ -72,11 +89,13 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
         <span className="inline-flex items-center gap-1.5"><PriceDots band={p.priceBand} />{priceText(t, p)}</span>
         {p.fit.map((f) => <span key={f} className="inline-flex items-center gap-1"><FitGlyph fit={f} />{t(keyOf('place.fit', f))}</span>)}
         <span className="inline-flex items-center gap-1"><AccessGlyph access={p.access} />{t(keyOf('place.access', p.access))}</span>
+        {p.idNeeded && <IdNeeded />}
       </p>
       <p className="flex items-center gap-1.5 text-sm">
         <ClockGlyph />
         {p.hours ? <span><span className="sr-only">{t('place.hoursSr')} </span>{hoursSummary(p.hours)}</span> : <span className="text-muted">{t('place.noHours')}</span>}
       </p>
+      {myNote && <LatestNote note={myNote} />}
       {soon && (
         <p className="flex items-center gap-1.5 text-sm font-semibold">
           <WarnGlyph />
@@ -97,6 +116,7 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
       <div id={detailsId} hidden={!open}>
         <div className="grid justify-items-start gap-2 pb-2 text-sm text-pretty">
           {p.note && <p>{p.note}</p>}
+          {p.diet && <DietList tags={p.diet.tags} checked={p.diet.checked} />}
           {p.prices && priceState !== 'hidden' && (
             <p>
               <span className="font-semibold">{t('place.menu')} </span>{pricesText(p.prices)}{' '}
@@ -115,6 +135,7 @@ export function NearbyPlaceRow({ item, today, level = 2, source }: { item: Ranke
               {hourLines(p.hours).map((line) => <p key={line}>{line}</p>)}
             </div>
           )}
+          {canNote && <NoteControl placeId={p.id} name={p.name} notes={notes ?? []} onChange={onNotesChange} today={now} newId={newId} />}
           <p className="text-xs text-muted">{t('place.checked', { date: checkedOn(p.checked) })}</p>
           {source && <ExternalLink href={source.url}>{source.publisher}</ExternalLink>}
         </div>

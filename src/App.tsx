@@ -42,7 +42,7 @@ const Nearby = lazyWithRetry(() => import('./ui/Nearby').then((m) => ({ default:
 import { useNow } from './ui/useNow';
 
 /** The profile with one optional field set, or with the key removed when there is nothing to keep. */
-function withOptional<K extends 'foodProfile' | 'culturalMeals' | 'tradeoffs' | 'prices'>(profile: Profile, key: K, value: Profile[K] | undefined): Profile {
+function withOptional<K extends 'foodProfile' | 'culturalMeals' | 'tradeoffs' | 'prices' | 'placeNotes'>(profile: Profile, key: K, value: Profile[K] | undefined): Profile {
   const { [key]: _dropped, ...rest } = profile;
   return value === undefined ? rest : { ...rest, [key]: value };
 }
@@ -259,7 +259,13 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
             <SupportPanel suburb={profile.suburb} />
           )}
 
-          {!creating && view === 'nearby' && <Nearby score={profile.score} profileSuburb={profile.suburb} onNavigate={setView} />}
+          {!creating && view === 'nearby' && (
+            <Nearby
+              score={profile.score} profileSuburb={profile.suburb} onNavigate={setView}
+              placeNotes={profile.placeNotes}
+              onNotesChange={(next) => update(withOptional(profile, 'placeNotes', next.length > 0 ? next : undefined))}
+            />
+          )}
 
           {!creating && view === 'number' && (
             <div className="grid gap-3">

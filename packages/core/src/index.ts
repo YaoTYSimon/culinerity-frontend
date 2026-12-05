@@ -37,6 +37,7 @@ export * from './places/rowSummary';
 export * from './places/bulk';
 export * from './places/register';
 export * from './places/prices';
+export * from './places/notes';
 export * from './places/whereToGet';
 export * from './places/source';
 export * from './sources/mock/mockPlaceSource';

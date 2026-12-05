@@ -3,6 +3,21 @@ export type PriceBand = 'free' | 'budget' | 'mid' | 'pricier';
 export type PlaceFit = 'fresh' | 'packaged' | 'meals';
 export type PlaceAccess = 'open' | 'referral' | 'membership';
 
+/** Dietary needs a place's own page says it caters for. Absent on a place means "not stated", never "no". */
+export const DIET_TAGS = ['halal', 'vegetarian', 'vegan', 'gluten-free', 'kosher'] as const;
+export type DietTag = (typeof DIET_TAGS)[number];
+
+/** A fact the operator's own page states: which source says it and the day that page was read. */
+export interface PlaceStatement {
+  sourceId: string;
+  /** ISO date (YYYY-MM-DD). */
+  checked: string;
+}
+
+export interface PlaceDiet extends PlaceStatement {
+  tags: DietTag[];
+}
+
 export interface PlaceSourceRecord {
   id: string;
   publisher: string;
@@ -50,6 +65,10 @@ export interface Place {
   notices?: PlaceNotice[];
   /** Last day (YYYY-MM-DD, inclusive) the source says this runs; the place is not listed after it. */
   endsOn?: string;
+  /** Diets the place's own page says it caters for. Never inferred from the name; absent means not stated. */
+  diet?: PlaceDiet;
+  /** Present only when the place's own page says ID must be shown or brought. Absent means not stated. */
+  idNeeded?: PlaceStatement;
   sourceId: string;
   verification: 'primary' | 'secondary';
   /** ISO date (YYYY-MM-DD) the source was last read. */

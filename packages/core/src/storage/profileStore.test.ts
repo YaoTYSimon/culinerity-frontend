@@ -185,3 +185,16 @@ describe('sanitizeProfile what-if fields', () => {
     expect(parseProfile(JSON.stringify(p))).toEqual(p);
   });
 });
+
+describe('sanitizeProfile placeNotes (private, device only)', () => {
+  const note = { id: 'n1', placeId: 'p1', kind: 'empty', day: '2026-12-01' };
+  it('keeps valid notes, drops junk and leaves the field absent when none are valid', () => {
+    expect(sanitizeProfile({ placeNotes: [note, { id: 'x', placeId: 'p', kind: 'free text', day: '2026-12-01' }, 4] }).placeNotes).toEqual([note]);
+    expect('placeNotes' in sanitizeProfile({ placeNotes: [{ nope: 1 }] })).toBe(false);
+    expect('placeNotes' in sanitizeProfile({ score: 40 })).toBe(false);
+  });
+  it('survives parseProfile', () => {
+    const p = sanitizeProfile({ placeNotes: [note] });
+    expect(parseProfile(JSON.stringify(p))).toEqual(p);
+  });
+});

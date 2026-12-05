@@ -51,7 +51,7 @@ export const REGISTER_READ_ON = REGISTER_FETCHED;
  * leaves it out, and a Type pick needs "Cafes and takeaway".
  */
 export function registerMatches(f: PlaceFilters): boolean {
-  if (f.checkedOnly || f.cost.length > 0 || f.access.length > 0 || f.food.length > 0) return false;
+  if (f.checkedOnly || f.cost.length > 0 || f.access.length > 0 || f.food.length > 0 || f.diet.length > 0) return false;
   return f.type.length === 0 || f.type.includes('eatery');
 }
 

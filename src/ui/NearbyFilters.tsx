@@ -21,6 +21,7 @@ const isOn = (f: PlaceFilters, group: FilterGroupId, value: string): boolean => 
     case 'cost': return (f.cost as string[]).includes(value);
     case 'food': return (f.food as string[]).includes(value);
     case 'access': return (f.access as string[]).includes(value);
+    case 'diet': return (f.diet as string[]).includes(value);
     case 'checked': return f.checkedOnly;
   }
 };
