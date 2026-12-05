@@ -3,6 +3,7 @@ import type { PantryState, ShoppingEntry } from '../pantry/types';
 import type { PlaceNote } from '../places/notes';
 import type { PriceEntry } from '../prices/types';
 import type { TradeoffEntry } from '../tradeoffs/types';
+import type { PaydayLast } from '../payday/plan';
 import type { SavedWhatIf } from '../whatif/saved';
 
 /** Australian dollars. */
@@ -59,6 +60,8 @@ export interface Profile {
   placeNotes?: PlaceNote[];
   /** Saved what-if changes (inputs only). Optional, device-only. Absent when empty. */
   whatIfScenarios?: SavedWhatIf[];
+  /** The last Until payday numbers, kept only when the person pressed Remember. Optional, device-only. */
+  paydayLast?: PaydayLast;
 }
 
 export interface PricePoint {

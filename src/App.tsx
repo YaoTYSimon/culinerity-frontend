@@ -35,6 +35,7 @@ const CookView = lazyWithRetry(() => import('./ui/CookView').then((m) => ({ defa
 const PantryView = lazyWithRetry(() => import('./ui/PantryView').then((m) => ({ default: m.PantryView })));
 const TradeoffsView = lazyWithRetry(() => import('./ui/TradeoffsView').then((m) => ({ default: m.TradeoffsView })));
 const WhatIfView = lazyWithRetry(() => import('./ui/WhatIfView').then((m) => ({ default: m.WhatIfView })));
+const PaydayView = lazyWithRetry(() => import('./ui/PaydayView').then((m) => ({ default: m.PaydayView })));
 const PricesView = lazyWithRetry(() => import('./ui/PricesView').then((m) => ({ default: m.PricesView })));
 const FoodSafetyView = lazyWithRetry(() => import('./ui/FoodSafetyView').then((m) => ({ default: m.FoodSafetyView })));
 const PolicyView = lazyWithRetry(() => import('./ui/PolicyView').then((m) => ({ default: m.PolicyView })));
@@ -247,6 +248,10 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
               onOpenSupport={() => setView('support')}
               onOpenNearby={() => setView('nearby')}
             />
+          )}
+
+          {!creating && view === 'payday' && (
+            <PaydayView key={auth?.current?.id ?? 'guest'} profile={profile} onChange={update} onOpenSupport={() => setView('support')} />
           )}
 
           {!creating && view === 'foodsafety' && <FoodSafetyView />}

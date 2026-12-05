@@ -40,6 +40,7 @@ export const GROUPS: { id: string; heading: string; items: { to: MenuTarget; lab
       { to: 'budget', label: 'Budget' },
       { to: 'prices', label: 'My prices' },
       { to: 'whatif', label: 'What if' },
+      { to: 'payday', label: 'Until payday' },
       { to: 'tradeoffs', label: 'Trade-offs' },
     ],
   },

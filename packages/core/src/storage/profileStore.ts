@@ -8,6 +8,7 @@ import { sanitizePantry, sanitizeShopping } from '../pantry/sanitize';
 import { sanitizePrices } from '../prices/entries';
 import { sanitizeTradeoffs } from '../tradeoffs/entries';
 import { LIMITS } from '../whatif/scenario';
+import { sanitizePaydayLast } from '../payday/plan';
 import { sanitizeWhatIfs } from '../whatif/saved';
 import { toCents } from '../whatif/units';
 import { isWeekSwap, MAX_WEEK_SWAPS } from '../domain/week';
@@ -77,6 +78,8 @@ export function sanitizeProfile(value: unknown): Profile {
     const scenarios = sanitizeWhatIfs(v.whatIfScenarios);
     if (scenarios.length > 0) out.whatIfScenarios = scenarios;
   }
+  const payday = sanitizePaydayLast(v.paydayLast);
+  if (payday) out.paydayLast = payday;
   return out;
 }
 
