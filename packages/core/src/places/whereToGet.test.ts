@@ -107,6 +107,12 @@ describe('whereToGet', () => {
     expect(out.checkedEateries[0]!.distanceM).toBeGreaterThan(2900);
     expect(out.eateries.map((x) => x.place.name)).toEqual(['Nugget Shop']);
   });
+  it('leaves out a checked venue whose source-stated end date has passed', () => {
+    const ended = { ...chk('gone', 'Gills Fish', 'Menu names fish and chicken nuggets.', 100), endsOn: '2026-12-02' };
+    const open = { ...chk('kept', 'Gills Fish Two', 'Menu names fish and chicken nuggets.', 200), endsOn: '2026-12-10' };
+    const out = whereToGet([], 'chicken-nuggets', 3, { checked: [ended, open], origin: here, today: '2026-12-06' });
+    expect(out.checkedEateries.map((x) => x.place.id)).toEqual(['kept']);
+  });
   it('gives no checked eateries without an origin or for a shop-bought craving', () => {
     const checked = [chk('far', 'Gills Fish', 'Menu names fish and chicken nuggets.', 300)];
     expect(whereToGet([], 'chicken-nuggets', 3, { checked }).checkedEateries).toEqual([]);

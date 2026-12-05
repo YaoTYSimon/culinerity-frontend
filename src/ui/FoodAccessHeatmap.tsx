@@ -109,7 +109,7 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
       'Culinerity: food access by council. Made on this device; nothing was sent anywhere.',
       `Made on ${iso(now)}. Counts are places we checked, not all provision; a council with fewer checked places may still have plenty of help.`,
       `Checked places counted: ${ACCESS_KINDS.join(', ')}. Places that have ended are left out. Each is placed in the council its coordinates fall in.`,
-      ...buildDataLicences(null).filter((l) => l.id === 'vicmap-lga' || l.id === 'abs-erp' || l.id === 'abs-seifa').map((l) => `${l.label}: ${l.text} ${l.url}`),
+      ...licences.map((l) => `${l.label}: ${l.text} ${l.url}`),
     ];
     saveText(`culinerity-food-access-${iso(now)}.csv`, buildAccessCsv(needRows, countKindsByCouncil(running), header));
   };

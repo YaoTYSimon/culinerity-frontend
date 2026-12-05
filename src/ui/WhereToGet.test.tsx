@@ -54,6 +54,8 @@ describe('WhereToGet council census group', () => {
     expect(within(list).getByText('Census Pizzeria')).toBeInTheDocument();
     expect(within(list).getByRole('link', { name: 'Open Census Pizzeria in Maps' })).toBeInTheDocument();
     expect(screen.queryByText('Census Noodles')).toBeNull();
+    // CC BY: the council is named wherever its places are shown.
+    expect(screen.getByText('City of Melbourne, census 2024. Not checked by us.')).toBeInTheDocument();
   });
   it('shows nothing for a shop-bought craving, and nothing once the register is a year old', async () => {
     mount('chocolate', CENSUS);
