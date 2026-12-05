@@ -667,6 +667,7 @@ export const hi: Language['messages'] = {
   'tradition.thai': 'थाई',
   'tradition.turkish': 'तुर्की',
   'tradition.vietnamese': 'वियतनामी',
+  'tradition.west-african': 'पश्चिम अफ़्रीकी',
   'tradition.other': 'अन्य',
   'occasion.ramadan': 'रमज़ान',
   'occasion.eid-al-fitr': 'ईद-उल-फ़ित्र',

@@ -651,6 +651,7 @@ export const yue: Language['messages'] = {
   'tradition.thai': '泰國菜',
   'tradition.turkish': '土耳其菜',
   'tradition.vietnamese': '越南菜',
+  'tradition.west-african': '西非菜',
   'tradition.other': '其他',
   'occasion.ramadan': '齋戒月',
   'occasion.eid-al-fitr': '開齋節',

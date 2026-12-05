@@ -3,9 +3,10 @@ import { calendar, culturalSources, labelFor, lastCalendarEnd, occasionDefs, tra
 import { OCCASION_IDS } from '../food/types';
 
 describe('cultural source', () => {
-  it('lists the 21 starter traditions alphabetically by label', () => {
+  it('lists the 22 starter traditions alphabetically by label', () => {
     const t = traditions();
-    expect(t).toHaveLength(21);
+    expect(t).toHaveLength(22);
+    expect(t.map((x) => x.id)).toContain('west-african');
     const labels = t.map((x) => x.label);
     expect(labels).toEqual([...labels].sort((a, b) => a.localeCompare(b, 'en')));
   });

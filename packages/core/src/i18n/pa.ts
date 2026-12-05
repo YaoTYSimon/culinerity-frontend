@@ -659,6 +659,7 @@ export const pa: Language['messages'] = {
   'tradition.thai': 'ਥਾਈ',
   'tradition.turkish': 'ਤੁਰਕੀ',
   'tradition.vietnamese': 'ਵੀਅਤਨਾਮੀ',
+  'tradition.west-african': 'ਪੱਛਮੀ ਅਫ਼ਰੀਕੀ',
   'tradition.other': 'ਹੋਰ',
   'occasion.ramadan': 'ਰਮਜ਼ਾਨ',
   'occasion.eid-al-fitr': 'ਈਦ-ਉਲ-ਫ਼ਿਤਰ',

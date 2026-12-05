@@ -651,6 +651,7 @@ export const es: Language['messages'] = {
   'tradition.thai': 'Tailandesa',
   'tradition.turkish': 'Turca',
   'tradition.vietnamese': 'Vietnamita',
+  'tradition.west-african': 'De África occidental',
   'tradition.other': 'Otra',
   'occasion.ramadan': 'Ramadán',
   'occasion.eid-al-fitr': 'Eid al-Fitr',

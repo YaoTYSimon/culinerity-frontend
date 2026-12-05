@@ -252,4 +252,10 @@ export const viNames: Names = {
   'shakshuka': 'Shakshuka (trứng sốt cà chua)',
   'congee': 'Cháo trắng',
   'egg-and-veg-fried-rice': 'Cơm chiên trứng',
+  'pho-ga': 'Phở gà (phở gà)',
+  'laksa-home': 'Laksa (đậu phụ, trứng và giá)',
+  'dolmades': 'Dolmades (lá nho cuốn cơm)',
+  'jollof-rice': 'Cơm Jollof',
+  'githeri': 'Githeri (ngô và đậu)',
+  'drovers-damper': 'Bánh mì damper kiểu Úc',
 };

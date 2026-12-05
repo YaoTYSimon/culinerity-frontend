@@ -253,4 +253,10 @@ export const trNames: Names = {
   'shakshuka': 'Şakşuka (domatesli yumurta)',
   'congee': 'Kongi (pirinç lapası)',
   'egg-and-veg-fried-rice': 'Yumurtalı kızarmış pilav',
+  'pho-ga': 'Phở gà (tavuklu noodle çorbası)',
+  'laksa-home': 'Laksa (tofu, yumurta ve filiz)',
+  'dolmades': 'Dolmades (yaprak sarma)',
+  'jollof-rice': 'Jollof pilavı',
+  'githeri': 'Githeri (mısır ve fasulye)',
+  'drovers-damper': 'Çoban ekmeği (Avustralya damper)',
 };

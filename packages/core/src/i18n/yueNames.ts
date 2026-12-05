@@ -253,4 +253,10 @@ export const yueNames: Names = {
   'shakshuka': '沙克舒卡（茄汁蛋）',
   'congee': '白粥',
   'egg-and-veg-fried-rice': '蛋炒飯',
+  'pho-ga': '越南雞肉河粉（Phở gà）',
+  'laksa-home': '叻沙（豆腐、蛋同芽菜）',
+  'dolmades': '葡萄葉飯卷（Dolmades）',
+  'jollof-rice': '西非紅茄飯（Jollof）',
+  'githeri': '肯雅粟米豆煲（Githeri）',
+  'drovers-damper': '牧人麵包（Damper，澳洲）',
 };

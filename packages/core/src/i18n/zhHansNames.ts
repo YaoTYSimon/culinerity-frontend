@@ -253,4 +253,10 @@ export const zhHansNames: Names = {
   'shakshuka': '沙克舒卡（番茄蛋）',
   'congee': '白粥（粥）',
   'egg-and-veg-fried-rice': '蛋炒饭',
+  'pho-ga': '越南鸡肉河粉（Phở gà）',
+  'laksa-home': '叻沙（豆腐、蛋和豆芽）',
+  'dolmades': '葡萄叶包饭（Dolmades）',
+  'jollof-rice': '西非红烩饭（Jollof）',
+  'githeri': '肯尼亚玉米豆子煲（Githeri）',
+  'drovers-damper': '牧民面包（Damper，澳大利亚）',
 };

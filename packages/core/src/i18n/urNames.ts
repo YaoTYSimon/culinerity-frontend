@@ -253,4 +253,10 @@ export const urNames: Names = {
   'shakshuka': 'شکشوکا',
   'congee': 'کانجی (چاول کی لپسی)',
   'egg-and-veg-fried-rice': 'انڈا فرائیڈ رائس',
+  'pho-ga': 'فو گا (چکن نوڈل سوپ)',
+  'laksa-home': 'لکسا (ٹوفو، انڈا اور انکرے)',
+  'dolmades': 'ڈولمادیس (بھرے ہوئے انگور کے پتے)',
+  'jollof-rice': 'جولوف چاول',
+  'githeri': 'گیتھیری (مکئی اور پھلیاں)',
+  'drovers-damper': 'ڈروور کی ڈیمپر روٹی',
 };

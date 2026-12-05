@@ -253,4 +253,10 @@ export const arNames: Names = {
   'shakshuka': 'شكشوكة',
   'congee': 'جوي (عصيدة أرز صينية)',
   'egg-and-veg-fried-rice': 'أرز مقلي بالبيض',
+  'pho-ga': 'فو غا (شوربة نودلز بالدجاج)',
+  'laksa-home': 'لاكسا (توفو وبيض وبراعم)',
+  'dolmades': 'دولماديس (ورق عنب محشي)',
+  'jollof-rice': 'أرز جولوف',
+  'githeri': 'غيثيري (ذرة وفاصوليا)',
+  'drovers-damper': 'خبز دامبر الأسترالي',
 };

@@ -18,7 +18,8 @@ describe('Home dishes', () => {
     const pills = within(screen.getByRole('region', { name: 'Pick a cuisine' })).getAllByRole('button');
     expect(pills).toHaveLength(homeCuisines().length);
     expect(screen.getByRole('button', { name: 'Vietnamese' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /African|Pacific|Australian/ })).toBeNull();
+    for (const name of ['West African', 'East African', 'Australian home cooking']) expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Pacific/ })).toBeNull();
   });
 
   it('goes cuisine, dish, recipe with the sample cost per serve and where to buy', async () => {
@@ -36,6 +37,26 @@ describe('Home dishes', () => {
     expect(screen.getByRole('button', { name: 'Shakshuka' })).toHaveFocus();
     await user.click(screen.getByRole('button', { name: 'All cuisines' }));
     expect(screen.getByRole('button', { name: 'Lebanese and Levantine' })).toHaveFocus();
+  });
+
+  it('opens jollof rice from West African with its sample cost and the Wikibooks credit', async () => {
+    const user = show();
+    await user.click(screen.getByRole('button', { name: 'West African' }));
+    const cost = recipeCostPerServeCents(allRecipes().find((r) => r.id === 'jollof-rice')!, priceTable())!;
+    expect(screen.getAllByText(`About $${(cost / 100).toFixed(2)} a serve (sample data)`).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole('button', { name: 'Jollof rice' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Jollof rice' })).toBeInTheDocument();
+    expect(screen.getByText(/Ingredient list from "Cookbook:Jollof Rice".*CC BY-SA 4\.0\. Method written by us\./)).toBeInTheDocument();
+  });
+
+  it('shows the new dishes under their cuisines, with chicken pho hidden for a vegetarian', async () => {
+    const food = { traditions: [], rules: ['vegetarian' as const], allergies: [], occasions: [], dismissed: [] };
+    const user = show({ foodProfile: food });
+    await user.click(screen.getByRole('button', { name: 'Vietnamese' }));
+    expect(screen.queryByRole('button', { name: /Phở gà/ })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'All cuisines' }));
+    await user.click(screen.getByRole('button', { name: 'Greek' }));
+    expect(screen.getByRole('button', { name: /Dolmades/ })).toBeInTheDocument();
   });
 
   it("hides dishes that break the person's food rules", async () => {
