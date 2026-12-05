@@ -3738,6 +3738,135 @@ export const culturalData: CulturalData = {
         ],
         "unitLabel": "6 puffs (about 100 g)",
         "kind": "craving"
+      },
+      {
+        "id": "cheese-bacon-roll",
+        "name": "Cheese and bacon roll (bakery)",
+        "category": "bakery",
+        "keywords": [
+          "cheese and bacon roll",
+          "bacon and cheese roll",
+          "cheese bacon roll",
+          "cheese and bacon bun",
+          "savoury roll"
+        ],
+        "unitLabel": "1 roll (about 120 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "damper",
+        "name": "Damper with golden syrup",
+        "category": "bakery",
+        "keywords": [
+          "damper",
+          "damper and golden syrup",
+          "bush bread",
+          "camp oven bread",
+          "soda bread"
+        ],
+        "unitLabel": "1 slice with syrup (about 95 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "honeycomb-bar",
+        "name": "Honeycomb chocolate bar (Violet Crumble or Crunchie style)",
+        "category": "packaged snack",
+        "keywords": [
+          "violet crumble",
+          "crunchie",
+          "honeycomb bar",
+          "honeycomb chocolate",
+          "chocolate honeycomb"
+        ],
+        "unitLabel": "1 bar (about 35 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "fruit-custard",
+        "name": "Canned fruit and custard",
+        "category": "dessert",
+        "keywords": [
+          "fruit and custard",
+          "canned fruit and custard",
+          "tinned fruit and custard",
+          "peaches and custard",
+          "fruit salad and custard",
+          "school dessert"
+        ],
+        "unitLabel": "1 bowl (about 240 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "sultana-bran",
+        "name": "Sultana Bran with milk",
+        "category": "cafe food",
+        "keywords": [
+          "sultana bran",
+          "bran flakes",
+          "bran cereal",
+          "fibre cereal",
+          "cereal and milk"
+        ],
+        "unitLabel": "1 bowl with milk (about 190 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "rissoles",
+        "name": "Rissoles (beef patties) with sauce",
+        "category": "takeaway meal",
+        "keywords": [
+          "rissoles",
+          "rissole",
+          "beef rissoles",
+          "meat patties",
+          "homestyle rissoles",
+          "canteen rissole"
+        ],
+        "unitLabel": "2 rissoles with sauce (about 155 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "fish-fingers",
+        "name": "Fish fingers with sauce",
+        "category": "takeaway meal",
+        "keywords": [
+          "fish fingers",
+          "fish finger",
+          "crumbed fish",
+          "kids fish",
+          "fish sticks"
+        ],
+        "unitLabel": "4 fish fingers with sauce (about 115 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "cupcake",
+        "name": "Iced cupcake",
+        "category": "bakery",
+        "keywords": [
+          "cupcake",
+          "cupcakes",
+          "iced cupcake",
+          "fairy cake",
+          "party cake",
+          "birthday cupcake"
+        ],
+        "unitLabel": "1 cupcake (about 70 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "fruit-cake",
+        "name": "Fruit cake (Christmas cake slice)",
+        "category": "bakery",
+        "keywords": [
+          "fruit cake",
+          "christmas cake",
+          "rich fruit cake",
+          "fruitcake",
+          "cake slice"
+        ],
+        "unitLabel": "1 slice (about 80 g)",
+        "kind": "craving"
       }
     ],
     "prices": [
@@ -6348,6 +6477,150 @@ export const culturalData: CulturalData = {
         "unitLabel": "6 puffs (about 100 g)",
         "observedAt": "2026-10-28",
         "isSample": true
+      },
+      {
+        "itemId": "cheese-bacon-roll",
+        "store": "Coles",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 roll (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cheese-bacon-roll",
+        "store": "Woolworths",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 roll (about 120 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "damper",
+        "store": "Coles",
+        "pricePerServe": 2,
+        "unitLabel": "1 slice with syrup (about 95 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "damper",
+        "store": "Woolworths",
+        "pricePerServe": 2,
+        "unitLabel": "1 slice with syrup (about 95 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "honeycomb-bar",
+        "store": "Coles",
+        "pricePerServe": 2.2,
+        "unitLabel": "1 bar (about 35 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "honeycomb-bar",
+        "store": "Woolworths",
+        "pricePerServe": 2.2,
+        "unitLabel": "1 bar (about 35 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fruit-custard",
+        "store": "Coles",
+        "pricePerServe": 2,
+        "unitLabel": "1 bowl (about 240 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fruit-custard",
+        "store": "Woolworths",
+        "pricePerServe": 2,
+        "unitLabel": "1 bowl (about 240 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "sultana-bran",
+        "store": "Coles",
+        "pricePerServe": 1.5,
+        "unitLabel": "1 bowl with milk (about 190 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "sultana-bran",
+        "store": "Woolworths",
+        "pricePerServe": 1.5,
+        "unitLabel": "1 bowl with milk (about 190 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "rissoles",
+        "store": "Coles",
+        "pricePerServe": 4,
+        "unitLabel": "2 rissoles with sauce (about 155 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "rissoles",
+        "store": "Woolworths",
+        "pricePerServe": 4,
+        "unitLabel": "2 rissoles with sauce (about 155 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fish-fingers",
+        "store": "Coles",
+        "pricePerServe": 3.5,
+        "unitLabel": "4 fish fingers with sauce (about 115 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fish-fingers",
+        "store": "Woolworths",
+        "pricePerServe": 3.5,
+        "unitLabel": "4 fish fingers with sauce (about 115 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cupcake",
+        "store": "Coles",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 cupcake (about 70 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cupcake",
+        "store": "Woolworths",
+        "pricePerServe": 3.5,
+        "unitLabel": "1 cupcake (about 70 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fruit-cake",
+        "store": "Coles",
+        "pricePerServe": 4,
+        "unitLabel": "1 slice (about 80 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "fruit-cake",
+        "store": "Woolworths",
+        "pricePerServe": 4,
+        "unitLabel": "1 slice (about 80 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
       }
     ],
     "nutrition": [
@@ -7731,6 +8004,78 @@ export const culturalData: CulturalData = {
         "fibreG": 1.6,
         "sugarG": 25.4,
         "sodiumMg": 391
+      },
+      {
+        "itemId": "cheese-bacon-roll",
+        "energyKj": 1408,
+        "proteinG": 19.9,
+        "fibreG": 2.2,
+        "sugarG": 2.8,
+        "sodiumMg": 918
+      },
+      {
+        "itemId": "damper",
+        "energyKj": 1048,
+        "proteinG": 6,
+        "fibreG": 2.6,
+        "sugarG": 13.6,
+        "sodiumMg": 524
+      },
+      {
+        "itemId": "honeycomb-bar",
+        "energyKj": 620,
+        "proteinG": 0.9,
+        "fibreG": 0.1,
+        "sugarG": 22.5,
+        "sodiumMg": 91
+      },
+      {
+        "itemId": "fruit-custard",
+        "energyKj": 733,
+        "proteinG": 4.7,
+        "fibreG": 3.1,
+        "sugarG": 26.5,
+        "sodiumMg": 70
+      },
+      {
+        "itemId": "sultana-bran",
+        "energyKj": 961,
+        "proteinG": 8.9,
+        "fibreG": 5.9,
+        "sugarG": 17.9,
+        "sodiumMg": 160
+      },
+      {
+        "itemId": "rissoles",
+        "energyKj": 1806,
+        "proteinG": 29.5,
+        "fibreG": 2.2,
+        "sugarG": 4.1,
+        "sodiumMg": 1133
+      },
+      {
+        "itemId": "fish-fingers",
+        "energyKj": 1116,
+        "proteinG": 14,
+        "fibreG": 1.4,
+        "sugarG": 5.3,
+        "sodiumMg": 472
+      },
+      {
+        "itemId": "cupcake",
+        "energyKj": 1048,
+        "proteinG": 3.5,
+        "fibreG": 0.5,
+        "sugarG": 32.5,
+        "sodiumMg": 137
+      },
+      {
+        "itemId": "fruit-cake",
+        "energyKj": 1029,
+        "proteinG": 3,
+        "fibreG": 2.2,
+        "sugarG": 32.1,
+        "sodiumMg": 108
       }
     ],
     "swaps": [
@@ -9191,6 +9536,186 @@ export const culturalData: CulturalData = {
       },
       {
         "cravingId": "loukoumades",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "cheese-bacon-roll",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "cheese-bacon-roll",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "cheese-bacon-roll",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "cheese-bacon-roll",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "Beef mince and grated veg baked in puff pastry, made as a batch for the freezer."
+      },
+      {
+        "cravingId": "damper",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "damper",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "damper",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "damper",
+        "alternativeId": "anzac-biscuits-home",
+        "note": "Oats, flour, coconut and golden syrup baked at home in one big batch."
+      },
+      {
+        "cravingId": "honeycomb-bar",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "honeycomb-bar",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "honeycomb-bar",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "honeycomb-bar",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "fruit-custard",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "fruit-custard",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "fruit-custard",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "fruit-custard",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "sultana-bran",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "sultana-bran",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "sultana-bran",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "sultana-bran",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "rissoles",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked, with spinach through them."
+      },
+      {
+        "cravingId": "rissoles",
+        "alternativeId": "chicken-veg-nuggets",
+        "note": "Chicken mince and grated veg shaped into nuggets, with a yoghurt and parsley dip."
+      },
+      {
+        "cravingId": "rissoles",
+        "alternativeId": "beef-veg-sausage-rolls",
+        "note": "Beef mince and grated veg baked in puff pastry, made as a batch for the freezer."
+      },
+      {
+        "cravingId": "rissoles",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "fish-fingers",
+        "alternativeId": "chicken-veg-nuggets",
+        "note": "Chicken mince and grated veg shaped into nuggets, with a yoghurt and parsley dip."
+      },
+      {
+        "cravingId": "fish-fingers",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked, with spinach through them."
+      },
+      {
+        "cravingId": "fish-fingers",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "fish-fingers",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "cupcake",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "cupcake",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "cupcake",
+        "alternativeId": "banana-blueberry-pikelets",
+        "note": "Mashed banana and blueberries folded into a thick batter and pan-fried."
+      },
+      {
+        "cravingId": "cupcake",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "fruit-cake",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "fruit-cake",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "fruit-cake",
+        "alternativeId": "anzac-biscuits-home",
+        "note": "Oats, flour, coconut and golden syrup baked at home in one big batch."
+      },
+      {
+        "cravingId": "fruit-cake",
         "alternativeId": "tropical-frozen-yoghurt-bites",
         "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
       }
@@ -12881,6 +13406,178 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": false
         }
+      },
+      {
+        "itemId": "cheese-bacon-roll",
+        "traditions": [],
+        "flags": {
+          "halal": "no",
+          "kosher": "no",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "yes",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "damper",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "honeycomb-bar",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "fruit-custard",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "sultana-bran",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "rissoles",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "yes",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "fish-fingers",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "fish"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "cupcake",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "fruit-cake",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
       }
     ],
     "cravingIds": [
@@ -12970,7 +13667,16 @@ export const culturalData: CulturalData = {
       "sticky-date-pudding",
       "carrot-cake",
       "sponge-cake",
-      "loukoumades"
+      "loukoumades",
+      "cheese-bacon-roll",
+      "damper",
+      "honeycomb-bar",
+      "fruit-custard",
+      "sultana-bran",
+      "rissoles",
+      "fish-fingers",
+      "cupcake",
+      "fruit-cake"
     ]
   },
   "notFound": [
@@ -13001,6 +13707,7 @@ export const culturalData: CulturalData = {
     "[catalogue] Batch 6 (2026-12-05): nine AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05; the same file reproduced two existing rows exactly): hot dog F004389, hot cross bun F009792, sweet sandwich biscuit F001233, chocolate milk F005587, cream cheese F002444, squid F008828, breadcrumbs F001683, wrap bread F001415, apple pie F006679. Not added: iced coffee (no honest credited swap), jelly, cordial and energy drink (no credited swap passes the rules or none exists), croissant and danish (already found under the pastry craving), ramen (no broth row).",
     "[catalogue] Batch 7 (2026-12-06): seven AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05): latte F009796, energy drink F008421, croissant F003305, danish F010173, instant wheat noodles boiled undrained F006054, popcorn F006844, bagel F000233. Not added: jelly and cordial (no credited swap passes the rules), chicken parmigiana (a takeaway parmigiana with chips is over the $15 price ceiling and no sourced price exists).",
     "[catalogue] Batch 8 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): white bread toasted F001541, Vegemite F008785, canned spaghetti in tomato and cheese sauce F008737, crumpet toasted F003313, plain salted potato crisps F007193, jelly lollies F005236, ice cream wafer cone F003095, chocolate brownie F008273, caramel slice F008278, baked filo pastry F006496. Not added: samosa and Turkish delight (no AFCD row), frozen yoghurt (no AFCD row), potato cake (no AFCD row), meat pie variants, dim sim, kebab, bubble tea, fried rice and butter chicken (already cravings or covered by an existing craving's keywords), jelly and cordial (no credited swap passes), chicken parmigiana (over the price ceiling).",
-    "[catalogue] Batch 9 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): spinach and cheese pastry F006493, Weet-Bix F001844, Coco Pops F001807, naan F001647, meringue F005522, thickened cream F003270, sticky date pudding F007529, iced carrot cake F002100, jam and cream sponge F002177, cinnamon doughnut F003573. Not added: arancini, cannoli, tiramisu, dosa, chai latte, gulab jamun, jalebi, kunafa, shawarma, congee, mooncake, fry bread, hangi, kimchi fried rice, tteokbokki, roti, hoppers and injera (no AFCD row), Milo (already a keyword of the flavoured milk craving), pizza, burger and fried chicken (older cravings), dolmades (a low-energy dish with no sensible credited swap)."
+    "[catalogue] Batch 9 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): spinach and cheese pastry F006493, Weet-Bix F001844, Coco Pops F001807, naan F001647, meringue F005522, thickened cream F003270, sticky date pudding F007529, iced carrot cake F002100, jam and cream sponge F002177, cinnamon doughnut F003573. Not added: arancini, cannoli, tiramisu, dosa, chai latte, gulab jamun, jalebi, kunafa, shawarma, congee, mooncake, fry bread, hangi, kimchi fried rice, tteokbokki, roti, hoppers and injera (no AFCD row), Milo (already a keyword of the flavoured milk craving), pizza, burger and fried chicken (older cravings), dolmades (a low-energy dish with no sensible credited swap).",
+    "[catalogue] Batch 10 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): cheese and bacon bread roll F001373, homemade damper F001387, honeycomb centre milk chocolate bar F000296, canned fruit salad in juice F004141, vanilla custard F003442, Sultana Bran F001823, cooked beef rissole F005484, grilled crumbed fish finger F003896, iced sponge cupcake F002088, homemade fruit cake F002150. Not added: chicken salt chips, fairy bread (no sprinkles row), sausage in bread (covered by the hot dog craving), Violet Crumble by brand (added as a honeycomb bar), chocolate crackle and rum balls, iced Vo-Vo (no AFCD row), churros, waffles, crepes and funnel cake (no AFCD row), soft serve (covered by the ice cream craving), hot Milo (a keyword of flavoured milk), Cheezels (covered by the savoury snacks craving), samosa, Turkish delight, frozen yoghurt, jelly, cordial, chicken parmigiana and the other earlier drops."
   ]
 };
