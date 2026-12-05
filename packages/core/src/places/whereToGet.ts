@@ -88,7 +88,7 @@ export function whereToGet(
   ranked: RankedBulk[],
   cravingId: string,
   eateryCount = EATERY_COUNT,
-  checkedSource?: { checked: readonly Place[]; origin?: LatLng },
+  checkedSource?: { checked: readonly Place[]; origin?: LatLng; /** YYYY-MM-DD: a venue whose `endsOn` is before it is left out. */ today?: string },
 ): WhereToGet {
   const seen = new Set<SupermarketBrand>();
   const supermarkets: RankedBulk[] = [];
@@ -110,6 +110,7 @@ export function whereToGet(
       ? []
       : (checkedSource?.checked ?? [])
           .filter((p) => (p.kind as string) === 'takeaway' || (p.kind as string) === 'cafe-restaurant')
+          .filter((p) => !p.endsOn || !checkedSource?.today || p.endsOn >= checkedSource.today)
           .map((place) => ({ place, listed: listsDish(cravingId, place.note), distanceM: haversineMetres(origin, place) }))
           .filter((c) => c.distanceM <= CHECKED_MAX_M)
           .filter((c) => c.listed || servesCraving(cravingId, c.place.name))

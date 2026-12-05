@@ -62,6 +62,7 @@ function RegisterGroup({ rows }: { rows: RankedRegister[] }) {
     <div className="grid gap-3">
       <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind="takeaway" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</h3>
       <GroupNote text={t('bulk.groupText')} />
+      <p className="text-sm text-muted">{t('register.credit', { year: REGISTER_CENSUS_YEAR })}</p>
       <ul aria-labelledby={id} className="grid gap-4">
         {rows.map(({ place: p, distanceM }) => (
           <li key={p.id} className="flex items-start justify-between gap-3">
@@ -94,7 +95,7 @@ export function WhereToGet({ cravingId, profileSuburb, today, register }: { crav
     () => (origin ? bulkView(bulkState, origin, NO_FILTERS, today ?? melbourneToday()) : ({ mode: 'none' } as const)),
     [bulkState, origin, today],
   );
-  const found = useMemo(() => (view.mode === 'shown' ? whereToGet(view.ranked, cravingId, undefined, { checked: placeData.places, origin: origin ?? undefined }) : null), [view, cravingId, origin]);
+  const found = useMemo(() => (view.mode === 'shown' ? whereToGet(view.ranked, cravingId, undefined, { checked: placeData.places, origin: origin ?? undefined, today: today ?? melbourneToday() }) : null), [view, cravingId, origin, today]);
   // Bundled with the app, so it needs no request and shows even when the not-checked list is off; hidden once a year old.
   const census = useMemo(
     () => (origin && registerStaleness(today ?? melbourneToday()) !== 'hidden' ? registerEateries(register ?? registerPlaces(), origin, cravingId) : []),
