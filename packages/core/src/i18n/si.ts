@@ -651,6 +651,7 @@ export const si: Language['messages'] = {
   'tradition.thai': 'තායි',
   'tradition.turkish': 'තුර්කි',
   'tradition.vietnamese': 'වියට්නාම',
+  'tradition.west-african': 'බටහිර අප්‍රිකානු',
   'tradition.other': 'වෙනත්',
   'occasion.ramadan': 'රාමසාන්',
   'occasion.eid-al-fitr': 'ඊද් අල්-ෆිත්ර්',

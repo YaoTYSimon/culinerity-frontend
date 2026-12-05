@@ -98,6 +98,60 @@ export const recipesData: RecipesData = {
       "verification": "primary"
     },
     {
+      "id": "wikibooks-pho-ga",
+      "publisher": "Wikibooks Cookbook contributors",
+      "title": "Cookbook:Phở Gà (Vietnamese Chicken Noodle Soup) (ingredient list only; page last edited 21 June 2025). Read 2026-12-06. Left out (no AFCD row or price here): star anise, fennel seed, cardamom, cloves, fish sauce, basil, lime, chilli and hoisin; soy sauce stands in for fish sauce.",
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Ph%E1%BB%9F_G%C3%A0_(Vietnamese_Chicken_Noodle_Soup)",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Licence checked 2026-12-06: the Wikibooks API (action=query&meta=siteinfo&siprop=rightsinfo) returns \"Creative Commons Attribution-Share Alike 4.0\" (https://creativecommons.org/licenses/by-sa/4.0/deed.en) and the page footer states \"Text is available under the Creative Commons Attribution-ShareAlike License\". Only the list of ingredients (facts) is used; weights are ours; the method is written by us. Credited here as the licence asks.",
+      "accessed": "2026-12-06",
+      "verification": "primary"
+    },
+    {
+      "id": "wikibooks-stuffed-grape-leaves",
+      "publisher": "Wikibooks Cookbook contributors",
+      "title": "Cookbook:Stuffed Grape Leaves (ingredient list only; page last edited 12 April 2026). Read 2026-12-06. Left out: turmeric, raisins (no price); the page names green onions, dill, parsley, mint, lemon and cooking oil, for which we use spring onion, dill, parsley, mint, lemon and olive oil.",
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Stuffed_Grape_Leaves",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Licence checked 2026-12-06: the Wikibooks API (action=query&meta=siteinfo&siprop=rightsinfo) returns \"Creative Commons Attribution-Share Alike 4.0\" (https://creativecommons.org/licenses/by-sa/4.0/deed.en) and the page footer states \"Text is available under the Creative Commons Attribution-ShareAlike License\". Only the list of ingredients (facts) is used; weights are ours; the method is written by us. Credited here as the licence asks.",
+      "accessed": "2026-12-06",
+      "verification": "primary"
+    },
+    {
+      "id": "wikibooks-jollof-rice",
+      "publisher": "Wikibooks Cookbook contributors",
+      "title": "Cookbook:Jollof Rice (ingredient list only; page last edited 25 October 2026). Read 2026-12-06. The page carries an \"Incomplete recipe\" banner (missing links and categories); its ingredient list was read in full. Left out: seasoning cubes, chicken stock, curry powder and thyme (no AFCD row or price here).",
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Jollof_Rice",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Licence checked 2026-12-06: the Wikibooks API (action=query&meta=siteinfo&siprop=rightsinfo) returns \"Creative Commons Attribution-Share Alike 4.0\" (https://creativecommons.org/licenses/by-sa/4.0/deed.en) and the page footer states \"Text is available under the Creative Commons Attribution-ShareAlike License\". Only the list of ingredients (facts) is used; weights are ours; the method is written by us. Credited here as the licence asks.",
+      "accessed": "2026-12-06",
+      "verification": "primary"
+    },
+    {
+      "id": "wikibooks-githeri",
+      "publisher": "Wikibooks Cookbook contributors",
+      "title": "Cookbook:Githeri (ingredient list only; page last edited 23 October 2026). Read 2026-12-06. The page carries an \"Incomplete recipe\" banner; its ingredient list was read in full. It names dried maize and beans; we use tinned corn and kidney beans, which are priced and have AFCD rows.",
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Githeri",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Licence checked 2026-12-06: the Wikibooks API (action=query&meta=siteinfo&siprop=rightsinfo) returns \"Creative Commons Attribution-Share Alike 4.0\" (https://creativecommons.org/licenses/by-sa/4.0/deed.en) and the page footer states \"Text is available under the Creative Commons Attribution-ShareAlike License\". Only the list of ingredients (facts) is used; weights are ours; the method is written by us. Credited here as the licence asks.",
+      "accessed": "2026-12-06",
+      "verification": "primary"
+    },
+    {
+      "id": "wikibooks-drovers-damper",
+      "publisher": "Wikibooks Cookbook contributors",
+      "title": "Cookbook:Drover's Damper (ingredient list only; page last edited 10 July 2025). Read 2026-12-06. The page is the \"flash\" version with butter and milk, made by stockmen; it is meant for a campfire and we bake it in the oven.",
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Drover%27s_Damper",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Licence checked 2026-12-06: the Wikibooks API (action=query&meta=siteinfo&siprop=rightsinfo) returns \"Creative Commons Attribution-Share Alike 4.0\" (https://creativecommons.org/licenses/by-sa/4.0/deed.en) and the page footer states \"Text is available under the Creative Commons Attribution-ShareAlike License\". Only the list of ingredients (facts) is used; weights are ours; the method is written by us. Credited here as the licence asks.",
+      "accessed": "2026-12-06",
+      "verification": "primary"
+    },
+    {
+      "id": "wikipedia-laksa",
+      "publisher": "Wikipedia contributors",
+      "title": "Laksa (article read for the usual ingredients only; page last edited 8 October 2026). The article says coconut milk laksa toppings usually include eggs, deep-fried tofu, bean sprouts and herbs with sambal, that Indonesian laksa spices include turmeric, coriander, garlic, shallot and pepper cooked in coconut milk, and that thin or thick rice noodles are used. It is an encyclopedia article, not a recipe page. Read 2026-12-06.",
+      "url": "https://en.wikipedia.org/wiki/Laksa",
+      "licence": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Licence checked 2026-12-06: the Wikipedia API (siteinfo rightsinfo) returns \"Creative Commons Attribution-Share Alike 4.0\". Only the usual ingredients (facts) are used; no text is copied; weights and method are ours. Credited here as the licence asks.",
+      "accessed": "2026-12-06",
+      "verification": "primary"
+    },
+    {
       "id": "wikipedia-vegetarianism",
       "publisher": "Wikipedia",
       "title": "Vegetarianism: the practice of abstaining from the consumption of meat (red meat, poultry, seafood, freshwater fish, insects and the flesh of any other animal); may also exclude by-products of slaughter. Secondary: Vegetarian Victoria and Vegetarian Society pages could not be read.",
@@ -7158,6 +7212,41 @@ export const recipesData: RecipesData = {
         "mushrooms",
         "button mushrooms"
       ]
+    },
+    {
+      "id": "vine-leaf-canned",
+      "name": "Vine leaves, canned or in brine",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F009491",
+      "nutritionName": "Vine leaf, grape, canned",
+      "per100g": {
+        "energyKj": 254,
+        "proteinG": 4.3,
+        "fibreG": 9.9,
+        "sugarG": 1.8,
+        "sodiumMg": 2853
+      },
+      "vegetarian": "yes",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "no",
+      "pork": "no",
+      "alcohol": "no",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "attributeSources": {
+        "vegetarian": "wikipedia-vegetarianism",
+        "beef": "afcd-r3",
+        "pork": "afcd-r3",
+        "alcohol": "afcd-r3"
+      },
+      "basis": "Bought vine leaves in brine, drained; the ingredient list of a given jar is not known here. AFCD row F009491 read from the Release 3 workbook on 2026-12-06 (sodium is high because of the brine).",
+      "aliases": [
+        "vine leaves",
+        "grape leaves",
+        "dolma leaves"
+      ]
     }
   ],
   "prices": [
@@ -7684,6 +7773,14 @@ export const recipesData: RecipesData = {
     {
       "ingredient": "honey",
       "perKg": 12
+    },
+    {
+      "ingredient": "vine-leaf-canned",
+      "perKg": 24
+    },
+    {
+      "ingredient": "lemon",
+      "perKg": 7
     }
   ],
   "substitutions": [
@@ -11995,6 +12092,557 @@ export const recipesData: RecipesData = {
       }
     },
     {
+      "id": "pho-ga",
+      "name": "Phở gà (chicken noodle soup)",
+      "blurb": "Chicken simmered with ginger, onion and cinnamon, over rice noodles with bean sprouts and herbs.",
+      "traditions": [
+        "vietnamese"
+      ],
+      "serves": 3,
+      "minutes": 55,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "chicken-drumstick",
+          "grams": 450
+        },
+        {
+          "ingredient": "onion",
+          "grams": 120
+        },
+        {
+          "ingredient": "ginger",
+          "grams": 20
+        },
+        {
+          "ingredient": "cinnamon",
+          "grams": 2
+        },
+        {
+          "ingredient": "rice-noodles-boiled",
+          "grams": 450
+        },
+        {
+          "ingredient": "bean-sprouts",
+          "grams": 90
+        },
+        {
+          "ingredient": "spring-onion",
+          "grams": 30
+        },
+        {
+          "ingredient": "coriander-fresh",
+          "grams": 15
+        },
+        {
+          "ingredient": "soy-sauce-reduced",
+          "grams": 15
+        }
+      ],
+      "seasonings": [
+        "pepper"
+      ],
+      "steps": [
+        "Char the halved onion and the sliced ginger in a dry pot for a few minutes, then add the chicken, the cinnamon and about 2 litres of water.",
+        "Bring to the boil, skim off any foam, then simmer gently with the lid half on for about 40 minutes.",
+        "Check with a food thermometer in the thickest part, not touching bone. Chicken needs 74°C. No pink is only a second sign.",
+        "Lift the chicken out, shred the meat off the bones and stir the soy sauce into the broth.",
+        "Soak or boil the rice noodles as the packet says, drain them and share them between bowls.",
+        "Top with the chicken and the hot broth, then bean sprouts, spring onion and coriander."
+      ],
+      "safety": [
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Cookbook:Phở Gà (Vietnamese Chicken Noodle Soup)\", Wikibooks Cookbook contributors, https://en.wikibooks.org/wiki/Cookbook:Ph%E1%BB%9F_G%C3%A0_(Vietnamese_Chicken_Noodle_Soup), CC BY-SA 4.0. Method written by us.",
+      "cookThroughSourceId": "nsw-fa-cooking-temps",
+      "safetySourceId": "nsw-fa-cooking-temps",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 1613,
+          "proteinG": 33.7,
+          "fibreG": 3.3,
+          "sugarG": 3.4,
+          "sodiumMg": 316
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "pho-ga",
+        "traditions": [
+          "vietnamese"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "no",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": true
+        }
+      }
+    },
+    {
+      "id": "laksa-home",
+      "name": "Laksa (tofu, egg and sprouts)",
+      "blurb": "A coconut milk soup with turmeric and chilli, rice noodles, tofu and a boiled egg.",
+      "traditions": [
+        "indonesian-malaysian"
+      ],
+      "serves": 3,
+      "minutes": 40,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "coconut-milk",
+          "grams": 400
+        },
+        {
+          "ingredient": "rice-noodles-boiled",
+          "grams": 450
+        },
+        {
+          "ingredient": "tofu-firm",
+          "grams": 200
+        },
+        {
+          "ingredient": "egg",
+          "grams": 120
+        },
+        {
+          "ingredient": "bean-sprouts",
+          "grams": 90
+        },
+        {
+          "ingredient": "shallot",
+          "grams": 60
+        },
+        {
+          "ingredient": "garlic",
+          "grams": 10
+        },
+        {
+          "ingredient": "turmeric",
+          "grams": 3
+        },
+        {
+          "ingredient": "chilli-ground",
+          "grams": 2
+        }
+      ],
+      "seasonings": [
+        "salt"
+      ],
+      "steps": [
+        "Soften the chopped shallot and garlic in a splash of water, then stir in the turmeric and chilli for a minute.",
+        "Add the coconut milk and about 400 mL of water and simmer gently for 10 minutes.",
+        "Cut the tofu into cubes and add it to the soup for the last few minutes of simmering.",
+        "Boil the eggs in a separate pot until the whites and yolks are completely firm, then peel and halve them.",
+        "Soak or boil the rice noodles as the packet says and drain them.",
+        "Share the noodles between bowls, ladle over the soup and top with bean sprouts and the egg."
+      ],
+      "safety": [
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Usual ingredients from \"Laksa\", Wikipedia contributors, https://en.wikipedia.org/wiki/Laksa, CC BY-SA 4.0. Method written by us.",
+      "safetySourceId": "nsw-fa-eggs",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 2236,
+          "proteinG": 20.8,
+          "fibreG": 3.7,
+          "sugarG": 3.4,
+          "sodiumMg": 116
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "laksa-home",
+        "traditions": [
+          "indonesian-malaysian"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [
+            "soy",
+            "egg"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
+      "id": "dolmades",
+      "name": "Dolmades (stuffed vine leaves)",
+      "blurb": "Vine leaves rolled around rice, herbs and lemon, simmered until tender.",
+      "traditions": [
+        "greek"
+      ],
+      "serves": 4,
+      "minutes": 60,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "vine-leaf-canned",
+          "grams": 100
+        },
+        {
+          "ingredient": "rice",
+          "grams": 200
+        },
+        {
+          "ingredient": "spring-onion",
+          "grams": 60
+        },
+        {
+          "ingredient": "dill",
+          "grams": 10
+        },
+        {
+          "ingredient": "mint",
+          "grams": 10
+        },
+        {
+          "ingredient": "parsley",
+          "grams": 15
+        },
+        {
+          "ingredient": "olive-oil",
+          "grams": 40
+        },
+        {
+          "ingredient": "lemon",
+          "grams": 60
+        }
+      ],
+      "seasonings": [
+        "salt",
+        "pepper"
+      ],
+      "steps": [
+        "Rinse the vine leaves in warm water, drain them and trim off any hard stems.",
+        "Mix the raw rice with the chopped spring onion, dill, mint, parsley, half the oil and a little salt and pepper.",
+        "Put a spoonful of filling at the stem end of each leaf, fold in the sides and roll up snugly.",
+        "Pack the rolls seam side down in a pot. Pour over the lemon juice, the rest of the oil and enough water to nearly cover them.",
+        "Weigh them down with a small plate, cover and simmer gently until the rice is tender, about 40 minutes. Let them cool a little before eating."
+      ],
+      "safety": [
+        "rice",
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Cookbook:Stuffed Grape Leaves\", Wikibooks Cookbook contributors, https://en.wikibooks.org/wiki/Cookbook:Stuffed_Grape_Leaves, CC BY-SA 4.0. Method written by us.",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 1195,
+          "proteinG": 5.2,
+          "fibreG": 3.9,
+          "sugarG": 1.5,
+          "sodiumMg": 724
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "dolmades",
+        "traditions": [
+          "greek"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "unknown",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
+      "id": "jollof-rice",
+      "name": "Jollof rice",
+      "blurb": "Rice cooked in a rich tomato, capsicum and onion sauce, a dish for sharing.",
+      "traditions": [
+        "west-african"
+      ],
+      "serves": 4,
+      "minutes": 50,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "rice",
+          "grams": 300
+        },
+        {
+          "ingredient": "tomatoes-tinned",
+          "grams": 400
+        },
+        {
+          "ingredient": "tomato-paste",
+          "grams": 45
+        },
+        {
+          "ingredient": "onion",
+          "grams": 200
+        },
+        {
+          "ingredient": "capsicum-red",
+          "grams": 150
+        },
+        {
+          "ingredient": "chilli-green",
+          "grams": 20
+        },
+        {
+          "ingredient": "canola-oil",
+          "grams": 50
+        }
+      ],
+      "seasonings": [
+        "salt"
+      ],
+      "steps": [
+        "Chop the red capsicum, chilli and half the onion very finely and mix them with the tinned tomatoes, crushing the tomatoes as you go.",
+        "Heat the oil in a large pot and soften the rest of the chopped onion, then stir in the tomato paste and cook for a couple of minutes.",
+        "Add the tomato sauce and cook, stirring, until it thickens and the oil shows at the edges.",
+        "Rinse the rice, stir it into the sauce with about 500 mL of water and a little salt, and bring to the boil.",
+        "Cover and cook on the lowest heat until the rice is tender and the water is absorbed, adding a splash of water if it dries too soon.",
+        "Fluff with a fork and serve hot."
+      ],
+      "safety": [
+        "rice",
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Cookbook:Jollof Rice\", Wikibooks Cookbook contributors, https://en.wikibooks.org/wiki/Cookbook:Jollof_Rice, CC BY-SA 4.0. Method written by us.",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 1759,
+          "proteinG": 7.7,
+          "fibreG": 4.2,
+          "sugarG": 8.7,
+          "sodiumMg": 129
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "jollof-rice",
+        "traditions": [
+          "west-african"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "unknown",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
+      "id": "githeri",
+      "name": "Githeri (maize and beans)",
+      "blurb": "Maize and beans stewed with onion, tomato and vegetables, a Kenyan everyday dish.",
+      "traditions": [
+        "east-african"
+      ],
+      "serves": 4,
+      "minutes": 40,
+      "needs": [
+        "stove"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "corn-canned",
+          "grams": 300
+        },
+        {
+          "ingredient": "kidney-beans-canned",
+          "grams": 400
+        },
+        {
+          "ingredient": "onion",
+          "grams": 150
+        },
+        {
+          "ingredient": "tomato",
+          "grams": 200
+        },
+        {
+          "ingredient": "canola-oil",
+          "grams": 20
+        },
+        {
+          "ingredient": "garlic",
+          "grams": 8
+        },
+        {
+          "ingredient": "carrot",
+          "grams": 100
+        },
+        {
+          "ingredient": "capsicum-green",
+          "grams": 100
+        },
+        {
+          "ingredient": "turmeric",
+          "grams": 2
+        }
+      ],
+      "seasonings": [
+        "salt"
+      ],
+      "steps": [
+        "Drain and rinse the tinned corn and kidney beans.",
+        "Soften the chopped onion and garlic in the oil, then add the carrot and green capsicum.",
+        "Stir in the turmeric and the chopped tomatoes and cook until they break down into a thick sauce.",
+        "Add the corn and beans with a splash of water and simmer gently until the vegetables are tender and everything is hot all the way through.",
+        "Season with salt and serve as it is, or with chapati, bread or a fresh salad."
+      ],
+      "safety": [
+        "leftovers"
+      ],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Cookbook:Githeri\", Wikibooks Cookbook contributors, https://en.wikibooks.org/wiki/Cookbook:Githeri, CC BY-SA 4.0. Method written by us.",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 1077,
+          "proteinG": 10.1,
+          "fibreG": 11.6,
+          "sugarG": 10.7,
+          "sodiumMg": 466
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "githeri",
+        "traditions": [
+          "east-african"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "unknown",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
+      "id": "drovers-damper",
+      "name": "Drover's damper",
+      "blurb": "Simple Australian bread of self-raising flour, butter and milk, baked in the oven.",
+      "traditions": [
+        "australian"
+      ],
+      "serves": 6,
+      "minutes": 45,
+      "needs": [
+        "oven"
+      ],
+      "ingredients": [
+        {
+          "ingredient": "flour-self-raising",
+          "grams": 300
+        },
+        {
+          "ingredient": "sugar-white",
+          "grams": 10
+        },
+        {
+          "ingredient": "butter",
+          "grams": 20
+        },
+        {
+          "ingredient": "milk",
+          "grams": 240
+        }
+      ],
+      "seasonings": [
+        "salt"
+      ],
+      "steps": [
+        "Heat the oven until hot and grease a baking tray.",
+        "Mix the flour, sugar and a pinch of salt, then rub in the butter with your fingertips.",
+        "Stir in the milk to make a soft dough and knead lightly until smooth.",
+        "Pat the dough into a round, put it on the tray and bake until golden and hollow-sounding when tapped underneath.",
+        "Serve warm with butter, golden syrup or jam."
+      ],
+      "safety": [],
+      "basis": "Author's own simple recipe: weights are for the whole recipe and nutrition is computed from them (raw or dry unless the food-table row says boiled or canned); cooking changes are not modelled. Salt and pepper are to taste and not counted, so sodium is not modelled.",
+      "credit": "Ingredient list from \"Cookbook:Drover's Damper\", Wikibooks Cookbook contributors, https://en.wikibooks.org/wiki/Cookbook:Drover%27s_Damper, CC BY-SA 4.0. Method written by us.",
+      "nutrition": {
+        "perServe": {
+          "energyKj": 976,
+          "proteinG": 6.4,
+          "fibreG": 1.1,
+          "sugarG": 4.8,
+          "sodiumMg": 410
+        },
+        "sodiumModelled": false
+      },
+      "info": {
+        "itemId": "drovers-damper",
+        "traditions": [
+          "australian"
+        ],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "yes",
+          "vegan": "no",
+          "beef": "no",
+          "pork": "no",
+          "alcohol": "no",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      }
+    },
+    {
       "id": "chicken-veg-nuggets",
       "name": "Chicken and veg nuggets with yoghurt dip",
       "blurb": "Chicken and vegetable nuggets, fried until golden, with a garlicky yoghurt dip.",
@@ -14196,6 +14844,8 @@ export const recipesData: RecipesData = {
     "Cooked-weight rows: rice noodles use the boiled AFCD row, so the recipe grams are cooked weight; all other grains and pasta use dry rows. Cooking changes are not modelled and salt is not counted.",
     "Recipe wording is the author's own; no third-party recipe text was used. A food-safety or dietitian review of the recipes is still recommended.",
     "Halal, kosher, vegan and gluten flags for packaged goods (bread, cheddar, baked beans, tinned fish, frozen peas, tinned corn and beans) stay unknown or partial as in the cultural table; no product-specific source was read.",
-    "chicken-mince has no stated figure on the NSW cooking-temperatures table (it lists chicken cuts at 74 C and minced meat at 71 C); the higher 74 C is required for it. No recipe uses chicken mince yet."
+    "chicken-mince has no stated figure on the NSW cooking-temperatures table (it lists chicken cuts at 74 C and minced meat at 71 C); the higher 74 C is required for it. No recipe uses chicken mince yet.",
+    "Home dishes round 2 (2026-12-06): vine-leaf-canned ($24/kg) and lemon ($7/kg) are new sample price rows. They are rounded estimates, not observed prices: vine leaves from the usual 250 g jar of leaves in brine at about $6, lemons from the usual loose-fruit range, in line with comparable rows already here (olives $14, tomato $6, capsicum $9). No retailer is named.",
+    "Home dishes round 2: no recipe for Pacific and Maori (no freely reusable Pacific or Maori recipe page was found; the Wikibooks Pacific pages are Hawaiian and Pakeha dishes, and the Pacific Community taro booklet is a 5.6 MB PDF that was not downloaded). Pho is chicken pho (phở gà) because beef strips have no sample price; star anise, fish sauce and similar flavourings have no AFCD row here and are left out."
   ]
 };

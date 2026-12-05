@@ -1004,6 +1004,11 @@ export const culturalData: CulturalData = {
     {
       "id": "vietnamese",
       "label": "Vietnamese"
+    },
+    {
+      "id": "west-african",
+      "label": "West African",
+      "note": "Nigerian, Ghanaian, Senegalese"
     }
   ],
   "occasions": [

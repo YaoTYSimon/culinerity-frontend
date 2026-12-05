@@ -651,6 +651,7 @@ export const ur: Language['messages'] = {
   'tradition.thai': 'تھائی',
   'tradition.turkish': 'ترک',
   'tradition.vietnamese': 'ویتنامی',
+  'tradition.west-african': 'مغربی افریقی',
   'tradition.other': 'دیگر',
   'occasion.ramadan': 'رمضان',
   'occasion.eid-al-fitr': 'عید الفطر',

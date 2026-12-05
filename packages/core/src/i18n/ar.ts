@@ -658,6 +658,7 @@ export const ar: Language['messages'] = {
   'tradition.thai': 'تايلندي',
   'tradition.turkish': 'تركي',
   'tradition.vietnamese': 'فيتنامي',
+  'tradition.west-african': 'غرب أفريقي',
   'tradition.other': 'أخرى',
   'occasion.ramadan': 'رمضان',
   'occasion.eid-al-fitr': 'عيد الفطر',

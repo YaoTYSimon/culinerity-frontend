@@ -657,6 +657,7 @@ export const zhHans: Language['messages'] = {
   'tradition.thai': '泰国菜',
   'tradition.turkish': '土耳其菜',
   'tradition.vietnamese': '越南菜',
+  'tradition.west-african': '西非菜',
   'tradition.other': '其他',
   'occasion.ramadan': '斋月',
   'occasion.eid-al-fitr': '开斋节',

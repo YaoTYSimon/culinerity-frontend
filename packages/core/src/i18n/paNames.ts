@@ -244,4 +244,10 @@ export const paNames: Names = {
   'shakshuka': 'ਸ਼ਕਸ਼ੂਕਾ',
   'congee': 'ਕਾਂਜੀ (ਚੌਲਾਂ ਦੀ ਲਪਸੀ)',
   'egg-and-veg-fried-rice': 'ਆਂਡਾ ਤਲੇ ਚੌਲ',
+  'pho-ga': 'ਫ਼ੋ ਗਾ (ਚਿਕਨ ਨੂਡਲ ਸੂਪ)',
+  'laksa-home': 'ਲਕਸਾ (ਟੋਫੂ, ਆਂਡਾ ਅਤੇ ਸਪ੍ਰਾਊਟ)',
+  'dolmades': 'ਡੋਲਮਾਡੇਸ (ਭਰੇ ਅੰਗੂਰ ਦੇ ਪੱਤੇ)',
+  'jollof-rice': 'ਜੋਲੌਫ਼ ਚੌਲ',
+  'githeri': 'ਗਿਥੇਰੀ (ਮੱਕੀ ਅਤੇ ਫਲੀਆਂ)',
+  'drovers-damper': 'ਡ੍ਰੋਵਰ ਦੀ ਡੈਂਪਰ ਰੋਟੀ',
 };

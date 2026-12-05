@@ -13,7 +13,7 @@ Pick a dish from your own cuisine (pho, jollof, dal) and see how to make it with
 1. No way in by cuisine: a person cannot start from "Vietnamese" and see dishes.
 2. Recipes are only reachable through a pantry match, with have/missing words that do not fit someone just browsing.
 3. No "where to buy" wording, and some well-known community dishes had no recipe (shakshuka, congee, fried rice).
-4. No African, Pacific or Australian recipes: the data has none for those traditions, so they are not offered.
+4. No African, Pacific or Australian recipes: the data had none for those traditions, so they were not offered (round 2 below adds African and Australian; Pacific and Maori still has none).
 
 ## Design
 - A **Home dishes** destination in Menu > Food (`homedishes` view, lazy loaded).
@@ -26,8 +26,17 @@ Pick a dish from your own cuisine (pho, jollof, dal) and see how to make it with
 ## New dishes (generator process only)
 Shakshuka, congee, egg fried rice. Each has a source record (Wikibooks Cookbook, CC BY-SA 4.0, checked 2026-12-05); only the ingredient list is taken as facts, weights and method are ours, credited on the page ("Method written by us."). Nutrition from AFCD Release 3 (CC BY 4.0) via existing ingredient rows; prices from the existing sample price table.
 
-## Not done, and why
-Jollof rice (the cultural data has no West African tradition, and adding one changes the My food setup and its counts), pho, laksa and dolmades (several ingredients have no AFCD row or price), and African, Pacific and Australian pills (no data). They need new traditions and ingredient rows from the AFCD workbook first.
+## Round 2 (2026-12-06): the dishes round 1 could not make
+Same process (research JSON, `npm run build:recipes`, AFCD Release 3 nutrition, existing sample price table); sources and licences in `docs/superpowers/research/2026-12-06-home-dishes-sources.md`.
+- New dishes (6): phở gà (Vietnamese), laksa (Indonesian and Malaysian), dolmades (Greek), jollof rice (West African), githeri (East African), Drover's damper (Australian). Each credits its Wikibooks Cookbook page (CC BY-SA 4.0, ingredient list as facts only, weights and method ours, "Method written by us."); laksa credits the Wikipedia article (CC BY-SA 4.0) because Wikibooks has no laksa page.
+- New cuisine pills (3): West African, East African, Australian home cooking, each derived by `homeCuisines()` because it now has a priced recipe. Pacific and Maori still has no pill (no freely reusable source found).
+- West African tradition: `west-african` ("West African", note "Nigerian, Ghanaian, Senegalese") is added to the cultural research JSON (`traditions`) and the cultural file regenerated with `npm run build:cultural`. My food's tradition list is derived from `traditions()`, so the setup option, its label (`tradition.west-african`, all 13 languages) and the My food and Home dishes counts follow with no UI change; `cultural.test.ts` now expects 22.
+- Data: one new ingredient row (`vine-leaf-canned`, AFCD F009491) and two sample price rows (vine leaves, lemon), stated as estimates in the data and the sources note. Names of the six dishes in all 13 languages (machine drafts, unreviewed).
+- Photos: three Pixabay photos (phở gà, dolmades, jollof-rice); laksa reuses the existing laksa photo; githeri and damper keep drawn icons (`DRAWING_ONLY`).
+- Not shipped: beef pho (no beef-strip price; chicken pho instead), a Pacific and Maori dish (no reusable source), and the flavourings with no AFCD row or price (star anise, fish sauce, seasoning cubes, thyme, curry powder).
+
+## Where next
+Pacific and Maori: a licensed source (a community or government recipe with a clear reuse licence) plus a taro or kumara row. Beef pho needs a beef-strip price. Native-speaker review of the 13-language names.
 
 ## Tests
-`homeDishes.test.ts` (core), `HomeDishesView.test.tsx`, `homeDishesPrivacy.test.tsx`, plus the existing i18n, Menu, photos and recipe generator tests.
+`homeDishes.test.ts` (core; includes the new dishes, their credits, source dates and the vine leaf row), `cultural.test.ts` (22 traditions), `HomeDishesView.test.tsx`, `homeDishesPrivacy.test.tsx`, plus the existing i18n, Menu, photos and recipe generator tests.

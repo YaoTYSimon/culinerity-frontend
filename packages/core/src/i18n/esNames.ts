@@ -244,4 +244,10 @@ export const esNames: Names = {
   'shakshuka': 'Shakshuka',
   'congee': 'Congee (papilla de arroz)',
   'egg-and-veg-fried-rice': 'Arroz frito con huevo',
+  'pho-ga': 'Phở gà (sopa de fideos con pollo)',
+  'laksa-home': 'Laksa (tofu, huevo y brotes)',
+  'dolmades': 'Dolmades (hojas de parra rellenas)',
+  'jollof-rice': 'Arroz jollof',
+  'githeri': 'Githeri (maíz y frijoles)',
+  'drovers-damper': 'Damper del arriero (pan australiano)',
 };

@@ -651,6 +651,7 @@ export const vi: Language['messages'] = {
   'tradition.thai': 'Thái Lan',
   'tradition.turkish': 'Thổ Nhĩ Kỳ',
   'tradition.vietnamese': 'Việt Nam',
+  'tradition.west-african': 'Tây Phi',
   'tradition.other': 'Khác',
   'occasion.ramadan': 'Ramadan',
   'occasion.eid-al-fitr': 'Eid al-Fitr',

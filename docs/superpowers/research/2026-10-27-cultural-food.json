@@ -124,7 +124,8 @@
     {"id":"sri-lankan","label":"Sri Lankan"},
     {"id":"thai","label":"Thai"},
     {"id":"turkish","label":"Turkish"},
-    {"id":"vietnamese","label":"Vietnamese"}
+    {"id":"vietnamese","label":"Vietnamese"},
+    {"id":"west-african","label":"West African","note":"Nigerian, Ghanaian, Senegalese"}
   ],
   "occasions": [
     {"id":"ramadan","label":"Ramadan","gathering":false,"selectable":true},

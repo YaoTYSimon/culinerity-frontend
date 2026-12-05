@@ -244,4 +244,10 @@ export const itNames: Names = {
   'shakshuka': 'Shakshuka',
   'congee': 'Congee (riso in brodo cremoso)',
   'egg-and-veg-fried-rice': 'Riso fritto con uova',
+  'pho-ga': 'Phở gà (zuppa di noodle con pollo)',
+  'laksa-home': 'Laksa (tofu, uovo e germogli)',
+  'dolmades': 'Dolmades (foglie di vite ripiene)',
+  'jollof-rice': 'Riso jollof',
+  'githeri': 'Githeri (mais e fagioli)',
+  'drovers-damper': 'Damper del mandriano (pane australiano)',
 };

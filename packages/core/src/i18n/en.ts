@@ -656,6 +656,7 @@ export const en = {
   'tradition.thai': 'Thai',
   'tradition.turkish': 'Turkish',
   'tradition.vietnamese': 'Vietnamese',
+  'tradition.west-african': 'West African',
   'tradition.other': 'Other',
   'occasion.ramadan': 'Ramadan',
   'occasion.eid-al-fitr': 'Eid al-Fitr',
