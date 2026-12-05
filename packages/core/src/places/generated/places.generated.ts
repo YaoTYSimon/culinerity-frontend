@@ -7128,6 +7128,14 @@ export const placeData: PlaceData = {
         }
       ],
       "endsOn": "2026-11-30",
+      "diet": {
+        "tags": [
+          "halal",
+          "vegetarian"
+        ],
+        "sourceId": "life-kitchen-truganina",
+        "checked": "2026-11-21"
+      },
       "sourceId": "life-kitchen-truganina",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -7155,6 +7163,14 @@ export const placeData: PlaceData = {
         }
       ],
       "endsOn": "2026-12-01",
+      "diet": {
+        "tags": [
+          "halal",
+          "vegetarian"
+        ],
+        "sourceId": "life-kitchen-tarneit",
+        "checked": "2026-11-21"
+      },
       "sourceId": "life-kitchen-tarneit",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -7182,6 +7198,14 @@ export const placeData: PlaceData = {
         }
       ],
       "endsOn": "2026-12-11",
+      "diet": {
+        "tags": [
+          "halal",
+          "vegetarian"
+        ],
+        "sourceId": "life-kitchen-tarneit-breakfast",
+        "checked": "2026-11-21"
+      },
       "sourceId": "life-kitchen-tarneit-breakfast",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -7209,6 +7233,14 @@ export const placeData: PlaceData = {
         }
       ],
       "endsOn": "2026-12-07",
+      "diet": {
+        "tags": [
+          "halal",
+          "vegetarian"
+        ],
+        "sourceId": "life-kitchen-roxburgh-park",
+        "checked": "2026-11-21"
+      },
       "sourceId": "life-kitchen-roxburgh-park",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -7637,6 +7669,10 @@ export const placeData: PlaceData = {
       "hours": "Hampton East centre open Monday to Friday 10am to 4pm (the contact page; the emergency relief page gives no times of its own). For residents of Bayside and parts of Kingston; bring current ID showing your address",
       "note": "Cost not stated on the page. It says help may include food parcels or food vouchers (vouchers generally no more than once every three months), pharmacy vouchers, phone credit and transport cards after a talk with a trained volunteer or support worker. This is an emergency relief service, not a pantry. Phone 9555 9910 first to check how to book.",
       "checked": "2026-11-21",
+      "idNeeded": {
+        "sourceId": "bayciss-emergency-relief",
+        "checked": "2026-11-21"
+      },
       "sourceId": "bayciss-emergency-relief",
       "verification": "primary"
     },
@@ -7738,6 +7774,14 @@ export const placeData: PlaceData = {
         }
       ],
       "endsOn": "2026-12-03",
+      "diet": {
+        "tags": [
+          "halal",
+          "vegetarian"
+        ],
+        "sourceId": "life-kitchen-st-albans",
+        "checked": "2026-11-21"
+      },
       "sourceId": "life-kitchen-st-albans",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -7765,6 +7809,14 @@ export const placeData: PlaceData = {
         }
       ],
       "endsOn": "2026-12-08",
+      "diet": {
+        "tags": [
+          "halal",
+          "vegetarian"
+        ],
+        "sourceId": "life-kitchen-west-melbourne",
+        "checked": "2026-11-21"
+      },
       "sourceId": "life-kitchen-west-melbourne",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -8239,6 +8291,13 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Three times a day, seven days a week, 365 days a year (meal times not stated)",
       "note": "The page says volunteers prepare and serve free meals and that meals are open to all. The page is undated and gives no meal times or phone number, so check before you go. The operator serves vegetarian food.",
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "hare-krishna-albert-park-meals",
+        "checked": "2026-11-21"
+      },
       "sourceId": "hare-krishna-albert-park-meals",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -9640,6 +9699,10 @@ export const placeData: PlaceData = {
       "hours": "Monday to Friday 10am to 12:30pm, closed on public holidays, City of Melton residents only, two forms of ID including a healthcare or pension card with a City of Melton address, usually twice a year",
       "note": "CCCM's own site (pages edited April 2026) says its services are free of charge and that no referral is needed, but you must be a City of Melton resident and show two forms of ID, and visits are usually limited to twice a year at least six weeks apart. It also offers budget assistance. Hours: the Contact page and the City of Melton page both say Monday to Friday 10am to 12:30pm, which is used here, but the site's Support page says Monday to Thursday 10am to 2:30pm and Friday 10am to 12:30pm, so check before you go. The foodbank is at the rear of 100 Coburns Road. Phone 03 9747 6811. The pin is the Vicmap range point 98-100 Coburns Road.",
       "checked": "2026-11-21",
+      "idNeeded": {
+        "sourceId": "combined-churches-caring-melton-food-relief-operator",
+        "checked": "2026-11-21"
+      },
       "sourceId": "combined-churches-caring-melton-food-relief-operator",
       "verification": "primary"
     },
@@ -9702,6 +9765,13 @@ export const placeData: PlaceData = {
       "hours": "Wednesdays and Fridays 1:00pm to 2:30pm (not public holidays). $5 contribution requested per box",
       "note": "Free 'Tummy Full Boxes' with a $5 contribution requested; if you cannot pay, speak with the team privately. Bread, danish and savouries to help yourself to. Meat can be added for $10 to $20 in total, halal on request. The page says no referrals, booking or criteria, and no delivery. Cancellations are posted on its Facebook and Instagram pages. Phone 03 9432 4273. The City of Whittlesea Emergency Relief list gives the same address.",
       "checked": "2026-11-21",
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "repurpose-and-serve-south-morang-src",
+        "checked": "2026-11-21"
+      },
       "sourceId": "repurpose-and-serve-south-morang-src",
       "verification": "primary"
     },
@@ -20187,6 +20257,10 @@ export const placeData: PlaceData = {
       "hours": "Monday to Friday 9:30am to 4pm, for people who live in the City of Casey (South): Cranbourne, Hampton Park, Clyde, Lynbrook and Tooradin",
       "note": "Cost not stated. The page says crisis support and emergency relief can include food and food vouchers, fuel vouchers, chemist prescriptions, baby goods and myki day passes. Bring current identification with your name and local address (usually a Centrelink card or driver licence). Phone 5996 3333.",
       "checked": "2026-12-05",
+      "idNeeded": {
+        "sourceId": "cis-cranbourne-crisis-support-cranbourne",
+        "checked": "2026-12-05"
+      },
       "sourceId": "cis-cranbourne-crisis-support-cranbourne",
       "verification": "primary"
     },

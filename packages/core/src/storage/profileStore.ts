@@ -1,3 +1,4 @@
+import { sanitizePlaceNotes } from '../places/notes';
 import { sanitizeSpendEntries } from '../budget/entries';
 import { isScoreEntry, MAX_HISTORY } from '../domain/history';
 import type { Aud, Profile } from '../domain/types';
@@ -67,6 +68,10 @@ export function sanitizeProfile(value: unknown): Profile {
   if (Array.isArray(v.prices)) {
     const prices = sanitizePrices(v.prices);
     if (prices.length > 0) out.prices = prices;
+  }
+  if (Array.isArray(v.placeNotes)) {
+    const placeNotes = sanitizePlaceNotes(v.placeNotes);
+    if (placeNotes.length > 0) out.placeNotes = placeNotes;
   }
   if (Array.isArray(v.whatIfScenarios)) {
     const scenarios = sanitizeWhatIfs(v.whatIfScenarios);

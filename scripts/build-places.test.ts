@@ -52,6 +52,22 @@ describe('build-places', () => {
     expect(errorsFor((d) => (d.places[0].address = ' '))).toMatch(/address/);
     expect(errorsFor((d) => (d.places[0].hours = ''))).toMatch(/hours/);
   });
+  it('diet and ID facts: own primary source, dated, backed by the operator words', () => {
+    const d = data();
+    const life = d.places.find((p: any) => p.id === 'life-kitchen-truganina-dinner');
+    expect(life.diet.tags).toEqual(expect.arrayContaining(['halal', 'vegetarian']));
+    const withDiet = (diet: any) => errorsFor((x) => { x.places.find((p: any) => p.id === 'life-kitchen-truganina-dinner').diet = diet; });
+    const good = { tags: ['halal'], sourceId: life.sourceId, checked: '2026-11-21' };
+    expect(withDiet(good)).toBe('');
+    expect(withDiet({ ...good, tags: ['pescatarian'] })).toMatch(/tags/);
+    expect(withDiet({ ...good, tags: [] })).toMatch(/tags/);
+    expect(withDiet({ ...good, tags: ['kosher'] })).toMatch(/never infer/);
+    expect(withDiet({ ...good, sourceId: 'other' })).toMatch(/own source/);
+    expect(withDiet({ ...good, checked: '2999-01-01' })).toMatch(/checked/);
+    expect(errorsFor((x) => { const p = x.places.find((q: any) => q.id === 'life-kitchen-truganina-dinner'); p.verification = 'secondary'; })).toMatch(/primary/);
+    expect(errorsFor((x) => { const p = x.places.find((q: any) => q.kind === 'cafe-restaurant'); p.diet = { tags: ['vegan'], sourceId: p.sourceId, checked: '2026-11-21' }; })).toMatch(/never infer/);
+    expect(errorsFor((x) => { const p = x.places.find((q: any) => q.kind === 'cafe-restaurant'); p.idNeeded = { sourceId: p.sourceId, checked: '2026-11-21' }; })).toMatch(/naming ID/);
+  });
   it('requires notFound to be a list of non-empty strings', () => {
     expect(errorsFor((d) => (d.notFound = [''])).toString()).toMatch(/notFound/);
   });

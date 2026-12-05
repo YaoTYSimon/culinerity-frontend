@@ -16,6 +16,7 @@ const BASIS = ['stated', 'typical'];
 const FITS = ['fresh', 'packaged', 'meals'];
 const ACCESS = ['open', 'referral', 'membership'];
 const VERIFICATION = ['primary', 'secondary'];
+const DIET_TAGS = ['halal', 'vegetarian', 'vegan', 'gluten-free', 'kosher'];
 // Greater Melbourne box.
 const LAT = [-38.6, -37.4];
 const LNG = [144.3, 145.8];
@@ -125,6 +126,22 @@ export function validatePlaces(d, today = melbourneToday()) {
       if (!isPastIsoDate(pr.checked, today)) errs.push(`place ${p.id} prices.checked must be a past YYYY-MM-DD date`);
       const band = Array.isArray(pr.items) ? bandFromPrices(pr.items) : null;
       if (band && (p.priceBand !== band || p.priceBasis !== 'stated')) errs.push(`place ${p.id} printed prices give band ${band} with basis stated, but the record says ${p.priceBand} (${p.priceBasis})`);
+    }
+    // Diet and ID facts: the place's own primary source only, dated, and the operator's words must be in the source title or note.
+    for (const [field, words] of [['diet', null], ['idNeeded', /\bID\b|identification/i]]) {
+      const v = p[field];
+      if (v === undefined) continue;
+      const here = `place ${p.id} ${field}`;
+      if (!v || typeof v !== 'object') { errs.push(`${here} must be an object`); continue; }
+      if (p.verification !== 'primary') errs.push(`${here} needs verification primary (the operator's own page)`);
+      if (v.sourceId !== p.sourceId) errs.push(`${here} sourceId must be the place's own source`);
+      if (!isPastIsoDate(v.checked, today)) errs.push(`${here} checked must be a past YYYY-MM-DD date`);
+      const title = (d.sources ?? []).find((s) => s.id === p.sourceId)?.title ?? '';
+      const text = `${title} ${p.note ?? ''}`;
+      if (field === 'diet') {
+        if (!Array.isArray(v.tags) || v.tags.length === 0 || v.tags.some((t) => !DIET_TAGS.includes(t))) errs.push(`${here} needs tags from ${DIET_TAGS.join(', ')}`);
+        else for (const t of v.tags) if (!new RegExp(t === 'gluten-free' ? 'gluten' : t, 'i').test(text)) errs.push(`${here} tag ${t} is not in the operator's words (source title or note): never infer a diet`);
+      } else if (!words.test(text)) errs.push(`${here} is not backed by the operator's words (source title or note) naming ID`);
     }
     if (p.endsOn !== undefined && !isIsoDate(p.endsOn)) errs.push(`place ${p.id} has a bad endsOn (needs a date YYYY-MM-DD)`);
     if (!Array.isArray(p.fit) || p.fit.some((f) => !FITS.includes(f))) errs.push(`place ${p.id} has bad fit`);

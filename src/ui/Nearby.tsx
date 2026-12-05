@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   NO_FILTERS, buildMapDots, centroidTable, coverage, hasActiveFilters, rankPlaces, rankRegister, registerPlaces, registerStaleness, runningPlaces, rankSentence,
-  type Place, type PlaceFilters, type PlaceSourceRecord,
+  type Place, type PlaceFilters, type PlaceNote, type PlaceSourceRecord,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
@@ -42,9 +42,12 @@ interface Props {
   onNavigate?: (view: View) => void;
   /** Today in Melbourne as YYYY-MM-DD; decides whether the not-checked list is fresh, old or hidden. Tests set it. */
   today?: string;
+  /** The person's private visit notes, from their own profile (device only). With `onNotesChange` the rows can add and remove them. */
+  placeNotes?: PlaceNote[];
+  onNotesChange?: (next: PlaceNote[]) => void;
 }
 
-export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
+export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, onNotesChange }: Props) {
   const t = useT();
   const { places: source } = useServices();
   const bulkSource = useBulkSource();
@@ -100,6 +103,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
   const sourceById = useMemo(() => new Map(sources.map((s) => [s.id, s])), [sources]);
   const stats = useMemo(() => (running ? coverage(running) : null), [running]);
 
+  const dietCount = useMemo(() => (running ? running.filter((p) => p.diet).length : 0), [running]);
   const rows = view?.rows ?? [];
   const filtering = hasActiveFilters(filter);
   const nothing = filtering && rows.length === 0 && (bulk.mode !== 'shown' || bulk.ranked.length === 0);
@@ -149,6 +153,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
             onClear={() => { setFilter(NO_FILTERS); setShown(PAGE); }}
             status={<LiveCount text={nothing ? t('nearby.nothing') : t('nearby.count', { n: rows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '')} />}
           />
+          {filter.diet.length > 0 && <p className="text-sm text-pretty text-muted">{t('nearby.dietNote', { n: dietCount, total: running?.length ?? 0 })}</p>}
           {origin.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
           {dots.length > 0 && <NearbyViewSwitch value={mapOn ? 'map' : 'list'} onChange={setMode} />}
           {mapOn && origin && <NearbyMap dots={dots} origin={origin} onShowInList={showInList} />}
@@ -157,7 +162,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
           {!mapOn && rows.length > 0 && (
             <>
               <ul aria-label={t('nearby.listLabel')} className="grid gap-7">
-                {visible.map((r) => <NearbyPlaceRow key={r.place.id} item={r} level={tiered ? 3 : 2} source={sourceById.get(r.place.sourceId)} />)}
+                {visible.map((r) => <NearbyPlaceRow key={r.place.id} item={r} level={tiered ? 3 : 2} source={sourceById.get(r.place.sourceId)} notes={placeNotes} onNotesChange={onNotesChange} />)}
               </ul>
               {view?.paged && visible.length < rows.length && (
                 <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
