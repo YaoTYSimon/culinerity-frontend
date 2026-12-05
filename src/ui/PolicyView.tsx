@@ -15,6 +15,7 @@ import { FoodAccessHeatmap } from './FoodAccessHeatmap';
 import { ExternalLink } from './ExternalLink';
 import { EnglishPageNote } from './EnglishPageNote';
 import { PageHeader } from './PageHeader';
+import { buildDataLicences } from '../content/dataLicences';
 import { ScaleRows } from './ScaleRows';
 import { ShareDial } from './ShareDial';
 
@@ -242,6 +243,16 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
           </li>
         ))}
       </ul>
+      </Disclosure>
+      <Disclosure summary="Places data credits">
+        <ul aria-label="Places data credits" className="grid gap-3 pt-2 text-sm text-pretty">
+          {buildDataLicences(null).filter((l) => l.id === 'overture' || l.id === 'cdla-permissive-2.0' || l.id === 'clue-register').map((l) => (
+            <li key={l.id} className="grid justify-items-start">
+              <p><span className="font-semibold">{l.label}.</span> {l.text}</p>
+              <ExternalLink href={l.url}>{l.label}</ExternalLink>
+            </li>
+          ))}
+        </ul>
       </Disclosure>
       <Disclosure summary="Things to keep in mind">
         <ul aria-label="Things to keep in mind" className="grid list-disc gap-2 pl-5 pt-1 text-sm text-pretty">

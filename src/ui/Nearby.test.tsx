@@ -404,9 +404,10 @@ describe('Nearby', () => {
     renderNearby(fake(OK), {}, many(14));
     await press();
     expect(names()).toHaveLength(12);
-    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
+    // The first "Show more" is the checked list's; a later one may belong to the council census tier below it.
+    fireEvent.click(screen.getAllByRole('button', { name: 'Show more' })[0]);
     expect(names()).toHaveLength(14);
-    expect(screen.queryByRole('button', { name: 'Show more' })).not.toBeInTheDocument();
+    expect(screen.queryAllByRole('button', { name: 'Show more' }).filter((b) => !b.closest('[data-testid="register-tier"]'))).toHaveLength(0);
   });
 
   it('renders the generated coverage statement and the licence text of the sources', async () => {

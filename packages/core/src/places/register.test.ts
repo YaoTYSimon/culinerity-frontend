@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { NO_FILTERS } from './filters';
+import { REGISTER_RADIUS_M, rankRegister, registerMatches, registerPlaces, registerStaleness, type RegisterPlace } from './register';
+
+const CBD = { lat: -37.8136, lng: 144.9631 };
+const mk = (id: string, name: string, lat: number): RegisterPlace => ({ id, name, kind: 'cafe-restaurant', lat, lng: CBD.lng, address: '1 High St MELBOURNE', postcode: '3000' });
+
+describe('bundled register', () => {
+  const all = registerPlaces();
+  it('has places with unique ids, names, a Melbourne-area point and no price or hours field', () => {
+    expect(all.length).toBeGreaterThan(500);
+    expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
+    for (const p of all) {
+      expect(p.id).toMatch(/^clue-\d+-\d+$/);
+      expect(p.name.trim()).not.toBe('');
+      expect(p.postcode).toMatch(/^3\d{3}$/);
+      expect(['cafe-restaurant', 'takeaway']).toContain(p.kind);
+      expect(Object.keys(p).sort()).toEqual(['address', 'id', 'kind', 'lat', 'lng', 'name', 'postcode']);
+    }
+  });
+  it('has places near the CBD', () => {
+    expect(rankRegister(all, CBD, NO_FILTERS).length).toBeGreaterThan(50);
+  });
+});
+
+describe('rankRegister', () => {
+  const near = mk('clue-1-1', 'Near', -37.8140);
+  const far = mk('clue-2-1', 'Far', -37.8200);
+  const out = mk('clue-3-1', 'Out of range', -37.9);
+  it('sorts nearest first and drops places beyond the radius', () => {
+    const r = rankRegister([far, out, near], CBD, NO_FILTERS);
+    expect(r.map((x) => x.place.id)).toEqual(['clue-1-1', 'clue-2-1']);
+    expect(r.every((x) => x.distanceM <= REGISTER_RADIUS_M)).toBe(true);
+  });
+  it('is left out by Cost, Access, Food and Checked only pills, and by a Type pick that is not eateries', () => {
+    expect(rankRegister([near], CBD, { ...NO_FILTERS, cost: ['free'] })).toEqual([]);
+    expect(rankRegister([near], CBD, { ...NO_FILTERS, access: ['walk-in'] })).toEqual([]);
+    expect(rankRegister([near], CBD, { ...NO_FILTERS, food: ['meals'] })).toEqual([]);
+    expect(rankRegister([near], CBD, { ...NO_FILTERS, checkedOnly: true })).toEqual([]);
+    expect(registerMatches({ ...NO_FILTERS, type: ['market'] })).toBe(false);
+    expect(registerMatches({ ...NO_FILTERS, type: ['eatery'] })).toBe(true);
+  });
+});
+
+describe('registerStaleness', () => {
+  it('is fresh, then old after 6 months, then hidden after 12 months from the day it was read', () => {
+    expect(registerStaleness('2026-12-10')).toBe('fresh');
+    expect(registerStaleness('2027-06-10')).toBe('old');
+    expect(registerStaleness('2027-12-10')).toBe('hidden');
+  });
+});
