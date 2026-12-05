@@ -2,6 +2,7 @@ import type { CulturalMeal, FoodProfile } from '../food/types';
 import type { PantryState, ShoppingEntry } from '../pantry/types';
 import type { PriceEntry } from '../prices/types';
 import type { TradeoffEntry } from '../tradeoffs/types';
+import type { PaydayLast } from '../payday/plan';
 import type { SavedWhatIf } from '../whatif/saved';
 
 /** Australian dollars. */
@@ -56,6 +57,8 @@ export interface Profile {
   prices?: PriceEntry[];
   /** Saved what-if changes (inputs only). Optional, device-only. Absent when empty. */
   whatIfScenarios?: SavedWhatIf[];
+  /** The last Until payday numbers, kept only when the person pressed Remember. Optional, device-only. */
+  paydayLast?: PaydayLast;
 }
 
 export interface PricePoint {

@@ -30,6 +30,7 @@ export const DEST_ICONS: Record<Exclude<NavTarget, 'accessibility'>, () => React
   checkin: () => <Glyph circle d="M8 12.5l2.7 2.7L16 9.5" />,
   week: () => <Glyph d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />,
   whatif: () => <Glyph circle d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17v.01" />,
+  payday: () => <Glyph circle d="M12 6.5v5.5l3.5 2M12 3v1.5M21 12h-1.5M12 21v-1.5M3 12h1.5" />,
   tradeoffs: () => <Glyph d="M12 4v16M5 20h14M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0z" />,
   prices: () => <Glyph d="M3 12V4h8l10 10-8 8zM7.5 8.5v.01" />,
   pantry: () => <Glyph d="M8 3h8v3H8zM6 6h12v14H6zM6 11h12" />,

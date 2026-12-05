@@ -26,6 +26,11 @@ describe('resolveView', () => {
     expect(resolveView('tradeoffs', { score: 10 })).toBe('tradeoffs');
   });
 
+  it('accepts payday with or without a score', () => {
+    expect(resolveView('payday', {})).toBe('payday');
+    expect(resolveView('payday', { score: 10 })).toBe('payday');
+  });
+
   it('accepts whatif with or without a score', () => {
     expect(resolveView('whatif', {})).toBe('whatif');
     expect(resolveView('whatif', { score: 10 })).toBe('whatif');
