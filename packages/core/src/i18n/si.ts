@@ -1061,6 +1061,7 @@ export const si: Language['messages'] = {
   'photo.sourceAria': '{host} හි {title} (නව ටැබයක විවෘත වේ)',
   'photo.licenceAria': '{title} සඳහා {licence} බලපත්‍රය (නව ටැබයක විවෘත වේ)',
   'map.notChecked': 'අප පරීක්ෂා කර නැත',
+  'map.legend': 'තිත් පිළිබඳ මඟ පෙන්වීම',
   'cook.needs': '{list} අවශ්‍යයි',
   'equip.stove': 'ලිප',
   'equip.oven': 'ඕවනය',

@@ -1,7 +1,7 @@
 import { createElement, useId, useState } from 'react';
 import { REGISTER_CENSUS_YEAR, type RankedRegister } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
-import { useT } from '../i18n/I18nProvider';
+import { keyOf, useT } from '../i18n/I18nProvider';
 import { REPORT_PROBLEM_CONTACT, reportProblemHref } from '../content/reportProblem';
 import { GroupNote } from './NearbyBulk';
 import { NearbyMapsLink } from './NearbyMapsLink';
@@ -23,6 +23,7 @@ function RegisterRow({ item, reportContact }: { item: RankedRegister; reportCont
           {createElement('h3', { className: 'line-clamp-2 text-base font-semibold text-pretty break-words' }, p.name)}
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <BulkKindGlyph kind={p.kind} />
+            <span className="sr-only">{t(keyOf('place.kind', p.kind))}. </span>
             <span>{[p.postcode, distanceText(t, distanceM).replace(/ /g, ' ')].join(' · ')}</span>
           </p>
         </div>

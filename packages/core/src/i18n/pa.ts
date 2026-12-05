@@ -1069,6 +1069,7 @@ export const pa: Language['messages'] = {
   'photo.sourceAria': '{host} ਤੇ {title} (ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ)',
   'photo.licenceAria': '{title} ਲਈ {licence} ਲਾਇਸੰਸ (ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ)',
   'map.notChecked': 'ਸਾਡੇ ਵੱਲੋਂ ਜਾਂਚੀ ਨਹੀਂ',
+  'map.legend': 'ਬਿੰਦੀਆਂ ਦੀ ਕੁੰਜੀ',
   'cook.needs': '{list} ਚਾਹੀਦਾ ਹੈ',
   'equip.stove': 'ਚੁੱਲ੍ਹਾ',
   'equip.oven': 'ਓਵਨ',

@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cellKey, type BulkManifest, type CellShard, type LocationProvider } from '@culinerity/core';
+import { cellKey, type RegisterPlace, type BulkManifest, type CellShard, type LocationProvider } from '@culinerity/core';
 import { BulkSourceContext } from '../location/BulkContext';
 import type { BulkSource } from '../location/cellFetcher';
 import { LocationProviderContext } from '../location/LocationContext';
@@ -24,11 +24,16 @@ const SHARD = {
 } as unknown as CellShard;
 const manifest: BulkManifest = { release: RELEASE, cells: {} };
 
-function mount(cravingId: string, cell = vi.fn(async (key: string) => (key === cellKey(CBD.lat, CBD.lng) ? SHARD : { release: RELEASE, places: [] }))) {
+const CENSUS: RegisterPlace[] = [
+  { id: 'clue-1-1', name: 'Census Pizzeria', kind: 'takeaway', lat: CBD.lat + 0.004, lng: CBD.lng, address: '9 Census St MELBOURNE', postcode: '3000' },
+  { id: 'clue-2-1', name: 'Census Noodles', kind: 'cafe-restaurant', lat: CBD.lat + 0.001, lng: CBD.lng, address: '1 Census St MELBOURNE', postcode: '3000' },
+];
+
+function mount(cravingId: string, register: RegisterPlace[] = [], today = '2026-11-03', cell = vi.fn(async (key: string) => (key === cellKey(CBD.lat, CBD.lng) ? SHARD : { release: RELEASE, places: [] }))) {
   const bulk: BulkSource = { manifest: async () => manifest, cell: () => cell };
   render(
     <LocationProviderContext.Provider value={provider}>
-      <BulkSourceContext.Provider value={bulk}><WhereToGet cravingId={cravingId} today="2026-11-03" /></BulkSourceContext.Provider>
+      <BulkSourceContext.Provider value={bulk}><WhereToGet cravingId={cravingId} today={today} register={register} /></BulkSourceContext.Provider>
     </LocationProviderContext.Provider>,
   );
   return cell;
@@ -37,6 +42,33 @@ const openIt = () => fireEvent.click(screen.getByRole('button', { name: 'Where t
 const locate = async () => { await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); }); };
 
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); });
+
+describe('WhereToGet council census group', () => {
+  it('lists census places whose name fits the craving under their own heading, labelled as a census that may have closed, never as checked', async () => {
+    mount('pizza', CENSUS);
+    openIt();
+    await locate();
+    const h = await screen.findByRole('heading', { name: 'Council census 2024, may have closed' });
+    const list = screen.getByRole('list', { name: h.textContent! });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(1);
+    expect(within(list).getByText('Census Pizzeria')).toBeInTheDocument();
+    expect(within(list).getByRole('link', { name: 'Open Census Pizzeria in Maps' })).toBeInTheDocument();
+    expect(screen.queryByText('Census Noodles')).toBeNull();
+  });
+  it('shows nothing for a shop-bought craving, and nothing once the register is a year old', async () => {
+    mount('chocolate', CENSUS);
+    openIt();
+    await locate();
+    expect(await screen.findByText('Coles Central')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Council census/ })).toBeNull();
+    cleanup();
+    mount('pizza', CENSUS, '2028-02-01');
+    openIt();
+    await locate();
+    await screen.findByRole('heading', { name: 'Supermarkets' }).catch(() => null);
+    expect(screen.queryByText('Census Pizzeria')).toBeNull();
+  });
+});
 
 describe('WhereToGet', () => {
   it('is collapsed, loads nothing, and asks for a place only once opened', () => {

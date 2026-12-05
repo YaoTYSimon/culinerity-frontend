@@ -1061,6 +1061,7 @@ export const vi: Language['messages'] = {
   'photo.sourceAria': '{title} trên {host} (mở trong tab mới)',
   'photo.licenceAria': 'Giấy phép {licence} cho {title} (mở trong tab mới)',
   'map.notChecked': 'Chúng tôi chưa kiểm tra',
+  'map.legend': 'Chú giải các chấm',
   'cook.needs': 'Cần {list}',
   'equip.stove': 'Bếp nấu',
   'equip.oven': 'Lò nướng',

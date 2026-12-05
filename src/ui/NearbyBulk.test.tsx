@@ -164,7 +164,9 @@ describe('Nearby not-checked tier', () => {
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Cafes and takeaway' }));
     expect(screen.queryByText('Bulk Bakery')).toBeNull();
-    expect(screen.getByText('Nothing matches')).toBeInTheDocument();
+    // The council census tier is still on the page for this Type pick, so the status must not say nothing matches.
+    expect(screen.getByTestId('register-tier')).toBeInTheDocument();
+    expect(screen.queryByText('Nothing matches')).toBeNull();
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Cafes and takeaway' }));
     openFilters();

@@ -1,5 +1,8 @@
 import type { RankedBulk } from './bulk';
 import { haversineMetres, type LatLng } from './distance';
+import type { RankedRegister, RegisterPlace } from './register';
+import { rankRegister } from './register';
+import { NO_FILTERS } from './filters';
 import type { BulkKind } from './tier';
 import type { Place } from './types';
 
@@ -114,4 +117,15 @@ export function whereToGet(
           .map(({ place, distanceM }) => ({ place, distanceM }))
           .slice(0, eateryCount);
   return { supermarkets, eateries, checkedEateries };
+}
+
+/**
+ * Council census places whose name fits a ready-made craving, nearest first within the register's own 3 km. They are
+ * never called checked: the page labels them as a yearly census that may be out of date. Empty for shop-bought cravings.
+ */
+export function registerEateries(register: readonly RegisterPlace[], origin: LatLng, cravingId: string, count = EATERY_COUNT): RankedRegister[] {
+  if (eateryKindsFor(cravingId).length === 0) return [];
+  return rankRegister(register, origin, NO_FILTERS)
+    .filter((r) => servesCraving(cravingId, r.place.name))
+    .slice(0, count);
 }

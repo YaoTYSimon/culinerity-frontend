@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   NO_FILTERS, buildMapDots, centroidTable, coverage, hasActiveFilters, rankPlaces, rankRegister, registerPlaces, registerStaleness, runningPlaces, rankSentence,
-  type Place, type PlaceFilters, type PlaceNote, type PlaceSourceRecord,
+  type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
@@ -45,9 +45,11 @@ interface Props {
   /** The person's private visit notes, from their own profile (device only). With `onNotesChange` the rows can add and remove them. */
   placeNotes?: PlaceNote[];
   onNotesChange?: (next: PlaceNote[]) => void;
+  /** The council census places. The bundled register by default; tests give their own. */
+  register?: readonly RegisterPlace[];
 }
 
-export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, onNotesChange }: Props) {
+export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, onNotesChange, register: registerSource }: Props) {
   const t = useT();
   const { places: source } = useServices();
   const bulkSource = useBulkSource();
@@ -95,8 +97,8 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
   // The council census tier is bundled with the app: no request. Hidden once the read date is over 12 months old.
   const register = useMemo(() => {
     const age = registerStaleness(today ?? melbourneToday());
-    return origin && age !== 'hidden' ? { rows: rankRegister(registerPlaces(), origin, filter), old: age === 'old' } : { rows: [], old: false };
-  }, [origin, filter, today]);
+    return origin && age !== 'hidden' ? { rows: rankRegister(registerSource ?? registerPlaces(), origin, filter), old: age === 'old' } : { rows: [], old: false };
+  }, [origin, filter, today, registerSource]);
   // The two tier headings appear together, only when the not-checked tier is on the page.
   const tiered = bulk.mode === 'shown';
 
@@ -106,9 +108,9 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
   const dietCount = useMemo(() => (running ? running.filter((p) => p.diet).length : 0), [running]);
   const rows = view?.rows ?? [];
   const filtering = hasActiveFilters(filter);
-  const nothing = filtering && rows.length === 0 && (bulk.mode !== 'shown' || bulk.ranked.length === 0);
+  const nothing = filtering && rows.length === 0 && (bulk.mode !== 'shown' || bulk.ranked.length === 0) && register.rows.length === 0;
   const visible = view?.paged ? rows.slice(0, shown) : rows;
-  const dots = useMemo(() => buildMapDots(rows, bulk.mode === 'shown' ? bulk.ranked : []), [rows, bulk]);
+  const dots = useMemo(() => buildMapDots(rows, bulk.mode === 'shown' ? bulk.ranked : [], undefined, register.rows), [rows, bulk, register]);
   const mapOn = mode === 'map' && dots.length > 0;
   const showInList = (id: string) => {
     const at = rows.findIndex((r) => r.place.id === id);

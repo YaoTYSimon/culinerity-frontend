@@ -1059,6 +1059,7 @@ export const el: Language['messages'] = {
   'photo.sourceAria': '{title} στο {host} (ανοίγει σε νέα καρτέλα)',
   'photo.licenceAria': 'Άδεια {licence} για {title} (ανοίγει σε νέα καρτέλα)',
   'map.notChecked': 'Δεν τα έχουμε ελέγξει εμείς',
+  'map.legend': 'Υπόμνημα των κουκκίδων',
   'cook.needs': 'Χρειάζεται {list}',
   'equip.stove': 'Εστία',
   'equip.oven': 'Φούρνος',

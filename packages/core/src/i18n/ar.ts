@@ -1068,6 +1068,7 @@ export const ar: Language['messages'] = {
   'photo.sourceAria': '{title} على {host} (يُفتح في علامة تبويب جديدة)',
   'photo.licenceAria': 'رخصة {licence} لـ {title} (تُفتح في علامة تبويب جديدة)',
   'map.notChecked': 'لم نتحقق منه',
+  'map.legend': 'مفتاح النقاط',
   'cook.needs': 'يحتاج {list}',
   'equip.stove': 'موقد',
   'equip.oven': 'فرن',
