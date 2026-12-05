@@ -37,6 +37,15 @@ describe('data licences', () => {
     expect(v?.text).toContain('CC BY 4.0');
     expect(v?.text).toContain('2 December 2026');
   });
+  it('credits City of Melbourne for the council census register under CC BY 4.0 with the wording and a checked date', () => {
+    const c = DATA_LICENCES.find((l) => l.id === 'clue-register');
+    expect(c?.text).toContain('City of Melbourne');
+    expect(c?.text).toContain('"CC BY"');
+    expect(c?.text).toContain('creativecommons.org/licenses/by/4.0/legalcode');
+    expect(c?.text).toContain('6 December 2026');
+    expect(c?.text).toMatch(/not checked by us/i);
+    expect(c?.url).toBe('https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/information/');
+  });
   it('has no Foursquare, OpenStreetMap or ODbL entry', () => {
     const all = JSON.stringify(DATA_LICENCES);
     expect(all).not.toMatch(/foursquare|openstreetmap|odbl/i);

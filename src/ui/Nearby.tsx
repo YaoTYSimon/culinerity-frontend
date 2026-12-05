@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  NO_FILTERS, buildMapDots, centroidTable, coverage, hasActiveFilters, rankPlaces, runningPlaces, rankSentence,
+  NO_FILTERS, buildMapDots, centroidTable, coverage, hasActiveFilters, rankPlaces, rankRegister, registerPlaces, registerStaleness, runningPlaces, rankSentence,
   type Place, type PlaceFilters, type PlaceSourceRecord,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
@@ -9,6 +9,7 @@ import { useServices } from '../services/ServicesContext';
 import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 import { NearbyBulk } from './NearbyBulk';
+import { NearbyRegister } from './NearbyRegister';
 import { OriginControls } from './OriginControls';
 import { originPhrase, useOrigin } from './useOrigin';
 import { NearbyFilters } from './NearbyFilters';
@@ -88,6 +89,11 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
     () => (origin ? bulkView(bulkState, origin, filter, today ?? melbourneToday()) : ({ mode: 'none' } as const)),
     [bulkState, origin, filter, today],
   );
+  // The council census tier is bundled with the app: no request. Hidden once the read date is over 12 months old.
+  const register = useMemo(() => {
+    const age = registerStaleness(today ?? melbourneToday());
+    return origin && age !== 'hidden' ? { rows: rankRegister(registerPlaces(), origin, filter), old: age === 'old' } : { rows: [], old: false };
+  }, [origin, filter, today]);
   // The two tier headings appear together, only when the not-checked tier is on the page.
   const tiered = bulk.mode === 'shown';
 
@@ -160,6 +166,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today }: Props) {
             </>
           )}
           {!mapOn && <div className={tiered ? 'mt-8' : undefined}><NearbyBulk view={bulk} /></div>}
+          {!mapOn && <NearbyRegister rows={register.rows} old={register.old} />}
         </div>
       )}
 

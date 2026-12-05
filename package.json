@@ -20,6 +20,7 @@
     "build:foodsafety": "node scripts/build-foodsafety.mjs",
     "build:places": "node scripts/build-places.mjs",
     "build:places-bulk": "node scripts/build-places-bulk.mjs",
+    "build:places-register": "node scripts/build-places-register.mjs",
     "check:places-bulk": "node scripts/check-places-bulk.mjs",
     "build:map": "node scripts/build-map-outline.mjs",
     "build:population": "node scripts/build-lga-population.mjs",

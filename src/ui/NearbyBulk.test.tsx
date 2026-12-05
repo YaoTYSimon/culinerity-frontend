@@ -187,7 +187,7 @@ describe('Nearby not-checked tier', () => {
     // The check line is said once for the group, not on the row.
     expect(within(group).getByText('Check opening hours and who it is for before you go')).toBeInTheDocument();
     expect(within(relief).queryByText('Check opening hours and who it is for before you go')).toBeNull();
-    expect(screen.getAllByText('Hours and prices not checked')).toHaveLength(1);
+    expect(screen.getAllByText('Hours and prices not checked').filter((e) => !e.closest('[data-testid="register-tier"]'))).toHaveLength(1);
     expect(list.textContent).not.toMatch(/Price not known/);
     expect(group.textContent + list.textContent).not.toMatch(/\bfree\b|\$/i);
   });
@@ -246,7 +246,7 @@ describe('Nearby not-checked tier', () => {
     expect(list.textContent).not.toMatch(/\bHours\b/);
     // Said once above the group, not on each of the two rows.
     expect(within(list).getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.getAllByText('Hours and prices not checked')).toHaveLength(1);
+    expect(screen.getAllByText('Hours and prices not checked').filter((e) => !e.closest('[data-testid="register-tier"]'))).toHaveLength(1);
     expect(list.textContent).not.toMatch(/Price not known|Check hours before you go/);
     expect(localStorage.length + sessionStorage.length).toBe(0);
   });

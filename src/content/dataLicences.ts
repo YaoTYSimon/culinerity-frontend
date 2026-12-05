@@ -7,7 +7,7 @@ export interface DataLicence {
 
 /**
  * Credits for the bulk places list. Overture-only: no OpenStreetMap, and Foursquare-derived records are left out.
- * City of Melbourne CLUE (CC BY) is added in Task 2.1 only if it is actually used to match places.
+ * The City of Melbourne CLUE register is a separate, labelled tier ("Council census 2024, may have closed").
  */
 export function buildDataLicences(overtureRelease: string | null): DataLicence[] {
   const release = overtureRelease ? `release ${overtureRelease}` : 'The release is named here when the places list is added';
@@ -47,6 +47,12 @@ export function buildDataLicences(overtureRelease: string | null): DataLicence[]
       label: 'Street list',
       text: 'Vicmap Address, State of Victoria (Department of Transport and Planning), CC BY 4.0. A sample of address points reduced to one point per street and suburb, so a typed address is matched to a street, not a house. Checked 2 December 2026.',
       url: 'https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Address/FeatureServer/0',
+    },
+    {
+      id: 'clue-register',
+      label: 'Council census 2024',
+      text: 'City of Melbourne, "Cafe, restaurant, bistro seats" (Census of Land Use and Employment), census year 2024, licence "CC BY" with the licence link https://creativecommons.org/licenses/by/4.0/legalcode (Creative Commons Attribution 4.0 International), as shown on the City of Melbourne Open Data dataset page. Trading name, address and position are the council\'s own, used with attribution. The list is a yearly census, not checked by us: a place may have closed, moved or been renamed. It has no prices or hours. Checked 6 December 2026.',
+      url: 'https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/information/',
     },
   ];
 }
