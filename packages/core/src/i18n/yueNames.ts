@@ -241,4 +241,7 @@ export const yueNames: Names = {
   'coconut-dhal': '椰汁扁豆咖喱（dhal）',
   'green-bean-coconut-curry': '四季豆椰汁咖喱',
   'pumpkin-coconut-curry': '南瓜椰汁咖喱',
+  'shakshuka': '沙克舒卡（茄汁蛋）',
+  'congee': '白粥',
+  'egg-and-veg-fried-rice': '蛋炒飯',
 };

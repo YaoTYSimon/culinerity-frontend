@@ -241,4 +241,7 @@ export const taNames: Names = {
   'coconut-dhal': 'தேங்காய் பருப்பு',
   'green-bean-coconut-curry': 'பீன்ஸ் தேங்காய் கறி',
   'pumpkin-coconut-curry': 'பூசணிக்காய் தேங்காய் கறி',
+  'shakshuka': 'ஷக்ஷுகா',
+  'congee': 'கஞ்சி (சீன அரிசிக் கூழ்)',
+  'egg-and-veg-fried-rice': 'முட்டை வறுத்த சாதம்',
 };

@@ -241,4 +241,7 @@ export const elNames: Names = {
   'coconut-dhal': 'Ντάλ με καρύδα',
   'green-bean-coconut-curry': 'Κάρι με πράσινα φασόλια και καρύδα',
   'pumpkin-coconut-curry': 'Κάρι με κολοκύθα και καρύδα',
+  'shakshuka': 'Σακσούκα',
+  'congee': 'Κόντζι (χυλός ρυζιού)',
+  'egg-and-veg-fried-rice': 'Τηγανητό ρύζι με αυγό',
 };

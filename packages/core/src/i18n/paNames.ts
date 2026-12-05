@@ -241,4 +241,7 @@ export const paNames: Names = {
   'coconut-dhal': 'ਨਾਰੀਅਲ ਵਾਲੀ ਦਾਲ',
   'green-bean-coconut-curry': 'ਫਲੀਆਂ ਦੀ ਨਾਰੀਅਲ ਕਰੀ',
   'pumpkin-coconut-curry': 'ਕੱਦੂ ਦੀ ਨਾਰੀਅਲ ਕਰੀ',
+  'shakshuka': 'ਸ਼ਕਸ਼ੂਕਾ',
+  'congee': 'ਕਾਂਜੀ (ਚੌਲਾਂ ਦੀ ਲਪਸੀ)',
+  'egg-and-veg-fried-rice': 'ਆਂਡਾ ਤਲੇ ਚੌਲ',
 };

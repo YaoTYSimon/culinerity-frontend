@@ -33,7 +33,7 @@ export const DISH_PHOTO: Record<string, string> = {
   'lentil-sweet-potato-patties': 'fritters', 'ginger-chicken-veg-stir-fry': 'stir-fry', 'san-choy-bow': 'salad', 'simple-beef-nachos': 'nachos',
   'chicken-avocado-soft-tacos': 'tacos', 'anzac-biscuits-home': 'biscuits', 'carrot-date-oat-biscuit': 'biscuits', 'banana-blueberry-smoothie': 'smoothie',
   'strawberry-yoghurt-smoothie': 'smoothie', 'pumpkin-chickpea-coconut-curry': 'welcome-curry',
-  'scrambled-eggs-toast': 'eggs-on-toast', 'egg-and-pea-rice': 'fried-rice', 'tuna-tomato-pasta': 'pasta-tomato', 'lentil-vegetable-soup': 'lentil-soup',
+  'scrambled-eggs-toast': 'eggs-on-toast', 'egg-and-veg-fried-rice': 'fried-rice', 'egg-and-pea-rice': 'fried-rice', 'tuna-tomato-pasta': 'pasta-tomato', 'lentil-vegetable-soup': 'lentil-soup',
   'banana-porridge': 'banana-bread', 'chickpea-tomato-stew': 'bean-stew', 'potato-pea-mash': 'fritters', 'corn-fritters': 'fritters',
   'salmon-potato-cakes': 'fritters', 'kidney-bean-rice': 'bean-stew', 'cheese-tomato-toastie': 'garlic-bread', 'palak-dal': 'lentil-soup', 'simple-chicken-curry': 'curry-rice',
   'cabbage-poriyal': 'stir-fry', 'tomato-rice': 'rice-bowl', 'egg-curry': 'welcome-curry', 'potato-pea-masala': 'welcome-curry', 'tomato-egg-stir-fry': 'stir-fry',

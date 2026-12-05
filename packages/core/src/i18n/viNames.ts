@@ -240,4 +240,7 @@ export const viNames: Names = {
   'coconut-dhal': 'Dhal nước cốt dừa',
   'green-bean-coconut-curry': 'Cà ri đậu que nước cốt dừa',
   'pumpkin-coconut-curry': 'Cà ri bí đỏ nước cốt dừa',
+  'shakshuka': 'Shakshuka (trứng sốt cà chua)',
+  'congee': 'Cháo trắng',
+  'egg-and-veg-fried-rice': 'Cơm chiên trứng',
 };

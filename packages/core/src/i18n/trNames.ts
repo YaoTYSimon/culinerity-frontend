@@ -241,4 +241,7 @@ export const trNames: Names = {
   'coconut-dhal': 'Hindistan cevizli dal',
   'green-bean-coconut-curry': 'Hindistan cevizli taze fasulye köri',
   'pumpkin-coconut-curry': 'Hindistan cevizli balkabağı köri',
+  'shakshuka': 'Şakşuka (domatesli yumurta)',
+  'congee': 'Kongi (pirinç lapası)',
+  'egg-and-veg-fried-rice': 'Yumurtalı kızarmış pilav',
 };

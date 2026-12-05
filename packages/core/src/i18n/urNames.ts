@@ -241,4 +241,7 @@ export const urNames: Names = {
   'coconut-dhal': 'ناریل دال',
   'green-bean-coconut-curry': 'پھلیوں کی ناریل کری',
   'pumpkin-coconut-curry': 'کدو ناریل کری',
+  'shakshuka': 'شکشوکا',
+  'congee': 'کانجی (چاول کی لپسی)',
+  'egg-and-veg-fried-rice': 'انڈا فرائیڈ رائس',
 };

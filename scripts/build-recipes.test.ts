@@ -7,7 +7,7 @@ import { DATA_PATH, OUT_PATH, buildRecipes, expandSwapRecipes, mergedIngredients
 
 const data = () => JSON.parse(readFileSync(DATA_PATH, 'utf8'));
 const cultural = () => JSON.parse(readFileSync(CULTURAL_PATH, 'utf8'));
-const TODAY = '2026-10-30';
+const TODAY = '2026-12-05';
 const errorsFor = (mut: (d: any) => void) => {
   const d = data();
   mut(d);
