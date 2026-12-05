@@ -29,5 +29,9 @@ export default defineConfig({
     setupFiles: ['src/test/setup.ts'],
     globals: true,
     globalSetup: ['./vitest.globalSetup.ts'],
+    // Vitest's on-disk module cache is keyed on a file's own content, so it keeps serving a stale
+    // import.meta.glob result (src/assets/photos/index.ts) after a .jpg is added or removed. It saves
+    // under 1 s of a ~17 s run, so it is off: a run always sees the files that are on disk.
+    fsModuleCache: false,
   },
 })
