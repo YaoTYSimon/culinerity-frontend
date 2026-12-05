@@ -61,10 +61,19 @@ describe('SpeakButton', () => {
     const button = screen.getByRole('button', { name: 'Đọc to' });
     fireEvent.click(button);
     expect(spoken).toEqual([{ text: 'Hello there', lang: 'vi-VN' }]);
-    expect(button).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(button);
     expect(synth.cancel).toHaveBeenCalled();
-    expect(button).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('announces one state only: the name changes to Stop reading, with no aria-pressed on top', () => {
+    synth.voices = [voice('en-AU')];
+    render(ui('en'));
+    const button = screen.getByRole('button', { name: 'Read aloud' });
+    expect(button).not.toHaveAttribute('aria-pressed');
+    fireEvent.click(button);
+    expect(screen.getByRole('button', { name: 'Stop reading' })).not.toHaveAttribute('aria-pressed');
+    fireEvent.click(screen.getByRole('button', { name: 'Stop reading' }));
+    expect(screen.getByRole('button', { name: 'Read aloud' })).toBeInTheDocument();
   });
 
   it('shows up when voices arrive late', () => {

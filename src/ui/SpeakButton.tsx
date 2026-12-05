@@ -65,7 +65,6 @@ export function SpeakButton({ text, className = '' }: { text: string; className?
   return (
     <button
       type="button"
-      aria-pressed={playing}
       aria-label={t(playing ? 'speak.stop' : 'speak.read')}
       onClick={toggle}
       className={`focus-ring motion-colors inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-ink ${className}`}

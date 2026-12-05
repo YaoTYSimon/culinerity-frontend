@@ -56,5 +56,3 @@ export function buildDataLicences(overtureRelease: string | null): DataLicence[]
     },
   ];
 }
-
-export const DATA_LICENCES: DataLicence[] = buildDataLicences(null);

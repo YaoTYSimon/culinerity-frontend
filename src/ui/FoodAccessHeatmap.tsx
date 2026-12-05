@@ -27,6 +27,7 @@ import { useT } from '../i18n/I18nProvider';
 import { dateLocale } from '../i18n/dateLocale';
 import { buildDataLicences } from '../content/dataLicences';
 import { Disclosure } from './Disclosure';
+import { melbourneToday } from './NearbyPlaceRow';
 import { PillButton } from './PillButton';
 
 interface Props {
@@ -41,12 +42,6 @@ interface Props {
 
 type Reading = 'access' | 'need';
 
-/** Need map: five bands of two SEIFA deciles each, the same accent ramp as heat (darker = more disadvantaged). */
-const bandOf = (decile: number | null): number => (decile === null ? -1 : Math.floor((decile - 1) / 2));
-const NEED_MIX = [100, 72, 46, 24, 10] as const;
-export const needFill = (decile: number | null): string =>
-  decile === null ? 'color-mix(in srgb, var(--ink) 10%, var(--bg))' : `color-mix(in srgb, var(--accent) ${NEED_MIX[bandOf(decile)]}%, var(--bg))`;
-
 /** Saves text as a file from memory: no request, nothing stored. */
 function saveText(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
@@ -59,12 +54,16 @@ function saveText(name: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-/** Heat: one hue (the theme accent) mixed into the ground, step 0 is the plain land tone. Same ramp in every theme. */
+/**
+ * One ramp for both readings: the theme accent mixed into the ground, step 0 (or null) is the plain land tone, step 4 is the accent.
+ * Heat uses the step directly; Need uses the same steps with the most disadvantaged band darkest (see `needStep`).
+ */
 const MIX = [0, 24, 46, 72, 100] as const;
-export const heatFill = (step: number): string =>
-  step === 0 ? 'color-mix(in srgb, var(--ink) 10%, var(--bg))' : `color-mix(in srgb, var(--accent) ${MIX[Math.min(step, MIX.length - 1)]}%, var(--bg))`;
+export const rampFill = (step: number | null): string =>
+  step === null || step <= 0 ? 'color-mix(in srgb, var(--ink) 10%, var(--bg))' : `color-mix(in srgb, var(--accent) ${MIX[Math.min(step, MIX.length - 1)]}%, var(--bg))`;
 
-const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/** Need map: five bands of two SEIFA deciles each (decile 1 to 2 is the darkest step); no decile is the land tone. */
+export const needStep = (decile: number | null): number | null => (decile === null ? null : 4 - Math.floor((decile - 1) / 2));
 
 const fmt = (v: number, measure: AccessMeasure) => (measure === 'count' ? String(v) : v.toFixed(1));
 
@@ -74,7 +73,8 @@ const ANCHORS = new Map(MAP_COUNCILS.filter((c) => c.core).map((c) => [c.name, c
 /** Food access by council: checked places on a heat map drawn on the device, with a ranked list as the source of truth. No request, no storage. */
 export function FoodAccessHeatmap({ now, places = placeData.places, population = COUNCIL_POPULATION, seifa = COUNCIL_SEIFA }: Props) {
   const t = useT();
-  const running = useMemo(() => runningPlaces([...places], iso(now)), [places, now]);
+  const today = melbourneToday(now);
+  const running = useMemo(() => runningPlaces([...places], today), [places, today]);
   const rows = useMemo(() => countByCouncil(running, population), [running, population]);
   const needRows = useMemo(() => withNeed(rows, seifa), [rows, seifa]);
   const hasNeed = needRows.every((r) => r.decile !== null);
@@ -93,10 +93,10 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
   const licences = buildDataLicences(null).filter((l) => l.id === 'vicmap-lga' || l.id === 'abs-erp' || l.id === 'abs-seifa');
 
   const legend = needMode
-    ? [0, 1, 2, 3, 4].map((b) => ({ key: b, fill: needFill(b * 2 + 1), text: t('heat.decileBand', { a: b * 2 + 1, b: b * 2 + 2 }) }))
+    ? [0, 1, 2, 3, 4].map((b) => ({ key: b, fill: rampFill(needStep(b * 2 + 1)), text: t('heat.decileBand', { a: b * 2 + 1, b: b * 2 + 2 }) }))
     : [0, 1, 2, 3, 4].map((st) => {
         const hi = (max * st) / 4;
-        return { key: st, fill: heatFill(st), text: st === 0 ? t('heat.none') : t('heat.upTo', { n: fmt(measure === 'count' ? Math.ceil(hi) : hi, measure) }) };
+        return { key: st, fill: rampFill(st), text: st === 0 ? t('heat.none') : t('heat.upTo', { n: fmt(measure === 'count' ? Math.ceil(hi) : hi, measure) }) };
       });
   const gap = useMemo(() => rankGap(needRows), [needRows]);
   const needByName = new Map(needRows.map((r) => [r.name, r]));
@@ -107,11 +107,11 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
   const download = () => {
     const header = [
       'Culinerity: food access by council. Made on this device; nothing was sent anywhere.',
-      `Made on ${iso(now)}. Counts are places we checked, not all provision; a council with fewer checked places may still have plenty of help.`,
+      `Made on ${today}. Counts are places we checked, not all provision; a council with fewer checked places may still have plenty of help.`,
       `Checked places counted: ${ACCESS_KINDS.join(', ')}. Places that have ended are left out. Each is placed in the council its coordinates fall in.`,
       ...licences.map((l) => `${l.label}: ${l.text} ${l.url}`),
     ];
-    saveText(`culinerity-food-access-${iso(now)}.csv`, buildAccessCsv(needRows, countKindsByCouncil(running), header));
+    saveText(`culinerity-food-access-${today}.csv`, buildAccessCsv(needRows, countKindsByCouncil(running), header));
   };
 
   const mapValue = (r: CouncilNeed): string => (needMode ? String(r.decile) : fmt(valueOf(r), measure));
@@ -144,7 +144,7 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
       >
         {MAP_COUNCILS.map((c, i) => {
           const r = c.core ? byName.get(c.name) : undefined;
-          const fill = r ? (needMode ? needFill(needByName.get(c.name)?.decile ?? null) : heatFill(heatStep(valueOf(r), max))) : 'var(--map-land)';
+          const fill = r ? (needMode ? rampFill(needStep(needByName.get(c.name)?.decile ?? null)) : rampFill(heatStep(valueOf(r), max))) : 'var(--map-land)';
           return <path key={i} d={c.d} fillRule="evenodd" style={{ fill }} stroke="var(--bg)" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />;
         })}
         {needRows.map((r) => {
@@ -203,7 +203,7 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
                     <span className="shrink-0 text-base font-semibold tabular-nums">{fmt(v, measure)}</span>
                   </div>
                   <div aria-hidden="true" className="h-2 rounded-full" style={{ background: 'color-mix(in srgb, var(--ink) 10%, var(--bg))' }}>
-                    <div className="h-2 rounded-full" style={{ width: `${max > 0 ? Math.max(v > 0 ? 3 : 0, (v / max) * 100) : 0}%`, background: heatFill(Math.max(1, heatStep(v, max))) }} />
+                    <div className="h-2 rounded-full" style={{ width: `${max > 0 ? Math.max(v > 0 ? 3 : 0, (v / max) * 100) : 0}%`, background: rampFill(Math.max(1, heatStep(v, max))) }} />
                   </div>
                   <p className="text-sm text-muted">
                     {t('heat.count', { n: r.count })}{r.residents ? `, ${t('heat.residents', { n: r.residents.toLocaleString(dateLocale()) })}` : ''}
