@@ -160,6 +160,7 @@ export const yue: Language['messages'] = {
   'nearby.nothing': '冇符合嘅',
   'nearby.count': '{n} 個地點',
   'nearby.notChecked': '{n} 個我哋未核實',
+  'nearby.register': '市議會普查入面 {n} 個，可能已經結業',
   'nearby.checkedTier': '我哋已核實',
   'nearby.listLabel': '你附近嘅地點',
   'nearby.more': '顯示更多',

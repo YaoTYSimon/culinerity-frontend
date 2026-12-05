@@ -160,6 +160,7 @@ export const hi: Language['messages'] = {
   'nearby.nothing': 'कुछ मेल नहीं खाता',
   'nearby.count': '{n} जगह|{n} जगहें',
   'nearby.notChecked': '{n} हमने जाँची नहीं',
+  'nearby.register': 'परिषद की जनगणना में {n}, शायद बंद हो चुके हों',
   'nearby.checkedTier': 'हमारी जाँची हुई',
   'nearby.listLabel': 'आपके पास की जगहें',
   'nearby.more': 'और दिखाएँ',

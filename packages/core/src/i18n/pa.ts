@@ -160,6 +160,7 @@ export const pa: Language['messages'] = {
   'nearby.nothing': 'ਕੁਝ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ',
   'nearby.count': '{n} ਥਾਂ|{n} ਥਾਵਾਂ',
   'nearby.notChecked': '{n} ਸਾਡੇ ਵੱਲੋਂ ਜਾਂਚੀਆਂ ਨਹੀਂ',
+  'nearby.register': '{n} ਕੌਂਸਲ ਜਨਗਣਨਾ ਵਿੱਚ, ਸ਼ਾਇਦ ਬੰਦ ਹੋ ਗਏ ਹੋਣ',
   'nearby.checkedTier': 'ਸਾਡੀਆਂ ਜਾਂਚੀਆਂ ਹੋਈਆਂ',
   'nearby.listLabel': 'ਤੁਹਾਡੇ ਨੇੜੇ ਦੀਆਂ ਥਾਵਾਂ',
   'nearby.more': 'ਹੋਰ ਵਿਖਾਓ',

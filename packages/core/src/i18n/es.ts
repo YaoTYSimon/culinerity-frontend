@@ -173,6 +173,7 @@ export const es: Language['messages'] = {
   'nearby.nothing': 'Nada coincide',
   'nearby.count': '{n} lugar|{n} lugares',
   'nearby.notChecked': '{n} sin revisar por nosotros',
+  'nearby.register': '{n} en el censo municipal, puede que hayan cerrado',
   'nearby.checkedTier': 'Revisados por nosotros',
   'nearby.listLabel': 'Lugares cerca de ti',
   'nearby.more': 'Mostrar más',

@@ -160,6 +160,7 @@ export const el: Language['messages'] = {
   'nearby.nothing': 'Δεν ταιριάζει τίποτα',
   'nearby.count': '{n} μέρος|{n} μέρη',
   'nearby.notChecked': '{n} δεν τα έχουμε ελέγξει',
+  'nearby.register': '{n} στην απογραφή του δήμου, ίσως έχουν κλείσει',
   'nearby.checkedTier': 'Ελεγμένα από εμάς',
   'nearby.listLabel': 'Μέρη κοντά σου',
   'nearby.more': 'Δείξε περισσότερα',

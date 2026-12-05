@@ -163,6 +163,7 @@ export const ar: Language['messages'] = {
   'nearby.nothing': 'لا شيء مطابق',
   'nearby.count': 'لا أماكن|مكان واحد|مكانان|{n} أماكن|{n} مكانًا|{n} مكان',
   'nearby.notChecked': '{n} لم نتحقق منها',
+  'nearby.register': '{n} في إحصاء المجلس البلدي، قد تكون أُغلقت',
   'nearby.checkedTier': 'تحققنا منها',
   'nearby.listLabel': 'أماكن قربك',
   'nearby.more': 'عرض المزيد',

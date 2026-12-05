@@ -153,12 +153,13 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
             value={filter}
             onChange={(v) => { setFilter(v); setShown(PAGE); }}
             onClear={() => { setFilter(NO_FILTERS); setShown(PAGE); }}
-            status={<LiveCount text={nothing ? t('nearby.nothing') : t('nearby.count', { n: rows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '')} />}
+            status={<LiveCount text={nothing ? t('nearby.nothing') : t('nearby.count', { n: rows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '') + (register.rows.length > 0 ? `, ${t('nearby.register', { n: register.rows.length })}` : '')} />}
           />
           {filter.diet.length > 0 && <p className="text-sm text-pretty text-muted">{t('nearby.dietNote', { n: dietCount, total: running?.length ?? 0 })}</p>}
           {origin.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
           {dots.length > 0 && <NearbyViewSwitch value={mapOn ? 'map' : 'list'} onChange={setMode} />}
           {mapOn && origin && <NearbyMap dots={dots} origin={origin} onShowInList={showInList} />}
+          {mapOn && (register.old || (bulk.mode === 'shown' && bulk.old)) && <p className="text-base font-semibold text-pretty">{t('bulk.old')}</p>}
           {!mapOn && tiered && rows.length > 0 && <h2 className="mt-2 font-display text-2xl leading-tight font-bold text-balance">{t('nearby.checkedTier')}</h2>}
           {!mapOn && view?.note && <p className="text-base font-semibold text-pretty">{view.note}</p>}
           {!mapOn && rows.length > 0 && (

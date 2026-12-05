@@ -214,13 +214,13 @@ describe('Nearby', () => {
   it('filter pills change the list and the live count without moving focus', async () => {
     renderNearby(fake(OK));
     await press();
-    const live = screen.getByText('3 places');
+    const live = screen.getByText(/^3 places/);
     expect(live.closest('[aria-live="polite"]')).not.toBeNull();
     openFilters();
     const free = screen.getByRole('checkbox', { name: 'Free' });
     free.focus();
     fireEvent.click(free);
-    expect(screen.getByText('2 places')).toBeInTheDocument();
+    expect(screen.getByText(/^2 places/)).toBeInTheDocument();
     expect(names().sort()).toEqual(['Test Kitchen', 'Test Pantry']);
     expect(free).toHaveFocus();
     expect(free).toBeChecked();
@@ -298,7 +298,7 @@ describe('Nearby', () => {
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Community meals' }));
     expect(names().sort()).toEqual(['Test Kitchen', 'Test Market']);
-    expect(screen.getByText('2 places')).toBeInTheDocument();
+    expect(screen.getByText(/^2 places/)).toBeInTheDocument();
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Free' }));
     expect(names()).toEqual(['Test Kitchen']);
@@ -319,10 +319,10 @@ describe('Nearby', () => {
     free.focus();
     await user.keyboard(' ');
     expect(free).toBeChecked();
-    expect(screen.getByText('2 places')).toBeInTheDocument();
+    expect(screen.getByText(/^2 places/)).toBeInTheDocument();
     await user.keyboard(' ');
     expect(free).not.toBeChecked();
-    expect(screen.getByText('3 places')).toBeInTheDocument();
+    expect(screen.getByText(/^3 places/)).toBeInTheDocument();
   });
 
   it('shows Clear only while a pill is on, and Clear switches every pill off and returns focus to the pills', async () => {
@@ -336,7 +336,7 @@ describe('Nearby', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
     openFilters();
     for (const c of screen.getAllByRole('checkbox')) expect(c).not.toBeChecked();
-    expect(screen.getByText('3 places')).toBeInTheDocument();
+    expect(screen.getByText(/^3 places/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
     await waitFor(() => expect(screen.getAllByRole('checkbox')[0]).toHaveFocus());
   });
@@ -367,7 +367,7 @@ describe('Nearby', () => {
     obs.observe(document.body, { childList: true, subtree: true });
     await press();
     obs.disconnect();
-    expect(screen.getByText('3 places')).toBeInTheDocument();
+    expect(screen.getByText(/^3 places/)).toBeInTheDocument();
     expect(mounted).not.toBeNull();
     expect(filledLater).toBe(true);
   });
@@ -380,7 +380,7 @@ describe('Nearby', () => {
     expect(screen.getByText('Nothing matches')).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: 'Places near you' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
-    expect(screen.getByText('3 places')).toBeInTheDocument();
+    expect(screen.getByText(/^3 places/)).toBeInTheDocument();
     expect(names()).toHaveLength(3);
   });
 

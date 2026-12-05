@@ -7,3 +7,4 @@ export function dedupeAgainst<T extends { id: string; name: string; lat: number;
 export function readChecked(path?: string): { name: string; lat: number; lng: number; tier: string }[];
 export function readOverture(dir?: string): { name: string; lat: number; lng: number; tier: string }[];
 export function render(places: any[]): string;
+export function displayName(name: string): string;

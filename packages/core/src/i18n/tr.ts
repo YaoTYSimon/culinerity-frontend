@@ -173,6 +173,7 @@ export const tr: Language['messages'] = {
   'nearby.nothing': 'Eşleşen bir şey yok',
   'nearby.count': '{n} yer|{n} yer',
   'nearby.notChecked': '{n} tanesini biz kontrol etmedik',
+  'nearby.register': 'belediye sayımında {n}, kapanmış olabilir',
   'nearby.checkedTier': 'Bizim kontrol ettiklerimiz',
   'nearby.listLabel': 'Yakınınızdaki yerler',
   'nearby.more': 'Daha fazla göster',

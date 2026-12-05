@@ -175,6 +175,7 @@ export const en = {
   'nearby.nothing': 'Nothing matches',
   'nearby.count': '{n} place|{n} places',
   'nearby.notChecked': '{n} not checked by us',
+  'nearby.register': '{n} in the council census, may have closed',
   'nearby.checkedTier': 'Checked by us',
   'nearby.listLabel': 'Places near you',
   'nearby.more': 'Show more',

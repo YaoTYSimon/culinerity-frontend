@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
-import { API, CENSUS_YEAR, dedupeAgainst, fetchRows, normaliseRows, readChecked, readOverture, render } from './build-places-register.mjs';
+import { API, CENSUS_YEAR, dedupeAgainst, displayName, fetchRows, normaliseRows, readChecked, readOverture, render } from './build-places-register.mjs';
 
 // TEST DATA ONLY: invented rows in the shape the council API returns.
 const row = (o: Record<string, unknown> = {}) => ({
@@ -71,5 +71,25 @@ describe('render and the shipped file', () => {
   it('reads the checked and Overture lists the build dedupes against', () => {
     expect(readChecked().length).toBeGreaterThan(100);
     expect(readOverture().length).toBeGreaterThan(1000);
+  });
+});
+
+describe('displayName', () => {
+  const cases: [string, string][] = [
+    ['LYNS KITCHEN', 'Lyns Kitchen'], ['BBQ KING', 'BBQ King'], ["PAIK'S BBQ", "Paik's BBQ"], ["CAFE ON O'CONNELL PTY LTD", "Cafe on O'Connell Pty Ltd"],
+    ['HER CAFE PTY. LTD.', 'Her Cafe Pty. Ltd.'], ['KITCHEN OF THE KING', 'Kitchen of the King'], ['THE BUND FOOD CO', 'The Bund Food Co'],
+    ['HATS AND TATTS CITY', 'Hats and Tatts City'], ['D MARCOS ESPRESSO BAR', 'D Marcos Espresso Bar'], ['OF MICE & MEN', 'Of Mice & Men'],
+    ['KING HENRY VIII', 'King Henry VIII'], ['SOUTH-EAST GRILL', 'South-East Grill'], ['STREAT', 'Streat'],
+    ['KFC', 'KFC'], ['CDMX', 'CDMX'], ['Darac', 'Darac'], ['Papa Giuseppe Pizza & Pasta', 'Papa Giuseppe Pizza & Pasta'], ['McDonalds', 'McDonalds'], ['1 2 3 CAFE', '1 2 3 Cafe'],
+  ];
+  it.each(cases)('%s -> %s', (raw, shown) => { expect(displayName(raw)).toBe(shown); });
+  it('is applied by normaliseRows, and does not change which rows collapse', () => {
+    const { places, counts } = normaliseRows([row({ trading_name: 'LYNS KITCHEN' }), row({ trading_name: 'Lyns Kitchen', property_id: '100' })]);
+    expect(places.map((p: any) => p.name)).toEqual(['Lyns Kitchen']);
+    expect(counts.sameVenue).toBe(1);
+  });
+  it('leaves the shipped file without all-capital multi-word names', async () => {
+    const { REGISTER_ROWS } = await import('../packages/core/src/places/generated/register.generated');
+    expect(REGISTER_ROWS.filter(([, n]) => /[A-Z]/.test(n) && !/[a-z]/.test(n) && n.includes(' ')).map((r) => r[1])).toEqual([]);
   });
 });

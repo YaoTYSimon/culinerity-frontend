@@ -160,6 +160,7 @@ export const vi: Language['messages'] = {
   'nearby.nothing': 'Không có kết quả phù hợp',
   'nearby.count': '{n} địa điểm',
   'nearby.notChecked': '{n} chưa được chúng tôi kiểm tra',
+  'nearby.register': '{n} trong điều tra của hội đồng, có thể đã đóng cửa',
   'nearby.checkedTier': 'Chúng tôi đã kiểm tra',
   'nearby.listLabel': 'Địa điểm gần bạn',
   'nearby.more': 'Xem thêm',

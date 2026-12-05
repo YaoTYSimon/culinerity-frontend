@@ -173,6 +173,7 @@ export const si: Language['messages'] = {
   'nearby.nothing': 'ගැළපෙන කිසිවක් නැත',
   'nearby.count': 'ස්ථාන {n}ක්|ස්ථාන {n}ක්',
   'nearby.notChecked': 'අප පරීක්ෂා නොකළ {n}ක්',
+  'nearby.register': 'සභා සංගණනයේ {n}ක්, වසා දමා තිබිය හැක',
   'nearby.checkedTier': 'අප පරීක්ෂා කළ',
   'nearby.listLabel': 'ඔබට ළඟ ඇති ස්ථාන',
   'nearby.more': 'තවත් පෙන්වන්න',
