@@ -33,6 +33,7 @@ export const CRAVING_TYPE_OF: Readonly<Record<string, CravingTypeId>> = {
   'vegemite-toast': 'hot-meals', 'spaghetti-on-toast': 'hot-meals', crumpets: 'bakery', 'potato-crisps': 'salty-crunchy', lollies: 'sweet', baklava: 'bakery', 'ice-cream-cone': 'sweet', brownie: 'bakery', 'caramel-slice': 'bakery',
   spanakopita: 'bakery', weetbix: 'hot-meals', 'coco-pops': 'sweet', naan: 'hot-meals', pavlova: 'sweet', 'sticky-date-pudding': 'sweet', 'carrot-cake': 'bakery', 'sponge-cake': 'bakery', loukoumades: 'bakery',
   'cheese-bacon-roll': 'bakery', damper: 'bakery', 'honeycomb-bar': 'sweet', 'fruit-custard': 'sweet', 'sultana-bran': 'hot-meals', rissoles: 'hot-meals', 'fish-fingers': 'hot-meals', cupcake: 'bakery', 'fruit-cake': 'bakery',
+  'potato-wedges': 'salty-crunchy', 'cheese-and-crackers': 'salty-crunchy', 'avocado-toast': 'hot-meals', 'granola-yoghurt': 'hot-meals', 'wafer-bar': 'sweet', 'cherry-ripe': 'sweet', 'choc-peanuts': 'sweet', 'choc-sultanas': 'sweet', 'cola-float': 'drinks',
   'bubble-tea': 'drinks', 'soft-drink': 'drinks', milkshake: 'drinks', 'fruit-smoothie': 'drinks',
   pastry: 'bakery', 'sausage-roll': 'bakery', 'pancakes-and-donuts': 'bakery', 'garlic-bread': 'bakery', 'meat-pie': 'bakery', 'cafe-muffin': 'bakery', 'banana-bread-cafe': 'bakery', 'chocolate-cake': 'bakery', scones: 'bakery', 'vanilla-slice': 'bakery',
 };

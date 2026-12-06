@@ -3872,6 +3872,137 @@ export const culturalData: CulturalData = {
         ],
         "unitLabel": "1 slice (about 80 g)",
         "kind": "craving"
+      },
+      {
+        "id": "potato-wedges",
+        "name": "Potato wedges with sour cream",
+        "category": "takeaway side",
+        "keywords": [
+          "potato wedges",
+          "wedges",
+          "wedges and sour cream",
+          "wedges with sweet chilli",
+          "sweet chilli wedges",
+          "chicken shop wedges"
+        ],
+        "unitLabel": "1 serve (about 180 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "cheese-and-crackers",
+        "name": "Cheese and crackers",
+        "category": "snack",
+        "keywords": [
+          "cheese and crackers",
+          "cheese and biscuits",
+          "cheese and crackers plate",
+          "cracker and cheese",
+          "cheese and cracker snack"
+        ],
+        "unitLabel": "1 plate (about 60 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "avocado-toast",
+        "name": "Smashed avocado on toast (cafe)",
+        "category": "cafe food",
+        "keywords": [
+          "smashed avo",
+          "smashed avocado",
+          "avocado toast",
+          "avo on toast",
+          "avo toast",
+          "smashed avo on toast"
+        ],
+        "unitLabel": "1 slice (about 140 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "granola-yoghurt",
+        "name": "Yoghurt and granola cup",
+        "category": "cafe food",
+        "keywords": [
+          "yoghurt and granola",
+          "granola cup",
+          "yogurt parfait",
+          "granola and yoghurt",
+          "granola yoghurt cup",
+          "muesli and yoghurt"
+        ],
+        "unitLabel": "1 cup (about 200 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "wafer-bar",
+        "name": "Chocolate wafer bar (Kit Kat style)",
+        "category": "packaged snack",
+        "keywords": [
+          "kit kat",
+          "kitkat",
+          "chocolate wafer",
+          "wafer bar",
+          "wafer chocolate bar",
+          "chocolate wafer bar"
+        ],
+        "unitLabel": "1 bar (about 45 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "cherry-ripe",
+        "name": "Cherry and coconut chocolate bar (Cherry Ripe style)",
+        "category": "packaged snack",
+        "keywords": [
+          "cherry ripe",
+          "cherry coconut bar",
+          "cherry and coconut chocolate",
+          "cherry ripe bar",
+          "cherry coconut chocolate"
+        ],
+        "unitLabel": "1 bar (about 50 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "choc-peanuts",
+        "name": "Chocolate-coated peanuts",
+        "category": "packaged snack",
+        "keywords": [
+          "chocolate peanuts",
+          "choc peanuts",
+          "chocolate coated peanuts",
+          "choc coated peanuts",
+          "peanut chocolate"
+        ],
+        "unitLabel": "1 small bag (about 40 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "choc-sultanas",
+        "name": "Chocolate-coated sultanas",
+        "category": "packaged snack",
+        "keywords": [
+          "choc sultanas",
+          "chocolate sultanas",
+          "chocolate coated sultanas",
+          "choc raisins",
+          "chocolate raisins"
+        ],
+        "unitLabel": "1 small box (about 40 g)",
+        "kind": "craving"
+      },
+      {
+        "id": "cola-float",
+        "name": "Cola float (soft drink with ice cream)",
+        "category": "drink",
+        "keywords": [
+          "cola float",
+          "coke float",
+          "coca cola float",
+          "soft drink float",
+          "ice cream float",
+          "spider"
+        ],
+        "unitLabel": "1 glass (about 260 g)",
+        "kind": "craving"
       }
     ],
     "prices": [
@@ -6626,6 +6757,150 @@ export const culturalData: CulturalData = {
         "unitLabel": "1 slice (about 80 g)",
         "observedAt": "2026-10-28",
         "isSample": true
+      },
+      {
+        "itemId": "potato-wedges",
+        "store": "Coles",
+        "pricePerServe": 5,
+        "unitLabel": "1 serve (about 180 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "potato-wedges",
+        "store": "Woolworths",
+        "pricePerServe": 5,
+        "unitLabel": "1 serve (about 180 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cheese-and-crackers",
+        "store": "Coles",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 plate (about 60 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cheese-and-crackers",
+        "store": "Woolworths",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 plate (about 60 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "avocado-toast",
+        "store": "Coles",
+        "pricePerServe": 14,
+        "unitLabel": "1 slice (about 140 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "avocado-toast",
+        "store": "Woolworths",
+        "pricePerServe": 14,
+        "unitLabel": "1 slice (about 140 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "granola-yoghurt",
+        "store": "Coles",
+        "pricePerServe": 6,
+        "unitLabel": "1 cup (about 200 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "granola-yoghurt",
+        "store": "Woolworths",
+        "pricePerServe": 6,
+        "unitLabel": "1 cup (about 200 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "wafer-bar",
+        "store": "Coles",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 bar (about 45 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "wafer-bar",
+        "store": "Woolworths",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 bar (about 45 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cherry-ripe",
+        "store": "Coles",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 bar (about 50 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cherry-ripe",
+        "store": "Woolworths",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 bar (about 50 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "choc-peanuts",
+        "store": "Coles",
+        "pricePerServe": 3,
+        "unitLabel": "1 small bag (about 40 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "choc-peanuts",
+        "store": "Woolworths",
+        "pricePerServe": 3,
+        "unitLabel": "1 small bag (about 40 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "choc-sultanas",
+        "store": "Coles",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 small box (about 40 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "choc-sultanas",
+        "store": "Woolworths",
+        "pricePerServe": 2.5,
+        "unitLabel": "1 small box (about 40 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cola-float",
+        "store": "Coles",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 glass (about 260 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
+      },
+      {
+        "itemId": "cola-float",
+        "store": "Woolworths",
+        "pricePerServe": 4.5,
+        "unitLabel": "1 glass (about 260 g)",
+        "observedAt": "2026-10-28",
+        "isSample": true
       }
     ],
     "nutrition": [
@@ -8081,6 +8356,78 @@ export const culturalData: CulturalData = {
         "fibreG": 2.2,
         "sugarG": 32.1,
         "sodiumMg": 108
+      },
+      {
+        "itemId": "potato-wedges",
+        "energyKj": 1524,
+        "proteinG": 6.3,
+        "fibreG": 5.7,
+        "sugarG": 0.6,
+        "sodiumMg": 351
+      },
+      {
+        "itemId": "cheese-and-crackers",
+        "energyKj": 1123,
+        "proteinG": 9.8,
+        "fibreG": 1,
+        "sugarG": 2.1,
+        "sodiumMg": 389
+      },
+      {
+        "itemId": "avocado-toast",
+        "energyKj": 1267,
+        "proteinG": 7.8,
+        "fibreG": 7.3,
+        "sugarG": 2.2,
+        "sodiumMg": 314
+      },
+      {
+        "itemId": "granola-yoghurt",
+        "energyKj": 1347,
+        "proteinG": 13.3,
+        "fibreG": 4,
+        "sugarG": 15.5,
+        "sodiumMg": 121
+      },
+      {
+        "itemId": "wafer-bar",
+        "energyKj": 941,
+        "proteinG": 2.8,
+        "fibreG": 0.9,
+        "sugarG": 23.2,
+        "sodiumMg": 39
+      },
+      {
+        "itemId": "cherry-ripe",
+        "energyKj": 893,
+        "proteinG": 2.2,
+        "fibreG": 2.4,
+        "sugarG": 24.3,
+        "sodiumMg": 23
+      },
+      {
+        "itemId": "choc-peanuts",
+        "energyKj": 934,
+        "proteinG": 5.3,
+        "fibreG": 1.7,
+        "sugarG": 15,
+        "sodiumMg": 70
+      },
+      {
+        "itemId": "choc-sultanas",
+        "energyKj": 767,
+        "proteinG": 2.4,
+        "fibreG": 1,
+        "sugarG": 24.2,
+        "sodiumMg": 20
+      },
+      {
+        "itemId": "cola-float",
+        "energyKj": 896,
+        "proteinG": 2.2,
+        "fibreG": 0,
+        "sugarG": 35.6,
+        "sodiumMg": 33
       }
     ],
     "swaps": [
@@ -9723,6 +10070,186 @@ export const culturalData: CulturalData = {
         "cravingId": "fruit-cake",
         "alternativeId": "tropical-frozen-yoghurt-bites",
         "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "potato-wedges",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "potato-wedges",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked, with spinach through them."
+      },
+      {
+        "cravingId": "potato-wedges",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "potato-wedges",
+        "alternativeId": "chicken-veg-nuggets",
+        "note": "Chicken mince and grated veg shaped into nuggets, with a yoghurt and parsley dip."
+      },
+      {
+        "cravingId": "cheese-and-crackers",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "cheese-and-crackers",
+        "alternativeId": "lentil-sweet-potato-patties",
+        "note": "Lentil and mashed sweet potato patties pan-fried or baked, with spinach through them."
+      },
+      {
+        "cravingId": "cheese-and-crackers",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "cheese-and-crackers",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "avocado-toast",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "avocado-toast",
+        "alternativeId": "spinach-egg-roll-ups",
+        "note": "Boiled egg, hummus, carrot and spinach rolled up in a flatbread."
+      },
+      {
+        "cravingId": "avocado-toast",
+        "alternativeId": "mini-omelettes",
+        "note": "Eggs baked in a muffin tin with capsicum, carrot and mushroom: easy to make ahead."
+      },
+      {
+        "cravingId": "avocado-toast",
+        "alternativeId": "pizza-scrolls",
+        "note": "A yoghurt dough rolled around tomato paste, cheese and vegetables, then sliced and baked."
+      },
+      {
+        "cravingId": "granola-yoghurt",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "granola-yoghurt",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "granola-yoghurt",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "granola-yoghurt",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "wafer-bar",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "wafer-bar",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "wafer-bar",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "wafer-bar",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "cherry-ripe",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "cherry-ripe",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "cherry-ripe",
+        "alternativeId": "anzac-biscuits-home",
+        "note": "Oats, flour, coconut and golden syrup baked at home in one big batch."
+      },
+      {
+        "cravingId": "cherry-ripe",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "choc-peanuts",
+        "alternativeId": "spiced-mixed-nuts",
+        "note": "Raw nuts tossed in honey and cinnamon and baked until crisp."
+      },
+      {
+        "cravingId": "choc-peanuts",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "choc-peanuts",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "choc-peanuts",
+        "alternativeId": "avocado-salsa-pita-chips",
+        "note": "Baked pita chips with a chunky avocado, tomato and corn salsa."
+      },
+      {
+        "cravingId": "choc-sultanas",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "choc-sultanas",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
+      },
+      {
+        "cravingId": "choc-sultanas",
+        "alternativeId": "banana-bread-slice",
+        "note": "Ripe banana and dates baked into a loaf and cut into slices."
+      },
+      {
+        "cravingId": "choc-sultanas",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "cola-float",
+        "alternativeId": "strawberry-yoghurt-smoothie",
+        "note": "Strawberries, milk and yoghurt blended, with no ice cream or syrup."
+      },
+      {
+        "cravingId": "cola-float",
+        "alternativeId": "banana-blueberry-smoothie",
+        "note": "Banana, frozen blueberries, yoghurt and milk blended in a minute."
+      },
+      {
+        "cravingId": "cola-float",
+        "alternativeId": "tropical-frozen-yoghurt-bites",
+        "note": "Banana, passionfruit, pineapple and yoghurt blended and frozen into scoopable bites."
+      },
+      {
+        "cravingId": "cola-float",
+        "alternativeId": "carrot-date-oat-biscuit",
+        "note": "Oats, dates, grated carrot and banana baked into soft biscuits, sweetened mostly by fruit."
       }
     ],
     "foodInfo": [
@@ -13583,6 +14110,175 @@ export const culturalData: CulturalData = {
           "allergensKnown": false,
           "certifiedMeat": false
         }
+      },
+      {
+        "itemId": "potato-wedges",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "cheese-and-crackers",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "avocado-toast",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "granola-yoghurt",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "wafer-bar",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "yes",
+          "allergens": [
+            "wheat",
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "cherry-ripe",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "choc-peanuts",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "peanut"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "choc-sultanas",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "unknown",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
+      },
+      {
+        "itemId": "cola-float",
+        "traditions": [],
+        "flags": {
+          "halal": "unknown",
+          "kosher": "unknown",
+          "vegetarian": "unknown",
+          "vegan": "no",
+          "beef": "unknown",
+          "pork": "unknown",
+          "alcohol": "unknown",
+          "gluten": "unknown",
+          "allergens": [
+            "milk"
+          ],
+          "allergensKnown": false,
+          "certifiedMeat": false
+        }
       }
     ],
     "cravingIds": [
@@ -13681,7 +14377,16 @@ export const culturalData: CulturalData = {
       "rissoles",
       "fish-fingers",
       "cupcake",
-      "fruit-cake"
+      "fruit-cake",
+      "potato-wedges",
+      "cheese-and-crackers",
+      "avocado-toast",
+      "granola-yoghurt",
+      "wafer-bar",
+      "cherry-ripe",
+      "choc-peanuts",
+      "choc-sultanas",
+      "cola-float"
     ]
   },
   "notFound": [
@@ -13713,6 +14418,7 @@ export const culturalData: CulturalData = {
     "[catalogue] Batch 7 (2026-12-06): seven AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-05): latte F009796, energy drink F008421, croissant F003305, danish F010173, instant wheat noodles boiled undrained F006054, popcorn F006844, bagel F000233. Not added: jelly and cordial (no credited swap passes the rules), chicken parmigiana (a takeaway parmigiana with chips is over the $15 price ceiling and no sourced price exists).",
     "[catalogue] Batch 8 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): white bread toasted F001541, Vegemite F008785, canned spaghetti in tomato and cheese sauce F008737, crumpet toasted F003313, plain salted potato crisps F007193, jelly lollies F005236, ice cream wafer cone F003095, chocolate brownie F008273, caramel slice F008278, baked filo pastry F006496. Not added: samosa and Turkish delight (no AFCD row), frozen yoghurt (no AFCD row), potato cake (no AFCD row), meat pie variants, dim sim, kebab, bubble tea, fried rice and butter chicken (already cravings or covered by an existing craving's keywords), jelly and cordial (no credited swap passes), chicken parmigiana (over the price ceiling).",
     "[catalogue] Batch 9 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): spinach and cheese pastry F006493, Weet-Bix F001844, Coco Pops F001807, naan F001647, meringue F005522, thickened cream F003270, sticky date pudding F007529, iced carrot cake F002100, jam and cream sponge F002177, cinnamon doughnut F003573. Not added: arancini, cannoli, tiramisu, dosa, chai latte, gulab jamun, jalebi, kunafa, shawarma, congee, mooncake, fry bread, hangi, kimchi fried rice, tteokbokki, roti, hoppers and injera (no AFCD row), Milo (already a keyword of the flavoured milk craving), pizza, burger and fried chicken (older cravings), dolmades (a low-energy dish with no sensible credited swap).",
-    "[catalogue] Batch 10 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): cheese and bacon bread roll F001373, homemade damper F001387, honeycomb centre milk chocolate bar F000296, canned fruit salad in juice F004141, vanilla custard F003442, Sultana Bran F001823, cooked beef rissole F005484, grilled crumbed fish finger F003896, iced sponge cupcake F002088, homemade fruit cake F002150. Not added: chicken salt chips, fairy bread (no sprinkles row), sausage in bread (covered by the hot dog craving), Violet Crumble by brand (added as a honeycomb bar), chocolate crackle and rum balls, iced Vo-Vo (no AFCD row), churros, waffles, crepes and funnel cake (no AFCD row), soft serve (covered by the ice cream craving), hot Milo (a keyword of flavoured milk), Cheezels (covered by the savoury snacks craving), samosa, Turkish delight, frozen yoghurt, jelly, cordial, chicken parmigiana and the other earlier drops."
+    "[catalogue] Batch 10 (2026-12-06): ten AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): cheese and bacon bread roll F001373, homemade damper F001387, honeycomb centre milk chocolate bar F000296, canned fruit salad in juice F004141, vanilla custard F003442, Sultana Bran F001823, cooked beef rissole F005484, grilled crumbed fish finger F003896, iced sponge cupcake F002088, homemade fruit cake F002150. Not added: chicken salt chips, fairy bread (no sprinkles row), sausage in bread (covered by the hot dog craving), Violet Crumble by brand (added as a honeycomb bar), chocolate crackle and rum balls, iced Vo-Vo (no AFCD row), churros, waffles, crepes and funnel cake (no AFCD row), soft serve (covered by the ice cream craving), hot Milo (a keyword of flavoured milk), Cheezels (covered by the savoury snacks craving), samosa, Turkish delight, frozen yoghurt, jelly, cordial, chicken parmigiana and the other earlier drops.",
+    "[catalogue] Batch 11 (2026-12-06): eight AFCD Release 3 rows were read from the official Nutrient profiles workbook (foodstandards.gov.au, sheet All solids & liquids per 100 g, checked 2026-12-06): baked frozen potato wedges F007411, plain snack cracker F001126, toasted granola with nuts and seeds F009807, chocolate wafer and cream layer bar F000372, cherry and coconut dark chocolate bar F000279, chocolate-coated peanuts F003114, chocolate-coated sultanas F003118, cola soft drink F008402. Not added: ice block and icy pole (the AFCD stick rows are a water-based or a milk-based ice confection and no credited swap passes the generator for a 60 to 70 g serve except one smoothie), Hawaiian pizza (covered by the pizza craving), chicken burger, onion rings, coleslaw, potato bake, breakfast burrito and French toast (no AFCD row), corn on the cob (no credited swap is a like-for-like food), flat white (no sensible credited swap), sherbet, fudge, Paddle Pop, Splice, Zooper Dooper, Golden Gaytime (no AFCD row), sports drink (no row), yoghurt-coated snacks (the yoghurt-coated muesli bar row is covered by the muesli bar craving), popcorn chicken (covered by chicken nuggets), samosa, Turkish delight, frozen yoghurt, jelly, cordial, chicken parmigiana and the other earlier drops."
   ]
 };

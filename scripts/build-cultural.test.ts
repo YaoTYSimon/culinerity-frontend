@@ -465,6 +465,15 @@ describe('generated catalogue', () => {
     // Never added: jelly and cordial (no credited swap passes the generator's rules), chicken parmigiana (over the price ceiling, no sourced price).
     for (const id of ['jelly', 'cordial', 'chicken-parmigiana']) expect(c.items.some((i: any) => i.id === id), id).toBe(false);
   });
+  it('has the batch 11 cravings, each with a recipe-credited swap, and the dropped ones absent', () => {
+    const c = built();
+    const expected: Record<string, number> = { 'potato-wedges': 4, 'cheese-and-crackers': 4, 'avocado-toast': 4, 'granola-yoghurt': 4, 'wafer-bar': 4, 'cherry-ripe': 4, 'choc-peanuts': 4, 'choc-sultanas': 4, 'cola-float': 4 };
+    for (const [id, n] of Object.entries(expected)) expect(c.swaps.filter((s: any) => s.cravingId === id).length, id).toBe(n);
+    const credited = new Set(c.foodInfo.filter((f: any) => f.recipe).map((f: any) => f.itemId));
+    for (const id of Object.keys(expected)) expect(c.swaps.some((s: any) => s.cravingId === id && credited.has(s.alternativeId)), id).toBe(true);
+    // Never added: ice block (no credited swap passes for a small serve), items with no AFCD row (onion rings, coleslaw, French toast, breakfast burrito, sherbet, fudge, Paddle Pop, Golden Gaytime) and ones covered by an existing craving (Hawaiian pizza, popcorn chicken).
+    for (const id of ['ice-block', 'icy-pole', 'onion-rings', 'coleslaw', 'french-toast', 'breakfast-burrito', 'sherbet', 'fudge', 'paddle-pop', 'golden-gaytime', 'hawaiian-pizza', 'popcorn-chicken']) expect(c.items.some((i: any) => i.id === id), id).toBe(false);
+  });
   it('has the batch 10 cravings, each with a recipe-credited swap, and the dropped ones absent', () => {
     const c = built();
     const expected: Record<string, number> = { 'cheese-bacon-roll': 4, damper: 4, 'honeycomb-bar': 4, 'fruit-custard': 4, 'sultana-bran': 4, rissoles: 4, 'fish-fingers': 4, cupcake: 4, 'fruit-cake': 4 };

@@ -62,7 +62,7 @@ describe('MockCatalogue cultural catalogue', () => {
     for (const c of all) expect(catalogue.swapsFor(c.id).length, c.id).toBeGreaterThan(0);
   });
   it('searches the ten popular cravings and the new ones, nothing else', () => {
-    expect(catalogue.findCravings('smash').length).toBe(0);
+    expect(catalogue.findCravings('smash burger').length).toBe(0);
     expect(catalogue.findCravings('burger').map((c) => c.id)).toContain('burger');
   });
   it('gives the smash burger beef yes and unknown ids no FoodInfo', () => {

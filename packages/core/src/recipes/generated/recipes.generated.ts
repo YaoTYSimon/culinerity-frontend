@@ -7123,6 +7123,224 @@ export const recipesData: RecipesData = {
       "basis": "Homemade fruit cake: wheat flour (gluten yes), dried fruit, nuts and alcohol possible but not known here"
     },
     {
+      "id": "potato-wedges-frozen",
+      "name": "Potato wedges, purchased frozen, baked",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F007411",
+      "nutritionName": "Potato, wedges, regular, purchased frozen, baked or roasted, no added fat",
+      "per100g": {
+        "energyKj": 733,
+        "proteinG": 3.8,
+        "fibreG": 3.8,
+        "sugarG": 0,
+        "sodiumMg": 230
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "attributeSources": {},
+      "basis": "Frozen potato wedges, baked with no added fat: potato, with any seasoning or coating not known here, so every flag stays unknown"
+    },
+    {
+      "id": "cracker-snack",
+      "name": "Snack crackers, plain",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F001126",
+      "nutritionName": "Biscuit, savoury, from white wheat flour, plain snack cracker style",
+      "per100g": {
+        "energyKj": 2058,
+        "proteinG": 8.1,
+        "fibreG": 3.4,
+        "sugarG": 6.7,
+        "sodiumMg": 609
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Plain snack crackers: wheat flour (gluten yes), other ingredients not known here"
+    },
+    {
+      "id": "granola",
+      "name": "Granola, toasted, with nuts and seeds",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F009807",
+      "nutritionName": "Muesli, granola, toasted, added nuts & seeds, unfortified",
+      "per100g": {
+        "energyKj": 1776,
+        "proteinG": 11.2,
+        "fibreG": 7.6,
+        "sugarG": 16.3,
+        "sodiumMg": 68
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "attributeSources": {},
+      "basis": "Toasted granola: oats and added nuts and seeds, but which grains and nuts are not known here, so every flag stays unknown"
+    },
+    {
+      "id": "wafer-bar",
+      "name": "Wafer and cream layer bar, chocolate-coated",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F000372",
+      "nutritionName": "Bar, wafer & cream layers, chocolate-coated",
+      "per100g": {
+        "energyKj": 2090,
+        "proteinG": 6.2,
+        "fibreG": 1.9,
+        "sugarG": 51.6,
+        "sodiumMg": 86
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "yes",
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "gluten": "coeliac-au-gluten-free-diet",
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Bought chocolate wafer bar: wheat wafer (gluten yes) and chocolate coating (milk), other ingredients not known here"
+    },
+    {
+      "id": "cherry-coconut-bar",
+      "name": "Cherry and coconut bar, dark chocolate-coated",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F000279",
+      "nutritionName": "Bar, cherry & coconut centre, dark chocolate-coated",
+      "per100g": {
+        "energyKj": 1785,
+        "proteinG": 4.4,
+        "fibreG": 4.7,
+        "sugarG": 48.6,
+        "sodiumMg": 46
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "attributeSources": {},
+      "basis": "Bought cherry and coconut bar: dark chocolate coating, other ingredients not known here, so every flag stays unknown"
+    },
+    {
+      "id": "choc-peanuts",
+      "name": "Peanuts, chocolate-coated",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003114",
+      "nutritionName": "Confectionery, peanut, chocolate-coated",
+      "per100g": {
+        "energyKj": 2334,
+        "proteinG": 13.3,
+        "fibreG": 4.3,
+        "sugarG": 37.6,
+        "sodiumMg": 174
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": [
+        "peanut"
+      ],
+      "allergensPartial": true,
+      "attributeSources": {
+        "allergens": "fsanz-allergen-labelling"
+      },
+      "basis": "Chocolate-coated peanuts: peanut (allergen) and chocolate, with milk likely but not known here"
+    },
+    {
+      "id": "choc-sultanas",
+      "name": "Sultanas, chocolate-coated",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F003118",
+      "nutritionName": "Confectionery, sultana, chocolate-coated",
+      "per100g": {
+        "energyKj": 1918,
+        "proteinG": 6.1,
+        "fibreG": 2.6,
+        "sugarG": 60.4,
+        "sodiumMg": 50
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "attributeSources": {},
+      "basis": "Chocolate-coated sultanas: dried fruit and chocolate, with milk likely but not known here, so every flag stays unknown"
+    },
+    {
+      "id": "cola",
+      "name": "Soft drink, cola flavour",
+      "nutritionSourceId": "afcd-r3",
+      "nutritionCode": "F008402",
+      "nutritionName": "Soft drink, cola flavour",
+      "per100g": {
+        "energyKj": 206,
+        "proteinG": 0,
+        "fibreG": 0,
+        "sugarG": 12.3,
+        "sodiumMg": 2
+      },
+      "vegetarian": "unknown",
+      "vegan": "unknown",
+      "halal": "unknown",
+      "kosher": "unknown",
+      "beef": "unknown",
+      "pork": "unknown",
+      "alcohol": "unknown",
+      "gluten": "unknown",
+      "allergens": "unknown",
+      "attributeSources": {},
+      "basis": "Cola soft drink: sweetened fizzy drink, other ingredients not known here, so every flag stays unknown"
+    },
+    {
       "id": "tuna-canned",
       "name": "Tuna, canned",
       "nutritionSourceId": "afcd-r3",
