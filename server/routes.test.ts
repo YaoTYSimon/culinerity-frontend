@@ -73,7 +73,7 @@ describe('GET /api/cravings/all', () => {
   it('lets search reach the new cravings but not alternatives', async () => {
     const app = realApp();
     expect((await get(app, '/api/cravings?q=butter%20chicken')).body.map((c: { id: string }) => c.id)).toContain('butter-chicken-jar-sauce');
-    expect((await get(app, '/api/cravings?q=smash')).body).toEqual([]);
+    expect((await get(app, '/api/cravings?q=smash%20burger')).body).toEqual([]);
   });
 });
 

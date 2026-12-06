@@ -67,7 +67,7 @@ describe('SqliteCatalogueRepository', () => {
     expect(await repo.allFoodInfo()).toEqual(SEED_DATA.foodInfo);
   });
   it('does not return alternatives as cravings', async () => {
-    expect(await repo.findCravings('smash')).toEqual([]);
+    expect(await repo.findCravings('smash burger')).toEqual([]);
   });
   it('returns [] for blank or unmatched queries', async () => {
     expect(await repo.findCravings('  ')).toEqual([]);
