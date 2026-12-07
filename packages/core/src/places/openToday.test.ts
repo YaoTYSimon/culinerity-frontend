@@ -149,7 +149,10 @@ describe('listedOpenOn: doubt means not open (review of 2026-12-07)', () => {
   });
 
   it('a Christmas break warning is a dated notice on the record, and means December and January are not shown as open', () => {
-    expect(real('the-shak-mill-park', '2026-12-12')).toBe(false);
+    // The 2026 closure list (read 2026-12-08) puts the last open Saturday on 12 December.
+    expect(real('the-shak-mill-park', '2026-12-12')).toBe(true);
+    expect(real('the-shak-mill-park', '2026-12-19')).toBe(false);
+    expect(real('the-shak-mill-park', '2027-01-30')).toBe(false);
     expect(real('rbcares-the-well-rowville', '2026-12-08')).toBe(false);
     expect(real('rbcares-the-well-rowville', '2027-01-12')).toBe(false);
     expect(real('rbcares-the-well-rowville', '2027-02-09')).toBe(true);
