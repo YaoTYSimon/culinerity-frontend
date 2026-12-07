@@ -118,19 +118,11 @@ describe('filters', () => {
   const on = (over: Partial<PlaceFilters>): PlaceFilters => ({ ...NO_FILTERS, ...over });
   it('no pills keeps everything', () => expect(rankPlaces(list, origin, 50, NO_FILTERS)).toHaveLength(4));
   it('Fresh produce', () => expect(ids(rankPlaces(list, origin, 50, on({ food: ['fresh'] }))).sort()).toEqual(['free-fresh', 'mid-fresh']));
-  it('Free', () => expect(ids(rankPlaces(list, origin, 50, on({ cost: ['free'] })))).toEqual(['free-fresh']));
-  it('Low cost is free or budget', () =>
-    expect(ids(rankPlaces(list, origin, 50, on({ cost: ['low'] }))).sort()).toEqual(['budget', 'free-fresh']));
-  it('Cost and Food together must both match', () =>
-    expect(ids(rankPlaces(list, origin, 50, on({ cost: ['low'], food: ['fresh'] })))).toEqual(['free-fresh']));
-  it('never claims typical-basis prices as free or low cost', () => {
-    const kcnh = place('kcnh', 50, 'free', true, 'kcnh', 'typical');
-    const typicalBudget = place('tb', 60, 'budget', false, 'tb', 'typical');
-    const all = [kcnh, typicalBudget, ...list];
-    expect(ids(rankPlaces(all, origin, 50, on({ cost: ['free'] })))).toEqual(['free-fresh']);
-    expect(ids(rankPlaces(all, origin, 50, on({ cost: ['low'] }))).sort()).toEqual(['budget', 'free-fresh']);
-    expect(ids(rankPlaces(all, origin, 50, NO_FILTERS))).toContain('kcnh');
-  });
+  it('Price: Food support', () => expect(ids(rankPlaces(list, origin, 50, on({ price: ['support'] })))).toEqual(['free-fresh']));
+  it('Price: any picked group', () =>
+    expect(ids(rankPlaces(list, origin, 50, on({ price: ['support', 'budget'] }))).sort()).toEqual(['budget', 'free-fresh']));
+  it('Price and Food together must both match', () =>
+    expect(ids(rankPlaces(list, origin, 50, on({ price: ['support', 'budget'], food: ['fresh'] })))).toEqual(['free-fresh']));
   it('returns true distances', () => {
     const r = rankPlaces(list, origin, 50, NO_FILTERS);
     expect(r[0]!.metres).toBeGreaterThan(95);

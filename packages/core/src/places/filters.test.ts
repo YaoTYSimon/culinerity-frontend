@@ -21,11 +21,11 @@ describe('filter state', () => {
     for (const k of BULK_KINDS) expect(bulkMatches(bulk(k), NO_FILTERS)).toBe(true);
   });
   it('toggles a value on and off without mutating', () => {
-    const a = toggleFilter(NO_FILTERS, 'cost', 'free');
-    expect(a.cost).toEqual(['free']);
-    expect(NO_FILTERS.cost).toEqual([]);
+    const a = toggleFilter(NO_FILTERS, 'price', 'support');
+    expect(a.price).toEqual(['support']);
+    expect(NO_FILTERS.price).toEqual([]);
     expect(hasActiveFilters(a)).toBe(true);
-    expect(toggleFilter(a, 'cost', 'free')).toEqual(NO_FILTERS);
+    expect(toggleFilter(a, 'price', 'support')).toEqual(NO_FILTERS);
   });
   it('toggles the checked-only flag', () => {
     const a = toggleFilter(NO_FILTERS, 'checked', 'checked');
@@ -33,7 +33,7 @@ describe('filter state', () => {
     expect(toggleFilter(a, 'checked', 'checked').checkedOnly).toBe(false);
   });
   it('names its groups with one-word labels and unique values', () => {
-    expect(FILTER_GROUPS.map((g) => g.label)).toEqual(['Type', 'Cost', 'Food', 'Access', 'Diet', 'Checked']);
+    expect(FILTER_GROUPS.map((g) => g.label)).toEqual(['Type', 'Price', 'Diet', 'Food', 'Access', 'Checked']);
     for (const g of FILTER_GROUPS) expect(g.label).not.toMatch(/\s/);
   });
 });
@@ -48,17 +48,14 @@ describe('checked places: OR within a group, AND across groups', () => {
     expect(placeMatches(place({ kind: 'co-op' }), on({ type: ['grocer'] }))).toBe(true);
     expect(placeMatches(place({ kind: 'food-relief' }), on({ type: ['relief'] }))).toBe(true);
   });
-  it('Cost: free needs a stated free price; low cost is stated free or budget; typical never counts', () => {
-    const free = place({ priceBand: 'free', priceBasis: 'stated' });
-    const budget = place({ priceBand: 'budget', priceBasis: 'stated' });
-    const typicalFree = place({ priceBand: 'free', priceBasis: 'typical' });
-    expect(placeMatches(free, on({ cost: ['free'] }))).toBe(true);
-    expect(placeMatches(budget, on({ cost: ['free'] }))).toBe(false);
-    expect(placeMatches(budget, on({ cost: ['low'] }))).toBe(true);
-    expect(placeMatches(free, on({ cost: ['low'] }))).toBe(true);
-    expect(placeMatches(typicalFree, on({ cost: ['free'] }))).toBe(false);
-    expect(placeMatches(typicalFree, on({ cost: ['free', 'low'] }))).toBe(false);
-    expect(placeMatches(budget, on({ cost: ['free', 'low'] }))).toBe(true);
+  it('Price: any picked group, typical bands included (rows label them)', () => {
+    const pantry = place({ kind: 'food-relief', priceBand: 'free', priceBasis: 'typical' });
+    const budget = place({ priceBand: 'budget', priceBasis: 'typical' });
+    expect(placeMatches(pantry, on({ price: ['support'] }))).toBe(true);
+    expect(placeMatches(budget, on({ price: ['support'] }))).toBe(false);
+    expect(placeMatches(budget, on({ price: ['support', 'budget'] }))).toBe(true);
+    expect(placeMatches(place({ kind: 'takeaway', name: 'KFC' }), on({ price: ['chain'] }))).toBe(true);
+    expect(placeMatches(place({ kind: 'takeaway', name: 'KFC' }), on({ price: ['budget'] }))).toBe(false);
   });
   it('Food: any picked fit value; a place with no fit values never matches a Food pill', () => {
     expect(placeMatches(place({ fit: ['meals'] }), on({ food: ['fresh', 'meals'] }))).toBe(true);
@@ -75,10 +72,11 @@ describe('checked places: OR within a group, AND across groups', () => {
     expect(placeMatches(place(), on({ checkedOnly: true }))).toBe(true);
   });
   it('across groups every group must match', () => {
-    const f = on({ type: ['market', 'meal'], cost: ['free'], food: ['meals', 'fresh'] });
+    const f = on({ type: ['market', 'meal'], price: ['support'], food: ['meals', 'fresh'] });
     expect(placeMatches(place({ kind: 'community-meal', priceBand: 'free', priceBasis: 'stated', fit: ['meals'] }), f)).toBe(true);
     expect(placeMatches(place({ kind: 'community-meal', priceBand: 'free', priceBasis: 'stated', fit: ['packaged'] }), f)).toBe(false);
     expect(placeMatches(place({ kind: 'food-relief', priceBand: 'free', priceBasis: 'stated', fit: ['meals'] }), f)).toBe(false);
+    expect(placeMatches(place({ kind: 'market', priceBand: 'mid', fit: ['meals'] }), f)).toBe(false);
   });
 });
 
@@ -99,9 +97,16 @@ describe('not-checked (bulk) places', () => {
     expect(bulkMatches(bulk('greengrocer'), on({ food: ['meals'] }))).toBe(false);
     expect(bulkMatches(bulk('greengrocer'), on({ food: ['fresh', 'meals'] }))).toBe(true);
   });
-  it('a Cost pill, an Access pill or Checked only drops every bulk place', () => {
-    for (const f of [on({ cost: ['free'] }), on({ cost: ['low'] }), on({ access: ['walk-in'] }), on({ checkedOnly: true })])
+  it('an Access pill or Checked only drops every bulk place', () => {
+    for (const f of [on({ access: ['walk-in'] }), on({ checkedOnly: true })])
       for (const k of BULK_KINDS) expect(bulkMatches(bulk(k), f)).toBe(false);
+  });
+  it('Price applies by group: relief is support, a deli is not known, a chain by name', () => {
+    expect(bulkMatches(bulk('food-relief'), on({ price: ['support'] }))).toBe(true);
+    expect(bulkMatches(bulk('deli'), on({ price: ['support', 'budget', 'mid'] }))).toBe(false);
+    expect(bulkMatches(bulk('deli'), on({ price: ['unknown'] }))).toBe(true);
+    expect(bulkMatches({ ...bulk('takeaway'), name: 'Subway' }, on({ price: ['chain'] }))).toBe(true);
+    expect(bulkMatches(bulk('takeaway'), on({ price: ['budget'] }))).toBe(true);
   });
 });
 
@@ -112,7 +117,6 @@ describe('bulkCanMatch', () => {
     expect(bulkCanMatch(on({ food: ['fresh'] }))).toBe(true);
   });
   it('is false when no bulk kind can match', () => {
-    expect(bulkCanMatch(on({ cost: ['free'] }))).toBe(false);
     expect(bulkCanMatch(on({ access: ['referral'] }))).toBe(false);
     expect(bulkCanMatch(on({ checkedOnly: true }))).toBe(false);
     expect(bulkCanMatch(on({ type: ['market'] }))).toBe(false);
@@ -137,8 +141,10 @@ describe('diet filter', () => {
     expect(placeMatches(place(), on({ diet: ['halal'] }))).toBe(false);
     expect(placeMatches(place(), NO_FILTERS)).toBe(true);
   });
-  it('leaves unchecked bulk places out', () => {
+  it('also matches a diet said in the venue name, in any tier, and nothing else', () => {
+    expect(placeMatches(place({ name: 'Halal Grocer' }), on({ diet: ['halal'] }))).toBe(true);
+    expect(bulkMatches({ ...bulk('butcher'), name: 'Western Halal Meats' }, on({ diet: ['halal'] }))).toBe(true);
     expect(bulkMatches(bulk('supermarket'), on({ diet: ['halal'] }))).toBe(false);
-    expect(bulkCanMatch(on({ diet: ['halal'] }))).toBe(false);
+    expect(bulkCanMatch(on({ diet: ['halal'] }))).toBe(true);
   });
 });

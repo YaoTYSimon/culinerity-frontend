@@ -1,12 +1,13 @@
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
   MAP_COUNCILS, MAP_VIEWBOX, REGISTER_CENSUS_YEAR, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomViewBox,
-  type MapDot, type PlaceKind, type ViewBox,
+  type MapDot, type PlaceKind, type PriceGroup, type ViewBox,
 } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { PillButton } from './PillButton';
+import { PriceKey, PriceLine, priceShape, type MarkTier } from './priceMarks';
 
 interface Props {
   dots: MapDot[];
@@ -18,7 +19,7 @@ interface Props {
 
 // Sizes are fractions of the window width, so a dot is the same size on screen at every zoom.
 const R_CHECKED = 0.015;
-const R_UNCHECKED = 0.012;
+const R_UNCHECKED = 0.013;
 const R_REGISTER = 0.014;
 const R_YOU = 0.02;
 const R_HIT = 0.062;
@@ -27,7 +28,7 @@ const ZOOM_STEP = 0.6;
 
 // Flat tones derived from the theme roles. Water is always the lighter, calmer tone and land the darker one:
 // on the dark themes water is the surface and land the background; on the light themes water is the background
-// and land a touch of ink. Dots (ink, accent) keep 3:1 or more against land and the inner councils.
+// and land a touch of ink. Marks (price group colours, accent) keep 3:1 or more against land and the inner councils.
 const TONES = {
   '--map-water': 'light-dark(var(--bg), var(--surface))',
   '--map-land': 'light-dark(color-mix(in srgb, var(--ink) 12%, var(--bg)), var(--bg))',
@@ -51,15 +52,23 @@ function KindIcon({ kind }: { kind: PlaceKind }) {
   return <svg viewBox="0 0 24 24" className="size-5 shrink-0" {...ICON}><path d={KIND_PATH[kind]} /></svg>;
 }
 
-/** A diamond with half-diagonal r: the council census look, apart from the solid dot and the round ring by shape. */
-const diamond = (x: number, y: number, r: number) => `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`;
+/** One place: the price group gives colour and shape; the tier gives filled, outline, or outline with a centre dot. */
+function Mark({ group, tier, x, y, r, line }: { group: PriceGroup; tier: MarkTier; x: number; y: number; r: number; line: number }) {
+  const colour = `var(--price-${group})`;
+  const filled = tier === 'checked';
+  return (
+    <>
+      <path d={priceShape(group, x, y, r)} fill={filled ? colour : 'transparent'} stroke={filled ? 'var(--bg)' : colour} strokeWidth={line} strokeLinejoin="round" />
+      {tier === 'register' && <circle cx={x} cy={y} r={r * 0.3} fill={colour} />}
+    </>
+  );
+}
 
-function Swatch({ shape }: { shape: 'checked' | 'unchecked' | 'register' }) {
+function Swatch({ tier }: { tier: MarkTier }) {
   return (
     <svg viewBox="0 0 24 24" className="size-4 shrink-0" aria-hidden="true">
-      {shape === 'checked' && <circle cx={12} cy={12} r={7} fill="currentColor" />}
-      {shape === 'unchecked' && <circle cx={12} cy={12} r={6} fill="none" stroke="currentColor" strokeWidth={2.5} />}
-      {shape === 'register' && <path d={diamond(12, 12, 8)} fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinejoin="round" />}
+      <circle cx={12} cy={12} r={tier === 'checked' ? 8 : 7} fill={tier === 'checked' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={tier === 'checked' ? 0 : 2.5} />
+      {tier === 'register' && <circle cx={12} cy={12} r={2.5} fill="currentColor" />}
     </svg>
   );
 }
@@ -167,21 +176,26 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
             {rings && uncheckedDots.map((d) => {
               const { x, y } = projectPoint(d.lat, d.lng);
               return (
-                <circle
-                  key={d.id} data-dot="unchecked" cx={x} cy={y} r={rU} fill="transparent" stroke="var(--ink)" strokeWidth={ringLine} aria-hidden="true"
+                <g
+                  key={d.id} data-dot="unchecked" data-price={d.price.group} data-x={x} data-y={y} data-r={rU} aria-hidden="true"
                   onClick={() => { if (!wasDrag.current) setPickedId(d.id); }}
-                />
+                >
+                  <Mark group={d.price.group} tier="unchecked" x={x} y={y} r={rU} line={ringLine} />
+                </g>
               );
             })}
             {rings && registerDots.map((d) => {
               const p = projectPoint(d.lat, d.lng);
               const o = registerFan.get(d.id) ?? { dx: 0, dy: 0 };
+              const x = p.x + o.dx * rR;
+              const y = p.y + o.dy * rR;
               return (
-                <path
-                  key={d.id} data-dot="register" d={diamond(p.x + o.dx * rR, p.y + o.dy * rR, rR)} fill="transparent" stroke="var(--ink)"
-                  strokeWidth={ringLine} strokeLinejoin="round" aria-hidden="true"
+                <g
+                  key={d.id} data-dot="register" data-price={d.price.group} data-x={x} data-y={y} data-r={rR} aria-hidden="true"
                   onClick={() => { if (!wasDrag.current) setPickedId(d.id); }}
-                />
+                >
+                  <Mark group={d.price.group} tier="register" x={x} y={y} r={rR} line={ringLine} />
+                </g>
               );
             })}
             {picked && (() => {
@@ -195,17 +209,17 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
           <svg role="group" aria-label={t('map.places')} viewBox={viewBox} className="pointer-events-none absolute inset-0 size-full">
             {checkedDots.map((d) => {
               const { x, y } = projectPoint(d.lat, d.lng);
-              const label = `${d.name}, ${distanceText(t, d.metres)}`;
+              const label = `${d.name}, ${t(keyOf('price.group', d.price.group))}, ${distanceText(t, d.metres)}`;
               return (
                 <g
-                  key={d.id} data-dot="checked" role="button" tabIndex={0} aria-label={label} aria-pressed={pickedId === d.id}
+                  key={d.id} data-dot="checked" data-price={d.price.group} data-x={x} data-y={y} data-r={rC} role="button" tabIndex={0} aria-label={label} aria-pressed={pickedId === d.id}
                   className="group pointer-events-auto cursor-pointer outline-none"
                   onClick={() => setPickedId(d.id)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setPickedId(d.id); } }}
                 >
                   <circle cx={x} cy={y} r={dotRadius(vb, R_HIT)} fill="transparent" />
                   <circle cx={x} cy={y} r={rC * 2} fill="none" stroke="var(--ink)" strokeWidth={line * 1.5} className="opacity-0 group-focus-visible:opacity-100" />
-                  <circle cx={x} cy={y} r={rC} fill="var(--ink)" stroke="var(--bg)" strokeWidth={line} />
+                  <Mark group={d.price.group} tier="checked" x={x} y={y} r={rC} line={line} />
                 </g>
               );
             })}
@@ -231,10 +245,12 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
       </div>
 
       <ul aria-label={t('map.legend')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-        {checkedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch shape="checked" />{t('map.places')}</li>}
-        {uncheckedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch shape="unchecked" />{t('map.notChecked')}</li>}
-        {registerDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch shape="register" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</li>}
+        {checkedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="checked" />{t('map.places')}</li>}
+        {uncheckedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="unchecked" />{t('map.notChecked')}</li>}
+        {registerDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="register" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</li>}
       </ul>
+
+      <PriceKey compact />
 
       <div aria-live="polite" className="empty:hidden">
         {picked && (
@@ -247,6 +263,7 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
                 : <span className="sr-only">{picked.kind ? t(keyOf('place.kind', picked.kind)) : t('map.notChecked')}</span>}
               <span className="shrink-0 font-normal text-muted">{distanceText(t, picked.metres)}</span>
             </p>
+            <PriceLine info={picked.price} tier={picked.tier} />
             <div className="flex flex-wrap items-center gap-2">
               <NearbyMapsLink name={picked.name} address={picked.address} />
               {picked.checked && <PillButton variant="surface" className="mt-1" onClick={() => onShowInList(picked.id)}>{t('map.showInList')}</PillButton>}

@@ -177,3 +177,10 @@ describe('ringsVisible and countInView', () => {
     expect(countInView({ ...MAP_VIEWBOX }, dots)).toBe(2);
   });
 });
+
+describe('buildMapDots price groups', () => {
+  it('gives every dot its price group, from the one function', () => {
+    const dots = buildMapDots([checked('c', 1)], [bulk('KFC', 2)], 300, [reg('r', 3)]);
+    expect(dots.map((d) => d.price.group)).toEqual(['unknown', 'unknown', 'budget']);
+  });
+});

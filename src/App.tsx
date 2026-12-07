@@ -271,6 +271,7 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
             <Nearby
               score={profile.score} profileSuburb={profile.suburb} onNavigate={setView}
               placeNotes={profile.placeNotes}
+              foodRules={profile.foodProfile?.rules}
               onNotesChange={(next) => update(withOptional(profile, 'placeNotes', next.length > 0 ? next : undefined))}
             />
           )}

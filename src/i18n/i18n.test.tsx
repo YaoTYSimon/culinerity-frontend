@@ -176,7 +176,7 @@ describe('keys used by id exist in English', () => {
       'group.colours',
       ...GROUPS.flatMap((g) => g.items.map((i) => keyOf('dest', i.to))),
       ...CRAVING_TYPES.map((c) => keyOf('swaps.type', c.id)),
-      ...FILTER_GROUPS.flatMap((g) => [keyOf('filter', g.id), ...g.options.map((o) => keyOf(`filter.${g.id}`, o.value))]),
+      ...FILTER_GROUPS.flatMap((g) => [keyOf('filter', g.id), ...g.options.map((o) => keyOf(g.id === 'price' ? 'price.group' : `filter.${g.id}`, o.value))]),
       ...DOCK_ITEMS.map((d) => d.labelKey),
       ...['Critical', 'Struggling', 'Strained', 'Steady', 'Secure'].map((b) => keyOf('band', b)),
       ...['cheapest', 'balanced', 'healthiest'].flatMap((n) => ['title', 'reason', 'button'].map((p) => keyOf('number', `${n}.${p}`))),

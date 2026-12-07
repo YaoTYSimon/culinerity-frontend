@@ -1,10 +1,11 @@
 import { createElement, useEffect, useId, useState } from 'react';
-import { REGISTER_CENSUS_YEAR, type RankedRegister } from '@culinerity/core';
+import { REGISTER_CENSUS_YEAR, dietNamedIn, priceGroupOf, type RankedRegister } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { REPORT_PROBLEM_CONTACT, reportProblemHref } from '../content/reportProblem';
 import { GroupNote } from './NearbyBulk';
 import { NearbyMapsLink } from './NearbyMapsLink';
+import { DietNamed, PriceLine } from './priceMarks';
 import { BulkKindGlyph, Chevron } from './placeIcons';
 import { PillButton } from './PillButton';
 
@@ -29,6 +30,8 @@ function RegisterRow({ item, reportContact }: { item: RankedRegister; reportCont
         </div>
         <NearbyMapsLink name={p.name} address={`${p.address} ${p.postcode}`} compact />
       </div>
+      <PriceLine info={priceGroupOf(p)} tier="register" />
+      <DietNamed tags={dietNamedIn(p.name)} />
       <button
         type="button"
         aria-expanded={open}

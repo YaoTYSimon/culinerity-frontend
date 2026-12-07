@@ -69,7 +69,7 @@ function BulkTier({ view, reportContact }: { view: Shown; reportContact?: string
           <h3 id="nearby-relief-h" className="font-display text-xl leading-tight font-bold text-balance">{t('bulk.reliefHeading')}</h3>
           <GroupNote text={t('bulk.reliefNote')} />
           <ul aria-labelledby="nearby-relief-h" className="grid gap-6">
-            {relief.slice(0, reliefShown).map((r) => <NearbyBulkRow key={r.place.id} item={r} reportContact={reportContact} level={4} />)}
+            {relief.slice(0, reliefShown).map((r) => <NearbyBulkRow key={r.place.id} item={r} showPrice reportContact={reportContact} level={4} />)}
           </ul>
           {reliefShown < relief.length && (
             <PillButton variant="surface" onClick={() => setReliefShown((n) => n + RELIEF_PAGE)} className="justify-self-start">{t('bulk.moreRelief')}</PillButton>
@@ -81,7 +81,7 @@ function BulkTier({ view, reportContact }: { view: Shown; reportContact?: string
           {grouped && <h3 id="nearby-rest-h" className="font-display text-xl leading-tight font-bold text-balance">{t('bulk.restHeading')}</h3>}
           <GroupNote text={t('bulk.groupText')} />
           <ul aria-label={t('bulk.tierNear')} className="grid gap-6">
-            {visible.map((r) => <NearbyBulkRow key={r.place.id} item={r} reportContact={reportContact} level={level} />)}
+            {visible.map((r) => <NearbyBulkRow key={r.place.id} item={r} showPrice reportContact={reportContact} level={level} />)}
           </ul>
           {visible.length < rest.length && (
             <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>

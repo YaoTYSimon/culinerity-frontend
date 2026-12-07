@@ -91,6 +91,20 @@
   --accent-ink: #000000;
 }
 
+/*
+ * Nearby price groups: one colour per group, as a (light themes, dark themes) pair picked by each theme's
+ * color-scheme. Always drawn with its own shape and word. src/theme/priceContrast.test.ts checks all nine themes.
+ */
+:root,
+[data-theme] {
+  --price-support: light-dark(#5b2386, #dcc2ff);
+  --price-budget: light-dark(#0b5227, #9be8ab);
+  --price-chain: light-dark(#7c3200, #ffc477);
+  --price-mid: light-dark(#0a4478, #a5dbff);
+  --price-high: light-dark(#85104a, #ffbcd4);
+  --price-unknown: light-dark(#404046, #d6d6d6);
+}
+
 @theme inline {
   --font-display: 'Schibsted Grotesk', system-ui, sans-serif;
   --font-sans: 'Schibsted Grotesk', system-ui, sans-serif;
@@ -101,6 +115,12 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-price-support: var(--price-support);
+  --color-price-budget: var(--price-budget);
+  --color-price-chain: var(--price-chain);
+  --color-price-mid: var(--price-mid);
+  --color-price-high: var(--price-high);
+  --color-price-unknown: var(--price-unknown);
 
 }
 

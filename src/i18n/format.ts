@@ -26,11 +26,6 @@ export function distanceText(t: TFunction, m: number): string {
   return t('dist.km', { n: numberText(Math.round(m / 1000), 0) });
 }
 
-/** A place's price wording ("Budget", "Typically budget") in the current language. */
-export function priceText(t: TFunction, p: Pick<Place, 'priceBand' | 'priceBasis'>): string {
-  const band: PriceBand = p.priceBand;
-  return p.priceBasis === 'stated' ? t(`price.${band}`) : t(`price.typ.${band}`);
-}
 
 /** A calendar day (YYYY-MM-DD) as "5 Dec 2026" in the current language, the same in every time zone. */
 export function shortDate(iso: string): string {

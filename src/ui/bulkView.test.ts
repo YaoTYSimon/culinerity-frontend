@@ -26,8 +26,8 @@ describe('bulkView', () => {
     expect(v.mode === 'shown' && v.ranked.map((r) => r.place.id)).toEqual(['g']);
   });
   it('Free and Low cost leave the tier out', () => {
-    expect(bulkView(ready(), at, on({ cost: ['free'] }), '2026-11-03')).toEqual({ mode: 'none' });
-    expect(bulkView(ready(), at, on({ cost: ['low'] }), '2026-11-03')).toEqual({ mode: 'none' });
+    expect(bulkView(ready(), at, on({ access: ['walk-in'] }), '2026-11-03')).toEqual({ mode: 'none' });
+    expect(bulkView(ready(), at, on({ checkedOnly: true }), '2026-11-03')).toEqual({ mode: 'none' });
   });
   it('marks old after 6 months and hides once older than 12', () => {
     expect(bulkView(ready(), at, NO_FILTERS, '2027-04-22')).toMatchObject({ mode: 'shown', old: true });

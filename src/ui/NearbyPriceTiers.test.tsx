@@ -1,0 +1,180 @@
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { cellKey, type BulkManifest, type CellShard, type DietRule, type LocationProvider, type Place, type PlaceSource, type RegisterPlace } from '@culinerity/core';
+import { BulkSourceContext } from '../location/BulkContext';
+import type { BulkSource } from '../location/cellFetcher';
+import { LocationProviderContext } from '../location/LocationContext';
+import { createServices } from '../services/container';
+import { ServicesProvider } from '../services/ServicesContext';
+import { Nearby } from './Nearby';
+
+const CBD = { lat: -37.8136, lng: 144.9631 };
+const provider: LocationProvider = { locate: () => Promise.resolve({ ok: true, ...CBD }) };
+const RELEASE = '2026-10-21.0';
+
+const mk = (id: string, name: string, kind: Place['kind'], step: number, over: Partial<Place> = {}): Place => ({
+  id, name, kind, lat: CBD.lat + 0.001 * step, lng: CBD.lng, address: '1 Test Street', suburb: 'Testville', priceBand: 'mid', priceBasis: 'typical',
+  fit: ['meals'], access: 'open', sourceId: 't', verification: 'primary', checked: '2026-10-01', ...over,
+});
+const PLACES = [
+  mk('hi', 'Posh Table', 'cafe-restaurant', 1, { priceBand: 'pricier', priceBasis: 'stated', prices: { items: [{ name: 'a', price: '$40' }, { name: 'b', price: '$50' }], sourceId: 't', checked: '2026-10-01' } }),
+  mk('mid', 'Corner Eatery', 'cafe-restaurant', 2),
+  mk('kfc', 'KFC Testville', 'takeaway', 3),
+  mk('bud', 'Chip Counter', 'takeaway', 4),
+  mk('sup', 'Open Pantry', 'food-relief', 5, { priceBand: 'free', priceBasis: 'stated' }),
+  mk('far', 'Far Pantry', 'food-relief', 120, { priceBand: 'free', priceBasis: 'stated' }),
+];
+const source: PlaceSource = { sources: async () => [], list: async () => PLACES };
+const SHARD = {
+  release: RELEASE,
+  places: [
+    { id: 'ovt-1', name: 'Western Halal Meats', kind: 'butcher', lat: CBD.lat - 0.002, lng: CBD.lng, address: '2 High St', postcode: '3000', sourceDataset: 'meta', licence: 'CC0-1.0' },
+    { id: 'ovt-2', name: 'Subway', kind: 'takeaway', lat: CBD.lat - 0.003, lng: CBD.lng, address: '3 High St', postcode: '3000', sourceDataset: 'meta', licence: 'CC0-1.0' },
+  ],
+} as unknown as CellShard;
+const bulk: BulkSource = {
+  manifest: async () => ({ release: RELEASE, cells: {} }) as BulkManifest,
+  cell: () => async (key) => (key === cellKey(CBD.lat, CBD.lng) ? SHARD : { release: RELEASE, places: [] }),
+};
+const REGISTER: RegisterPlace[] = [{ id: 'clue-1-1', name: 'Shakahari Vegetarian Restaurant', kind: 'cafe-restaurant', lat: CBD.lat + 0.002, lng: CBD.lng + 0.001, address: '9 Census St MELBOURNE', postcode: '3000' }];
+
+async function open(foodRules?: DietRule[]) {
+  render(
+    <ServicesProvider services={{ ...createServices(), places: source }}>
+      <LocationProviderContext.Provider value={provider}>
+        <BulkSourceContext.Provider value={bulk}><Nearby today="2026-11-03" register={REGISTER} foodRules={foodRules} /></BulkSourceContext.Provider>
+      </LocationProviderContext.Provider>
+    </ServicesProvider>,
+  );
+  await screen.findByText(/^Use your location/);
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
+  await screen.findByText('Western Halal Meats');
+}
+const checkedList = () => screen.getByRole('list', { name: 'Places near you' });
+const names = () => within(checkedList()).getAllByRole('heading').map((h) => h.textContent);
+const row = (name: string) => screen.getByRole('heading', { name }).closest('li') as HTMLElement;
+const openFilters = () => {
+  const b = screen.getByRole('button', { name: /^Filters/ });
+  if (b.getAttribute('aria-expanded') === 'false') fireEvent.click(b);
+};
+
+describe('price groups on the list', () => {
+  it('every row has a shape, the group word and how we know', async () => {
+    await open();
+    const expected = [
+      ['Posh Table', 'high', 'High-end', 'From their menu'],
+      ['Corner Eatery', 'mid', 'Mid-range', 'Typical, not checked'],
+      ['KFC Testville', 'chain', 'Chain', 'Typical, not checked'],
+      ['Chip Counter', 'budget', 'Budget', 'Typical, not checked'],
+      ['Open Pantry', 'support', 'Food support', 'From their page'],
+      ['Subway', 'chain', 'Chain', 'Typical, not checked'],
+      ['Shakahari Vegetarian Restaurant', 'mid', 'Mid-range', 'Typical, not checked'],
+    ];
+    for (const [name, group, word, how] of expected) {
+      const li = row(name);
+      expect(li.querySelector(`svg[data-price="${group}"]`), name).not.toBeNull();
+      expect(within(li).getByText(word), name).toBeVisible();
+      expect(within(li).getByText(how), name).toBeVisible();
+    }
+    expect(within(row('Open Pantry')).getByText('Free')).toBeVisible();
+    expect(within(row('Western Halal Meats')).getByText('Price not known')).toBeVisible();
+  });
+
+  it('draws the tier as the style: filled, outline, outline with a dot', async () => {
+    await open();
+    expect(row('Posh Table').querySelector('svg[data-price]')).toHaveAttribute('data-tier', 'checked');
+    expect(row('Subway').querySelector('svg[data-price]')).toHaveAttribute('data-tier', 'unchecked');
+    expect(row('Shakahari Vegetarian Restaurant').querySelector('svg[data-price]')).toHaveAttribute('data-tier', 'register');
+    expect(row('Shakahari Vegetarian Restaurant').querySelector('svg[data-price] circle')).not.toBeNull();
+  });
+
+  it('sorts Nearest by default; Cheapest first orders by group within 10 km', async () => {
+    await open();
+    const sort = screen.getByRole('radiogroup', { name: 'Sort' });
+    expect(within(sort).getByRole('radio', { name: 'Nearest' })).toBeChecked();
+    fireEvent.click(within(sort).getByRole('radio', { name: 'Cheapest first' }));
+    expect(names()).toEqual(['Open Pantry', 'Chip Counter', 'KFC Testville', 'Corner Eatery', 'Posh Table']);
+    expect(screen.getByText('Within 10 km, cheapest first.')).toBeVisible();
+    const rest = screen.getByRole('list', { name: 'Not checked by us places near you' });
+    expect(within(rest).getAllByRole('heading').map((h) => h.textContent)).toEqual(['Subway', 'Western Halal Meats']);
+    fireEvent.click(within(sort).getByRole('radio', { name: 'Nearest' }));
+    expect(names()).toContain('Far Pantry');
+  });
+
+  it('keeps a key of all six groups in cheapest-first order', async () => {
+    await open();
+    fireEvent.click(screen.getByText('Colours and shapes', { selector: 'summary span' }));
+    const key = screen.getByRole('list', { name: 'Colours and shapes' });
+    expect(within(key).getAllByRole('listitem').map((li) => li.querySelector('svg')!.getAttribute('data-price'))).toEqual(['support', 'budget', 'chain', 'mid', 'high', 'unknown']);
+    expect(screen.getByText(/Chains sit between budget and mid-range/)).toBeVisible();
+  });
+
+  it('the Price pills filter every tier', async () => {
+    await open();
+    openFilters();
+    const price = screen.getByRole('group', { name: 'Price' });
+    expect(within(price).getAllByRole('checkbox')).toHaveLength(6);
+    fireEvent.click(within(price).getByRole('checkbox', { name: 'Chain' }));
+    expect(names()).toEqual(['KFC Testville']);
+    expect(screen.getByText('Subway')).toBeInTheDocument();
+    expect(screen.queryByText('Western Halal Meats')).toBeNull();
+    expect(screen.queryByText('Shakahari Vegetarian Restaurant')).toBeNull();
+  });
+});
+
+describe('diet from names', () => {
+  it('says a name is only a name, on the row', async () => {
+    await open();
+    expect(within(row('Western Halal Meats')).getByText('Says halal in its name, not checked')).toBeVisible();
+    expect(within(row('Shakahari Vegetarian Restaurant')).getByText('Says vegetarian in its name, not checked')).toBeVisible();
+    expect(screen.queryByText(/certified/i)).toBeNull();
+  });
+
+  it('a diet pill keeps name matches and asks people to check certification; nothing is stored or put in the URL', async () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    const before = window.location.href;
+    await open();
+    openFilters();
+    fireEvent.click(within(screen.getByRole('group', { name: 'Diet' })).getByRole('checkbox', { name: 'Halal' }));
+    expect(screen.getByText('Western Halal Meats')).toBeInTheDocument();
+    expect(screen.queryByText('Subway')).toBeNull();
+    expect(screen.getByText('Ask the venue about certification.')).toBeVisible();
+    expect(setItem).not.toHaveBeenCalled();
+    expect(window.location.href).toBe(before);
+    setItem.mockRestore();
+  });
+
+  it('offers my food rules only when My food has a diet we can filter, and copies them in one tap', async () => {
+    await open(['halal', 'noPork']);
+    openFilters();
+    fireEvent.click(screen.getByRole('button', { name: 'Use my food rules' }));
+    expect(screen.getByRole('checkbox', { name: 'Halal' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Vegan' })).not.toBeChecked();
+  });
+
+  it('shows no food rules button without such a rule', async () => {
+    await open(['noPork']);
+    openFilters();
+    expect(screen.queryByRole('button', { name: 'Use my food rules' })).toBeNull();
+  });
+});
+
+describe('map', () => {
+  it('colours and shapes each dot by group, keeps the tier style, and has a key', async () => {
+    await open();
+    fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    await screen.findByRole('img', { name: /places near you/ });
+    const checked = screen.getAllByRole('button').filter((b) => b.getAttribute('data-dot') === 'checked');
+    const chain = checked.find((d) => d.getAttribute('data-price') === 'chain')!;
+    expect(chain).toHaveAccessibleName(/^KFC Testville, Chain, /);
+    expect(chain.querySelector('path')).toHaveAttribute('fill', 'var(--price-chain)');
+    const ring = document.querySelector('[data-dot="unchecked"][data-price="chain"] path')!;
+    expect(ring).toHaveAttribute('fill', 'transparent');
+    expect(ring).toHaveAttribute('stroke', 'var(--price-chain)');
+    expect(document.querySelector('[data-dot="register"] circle')).toHaveAttribute('fill', 'var(--price-mid)');
+    expect(screen.getByRole('list', { name: 'Colours and shapes' })).toBeVisible();
+    expect(screen.queryByRole('radiogroup', { name: 'Sort' })).toBeNull();
+    fireEvent.click(chain);
+    expect(screen.getAllByText('Typical, not checked').length).toBeGreaterThan(0);
+  });
+});

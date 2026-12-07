@@ -217,7 +217,7 @@ describe('Nearby', () => {
     const live = screen.getByText(/^3 places/);
     expect(live.closest('[aria-live="polite"]')).not.toBeNull();
     openFilters();
-    const free = screen.getByRole('checkbox', { name: 'Free' });
+    const free = screen.getByRole('checkbox', { name: 'Food support' });
     free.focus();
     fireEvent.click(free);
     expect(screen.getByText(/^2 places/)).toBeInTheDocument();
@@ -235,7 +235,7 @@ describe('Nearby', () => {
     fireEvent.click(pill);
     expect(pill).toHaveAttribute('aria-expanded', 'true');
     expect(document.getElementById(pill.getAttribute('aria-controls')!)).not.toBeNull();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Free' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Walk in' }));
     expect(pill).toHaveTextContent('Filters2');
     fireEvent.click(pill);
@@ -246,10 +246,10 @@ describe('Nearby', () => {
     renderNearby(fake(OK));
     await press();
     openFilters();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Free' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Walk in' }));
     fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
-    expect(screen.getByRole('button', { name: 'Free, remove' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Food support, remove' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Walk in, remove' }));
     expect(screen.queryByRole('button', { name: 'Walk in, remove' })).toBeNull();
     expect(screen.getByRole('button', { name: /^Filters/ })).toHaveTextContent('Filters1');
@@ -260,7 +260,7 @@ describe('Nearby', () => {
     renderNearby(fake(OK));
     await press();
     openFilters();
-    const free = screen.getByRole('checkbox', { name: 'Free' });
+    const free = screen.getByRole('checkbox', { name: 'Food support' });
     fireEvent.click(free);
     free.focus();
     fireEvent.keyDown(free, { key: 'Escape' });
@@ -275,7 +275,7 @@ describe('Nearby', () => {
     renderNearby(fake(OK));
     await press();
     openFilters();
-    for (const label of ['Type', 'Cost', 'Food', 'Access', 'Checked']) expect(screen.getByRole('group', { name: label })).toBeInTheDocument();
+    for (const label of ['Type', 'Price', 'Diet', 'Food', 'Access', 'Checked']) expect(screen.getByRole('group', { name: label })).toBeInTheDocument();
     openFilters();
     const type = screen.getByRole('group', { name: 'Type' });
     openFilters();
@@ -300,7 +300,7 @@ describe('Nearby', () => {
     expect(names().sort()).toEqual(['Test Kitchen', 'Test Market']);
     expect(screen.getByText(/^2 places/)).toBeInTheDocument();
     openFilters();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Free' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
     expect(names()).toEqual(['Test Kitchen']);
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Packaged' }));
@@ -315,7 +315,7 @@ describe('Nearby', () => {
     renderNearby(fake(OK));
     await press();
     openFilters();
-    const free = screen.getByRole('checkbox', { name: 'Free' });
+    const free = screen.getByRole('checkbox', { name: 'Food support' });
     free.focus();
     await user.keyboard(' ');
     expect(free).toBeChecked();
@@ -330,7 +330,7 @@ describe('Nearby', () => {
     await press();
     expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
     openFilters();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Free' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Walk in' }));
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
@@ -345,7 +345,7 @@ describe('Nearby', () => {
     renderNearby(fake(OK));
     await press();
     openFilters();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Free' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
     expect(localStorage.length + sessionStorage.length).toBe(0);
   });
 
@@ -376,7 +376,7 @@ describe('Nearby', () => {
     renderNearby(fake(OK), {}, many(3));
     await press();
     openFilters();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Free' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
     expect(screen.getByText('Nothing matches')).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: 'Places near you' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
@@ -513,7 +513,8 @@ describe('NearbyPlaceRow', () => {
     row(base);
     expect(screen.getByRole('heading', { level: 2, name: 'Row Test Pantry' })).toBeInTheDocument();
     expect(screen.getByText(/^Rowville · /)).toBeInTheDocument();
-    expect(screen.getByText('Typically free')).toBeVisible();
+    expect(screen.getByText('Food support')).toBeVisible();
+    expect(screen.getByText('Typical, not checked')).toBeVisible();
     expect(screen.getByText('Packaged')).toBeVisible();
     expect(screen.getByText('Meals')).toBeVisible();
     expect(screen.getByText('Referral')).toBeVisible();

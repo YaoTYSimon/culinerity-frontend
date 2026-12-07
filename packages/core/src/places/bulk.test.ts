@@ -148,9 +148,9 @@ describe('rankBulk filters', () => {
     expect(rankBulk(await places(), here, on({ food: ['fresh'] })).map((r) => r.place.id)).toEqual(['ovt-a']);
     expect(rankBulk(await places(), here, on({ type: ['grocer'] }))).toHaveLength(2);
   });
-  it('leaves out every row under a Cost pill: the price is unknown', async () => {
-    expect(rankBulk(await places(), here, on({ cost: ['free'] }))).toEqual([]);
-    expect(rankBulk(await places(), here, on({ cost: ['low'] }))).toEqual([]);
+  it('applies the Price pill by group', async () => {
+    expect(rankBulk(await places(), here, on({ price: ['support'] }))).toEqual([]);
+    expect(rankBulk(await places(), here, on({ price: ['unknown'] }))).toHaveLength(2);
   });
   it('keeps all rows with no pills', async () => {
     expect(rankBulk(await places(), here)).toHaveLength(2);
