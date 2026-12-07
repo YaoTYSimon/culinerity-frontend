@@ -38,6 +38,11 @@ describe('dedupeAgainst', () => {
     expect(kept).toEqual([]);
     expect(dropped[0]).toMatchObject({ name: 'Darac', of: 'Darac Cafe', tier: 'overture' });
   });
+  it('can be asked for a wider radius, for a register with looser points', () => {
+    const near = [{ name: 'Darac', lat: -37.8117, lng: 144.96, tier: 'overture' }];
+    expect(dedupeAgainst([p], near).kept).toHaveLength(1);
+    expect(dedupeAgainst([p], near, 200).kept).toHaveLength(0);
+  });
   it('keeps a like name over 50 m away and a different name nearby', () => {
     expect(dedupeAgainst([p], [{ name: 'Darac', lat: -37.8106, lng: 144.96, tier: 'checked' }]).kept).toHaveLength(1);
     expect(dedupeAgainst([p], [{ name: 'Someone Else', lat: -37.81, lng: 144.96, tier: 'checked' }]).kept).toHaveLength(1);

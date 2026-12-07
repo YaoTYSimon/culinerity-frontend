@@ -3,15 +3,17 @@ import { priceGroupOf, type PriceInfo } from '../places/priceGroup';
 import type { PlaceKind } from '../places/types';
 import type { RankedBulk } from '../places/bulk';
 import type { RankedPlace } from '../places/rank';
-import type { RankedRegister } from '../places/register';
+import type { RankedRegister, RegisterId } from '../places/register';
 import { MAP_BOUNDS, MAP_VIEWBOX, isInsideMap, projectPoint, viewBoxAround, type ViewBox } from './project';
 
 export interface MapDot {
   id: string;
   /** Checked by us (solid dot, can be focused) or not checked (small ring, decoration). The register tier is not checked. */
   checked: boolean;
-  /** Which tier the dot is from: filled mark, outline, or outline with a centre dot (council census). */
+  /** Which tier the dot is from: filled mark, outline, or outline with a centre dot (an official register). */
   tier: 'checked' | 'unchecked' | 'register';
+  /** Which register a register dot is from. */
+  register?: RegisterId;
   name: string;
   address: string;
   lat: number;
@@ -25,7 +27,7 @@ export interface MapDot {
 
 /** Not-checked dots drawn at most, nearest first, so a dense area stays quick. Checked dots are never capped. */
 export const MAX_UNCHECKED_DOTS = 300;
-/** Council census dots drawn at most, nearest first. */
+/** Register dots (both registers together) drawn at most, nearest first. */
 export const MAX_REGISTER_DOTS = 300;
 
 /**
@@ -45,7 +47,7 @@ export function buildMapDots(checked: readonly RankedPlace[], unchecked: readonl
   const census = register
     .filter((r) => isInsideMap(r.place.lat, r.place.lng))
     .map((r): MapDot => ({
-      id: r.place.id, checked: false, tier: 'register', name: r.place.name, address: `${r.place.address} ${r.place.postcode}`,
+      id: r.place.id, checked: false, tier: 'register', register: r.place.register ?? 'census', name: r.place.name, address: `${r.place.address} ${r.place.postcode}`,
       lat: r.place.lat, lng: r.place.lng, metres: r.distanceM, kind: r.place.kind, price: priceGroupOf(r.place),
     }))
     .sort((a, b) => a.metres - b.metres || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))

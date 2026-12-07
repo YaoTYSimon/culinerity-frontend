@@ -13,12 +13,6 @@ import { NearbyPlaceRow, melbourneToday } from './NearbyPlaceRow';
 import type { View } from './views';
 
 /** The filter groups live behind the Filters pill; open it (once) before reaching for a pill. */
-/** In the Price group a tap hides a group, so "only this one" is a tap on each of the others. */
-const onlyPrice = (name: string) => {
-  for (const other of ['Food support', 'Budget', 'Chain', 'Mid-range', 'High-end', 'Price not known']) {
-    if (other !== name) fireEvent.click(screen.getByRole('checkbox', { name: other }));
-  }
-};
 const openFilters = () => {
   const b = screen.getByRole('button', { name: /^Filters/ });
   if (b.getAttribute('aria-expanded') === 'false') fireEvent.click(b);
@@ -226,10 +220,10 @@ describe('Nearby', () => {
     const free = screen.getByRole('checkbox', { name: 'Food support' });
     free.focus();
     fireEvent.click(free);
-    expect(screen.getByText(/^1 place/)).toBeInTheDocument();
-    expect(names()).toEqual(['Test Market']);
+    expect(screen.getByText(/^2 places/)).toBeInTheDocument();
+    expect(names()).not.toContain('Test Market');
     expect(free).toHaveFocus();
-    expect(free).not.toBeChecked();
+    expect(free).toBeChecked();
   });
 
   it('the filters start closed behind one Filters pill; it opens and closes the groups and shows a count badge', async () => {
@@ -306,7 +300,7 @@ describe('Nearby', () => {
     expect(names().sort()).toEqual(['Test Kitchen', 'Test Market']);
     expect(screen.getByText(/^2 places/)).toBeInTheDocument();
     openFilters();
-    onlyPrice('Food support');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
     expect(names()).toEqual(['Test Kitchen']);
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Packaged' }));
@@ -324,10 +318,10 @@ describe('Nearby', () => {
     const free = screen.getByRole('checkbox', { name: 'Food support' });
     free.focus();
     await user.keyboard(' ');
-    expect(free).not.toBeChecked();
-    expect(screen.getByText(/^1 place/)).toBeInTheDocument();
-    await user.keyboard(' ');
     expect(free).toBeChecked();
+    expect(screen.getByText(/^2 places/)).toBeInTheDocument();
+    await user.keyboard(' ');
+    expect(free).not.toBeChecked();
     expect(screen.getByText(/^3 places/)).toBeInTheDocument();
   });
 
@@ -341,9 +335,7 @@ describe('Nearby', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Walk in' }));
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
     openFilters();
-    // Price pills are on when a group is shown; every other pill is off.
-    const price = within(screen.getByRole('group', { name: 'Price' })).getAllByRole('checkbox');
-    for (const c of screen.getAllByRole('checkbox')) price.includes(c) ? expect(c).toBeChecked() : expect(c).not.toBeChecked();
+    for (const c of screen.getAllByRole('checkbox')) expect(c).not.toBeChecked();
     expect(screen.getByText(/^3 places/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
     await waitFor(() => expect(screen.getAllByRole('checkbox')[0]).toHaveFocus());
@@ -384,7 +376,7 @@ describe('Nearby', () => {
     renderNearby(fake(OK), {}, many(3));
     await press();
     openFilters();
-    onlyPrice('Food support');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
     expect(screen.getByText('Nothing matches')).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: 'Places near you' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));

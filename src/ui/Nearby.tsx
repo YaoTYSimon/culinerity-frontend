@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  NO_FILTERS, buildMapDots, haversineMetres, centroidTable, coverage, dietTagsFromRules, hasActiveFilters, rankPlaces, rankRegister, registerPlaces, registerStaleness, runningPlaces, rankSentence,
-  sortCheapest, withFreshPrices, priceGroupOf, priceShown, PRICE_GROUPS, type PriceGroupInput, type DietRule, type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
+  NO_FILTERS, buildMapDots, haversineMetres, centroidTable, coverage, dietTagsFromRules, hasActiveFilters, rankPlaces, rankRegister, registerMatches, runningPlaces, rankSentence,
+  withFreshPrices, priceShown, PRICE_GROUPS, type DietRule, type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
@@ -11,6 +11,7 @@ import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 import { NearbyBulk } from './NearbyBulk';
 import { NearbyRegister } from './NearbyRegister';
+import { registerText, useRegisterTiers } from './registerTiers';
 import { OriginControls } from './OriginControls';
 import { originPhrase, useOrigin } from './useOrigin';
 import { NearbyFilters } from './NearbyFilters';
@@ -23,6 +24,7 @@ import { PageHeader } from './PageHeader';
 import { PillButton } from './PillButton';
 import { PriceKey } from './priceMarks';
 import { bulkView } from './bulkView';
+import { cheapestFirst, countByGroup, inPills } from './nearbyRows';
 import { useBulkPlaces } from './useBulkPlaces';
 import type { View } from './views';
 
@@ -32,8 +34,6 @@ const FAR_M = 50_000;
 const FALLBACK_COUNT = 5;
 /** Following further than this from the starting point, the not-checked cells loaded for it no longer cover you. */
 const BULK_REACH_M = 1500;
-
-const inPills = (f: PlaceFilters, p: PriceGroupInput) => priceShown(f, priceGroupOf(p).group);
 
 /** A polite live region that mounts empty and is filled after mount, so the first result is announced. Quiet while following. */
 function LiveCount({ text, quiet }: { text: string; quiet: boolean }) {
@@ -53,7 +53,7 @@ interface Props {
   /** The person's private visit notes, from their own profile (device only). With `onNotesChange` the rows can add and remove them. */
   placeNotes?: PlaceNote[];
   onNotesChange?: (next: PlaceNote[]) => void;
-  /** The council census places. The bundled register by default; tests give their own. */
+  /** The council census places. The bundled census by default; tests give their own. */
   register?: readonly RegisterPlace[];
   /** The person's food rules from My food, on this device. Only used when they tap "Use my food rules". */
   foodRules?: readonly DietRule[];
@@ -114,29 +114,34 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
     () => (origin ? bulkView(bulkState, origin, others, today ?? melbourneToday()) : ({ mode: 'none' } as const)),
     [bulkState, origin, others, today],
   );
-  // The council census tier is bundled with the app: no request. Hidden once the read date is over 12 months old.
-  const registerBase = useMemo(() => {
-    const age = registerStaleness(today ?? melbourneToday());
-    return origin && age !== 'hidden' ? { rows: rankRegister(registerSource ?? registerPlaces(), origin, others), old: age === 'old' } : { rows: [], old: false };
-  }, [origin, others, today, registerSource]);
+  // The official registers: the council census (bundled, no request) and the liquor licence register (by cell, for the
+  // chosen starting point only).
+  const tiers = useRegisterTiers(chosen, bulkSource.liquor, today ?? melbourneToday(), registerSource);
+  const registerBase = useMemo(
+    () => (origin ? tiers.map((tier) => ({ tier: { ...tier, failed: tier.failed && registerMatches(others) }, rows: rankRegister(tier.places, origin, others) })) : []),
+    [tiers, origin, others],
+  );
 
-  const view = useMemo(() => base && { ...base, rows: base.rows.filter((r) => inPills(filter, r.place)) }, [base, filter]);
+  // The price pills: one rule for every tier.
+  const view = useMemo(() => base && { ...base, rows: inPills(base.rows, filter) }, [base, filter]);
   const bulk = useMemo(() => {
     if (bulkBase.mode !== 'shown') return bulkBase;
-    const ranked = bulkBase.ranked.filter((r) => inPills(filter, r.place));
+    const ranked = inPills(bulkBase.ranked, filter);
     // A filter that leaves nothing here is said once, by the page's own count.
     return hasActiveFilters(filter) && ranked.length === 0 && !bulkBase.failed ? ({ mode: 'none' } as const) : { ...bulkBase, ranked };
   }, [bulkBase, filter]);
-  const register = useMemo(() => ({ ...registerBase, rows: registerBase.rows.filter((r) => inPills(filter, r.place)) }), [registerBase, filter]);
-  const counts = useMemo(() => {
-    const out = Object.fromEntries(PRICE_GROUPS.map((g) => [g, 0])) as Record<(typeof PRICE_GROUPS)[number], number>;
-    for (const r of [...(base?.rows ?? []), ...(bulkBase.mode === 'shown' ? bulkBase.ranked : []), ...registerBase.rows]) out[priceGroupOf(r.place).group] += 1;
-    return out;
-  }, [base, bulkBase, registerBase]);
+  const registers = useMemo(() => registerBase.map((g) => ({ ...g, rows: inPills(g.rows, filter) })), [registerBase, filter]);
+  const registerRows = useMemo(() => registers.flatMap((g) => g.rows), [registers]);
+  const counts = useMemo(
+    () => countByGroup([base?.rows ?? [], bulkBase.mode === 'shown' ? bulkBase.ranked : [], ...registerBase.map((g) => g.rows)]),
+    [base, bulkBase, registerBase],
+  );
   const total = PRICE_GROUPS.reduce((n, g) => n + counts[g], 0);
   const frame = useMemo(() => [...(base?.rows ?? [])].sort((a, b) => a.metres - b.metres).map((r) => r.place), [base]);
   // The two tier headings appear together, only when the not-checked tier is on the page.
   const tiered = bulk.mode === 'shown';
+  // Tiers loaded by cell, which stay with the starting point while the person walks on.
+  const cellTiers = tiered || tiers.some((tier) => tier.id === 'liquor');
 
   const sourceById = useMemo(() => new Map(sources.map((s) => [s.id, s])), [sources]);
   const stats = useMemo(() => (running ? coverage(running) : null), [running]);
@@ -148,21 +153,24 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
   const listRows = useMemo(() => {
     const all = view?.rows ?? [];
     if (!cheapest) return all;
-    return sortCheapest(view?.paged ? all.filter((r) => r.metres < NEAR_M) : all, (r) => r.place, (r) => r.metres);
+    return cheapestFirst(view?.paged ? all.filter((r) => r.metres < NEAR_M) : all);
   }, [view, cheapest]);
-  // The three tier sections stay; each is sorted inside itself.
+  // Each tier keeps its own section and is sorted inside itself.
   const bulkList = useMemo(
-    () => (cheapest && bulk.mode === 'shown' ? { ...bulk, ranked: sortCheapest(bulk.ranked, (r) => r.place, (r) => r.distanceM) } : bulk),
+    () => (cheapest && bulk.mode === 'shown' ? { ...bulk, ranked: cheapestFirst(bulk.ranked) } : bulk),
     [bulk, cheapest],
   );
-  const registerList = useMemo(() => (cheapest ? sortCheapest(register.rows, (r) => r.place, (r) => r.distanceM) : register.rows), [register, cheapest]);
+  const registerLists = useMemo(
+    () => (cheapest ? registers.map((g) => ({ ...g, rows: cheapestFirst(g.rows) })) : registers),
+    [registers, cheapest],
+  );
   const myDiet = useMemo(() => dietTagsFromRules(foodRules ?? []), [foodRules]);
   const filtering = hasActiveFilters(filter);
-  const nothing = filtering && rows.length === 0 && (bulk.mode !== 'shown' || bulk.ranked.length === 0) && register.rows.length === 0;
+  const nothing = filtering && rows.length === 0 && (bulk.mode !== 'shown' || bulk.ranked.length === 0) && registerRows.length === 0;
   const visible = view?.paged ? listRows.slice(0, shown) : listRows;
   // A new starting point, filter or sort is a new list: paging starts again. Following only re-ranks it.
   const listKey = useMemo(() => ({}), [chosen, filter, sort]);
-  const dots = useMemo(() => buildMapDots(rows, bulk.mode === 'shown' ? bulk.ranked : [], undefined, register.rows), [rows, bulk, register]);
+  const dots = useMemo(() => buildMapDots(rows, bulk.mode === 'shown' ? bulk.ranked : [], undefined, registerRows), [rows, bulk, registerRows]);
   const mapOn = mode === 'map' && total > 0;
   const showInList = (id: string) => {
     let at = listRows.findIndex((r) => r.place.id === id);
@@ -211,7 +219,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
             onChange={(v) => { setFilter(v); setShown(PAGE); }}
             onClear={() => { setFilter(NO_FILTERS); setShown(PAGE); }}
             myDiet={myDiet}
-            status={<LiveCount quiet={follow.active} text={nothing ? t('nearby.nothing') : t('nearby.count', { n: listRows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '') + (register.rows.length > 0 ? `, ${t('nearby.register', { n: register.rows.length })}` : '')} />}
+            status={<LiveCount quiet={follow.active} text={nothing ? t('nearby.nothing') : t('nearby.count', { n: listRows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '') + registers.filter((g) => g.rows.length > 0).map((g) => `, ${registerText(t, g.tier).count(g.rows.length)}`).join('')} />}
           />
           {filter.diet.length > 0 && (
             <div className="grid gap-1 text-sm text-pretty">
@@ -237,17 +245,18 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
               <Disclosure summary={t('key.title')}><div className="pb-2"><PriceKey /></div></Disclosure>
             </>
           )}
-          <NearbyFollowStatus status={follow.status} onStop={follow.stop} farFromStart={tiered && follow.here !== null && chosen !== null && haversineMetres(chosen, follow.here) > BULK_REACH_M} />
+          <NearbyFollowStatus status={follow.status} onStop={follow.stop} farFromStart={cellTiers && follow.here !== null && chosen !== null && haversineMetres(chosen, follow.here) > BULK_REACH_M} />
           {mapOn && origin && (
             <NearbyMap
               dots={dots}
               origin={origin}
               frame={frame}
               onShowInList={showInList}
+              registerNames={Object.fromEntries(tiers.map((tier) => [tier.id, registerText(t, tier).tier]))}
               follow={follow.supported ? { on: follow.active, held: follow.here !== null, toggle: follow.active ? follow.stop : follow.start } : undefined}
             />
           )}
-          {mapOn && (register.old || (bulk.mode === 'shown' && bulk.old)) && <p className="text-base font-semibold text-pretty">{t('bulk.old')}</p>}
+          {mapOn && (registers.some((g) => g.tier.old && g.rows.length > 0) || (bulk.mode === 'shown' && bulk.old)) && <p className="text-base font-semibold text-pretty">{t('bulk.old')}</p>}
           {!mapOn && tiered && rows.length > 0 && <h2 className="mt-2 font-display text-2xl leading-tight font-bold text-balance">{t('nearby.checkedTier')}</h2>}
           {!mapOn && view?.note && <p className="text-base font-semibold text-pretty">{view.note}</p>}
           {!mapOn && rows.length > 0 && (
@@ -262,7 +271,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
             </>
           )}
           {!mapOn && <div className={tiered ? 'mt-8' : undefined}><NearbyBulk view={bulkList} resetKey={listKey} /></div>}
-          {!mapOn && <NearbyRegister rows={registerList} old={register.old} resetKey={listKey} />}
+          {!mapOn && registerLists.map((g) => <NearbyRegister key={g.tier.id} tier={g.tier} rows={g.rows} resetKey={listKey} />)}
         </div>
       )}
 

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
-  MAP_COUNCILS, MAP_VIEWBOX, MIN_ZOOM_WIDTH, REGISTER_CENSUS_YEAR, clusterDots, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox,
-  type DotCluster, type MapDot, type PlacedDot, type PlaceKind, type PriceGroup, type ViewBox,
+  MAP_COUNCILS, MAP_VIEWBOX, MIN_ZOOM_WIDTH, clusterDots, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox,
+  type DotCluster, type MapDot, type PlacedDot, type PlaceKind, type PriceGroup, type RegisterId, type ViewBox,
 } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
@@ -10,6 +10,8 @@ import { PillButton } from './PillButton';
 import { PriceLine, priceShape, type MarkTier } from './priceMarks';
 
 interface Props {
+  /** The tier name of each register on the page, for the key and a tapped dot. */
+  registerNames: Partial<Record<RegisterId, string>>;
   dots: MapDot[];
   /** The person's position, held by the page for this view only. The map keeps nothing. */
   origin: { lat: number; lng: number; label?: string };
@@ -115,9 +117,10 @@ function MapButton({ label, onClick, active, zoomIn, children }: { label: string
 }
 
 /** Greater Melbourne drawn on the device from a bundled outline: no tiles, no request to any host. */
-export function NearbyMap({ dots, origin, frame, onShowInList, follow }: Props) {
+export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, follow }: Props) {
   const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
+  const registerIds = (['census', 'liquor'] as const).filter((id) => dots.some((d) => d.register === id));
   // Places at one point (tenancies in one building) fan out, in dot radii, so none hides another.
   const fan = useMemo(() => {
     const groups = new Map<string, MapDot[]>();
@@ -257,7 +260,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList, follow }: Props) 
       </g>
     );
   };
-  /** A not-checked or census mark: pointer only, hidden from assistive tech (the list has them). */
+  /** A not-checked or register mark: pointer only, hidden from assistive tech (the list has them). */
   const ringMark = ({ dot: d, ...p }: PlacedDot) => {
     const { x, y } = spot(d, p);
     return (
@@ -329,7 +332,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList, follow }: Props) 
       <ul aria-label={t('map.legend')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
         {dots.some((d) => d.tier === 'checked') && <li className="flex items-center gap-1.5"><Swatch tier="checked" />{t('map.places')}</li>}
         {dots.some((d) => d.tier === 'unchecked') && <li className="flex items-center gap-1.5"><Swatch tier="unchecked" />{t('map.notChecked')}</li>}
-        {dots.some((d) => d.tier === 'register') && <li className="flex items-center gap-1.5"><Swatch tier="register" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</li>}
+        {registerIds.map((id) => <li key={id} className="flex items-center gap-1.5"><Swatch tier="register" />{registerNames[id]}</li>)}
       </ul>
 
       <div aria-live="polite" className="empty:hidden">
@@ -339,7 +342,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList, follow }: Props) 
               {picked.kind ? <KindIcon kind={picked.kind} /> : <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-ink" />}
               <span className="break-words">{picked.name}</span>
               {picked.tier === 'register'
-                ? <span className="sr-only">{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</span>
+                ? <span className="sr-only">{registerNames[picked.register ?? 'census']}</span>
                 : <span className="sr-only">{picked.kind ? t(keyOf('place.kind', picked.kind)) : t('map.notChecked')}</span>}
               <span className="shrink-0 font-normal text-muted">{distanceText(t, picked.metres)}</span>
             </p>

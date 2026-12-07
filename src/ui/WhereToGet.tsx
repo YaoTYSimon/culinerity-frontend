@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { NO_FILTERS, REGISTER_CENSUS_YEAR, placeData, registerEateries, registerPlaces, registerStaleness, whereToGet, type CheckedEatery, type RankedBulk, type RankedRegister, type RegisterPlace } from '@culinerity/core';
+import { NO_FILTERS, eateryKindsFor, placeData, registerEateries, whereToGet, type CheckedEatery, type RankedBulk, type RankedRegister, type RegisterPlace } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
@@ -11,6 +11,7 @@ import { OriginControls } from './OriginControls';
 import { PillButton } from './PillButton';
 import { BulkKindGlyph, Chevron, PinGlyph } from './placeIcons';
 import { bulkView } from './bulkView';
+import { registerText, useRegisterTiers, type RegisterTier } from './registerTiers';
 import { useBulkPlaces } from './useBulkPlaces';
 import { originPhrase, useOrigin } from './useOrigin';
 
@@ -53,16 +54,17 @@ function CheckedGroup({ rows }: { rows: CheckedEatery[] }) {
   );
 }
 
-/** Council census places that fit the craving. Never called checked: the heading says it may be out of date. */
-function RegisterGroup({ rows }: { rows: RankedRegister[] }) {
+/** One register's places that fit the craving. Never called checked: the heading says it may have closed. */
+function RegisterGroup({ tier, rows }: { tier: RegisterTier; rows: RankedRegister[] }) {
   const t = useT();
   const id = useId();
   if (rows.length === 0) return null;
+  const text = registerText(t, tier);
   return (
     <div className="grid gap-3">
-      <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind="takeaway" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</h3>
+      <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind="takeaway" />{text.tier}</h3>
       <GroupNote text={t('bulk.groupText')} />
-      <p className="text-sm text-muted">{t('register.credit', { year: REGISTER_CENSUS_YEAR })}</p>
+      <p className="text-sm text-muted">{text.credit}</p>
       <ul aria-labelledby={id} className="grid gap-4">
         {rows.map(({ place: p, distanceM }) => (
           <li key={p.id} className="flex items-start justify-between gap-3">
@@ -90,18 +92,20 @@ export function WhereToGet({ cravingId, profileSuburb, today, register }: { crav
   const panel = useId();
   const o = useOrigin(profileSuburb);
   const { origin } = o;
-  const bulkState = useBulkPlaces(open ? origin : null, useBulkSource());
+  const source = useBulkSource();
+  const bulkState = useBulkPlaces(open ? origin : null, source);
   const view = useMemo(
     () => (origin ? bulkView(bulkState, origin, NO_FILTERS, today ?? melbourneToday()) : ({ mode: 'none' } as const)),
     [bulkState, origin, today],
   );
   const found = useMemo(() => (view.mode === 'shown' ? whereToGet(view.ranked, cravingId, undefined, { checked: placeData.places, origin: origin ?? undefined, today: today ?? melbourneToday() }) : null), [view, cravingId, origin, today]);
-  // Bundled with the app, so it needs no request and shows even when the not-checked list is off; hidden once a year old.
-  const census = useMemo(
-    () => (origin && registerStaleness(today ?? melbourneToday()) !== 'hidden' ? registerEateries(register ?? registerPlaces(), origin, cravingId) : []),
-    [origin, today, cravingId, register],
+  // The registers show even when the not-checked list is off. Only a ready-made craving asks for them.
+  const tiers = useRegisterTiers(open && eateryKindsFor(cravingId).length > 0 ? origin : null, source.liquor, today ?? melbourneToday(), register);
+  const registers = useMemo(
+    () => (origin ? tiers.map((tier) => ({ tier, rows: registerEateries(tier.places, origin, cravingId) })).filter((g) => g.rows.length > 0) : []),
+    [tiers, origin, cravingId],
   );
-  const any = (found !== null && (found.supermarkets.length > 0 || found.eateries.length > 0 || found.checkedEateries.length > 0)) || census.length > 0;
+  const any = (found !== null && (found.supermarkets.length > 0 || found.eateries.length > 0 || found.checkedEateries.length > 0)) || registers.length > 0;
   return (
     <section aria-label={t('where.title')} className="grid gap-4">
       <PillButton
@@ -119,7 +123,7 @@ export function WhereToGet({ cravingId, profileSuburb, today, register }: { crav
           <>
             <OriginControls state={o} idPrefix={`where-${cravingId}`} profileSuburb={profileSuburb} />
             {origin?.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
-            {(found || census.length > 0) && (
+            {(found || registers.length > 0) && (
               <div className="grid gap-5">
                 {found && <GroupNote text={t('bulk.tier')} />}
                 {any ? (
@@ -127,7 +131,7 @@ export function WhereToGet({ cravingId, profileSuburb, today, register }: { crav
                     {found && <Group title={t('where.supermarkets')} kind="supermarket" rows={found.supermarkets} showDetails={details} />}
                     {found && <CheckedGroup rows={found.checkedEateries} />}
                     {found && <Group title={found.checkedEateries.length > 0 ? t('where.moreTakeaway') : t('where.takeaway')} kind="takeaway" rows={found.eateries} showDetails={details} />}
-                    <RegisterGroup rows={census} />
+                    {registers.map((g) => <RegisterGroup key={g.tier.id} tier={g.tier} rows={g.rows} />)}
                     {found && <button
                       type="button"
                       aria-expanded={details}

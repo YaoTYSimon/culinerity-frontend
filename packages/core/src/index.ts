@@ -36,6 +36,7 @@ export * from './places/tier';
 export * from './places/rowSummary';
 export * from './places/bulk';
 export * from './places/register';
+export * from './places/liquor';
 export * from './places/prices';
 export * from './places/chains';
 export * from './places/priceGroup';

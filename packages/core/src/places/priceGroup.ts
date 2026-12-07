@@ -25,6 +25,8 @@ export interface PriceGroupInput {
   priceBand?: PriceBand;
   priceBasis?: Place['priceBasis'];
   prices?: Place['prices'];
+  /** Set on register places. A liquor licence is no basis for a price, so those get no band from their kind. */
+  register?: 'census' | 'liquor';
 }
 
 /** The generalised band for a kind: the median rule over every printed price we read for it (a test recomputes it). */
@@ -41,7 +43,7 @@ export function priceGroupOf(p: PriceGroupInput): PriceInfo {
   if (stated && p.priceBand === 'free') return { group: 'support', evidence: statedEvidence };
   if (CHAIN_KINDS.has(p.kind) && chainOf(p.name)) return { group: 'chain', evidence: p.prices ? 'menu' : 'typical' };
   if (stated) return { group: BAND_GROUP[p.priceBand!], evidence: statedEvidence };
-  const byKind = (TYPICAL_BY_KIND as Partial<Record<string, PriceBand>>)[p.kind];
+  const byKind = p.register === 'liquor' ? undefined : (TYPICAL_BY_KIND as Partial<Record<string, PriceBand>>)[p.kind];
   // A checked market or grocer carries its own typical band. A generalisation never makes a place high-end.
   const band = byKind ?? p.priceBand;
   return band === 'budget' || band === 'mid' ? { group: band, evidence: 'typical' } : { group: 'unknown', evidence: 'none' };

@@ -96,16 +96,26 @@ export function normaliseRows(rows) {
 /** True when two names are the same place's name: same words, or one is the other plus a few trailing words. */
 const sameName = (a, b) => namesAlike(nameTokens(a), nameTokens(b)) !== null;
 
-/** Drops register places that a checked place or an Overture place already covers (like name within 50 m). Pure. */
+/** Drops register places that a checked place or an Overture place already covers (like name within `meters`, 50 by default). Pure. */
 export function dedupeAgainst(places, others, meters = DEDUPE_METERS) {
   const kept = [];
   const dropped = [];
+  // A cheap box before the real distance; wide enough for `meters` (a degree here is over 80 km) and never under 0.001.
+  const near = Math.max(0.001, meters / 80_000);
   for (const p of places) {
-    const twin = others.find((o) => Math.abs(o.lat - p.lat) < 0.001 && Math.abs(o.lng - p.lng) < 0.001 && distanceMeters(o, p) <= meters && sameName(o.name, p.name));
+    const twin = others.find((o) => Math.abs(o.lat - p.lat) < near && Math.abs(o.lng - p.lng) < near && distanceMeters(o, p) <= meters && sameName(o.name, p.name));
     if (twin) dropped.push({ id: p.id, name: p.name, of: twin.name, tier: twin.tier });
     else kept.push(p);
   }
   return { kept, dropped };
+}
+
+/** The council census places already shipped, for a later register to dedupe against. */
+export function readCensus(path = OUT_PATH) {
+  return readFileSync(path, 'utf8').split('\n').filter((l) => l.startsWith('  [')).map((l) => {
+    const [, name, , , lat, lng] = JSON.parse(l.trim().replace(/,$/, ''));
+    return { name, lat, lng, tier: 'census' };
+  });
 }
 
 export function readChecked(path = CHECKED_PATH) {
@@ -115,7 +125,7 @@ export function readChecked(path = CHECKED_PATH) {
 }
 
 export function readOverture(dir = CELLS_DIR) {
-  return readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(readFileSync(dir + f, 'utf8')).places.map((p) => ({ name: p.name, lat: p.lat, lng: p.lng, tier: 'overture' })));
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(readFileSync(dir + f, 'utf8')).places.map((p) => ({ name: p.name, lat: p.lat, lng: p.lng, postcode: p.postcode, tier: 'overture' })));
 }
 
 /** The generated TypeScript text. One compact row per place: [id, name, address, postcode, lat, lng, kind 0 cafe-restaurant or 1 takeaway]. */

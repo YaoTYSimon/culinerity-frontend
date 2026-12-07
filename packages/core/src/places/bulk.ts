@@ -15,11 +15,11 @@ export const BULK_CELL_DEG = 0.015;
 
 /** What a shard holds per place; `price`, `source` and `release` are added on load, `confidence` is not shipped. */
 export type ShardPlace = Omit<BulkPlace, 'price' | 'source' | 'release' | 'confidence'>;
-export interface CellShard {
+export interface CellShard<P = ShardPlace> {
   release: string;
-  places: ShardPlace[];
+  places: P[];
 }
-export type CellFetcher = (key: string) => Promise<CellShard>;
+export type CellFetcher<P = ShardPlace> = (key: string) => Promise<CellShard<P>>;
 
 export interface BulkLoad {
   places: BulkPlace[];
@@ -66,10 +66,10 @@ export const isBulkManifest = (m: unknown): m is BulkManifest =>
 const inBox = ({ lat, lng }: LatLng) =>
   Number.isFinite(lat) && Number.isFinite(lng) && lat >= BULK_BOX.lat[0] && lat <= BULK_BOX.lat[1] && lng >= BULK_BOX.lng[0] && lng <= BULK_BOX.lng[1];
 
-const isShard = (s: unknown): s is CellShard =>
+const isShard = (s: unknown): boolean =>
   !!s && typeof (s as CellShard).release === 'string' && Array.isArray((s as CellShard).places);
 
-async function request(fetcher: CellFetcher, key: string): Promise<CellShard | null> {
+async function request<P>(fetcher: CellFetcher<P>, key: string): Promise<CellShard<P> | null> {
   try {
     const s = await fetcher(key);
     return isShard(s) ? s : null;
@@ -87,18 +87,24 @@ const hydrate = (p: ShardPlace, release: string): BulkPlace => ({ ...p, price: '
  * Loads the person's cell and its neighbours, nothing else. A position outside the box loads nothing.
  * A cell that fails, is malformed, or is from a different release than the first good cell is listed in `failedCells`.
  */
-export async function loadBulkFor(pos: LatLng, fetcher: CellFetcher): Promise<BulkLoad> {
+export async function loadCells<P>(pos: LatLng, fetcher: CellFetcher<P>): Promise<{ places: P[]; failedCells: string[]; release: string | null }> {
   if (!inBox(pos)) return { places: [], failedCells: [], release: null };
   const keys = neighbourKeys(cellKey(pos.lat, pos.lng));
   const shards = await Promise.all(keys.map((k) => request(fetcher, k)));
   const release = shards.find((s) => s !== null)?.release ?? null;
-  const places: BulkPlace[] = [];
+  const places: P[] = [];
   const failedCells: string[] = [];
   shards.forEach((s, i) => {
     if (s === null || s.release !== release) failedCells.push(keys[i]);
-    else for (const p of s.places) if (isKnownKind(p.kind)) places.push(hydrate(p, s.release));
+    else places.push(...s.places);
   });
   return { places, failedCells, release };
+}
+
+/** The not-checked places near a position, from its nine cells. */
+export async function loadBulkFor(pos: LatLng, fetcher: CellFetcher): Promise<BulkLoad> {
+  const load = await loadCells(pos, fetcher);
+  return { ...load, places: load.places.filter((p) => isKnownKind(p.kind)).map((p) => hydrate(p, load.release!)) };
 }
 
 export interface RankedBulk {

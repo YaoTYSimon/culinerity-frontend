@@ -66,12 +66,15 @@ export function hasActiveFilters(f: PlaceFilters): boolean {
 
 const flip = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
-/** `price` lists the groups shown; empty means all of them. */
+/** `price` lists the groups picked; empty means All, with every group shown. */
 export const priceShown = (f: PlaceFilters, group: PriceGroup): boolean => f.price.length === 0 || f.price.includes(group);
 
-/** Shows or hides one price group. Hiding the last shown one goes back to all. */
+/**
+ * Adds a price group to the picked ones or takes it out, so from All the first tap shows only that group. Taking out
+ * the last one, or picking every one, is All again.
+ */
 export function togglePrice(f: PlaceFilters, group: PriceGroup): PlaceFilters {
-  const next = PRICE_GROUPS.filter((g) => priceShown(f, g) !== (g === group));
+  const next = PRICE_GROUPS.filter((g) => f.price.includes(g) !== (g === group));
   return { ...f, price: next.length === PRICE_GROUPS.length ? [] : next };
 }
 

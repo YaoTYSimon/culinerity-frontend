@@ -23,8 +23,8 @@ describe('filter state', () => {
   });
   it('toggles a value on and off without mutating', () => {
     const a = toggleFilter(NO_FILTERS, 'price', 'support');
-    // Price pills show and hide: with everything shown, a tap hides that one group.
-    expect(a.price).toEqual(['budget', 'chain', 'mid', 'high', 'unknown']);
+    // With everything shown, a tap shows only that one group.
+    expect(a.price).toEqual(['support']);
     expect(NO_FILTERS.price).toEqual([]);
     expect(hasActiveFilters(a)).toBe(true);
     expect(toggleFilter(a, 'price', 'support')).toEqual(NO_FILTERS);
@@ -172,15 +172,19 @@ describe('diet: any or all', () => {
   });
 });
 
-describe('price groups shown and hidden', () => {
-  it('everything is shown by default; a tap hides one and a second tap brings it back', () => {
+describe('price groups picked', () => {
+  it('everything is shown by default; the first tap shows only that group', () => {
     expect(PRICE_GROUPS.every((g) => priceShown(NO_FILTERS, g))).toBe(true);
-    const hidden = togglePrice(NO_FILTERS, 'chain');
-    expect(priceShown(hidden, 'chain')).toBe(false);
-    expect(priceShown(hidden, 'mid')).toBe(true);
-    expect(togglePrice(hidden, 'chain').price).toEqual([]);
+    const only = togglePrice(NO_FILTERS, 'chain');
+    expect(PRICE_GROUPS.filter((g) => priceShown(only, g))).toEqual(['chain']);
   });
-  it('hiding the last shown group goes back to everything, so the page is never emptied by the pills', () => {
+  it('further taps add and take out groups, kept in cheapest-first order', () => {
+    const two = togglePrice(togglePrice(NO_FILTERS, 'mid'), 'budget');
+    expect(two.price).toEqual(['budget', 'mid']);
+    expect(togglePrice(two, 'mid').price).toEqual(['budget']);
+  });
+  it('taking out the last group, or picking every one, is All again', () => {
     expect(togglePrice(on({ price: ['mid'] }), 'mid').price).toEqual([]);
+    expect(PRICE_GROUPS.reduce((f, g) => togglePrice(f, g), NO_FILTERS).price).toEqual([]);
   });
 });

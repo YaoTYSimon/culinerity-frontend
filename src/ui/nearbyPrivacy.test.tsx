@@ -4,6 +4,8 @@ import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { InMemoryProfileStore, StaticPlaceSource, cellKey, cellPath, loadBulkFor, shareText, weekSummary, type LocationProvider } from '@culinerity/core';
 import App from '../App';
+import { BulkSourceContext } from '../location/BulkContext';
+import { createPlaceSources } from '../location/cellFetcher';
 import { LocationProviderContext } from '../location/LocationContext';
 import { createServices } from '../services/container';
 import { ServicesProvider } from '../services/ServicesContext';
@@ -65,6 +67,8 @@ describe('static guard (spec 22)', () => {
     join(ROOT, 'src/location/LocationContext.tsx'),
     join(ROOT, 'src/location/BrowserLocationProvider.ts'),
     join(ROOT, 'src/location/useFollow.ts'),
+    join(ROOT, 'src/ui/nearbyRows.ts'),
+    join(ROOT, 'src/ui/registerTiers.ts'),
     ...walk(join(ROOT, 'packages/core/src/places')),
     join(ROOT, 'packages/core/src/map/view.ts'),
     join(ROOT, 'packages/core/src/map/project.ts'),
@@ -141,7 +145,8 @@ describe('full flow (spec 23, 24)', () => {
   it('makes no network request except the same-origin manifest and coarse cell paths', async () => {
     await walkFlow();
     for (const [url, init] of fetchSpy.mock.calls) {
-      expect(String(url)).toMatch(/^\/places\/(manifest|cells\/\d+_\d+)\.json$/);
+      // The not-checked list and the liquor licence register: static files named by a coarse cell, nothing else.
+      expect(String(url)).toMatch(/^\/places\/(liquor\/)?(manifest|cells\/\d+_\d+)\.json$/);
       expect(init).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' });
       expect(leaks(String(url), [...DIGITS, '-37.813', '144.963', 'Footscray'])).toBe(false);
     }
@@ -256,6 +261,35 @@ describe('follow me keeps the position on the device', () => {
     expect(document.cookie).toBe('');
     logs.forEach((l) => expect(l).not.toHaveBeenCalled());
     expect(leaks(container.innerHTML, SEEN)).toBe(false);
+  }, 20_000);
+
+  it('loads no cell of any tier while following, with the not-checked list and the liquor register both published', async () => {
+    Object.defineProperty(navigator, 'geolocation', { value: geo, configurable: true });
+    const asked: string[] = [];
+    const fetchStub = vi.fn(async (url: string) => {
+      asked.push(url);
+      const release = url.includes('liquor') ? '2026-09-30' : '2026-10-21.0';
+      const cells = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [cellKey(WALK[0].latitude + ((i % 3) - 1) * 0.015, WALK[0].longitude + (Math.floor(i / 3) - 1) * 0.015), 1]));
+      return { ok: true, status: 200, json: async () => (url.endsWith('manifest.json') ? { release, cells } : { release, places: [] }) };
+    });
+    render(
+      <ServicesProvider services={{ ...createServices(), places: new StaticPlaceSource() }}>
+        <BulkSourceContext.Provider value={createPlaceSources(fetchStub as unknown as typeof fetch)}><Nearby today="2026-12-10" /></BulkSourceContext.Provider>
+      </ServicesProvider>,
+    );
+    await screen.findByText(/starter list/i);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
+    await screen.findByRole('heading', { name: 'Not checked by us' });
+    expect(asked.filter((u) => u.startsWith('/places/liquor/cells/')).length).toBeGreaterThan(0);
+    expect(asked.filter((u) => u.startsWith('/places/cells/')).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Follow me' }));
+    const before = asked.length;
+    for (const coords of [...WALK, { latitude: -37.7, longitude: 145.05 }]) await act(async () => onFix({ coords }));
+    fireEvent.click(screen.getByRole('radio', { name: 'List' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    await act(async () => {});
+    expect(asked).toHaveLength(before);
   }, 20_000);
 
   it('clears the browser watch on Stop', async () => {

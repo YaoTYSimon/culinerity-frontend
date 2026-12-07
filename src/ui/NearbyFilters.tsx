@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
-import { FILTER_GROUPS, hasActiveFilters, priceShown, toggleFilter, type DietTag, type FilterGroupId, type PlaceFilters, type PlaceKind, type PriceGroup } from '@culinerity/core';
+import { FILTER_GROUPS, hasActiveFilters, toggleFilter, type DietTag, type FilterGroupId, type PlaceFilters, type PlaceKind, type PriceGroup } from '@culinerity/core';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { PillButton } from './PillButton';
 import { DietModeSwitch } from './NearbyViewSwitch';
@@ -22,7 +22,7 @@ const TYPE_KIND: Record<string, PlaceKind> = { market: 'market', grocer: 'grocer
 const isOn = (f: PlaceFilters, group: FilterGroupId, value: string): boolean => {
   switch (group) {
     case 'type': return (f.type as string[]).includes(value);
-    case 'price': return priceShown(f, value as PriceGroup);
+    case 'price': return f.price.includes(value as PriceGroup);
     case 'food': return (f.food as string[]).includes(value);
     case 'access': return (f.access as string[]).includes(value);
     case 'diet': return (f.diet as string[]).includes(value);
