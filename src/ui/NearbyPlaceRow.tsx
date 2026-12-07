@@ -29,6 +29,9 @@ export function melbourneToday(now = new Date()): string {
 
 const checkedOn = shortDate;
 
+/** English text from the dataset, in its own direction: in a right-to-left page its dots and full stops stay at its end. */
+const En = ({ children }: { children: string }) => <span lang="en" dir="auto">{children}</span>;
+
 /** Splits dense hours text at top-level semicolons (not those inside brackets) so each pattern gets its own short line. */
 export function hourLines(hours: string): string[] {
   const out: string[] = [];
@@ -121,19 +124,19 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
       </p>
       <p className="flex items-center gap-1.5 text-sm">
         <ClockGlyph />
-        {p.hours ? <span><span className="sr-only">{t('place.hoursSr')} </span>{hoursSummary(p.hours)}</span> : <span className="text-muted">{t('place.noHours')}</span>}
+        {p.hours ? <span><span className="sr-only">{t('place.hoursSr')} </span><En>{hoursSummary(p.hours)}</En></span> : <span className="text-muted">{t('place.noHours')}</span>}
       </p>
       {myNote && <LatestNote note={myNote} />}
       {soon && (
         <p className="flex items-center gap-1.5 text-sm font-semibold">
           <WarnGlyph />
-          <span><span className="sr-only">{t('place.notice')} </span>{noticeHeadline(soon.text)}</span>
+          <span><span className="sr-only">{t('place.notice')} </span><En>{noticeHeadline(soon.text)}</En></span>
         </p>
       )}
       {fullNotices && notices.map((n) => (
         <p key={n.text} className="flex items-start gap-2 text-base font-bold text-pretty">
           <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-accent-ink"><WarnGlyph /></span>
-          <span className="min-w-0 break-words"><span className="sr-only">{t('place.notice')} </span><span lang="en" dir="auto">{n.text}</span></span>
+          <span className="min-w-0 break-words"><span className="sr-only">{t('place.notice')} </span><En>{n.text}</En></span>
         </p>
       ))}
       <button
@@ -149,24 +152,24 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
       </button>
       <div id={detailsId} hidden={!open}>
         <div className="grid justify-items-start gap-2 pb-2 text-sm text-pretty">
-          {p.note && <p>{p.note}</p>}
+          {p.note && <p><En>{p.note}</En></p>}
           {p.diet && <DietList tags={p.diet.tags} checked={p.diet.checked} />}
           {p.prices && priceState !== 'hidden' && (
             <p>
-              <span className="font-semibold">{t('place.menu')} </span>{pricesText(p.prices)}{' '}
+              <span className="font-semibold">{t('place.menu')} </span><En>{pricesText(p.prices)}</En>{' '}
               <span className="text-muted">{t(priceState === 'old' ? 'place.menuOld' : 'place.menuChecked', { date: checkedOn(p.prices.checked) })}</span>
             </p>
           )}
           {!fullNotices && notices.map((n) => (
             <p key={n.text}>
               <span className="font-bold">{t('place.until', { date: checkedOn(n.until) })} </span>
-              <span className="font-semibold">{n.text}</span>
+              <span className="font-semibold"><En>{n.text}</En></span>
             </p>
           ))}
           {p.hours && (
             <div className="grid gap-0.5">
               <p className="font-semibold">{t('place.hours')} <span className="font-normal text-muted">{t('place.hoursCheck')}</span></p>
-              {hourLines(p.hours).map((line) => <p key={line}>{line}</p>)}
+              {hourLines(p.hours).map((line) => <p key={line}><En>{line}</En></p>)}
             </div>
           )}
           {canNote && <NoteControl placeId={p.id} name={p.name} notes={notes ?? []} onChange={onNotesChange} today={now} newId={newId} />}

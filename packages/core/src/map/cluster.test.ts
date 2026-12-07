@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PriceGroup } from '../places/priceGroup';
-import { clusterDots } from './cluster';
+import { clusterDots, youLabelSpot } from './cluster';
 import type { MapDot } from './view';
 import { MIN_ZOOM_WIDTH, zoomToDots } from './view';
 
@@ -46,5 +46,38 @@ describe('zoomToDots', () => {
   it('at least halves the frame and never goes under the closest zoom', () => {
     expect(zoomToDots(vb, [{ lat: -37.8, lng: 144.96 }, { lat: -37.9, lng: 145.1 }]).w).toBeLessThanOrEqual(200);
     expect(zoomToDots(vb, [{ lat: -37.8, lng: 144.96 }, { lat: -37.8, lng: 144.96 }]).w).toBe(MIN_ZOOM_WIDTH);
+  });
+});
+
+describe('youLabelSpot', () => {
+  const at = { x: 100, y: 100 };
+  const view = { x: 0, y: 0, w: 200, h: 200 };
+  const spot = (covered: { x: number; y: number; r: number }[], v = view) => youLabelSpot(at, 10, 30, 12, covered, v);
+
+  it('goes under your marker when nothing is there', () => {
+    expect(spot([])).toEqual({ x: 100, y: 116 });
+  });
+
+  it('goes above when a bubble is under you, so the number stays readable', () => {
+    expect(spot([{ x: 100, y: 126, r: 16 }])).toEqual({ x: 100, y: 84 });
+  });
+
+  it('goes beside you when there are marks above and below', () => {
+    expect(spot([{ x: 100, y: 126, r: 16 }, { x: 100, y: 74, r: 16 }])).toEqual({ x: 125, y: 100 });
+    expect(spot([{ x: 100, y: 126, r: 16 }, { x: 100, y: 74, r: 16 }, { x: 126, y: 100, r: 10 }])).toEqual({ x: 75, y: 100 });
+  });
+
+  it('goes off a corner when all four sides are taken', () => {
+    const sides = [{ x: 100, y: 132, r: 12 }, { x: 100, y: 68, r: 12 }, { x: 140, y: 100, r: 6 }, { x: 60, y: 100, r: 6 }];
+    expect(spot(sides)).toEqual({ x: expect.closeTo(122), y: expect.closeTo(87) });
+  });
+
+  it('takes the least covered place when none is free', () => {
+    expect(spot([{ x: 160, y: 100, r: 100 }])).toEqual({ x: 75, y: 100 });
+  });
+
+  it('stays inside the view, and gives nothing when no place is inside', () => {
+    expect(spot([], { x: 0, y: 0, w: 200, h: 118 })).toEqual({ x: 100, y: 84 });
+    expect(spot([], { x: 90, y: 90, w: 20, h: 20 })).toBeNull();
   });
 });

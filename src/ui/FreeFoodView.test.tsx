@@ -248,3 +248,23 @@ describe('Free and low-cost food', () => {
     expect(names()).toHaveLength(24);
   });
 });
+
+describe('English data in a right-to-left page', () => {
+  it('keeps each English line in its own direction, so dots and full stops stay at its end', async () => {
+    const until = '2027-01-20';
+    await show({}, source([place('Long Hours', {
+      note: 'Bring a bag.', hours: 'Tuesday and Friday 10am to 12 noon, for people who live in the area.',
+      notices: [{ text: 'Closed from 1 December 2026 to 20 January 2027.', until }],
+    })]));
+    const long = row('Long Hours');
+    fireEvent.click(long.getByRole('button', { name: /Details/ }));
+    const english = (text: RegExp) => long.getAllByText(text).forEach((el) => {
+      expect(el).toHaveAttribute('dir', 'auto');
+      expect(el).toHaveAttribute('lang', 'en');
+    });
+    english(/live in…$|live in\.\.\.$/);
+    english(/^Tuesday and Friday/);
+    english(/^Closed from 1 December/);
+    english(/^Bring a bag\.$/);
+  });
+});

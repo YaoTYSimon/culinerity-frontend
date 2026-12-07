@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
-  MAP_COUNCILS, MAP_VIEWBOX, MIN_ZOOM_WIDTH, clusterDots, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox,
+  MAP_COUNCILS, MAP_VIEWBOX, MIN_ZOOM_WIDTH, clusterDots, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox, youLabelSpot,
   type DotCluster, type MapDot, type PlacedDot, type PlaceKind, type PriceGroup, type RegisterId, type ViewBox,
 } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
@@ -88,12 +88,15 @@ function Swatch({ tier }: { tier: MarkTier }) {
   );
 }
 
+/** A bubble's radius in screen px: three figures need a little more room. */
+const bubbleRadius = (n: number) => (n > 99 ? 19 : 16);
+
 /** Several places: a round bubble with the count, carrying the mark of the cheapest group inside. `px` is one screen pixel. */
 function Bubble({ cluster, px, onOpen, offScreen }: { cluster: DotCluster; px: number; onOpen: () => void; offScreen: boolean }) {
   const t = useT();
   const { x, y, cheapest, dots } = cluster;
   const n = dots.length;
-  const r = (n > 99 ? 19 : 16) * px;
+  const r = bubbleRadius(n) * px;
   return (
     <g
       data-dot="cluster" data-price={cheapest} data-count={n} data-x={x} data-y={y} role="button" tabIndex={offScreen ? -1 : 0}
@@ -252,6 +255,14 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
   const onTop = singles.filter((s) => s.dot.price.group === 'support').sort((a, b) => b.dot.metres - a.dot.metres);
   const below = singles.filter((s) => s.dot.price.group !== 'support');
 
+  // The word is moved off the bubbles and marks. Its width is a generous guess from its length: SVG text is not measured.
+  const youWord = t('map.you');
+  const youSpot = you2 && youLabelSpot(
+    you2, rY * 1.9, fs * (0.65 * [...youWord].length + 0.4), fs * 1.2,
+    [...clusters.map((c) => ({ x: c.x, y: c.y, r: bubbleRadius(c.dots.length) * px })), ...singles.map((s) => ({ ...spot(s.dot, s), r: radius[s.dot.tier] }))],
+    vb,
+  );
+
   const openCluster = (c: DotCluster) => {
     if (wasDrag.current) return;
     set(zoomToDots(vb, c.dots));
@@ -319,11 +330,11 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
               <g data-testid="map-you" aria-hidden="true">
                 <circle cx={you2.x} cy={you2.y} r={rY * 1.9} fill="none" stroke="var(--ink)" strokeWidth={ringLine} />
                 <circle cx={you2.x} cy={you2.y} r={rY} fill="var(--accent)" stroke="var(--bg)" strokeWidth={ringLine} />
-                {you2.y + rY * 1.9 + fs * 1.3 < vb.y + vb.h && (
+                {youSpot && (
                   <text
-                    data-testid="map-you-label" x={you2.x} y={you2.y + rY * 1.9 + fs} textAnchor="middle" fontSize={fs} fontWeight={700}
+                    data-testid="map-you-label" x={youSpot.x} y={youSpot.y + fs * 0.4} textAnchor="middle" fontSize={fs} fontWeight={700}
                     fill="var(--ink)" stroke="var(--bg)" strokeWidth={fs * 0.28} paintOrder="stroke"
-                  >{t('map.you')}</text>
+                  >{youWord}</text>
                 )}
               </g>
             )}
