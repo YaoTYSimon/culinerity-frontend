@@ -190,7 +190,7 @@ describe('duplicate guard', () => {
 describe('stated charge', () => {
   const dearer = (d: any) => d.places.find((p: any) => p.id === 'el-rahman-community-pantry-broadmeadows');
   it('keeps a charge only where the record states it and the amount is in its own words', () => {
-    expect(data().places.filter((p: any) => p.charge)).toHaveLength(9);
+    expect(data().places.filter((p: any) => p.charge)).toHaveLength(11);
     expect(errorsFor((d) => (dearer(d).charge = { amount: '$99' }))).toMatch(/charge/);
     expect(errorsFor((d) => (dearer(d).charge = { amount: 'cheap' }))).toMatch(/charge/);
     expect(errorsFor((d) => (dearer(d).priceBasis = 'typical'))).toMatch(/charge/);
