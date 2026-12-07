@@ -9,6 +9,7 @@ export const ur: Language['messages'] = {
   'lang.switcher': 'زبان',
   'lang.choose': 'زبان چنیں',
   'lang.draft': 'مسودہ، ابھی کسی بولنے والے نے نہیں دیکھا',
+  'lang.loadFailed': 'وہ زبان لوڈ نہیں ہوئی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
 
   // Shell
   'shell.skip': 'مرکزی مواد پر جائیں',
@@ -573,6 +574,7 @@ export const ur: Language['messages'] = {
   'common.lastWeek': 'پچھلے ہفتے',
   'common.earlier': 'اس سے پہلے',
   'common.loading': 'لوڈ ہو رہا ہے…',
+  'common.loadFailed': 'یہ حصہ لوڈ نہیں ہوا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
   'common.cleared': 'ہٹا دیا گیا۔',
   'common.removed': 'ہٹا دیا گیا۔',
   'common.earlierUndo': 'پہلے ہٹائی گئی چیز بھی واپس ہو سکتی ہے۔',
@@ -1179,7 +1181,7 @@ export const ur: Language['messages'] = {
   'count.of': '{n} میں سے {shown} جگہ|{n} میں سے {shown} جگہیں',
   'count.checked': '{n} ہماری جانچی ہوئی',
   'count.bySource': 'ذریعے کے لحاظ سے',
-  'map.cluster': 'یہاں {n} جگہیں، سب سے سستا گروپ: {group}۔ بڑا کریں',
+  'map.cluster': 'یہاں {n} جگہیں، سب سے سستا گروپ: {group}، سب سے قریب: {distance}۔ بڑا کریں',
   'map.clusterKey': 'عدد کا مطلب کئی جگہیں ہیں؛ اس کا نشان وہاں سب سے سستا گروپ ہے۔ بڑا کرنے کے لیے دبائیں۔',
   'follow.start': 'میرے ساتھ چلیں',
   'follow.stop': 'روکیں',

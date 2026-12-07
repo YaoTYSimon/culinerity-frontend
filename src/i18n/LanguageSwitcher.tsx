@@ -88,20 +88,26 @@ export function LanguageSwitcher({ open: controlled, onOpenChange }: { open?: bo
 
 /** "Draft, not yet checked by a speaker" (or "Checked by a speaker on DATE" once a role and date are recorded), in the language and in English, under the switcher. */
 export function DraftNote() {
-  const { language, t } = useI18n();
-  if (language.code === 'en') return null;
+  const { language, loadFailed, t } = useI18n();
+  const failed = loadFailed && <p role="alert" className="px-4 pb-2 text-sm font-semibold text-pretty">{t('lang.loadFailed')}</p>;
+  if (language.code === 'en') return failed || null;
   if (isSpeakerChecked(language)) {
     return (
+      <>
+      {failed}
       <div role="note" className="grid gap-0.5 px-4 pb-2 text-xs text-pretty text-muted">
         <p lang="en" dir="ltr" className="justify-self-start">Checked by a speaker on {language.reviewedOn}</p>
       </div>
+      </>
     );
   }
   return (
-    <div role="note" className="grid gap-0.5 px-4 pb-2 text-xs text-pretty text-muted">
-      <p lang={language.tag} dir={language.dir}>{t('lang.draft')}</p>
-      <p lang="en" dir="ltr" className="justify-self-start">{translate('en', 'lang.draft')}</p>
-    </div>
-
+    <>
+      {failed}
+      <div role="note" className="grid gap-0.5 px-4 pb-2 text-xs text-pretty text-muted">
+        <p lang={language.tag} dir={language.dir}>{t('lang.draft')}</p>
+        <p lang="en" dir="ltr" className="justify-self-start">{translate('en', 'lang.draft')}</p>
+      </div>
+    </>
   );
 }

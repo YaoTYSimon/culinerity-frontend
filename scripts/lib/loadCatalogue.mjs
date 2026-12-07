@@ -8,6 +8,7 @@ const ENTRY = fileURLToPath(new URL('../../packages/core/src/i18n/index.ts', imp
 export async function loadCatalogue() {
   const out = await build({ entryPoints: [ENTRY], bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'silent' });
   const mod = await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'));
+  await mod.loadAllLanguages();
   return {
     en: { ...mod.en },
     languages: mod.LANGUAGES.filter((l) => l.code !== 'en').map((l) => ({ code: l.code, tag: l.tag, native: l.native, dir: l.dir, reviewed: l.reviewed, messages: { ...l.messages } })),

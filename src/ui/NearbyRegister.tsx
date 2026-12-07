@@ -7,7 +7,7 @@ import { GroupNote } from './NearbyBulk';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { DietNamed, PriceLine } from './priceMarks';
 import { BulkKindGlyph, Chevron } from './placeIcons';
-import { PillButton } from './PillButton';
+import { ShowMore } from './ShowMore';
 import { registerText, type RegisterTier } from './registerTiers';
 
 const PAGE = 12;
@@ -85,7 +85,7 @@ export function NearbyRegister({ tier, rows, reportContact = REPORT_PROBLEM_CONT
         {rows.slice(0, shown).map((r) => <RegisterRow key={r.place.id} item={r} credit={text.credit} reportContact={reportContact} />)}
       </ul>
       {shown < rows.length && (
-        <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
+        <ShowMore onMore={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</ShowMore>
       )}
       <p className="text-sm text-muted">{text.source}</p>
     </section>

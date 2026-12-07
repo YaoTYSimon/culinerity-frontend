@@ -11,7 +11,7 @@ export function TopBar({ children, langOpen, onLangOpenChange }: { children?: Re
     <header className="relative">
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2">
         <p className="text-base font-extrabold tracking-tight">Culinerity</p>
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
           <LanguageSwitcher open={langOpen} onOpenChange={onLangOpenChange} />
           {children}
         </div>

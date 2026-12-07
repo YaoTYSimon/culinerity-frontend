@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { cravingTypeOf, recipeById, type FoodItem, type Profile, type ProfiledSwap, type RecipeCredit, cravingsForTraditions, swapService, traditions, shownForTraditions, traditionsWithFoods, type DietRule } from '@culinerity/core';
+import { cravingTypeOf, RECIPE_IDS, type FoodItem, type Profile, type ProfiledSwap, type RecipeCredit, cravingsForTraditions, swapService, traditions, shownForTraditions, traditionsWithFoods, type DietRule } from '@culinerity/core';
 import { keyOf, useFoodName, useT } from '../i18n/I18nProvider';
 import { useCatalogueStatus, useServices } from '../services/ServicesContext';
 import { hasFoodRules } from './foodCopy';
@@ -75,7 +75,7 @@ function SwapsOutcome({ outcome, rulesOn, profileSuburb, foodRules, onAddToWeek,
     const credit = catalogue.foodInfo(p.swap.candidate.alternative.id)?.recipe;
     if (credit) recipes[p.swap.candidate.alternative.id] = credit;
   }
-  const cookable = new Set(profiled.map((p) => p.swap.candidate.alternative.id).filter((id) => recipeById(id) !== undefined));
+  const cookable = new Set(profiled.map((p) => p.swap.candidate.alternative.id).filter((id) => RECIPE_IDS.includes(id)));
   return (
     <>
       <div className="grid grid-cols-[auto_1fr] items-center gap-x-3">

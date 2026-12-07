@@ -2,7 +2,8 @@ import type { FoodCatalogue, NutritionSource, PriceSource } from '../sources/int
 import { MockCatalogue } from '../sources/mock/mockCatalogue';
 import { MockNutritionSource } from '../sources/mock/mockNutritionSource';
 import { MockPriceSource } from '../sources/mock/mockPriceSource';
-import { StaticPlaceSource, type PlaceSource } from '../places/source';
+import { LazyPlaceSource } from './lazyPlaceSource';
+import type { PlaceSource } from '../places/source';
 import type { ProfileStore } from '../storage/profileStore';
 
 export interface Services {
@@ -19,7 +20,7 @@ export function createCoreServices(profiles: ProfileStore): Services {
     catalogue: new MockCatalogue(),
     prices: new MockPriceSource(),
     nutrition: new MockNutritionSource(),
-    places: new StaticPlaceSource(),
+    places: new LazyPlaceSource(),
     profiles,
   };
 }

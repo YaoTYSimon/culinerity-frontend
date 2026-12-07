@@ -387,7 +387,7 @@ describe('clusters', () => {
     const b = bubbles()[0];
     expect(b).toHaveAttribute('role', 'button');
     expect(b).toHaveAttribute('tabindex', '0');
-    expect(b.getAttribute('aria-label')).toMatch(/^\d+ places here, cheapest group: .+\. Zoom in$/);
+    expect(b.getAttribute('aria-label')).toMatch(/^\d+ places here, cheapest group: .+, nearest .+\. Zoom in$/); // the distance tells two like bubbles apart
     expect(b.querySelector('text')!.textContent).toBe(b.getAttribute('data-count'));
     expect(b.querySelector('path')).toHaveAttribute('fill', `var(--price-${b.getAttribute('data-price')})`);
     // 44px across at the assumed 360px map width.

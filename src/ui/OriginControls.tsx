@@ -42,7 +42,7 @@ export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
 
       <form onSubmit={o.onSubmit} className="grid gap-2">
         <label htmlFor={fieldId} className="text-sm font-semibold text-muted">{t('origin.label')}</label>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <input
             id={fieldId}
             ref={o.field}
@@ -63,7 +63,8 @@ export function OriginControls({ state: o, idPrefix, profileSuburb }: Props) {
             onChange={(e) => o.onType(e.target.value)}
             onKeyDown={o.onKeyDown}
             onBlur={() => o.setOpen(false)}
-            className={INPUT_CLASS}
+            // At large text sizes the button drops below rather than squeeze what has been typed.
+            className={INPUT_CLASS.replace('min-w-0 w-full', 'w-0 min-w-32 flex-1')}
           />
           <PillButton type="submit" variant="surface" className="shrink-0">{t('origin.useThis')}</PillButton>
         </div>

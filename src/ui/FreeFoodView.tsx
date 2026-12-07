@@ -10,6 +10,7 @@ import { NearbyPlaceRow, melbourneToday } from './NearbyPlaceRow';
 import { OriginControls } from './OriginControls';
 import { PageHeader } from './PageHeader';
 import { PillButton } from './PillButton';
+import { ShowMore } from './ShowMore';
 import { PlaceCount } from './PlaceCount';
 import { PlaceSources } from './PlaceSources';
 import { PlacesStatus } from './PlacesStatus';
@@ -94,7 +95,7 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
   return (
     <section aria-labelledby="support-h" className="grid gap-5">
       <PageHeader photo="welcome-pancakes" size={80}>
-        <h1 id="support-h" tabIndex={-1} className="font-display text-[30px] leading-tight font-bold text-balance outline-none">{t('support.title')}</h1>
+        <h1 id="support-h" tabIndex={-1} className="font-display text-[1.875rem] leading-tight font-bold text-balance outline-none">{t('support.title')}</h1>
         <div className="flex items-center gap-2">
           <p className="min-w-0 text-base text-pretty text-muted">{t('support.callAhead')}</p>
           <SpeakButton text={`${t('support.title')} ${t('support.callAhead')}`} />
@@ -169,7 +170,7 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
               ))}
           </section>
           {visible.length < ordered.length && (
-            <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
+            <ShowMore onMore={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</ShowMore>
           )}
         </div>
       )}

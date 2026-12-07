@@ -8,7 +8,7 @@ import { FoodFitNotes } from './FoodFitNotes';
 import { PillButton } from './PillButton';
 import { RoundPhoto } from './RoundPhoto';
 import { CREDIT_LINK } from './creditLink';
-import { WhereToGet } from './WhereToGet';
+import { WhereToGetSlot } from './WhereToGetSlot';
 
 export interface WeekSwapInput {
   itemId: string;
@@ -139,7 +139,7 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
           );
         })}
       </ul>
-      {cravingId && <WhereToGet cravingId={cravingId} profileSuburb={profileSuburb} foodRules={foodRules} />}
+      {cravingId && <WhereToGetSlot key={cravingId} cravingId={cravingId} profileSuburb={profileSuburb} foodRules={foodRules} />}
       {nutritionNote && <p className="text-xs text-muted">{t('swaps.nutritionNote')}</p>}
       {anySample && (
         <p className="text-xs text-muted">

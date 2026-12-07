@@ -9,6 +9,7 @@ export const ta: Language['messages'] = {
   'lang.switcher': 'மொழி',
   'lang.choose': 'மொழியைத் தேர்ந்தெடுங்கள்',
   'lang.draft': 'வரைவு, பேசுபவர் இன்னும் சரிபார்க்கவில்லை',
+  'lang.loadFailed': 'அந்த மொழி ஏற்றப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
 
   // Shell
   'shell.skip': 'முக்கிய உள்ளடக்கத்துக்குச் செல்லுங்கள்',
@@ -573,6 +574,7 @@ export const ta: Language['messages'] = {
   'common.lastWeek': 'கடந்த வாரம்',
   'common.earlier': 'முன்பு',
   'common.loading': 'ஏற்றுகிறது…',
+  'common.loadFailed': 'இந்தப் பகுதி ஏற்றப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
   'common.cleared': 'அழிக்கப்பட்டது.',
   'common.removed': 'நீக்கப்பட்டது.',
   'common.earlierUndo': 'முன்பு நீக்கியதையும் செயல்தவிர்க்கலாம்.',
@@ -1179,7 +1181,7 @@ export const ta: Language['messages'] = {
   'count.of': '{n} இல் {shown} இடம்|{n} இல் {shown} இடங்கள்',
   'count.checked': 'எங்களால் சரிபார்க்கப்பட்டவை {n}',
   'count.bySource': 'ஆதாரத்தின்படி',
-  'map.cluster': 'இங்கே {n} இடங்கள், மலிவான குழு: {group}. பெரிதாக்கு',
+  'map.cluster': 'இங்கே {n} இடங்கள், மலிவான குழு: {group}, அருகில் உள்ளது: {distance}. பெரிதாக்கு',
   'map.clusterKey': 'எண் பல இடங்களைக் குறிக்கும்; அதன் குறி அங்குள்ள மலிவான குழு. பெரிதாக்கத் தட்டவும்.',
   'follow.start': 'என்னைப் பின்தொடர்',
   'follow.stop': 'நிறுத்து',

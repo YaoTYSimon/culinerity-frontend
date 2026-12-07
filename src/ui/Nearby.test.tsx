@@ -60,6 +60,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+const openSources = () => fireEvent.click(screen.getByText('Where this comes from'));
+
 describe('Nearby end-dated places', () => {
   const dated: PlaceSource = {
     sources: async () => [],
@@ -415,7 +417,7 @@ describe('Nearby', () => {
     // The screen counts only places still running today (an ended event drops out), so count the same way.
     const n = runningPlaces(placeData.places, melbourneToday()).length;
     expect(await screen.findByText(new RegExp(`${n} places`))).toBeInTheDocument();
-    expect(screen.getByText('Where this comes from')).toBeInTheDocument();
+    openSources(); // the long list of sources is built when it is opened
     expect(screen.getByText(placeData.sources[0].licence)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /More help from Foodbank/ })).toHaveAttribute('href', 'https://findfood.foodbank.org.au/?state=vic');
   });
@@ -466,12 +468,14 @@ describe('Nearby', () => {
 
   it('shows the injected source\'s own sources and licences, plus the centroid licence, none dropped', async () => {
     renderNearby(fake(OK), {}, new MockPlaceSource());
+    openSources();
     expect(await screen.findByText('Test licence text')).toBeInTheDocument();
     expect(screen.getByText('Test Publisher')).toBeInTheDocument();
     expect(screen.getByText(/Creative Commons Attribution 4\.0/)).toBeInTheDocument();
     const many = await new StaticPlaceSource().sources();
     cleanup();
     renderNearby(fake(OK), {}, new StaticPlaceSource());
+    openSources();
     await screen.findByText(many[0].licence);
     const shown = document.body.textContent ?? '';
     many.forEach((s) => expect(shown).toContain(s.licence));

@@ -9,6 +9,7 @@ export const si: Language['messages'] = {
   'lang.switcher': 'භාෂාව',
   'lang.choose': 'භාෂාවක් තෝරන්න',
   'lang.draft': 'කෙටුම්පතකි, භාෂාව දන්නා කෙනෙක් තවම පරීක්ෂා කර නැත',
+  'lang.loadFailed': 'එම භාෂාව පූරණය වූයේ නැත. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
 
   // Shell
   'shell.skip': 'ප්‍රධාන අන්තර්ගතයට යන්න',
@@ -573,6 +574,7 @@ export const si: Language['messages'] = {
   'common.lastWeek': 'පසුගිය සතිය',
   'common.earlier': 'කලින්',
   'common.loading': 'පූරණය වෙමින්…',
+  'common.loadFailed': 'මෙම කොටස පූරණය වූයේ නැත. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
   'common.cleared': 'ඉවත් කළා.',
   'common.removed': 'ඉවත් කළා.',
   'common.earlierUndo': 'කලින් ඉවත් කිරීමක් ද පෙර තත්ත්වයට පත් කළ හැක.',
@@ -1179,7 +1181,7 @@ export const si: Language['messages'] = {
   'count.of': 'ස්ථාන {n} න් {shown}ක්|ස්ථාන {n} න් {shown}ක්',
   'count.checked': 'අප පරීක්ෂා කළ {n}ක්',
   'count.bySource': 'මූලාශ්‍රය අනුව',
-  'map.cluster': 'මෙහි ස්ථාන {n} ක්, ලාභම කාණ්ඩය: {group}. විශාල කරන්න',
+  'map.cluster': 'මෙහි ස්ථාන {n} ක්, ලාභම කාණ්ඩය: {group}, ළඟම: {distance}. විශාල කරන්න',
   'map.clusterKey': 'අංකයක් යනු ස්ථාන කිහිපයකි; එහි සලකුණ එහි ලාභම කාණ්ඩයයි. විශාල කිරීමට තට්ටු කරන්න.',
   'follow.start': 'මා පසුපස එන්න',
   'follow.stop': 'නවත්වන්න',

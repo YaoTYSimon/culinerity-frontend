@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EQUIPMENT_IDS } from '../packages/core/src/recipes/equipment';
 import { DATA_PATH as CULTURAL_PATH, deriveFlags } from './build-cultural.mjs';
-import { DATA_PATH, OUT_PATH, buildRecipes, expandSwapRecipes, mergedIngredients, recipeCostPerServe, validateRecipes } from './build-recipes.mjs';
+import { DATA_PATH, IDS_PATH, OUT_PATH, buildRecipeIds, buildRecipes, expandSwapRecipes, mergedIngredients, recipeCostPerServe, validateRecipes } from './build-recipes.mjs';
 
 const data = () => JSON.parse(readFileSync(DATA_PATH, 'utf8'));
 const cultural = () => JSON.parse(readFileSync(CULTURAL_PATH, 'utf8'));
@@ -25,6 +25,12 @@ describe('build-recipes validator', () => {
   });
   it('the committed generated file is up to date', () => {
     expect(readFileSync(OUT_PATH, 'utf8')).toBe(buildRecipes(data(), cultural(), TODAY));
+  });
+  it('the committed list of recipe ids is up to date and complete', () => {
+    const built = buildRecipes(data(), cultural(), TODAY);
+    const ids = buildRecipeIds(built);
+    expect(readFileSync(IDS_PATH, 'utf8')).toBe(ids);
+    expect(ids).toContain(`"${data().recipes[0].id}"`);
   });
   it('rejects missing, unknown or repeated equipment, for recipes and swap recipes', () => {
     expect(errorsFor((d) => delete first(d).needs)).toMatch(/needs must be a list/);

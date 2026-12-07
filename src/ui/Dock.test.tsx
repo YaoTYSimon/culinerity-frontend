@@ -45,7 +45,7 @@ describe('Dock', () => {
     for (const b of screen.getAllByRole('button')) {
       expect(b.className).toMatch(/motion-safe:transition/);
       expect(b.className).toMatch(/motion-safe:active:scale-\[0\.94\]/);
-      expect(b.className).toMatch(/size-14|min-w-14/);
+      expect(b.className).toContain('min-w-[min(3.5rem,56px)]');
       expect(b.className).toContain('focus-ring');
       expect(b.className).not.toMatch(/(^|\s)(transition|duration-\d+)/);
     }

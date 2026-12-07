@@ -2,10 +2,17 @@ import type { Place, PriceBand } from '@culinerity/core';
 import { dateLocale } from './dateLocale';
 import type { TFunction } from './I18nProvider';
 
+// A new Intl formatter costs far more than using one, and a place list formats a distance for every row.
+const formats = new Map<string, Intl.NumberFormat>();
+
 /** A number in the current language with Latin digits and at most one decimal. */
 export function numberText(n: number, maxFraction = 1): string {
   try {
-    return new Intl.NumberFormat(dateLocale(), { maximumFractionDigits: maxFraction }).format(n);
+    const locale = dateLocale();
+    const key = `${locale} ${maxFraction}`;
+    let format = formats.get(key);
+    if (!format) formats.set(key, (format = new Intl.NumberFormat(locale, { maximumFractionDigits: maxFraction })));
+    return format.format(n);
   } catch {
     return String(n);
   }
