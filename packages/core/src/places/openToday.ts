@@ -71,6 +71,7 @@ function listedDays(hours: string): Set<number> {
   return days;
 }
 
+const dayBefore = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
 const festiveSeason = (iso: string) => iso.slice(5) >= '12-24' || iso.slice(5) <= '01-02';
 /**
  * Victorian public holidays outside the festive season: 26 January and 25 April each year, and the moving ones for
@@ -105,6 +106,7 @@ export function listedOpenOn(place: Pick<Place, 'hours' | 'notices' | 'endsOn' |
   }
   if (/summer school holidays/.test(hours) && (today.slice(5, 7) === '12' ? today.slice(8) > '18' : today.slice(5, 7) === '01')) return false;
   if ((festiveSeason(today) || publicHoliday(today)) && (!NEVER_STOPS.test(hours) || HOLIDAYS_OFF.test(hours))) return false;
+  if (/\bnot after a public holiday\b/.test(hours) && publicHoliday(dayBefore(today))) return false;
   const days = listedDays(hours);
   return days.has(weekday(today));
 }
