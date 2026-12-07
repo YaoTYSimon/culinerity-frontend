@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
-import { FILTER_GROUPS, hasActiveFilters, toggleFilter, type DietTag, type FilterGroupId, type PlaceFilters, type PlaceKind, type PriceGroup } from '@culinerity/core';
+import { FILTER_GROUPS, hasActiveFilters, toggleFilter, type DietTag, type FilterGroupId, type PlaceFilters, type PlaceKind, type PriceGroup, type TypeFilter } from '@culinerity/core';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { PillButton } from './PillButton';
 import { DietModeSwitch } from './NearbyViewSwitch';
@@ -16,6 +16,8 @@ interface Props {
   myDiet?: DietTag[];
   /** Which groups the panel offers; every one by default. A list that has only some of the data offers only those. */
   groups?: readonly FilterGroupId[];
+  /** Which kinds of place the Type group offers; every one by default. */
+  types?: readonly TypeFilter[];
 }
 
 /** The place kind whose glyph stands for each Type filter. */
@@ -37,8 +39,9 @@ const isOn = (f: PlaceFilters, group: FilterGroupId, value: string): boolean => 
  * Groups of toggle pills. Each is a native checkbox (Space toggles) drawn as a round pill; a pill that is on also gets a check
  * and bolder text. Picks within a group are OR, groups are AND, and a group with nothing picked limits nothing.
  */
-export function NearbyFilters({ value, onChange, onClear, status, myDiet = [], groups }: Props) {
-  const offered = groups ? FILTER_GROUPS.filter((g) => groups.includes(g.id)) : FILTER_GROUPS;
+export function NearbyFilters({ value, onChange, onClear, status, myDiet = [], groups, types }: Props) {
+  const offered = (groups ? FILTER_GROUPS.filter((g) => groups.includes(g.id)) : FILTER_GROUPS)
+    .map((g) => (g.id === 'type' && types ? { ...g, options: g.options.filter((o) => (types as readonly string[]).includes(o.value)) } : g));
   const t = useT();
   const optionLabel = (group: string, v: string) => t(keyOf(group === 'price' ? 'price.group' : `filter.${group}`, v));
   const root = useRef<HTMLDivElement>(null);

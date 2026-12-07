@@ -1,5 +1,5 @@
 import type Database from 'better-sqlite3';
-import type { FoodInfo, FoodItem, Nutrition, PricePoint, SupportPlace, SwapCandidate } from '@culinerity/core';
+import type { FoodInfo, FoodItem, Nutrition, PricePoint, SwapCandidate } from '@culinerity/core';
 
 /** Repository interfaces: routes and ingest depend on these, never on SQLite. */
 export interface CatalogueRepository {
@@ -27,15 +27,10 @@ export interface NutritionRepository {
   getNutrition(itemId: string): Promise<Nutrition | null> | Nutrition | null;
 }
 
-export interface SupportRepository {
-  findSupport(suburb?: string): Promise<SupportPlace[]> | SupportPlace[];
-}
-
 export interface Repositories {
   catalogue: CatalogueRepository;
   prices: PriceReader;
   nutrition: NutritionRepository;
-  support: SupportRepository;
 }
 
 // ---- SQLite implementations (parameterised SQL only) ----
@@ -194,21 +189,5 @@ export class SqliteNutritionRepository implements NutritionRepository {
           ...(r.sodium_modelled === 0 ? { sodiumModelled: false as const } : {}),
         }
       : null;
-  }
-}
-
-export class SqliteSupportRepository implements SupportRepository {
-  constructor(private readonly db: Database.Database) {}
-
-  /** Places in the given suburb come first (case-insensitive); others follow. */
-  findSupport(suburb?: string): SupportPlace[] {
-    const wanted = suburb?.trim().toLowerCase() ?? '';
-    const rows = this.db
-      .prepare(
-        `SELECT id, name, kind, suburb, notes, is_sample FROM support_places
-         ORDER BY (lower(suburb) = ?) DESC, rowid`,
-      )
-      .all(wanted) as Array<Omit<SupportPlace, 'isSample'> & { is_sample: number }>;
-    return rows.map(({ is_sample, ...rest }) => ({ ...rest, isSample: is_sample === 1 }));
   }
 }

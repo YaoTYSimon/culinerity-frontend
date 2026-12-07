@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { HttpCatalogue } from './HttpCatalogue';
-import { HttpFoodSupportSource } from './HttpFoodSupportSource';
 import { HttpNutritionSource } from './HttpNutritionSource';
 import { HttpPriceSource } from './HttpPriceSource';
 import { isFoodInfo, type FetchLike } from './httpJson';
@@ -27,7 +26,6 @@ const failures: Array<[string, FetchLike]> = [
 
 const price = SEED_DATA.prices[0]!;
 const nutrition = SEED_DATA.nutrition[0]!;
-const place = SEED_DATA.supportPlaces[0]!;
 
 describe('HttpPriceSource', () => {
   it('requests the item and returns parsed prices on 200', async () => {
@@ -54,22 +52,6 @@ describe('HttpNutritionSource', () => {
   });
   it.each(failures)('resolves null on %s', async (_n, f) => {
     expect(await new HttpNutritionSource(f).getNutrition('burger')).toBeNull();
-  });
-});
-
-describe('HttpFoodSupportSource', () => {
-  it('returns parsed places and sends the suburb', async () => {
-    const fetchFn = vi.fn(ok([place]));
-    expect(await new HttpFoodSupportSource(fetchFn).findSupport('Clayton')).toEqual([place]);
-    expect(fetchFn.mock.calls[0]![0]).toBe('/api/support?suburb=Clayton');
-  });
-  it('omits the suburb when none is given', async () => {
-    const fetchFn = vi.fn(ok([]));
-    await new HttpFoodSupportSource(fetchFn).findSupport();
-    expect(fetchFn.mock.calls[0]![0]).toBe('/api/support');
-  });
-  it.each(failures)('resolves [] on %s', async (_n, f) => {
-    expect(await new HttpFoodSupportSource(f).findSupport('Clayton')).toEqual([]);
   });
 });
 

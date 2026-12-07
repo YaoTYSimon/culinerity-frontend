@@ -20,7 +20,6 @@ import { PhotoCredits } from './ui/PhotoCredits';
 import { OccasionLine } from './ui/OccasionLine';
 import { NumberScreen } from './ui/NumberScreen';
 import { Questionnaire } from './ui/Questionnaire';
-import { SupportPanel } from './ui/SupportPanel';
 import { homeFor, resolveView, type NavTarget, type View } from './ui/views';
 import { WeekCard } from './ui/WeekCard';
 import { Welcome } from './ui/Welcome';
@@ -41,6 +40,7 @@ const PricesView = lazyWithRetry(() => import('./ui/PricesView').then((m) => ({ 
 const FoodSafetyView = lazyWithRetry(() => import('./ui/FoodSafetyView').then((m) => ({ default: m.FoodSafetyView })));
 const PolicyView = lazyWithRetry(() => import('./ui/PolicyView').then((m) => ({ default: m.PolicyView })));
 const Nearby = lazyWithRetry(() => import('./ui/Nearby').then((m) => ({ default: m.Nearby })));
+const FreeFoodView = lazyWithRetry(() => import('./ui/FreeFoodView').then((m) => ({ default: m.FreeFoodView })));
 import { useNow } from './ui/useNow';
 
 /** The profile with one optional field set, or with the key removed when there is nothing to keep. */
@@ -264,7 +264,13 @@ export default function App({ now = () => new Date().toISOString() }: { now?: ()
           {!creating && view === 'accessibility' && <AccessibilityView onBack={() => go('policy')} />}
 
           {!creating && view === 'support' && (
-            <SupportPanel suburb={profile.suburb} />
+            <FreeFoodView
+              key={auth?.current?.id ?? 'guest'}
+              profileSuburb={profile.suburb}
+              placeNotes={profile.placeNotes}
+              foodRules={profile.foodProfile?.rules}
+              onNotesChange={(next) => update(withOptional(profile, 'placeNotes', next.length > 0 ? next : undefined))}
+            />
           )}
 
           {!creating && view === 'nearby' && (

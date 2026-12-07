@@ -2,7 +2,6 @@ import { Hono, type Context } from 'hono';
 import type { Repositories } from './repositories';
 
 export const MAX_QUERY_LENGTH = 100;
-export const MAX_SUBURB_LENGTH = 80;
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
 export interface AppOptions {
@@ -63,16 +62,6 @@ export function createApp(repos: Repositories, options: AppOptions = {}): Hono {
     const id = c.req.param('itemId');
     if (!ID_PATTERN.test(id)) return bad(c, 'Invalid item id.');
     return c.json(await repos.nutrition.getNutrition(id));
-  });
-
-  app.get('/api/support', async (c) => {
-    const all = c.req.queries('suburb');
-    if (all && all.length !== 1) return bad(c, 'Query parameter suburb may be given once.');
-    const suburb = all?.[0];
-    if (suburb !== undefined && suburb.length > MAX_SUBURB_LENGTH) {
-      return bad(c, `Query parameter suburb must be at most ${MAX_SUBURB_LENGTH} characters.`);
-    }
-    return c.json(await repos.support.findSupport(suburb));
   });
 
   app.notFound((c) => c.json({ error: 'Not found' }, 404));

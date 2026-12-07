@@ -16,7 +16,7 @@ export const en = {
   'shell.skip': 'Skip to main content',
   'shell.menu': 'Menu',
   'shell.main': 'Main',
-  'shell.footer': 'Not medical advice. Sample prices and places.',
+  'shell.footer': 'Not medical advice. Sample prices.',
   'shell.credits': 'Data credits',
 
   // Menu groups
@@ -499,10 +499,14 @@ export const en = {
   // Food support
   'support.title': 'Free food near you.',
   'support.callAhead': 'Call ahead to check times.',
-  'support.loadFail': "We can't load the list just now. Please try again.",
-  'support.directions': 'Directions',
-  'support.directionsTo': 'Directions to {name}',
-  'support.loading': 'Loading places…',
+  'free.holidays': 'Holiday closures we know of are marked. Others may close too.',
+  'free.openToday': 'Open today',
+  'free.openNote': 'From listed hours only. Call first.',
+  'free.idNote': 'Only places that say so. Others may ask too.',
+  'free.bySuburb': 'By suburb. Add a start point to see the nearest first.',
+  'free.nearest': 'Nearest first, in a straight line',
+  'free.listLabel': 'Free food places',
+  'free.quick': 'Quick filters',
 
   // Nearby, the rest
   'nearby.noneIn10': 'Nothing in our list within 10 km.',

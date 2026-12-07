@@ -14,7 +14,7 @@ export const si: Language['messages'] = {
   'shell.skip': 'ප්‍රධාන අන්තර්ගතයට යන්න',
   'shell.menu': 'මෙනුව',
   'shell.main': 'ප්‍රධාන',
-  'shell.footer': 'වෛද්‍ය උපදෙස් නොවේ. මිල සහ ස්ථාන උදාහරණ පමණි.',
+  'shell.footer': 'වෛද්‍ය උපදෙස් නොවේ. මිල ගණන් උදාහරණ පමණි.',
   'shell.credits': 'දත්ත මූලාශ්‍ර',
 
   // Menu groups
@@ -497,10 +497,14 @@ export const si: Language['messages'] = {
   // Food support
   'support.title': 'ළඟ ඇති නොමිලේ ආහාර.',
   'support.callAhead': 'වේලාවන් පරීක්ෂා කිරීමට කලින් අමතන්න.',
-  'support.loadFail': 'දැන් ලැයිස්තුව පූරණය කළ නොහැක. කරුණාකර නැවත උත්සාහ කරන්න.',
-  'support.directions': 'මාර්ග විස්තර',
-  'support.directionsTo': '{name} වෙත මාර්ග විස්තර',
-  'support.loading': 'ස්ථාන පූරණය වෙමින්…',
+  'free.holidays': 'අප දන්නා නිවාඩු වසා දැමීම් සලකුණු කර ඇත. අනෙක් තැන්ද වසා තිබිය හැක.',
+  'free.openToday': 'අද විවෘතයි',
+  'free.openNote': 'සඳහන් වේලාවන් අනුව පමණි. කලින් අමතන්න.',
+  'free.idNote': 'එසේ පවසන තැන් පමණි. අනෙක් තැන්ද ඉල්ලිය හැක.',
+  'free.bySuburb': 'උපනගරය අනුව. ළඟම තැන් මුලින් බැලීමට ආරම්භක ස්ථානයක් දෙන්න.',
+  'free.nearest': 'ළඟම තැන් මුලින්, සරල රේඛාවකින්',
+  'free.listLabel': 'නොමිලේ ආහාර තැන්',
+  'free.quick': 'ඉක්මන් පෙරහන්',
 
   // Nearby, the rest
   'nearby.noneIn10': 'අපේ ලැයිස්තුවේ කිලෝමීටර් 10ක් තුළ කිසිවක් නැත.',

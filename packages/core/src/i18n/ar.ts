@@ -12,7 +12,7 @@ export const ar: Language['messages'] = {
   'shell.skip': 'انتقل إلى المحتوى الرئيسي',
   'shell.menu': 'القائمة',
   'shell.main': 'الرئيسية',
-  'shell.footer': 'ليست نصيحة طبية. الأسعار والأماكن أمثلة فقط.',
+  'shell.footer': 'ليست نصيحة طبية. الأسعار أمثلة فقط.',
   'shell.credits': 'مصادر البيانات',
 
   'group.today': 'اليوم',
@@ -496,10 +496,14 @@ export const ar: Language['messages'] = {
   // Support
   'support.title': 'طعام مجاني قربك.',
   'support.callAhead': 'اتصل قبل الذهاب للتأكد من الأوقات.',
-  'support.loadFail': 'لا نستطيع تحميل القائمة الآن. حاول مرة أخرى.',
-  'support.directions': 'الاتجاهات',
-  'support.directionsTo': 'الاتجاهات إلى {name}',
-  'support.loading': 'جارٍ تحميل الأماكن…',
+  'free.holidays': 'وضعنا علامة على إغلاقات العطل التي نعرفها. قد تغلق أماكن أخرى أيضًا.',
+  'free.openToday': 'مفتوح اليوم',
+  'free.openNote': 'من المواعيد المذكورة فقط. اتصل أولاً.',
+  'free.idNote': 'فقط الأماكن التي تذكر ذلك. قد تطلبها أماكن أخرى أيضًا.',
+  'free.bySuburb': 'حسب الضاحية. أضف نقطة بداية لرؤية الأقرب أولاً.',
+  'free.nearest': 'الأقرب أولاً، بخط مستقيم',
+  'free.listLabel': 'أماكن الطعام المجاني',
+  'free.quick': 'تصفية سريعة',
 
   // Nearby
   'nearby.noneIn10': 'لا شيء في قائمتنا ضمن 10 كم.',

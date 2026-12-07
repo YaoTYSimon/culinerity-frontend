@@ -4,7 +4,6 @@ import {
   SqliteCatalogueRepository,
   SqliteNutritionRepository,
   SqlitePriceRepository,
-  SqliteSupportRepository,
   type CatalogueRepository,
 } from './repositories';
 import { createApp } from './routes';
@@ -16,7 +15,6 @@ function realApp() {
     catalogue: new SqliteCatalogueRepository(db),
     prices: new SqlitePriceRepository(db),
     nutrition: new SqliteNutritionRepository(db),
-    support: new SqliteSupportRepository(db),
   });
 }
 const get = async (app: ReturnType<typeof realApp>, path: string) => {
@@ -170,22 +168,6 @@ describe('GET /api/prices/:itemId and /api/nutrition/:itemId', () => {
   });
 });
 
-describe('GET /api/support', () => {
-  it('returns SupportPlaces, suburb first', async () => {
-    const { res, body } = await get(realApp(), '/api/support?suburb=Clayton');
-    expect(res.status).toBe(200);
-    expect(body).toHaveLength(SEED_DATA.supportPlaces.length);
-    expect(body[0].suburb).toBe('Clayton');
-    expect(body[0]).toEqual(expect.objectContaining({ isSample: true, kind: 'pantry' }));
-  });
-  it('works without a suburb and rejects an overlong or repeated one', async () => {
-    const app = realApp();
-    expect((await get(app, '/api/support')).res.status).toBe(200);
-    expect((await get(app, `/api/support?suburb=${'a'.repeat(81)}`)).res.status).toBe(400);
-    expect((await get(app, '/api/support?suburb=a&suburb=b')).res.status).toBe(400);
-  });
-});
-
 describe('errors', () => {
   const boom: CatalogueRepository = {
     findCravings: async () => {
@@ -211,7 +193,6 @@ describe('errors', () => {
       catalogue: boom,
       prices: new SqlitePriceRepository(db),
       nutrition: new SqliteNutritionRepository(db),
-      support: new SqliteSupportRepository(db),
     });
   };
 

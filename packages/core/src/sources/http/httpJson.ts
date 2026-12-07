@@ -1,5 +1,5 @@
 import { ALLERGEN_IDS, type FoodInfo } from '../../food/types';
-import type { FoodItem, Nutrition, PricePoint, SupportPlace, SwapCandidate } from '../../domain/types';
+import type { FoodItem, Nutrition, PricePoint, SwapCandidate } from '../../domain/types';
 
 /** The slice of fetch the HTTP sources use; tests inject stubs. */
 export type FetchLike = (
@@ -49,15 +49,6 @@ export const isNutrition = (v: unknown): v is Nutrition =>
   isObject(v) &&
   str(v, 'itemId') &&
   ['energyKj', 'proteinG', 'fibreG', 'sugarG', 'sodiumMg'].every((k) => num(v, k));
-
-export const isSupportPlace = (v: unknown): v is SupportPlace =>
-  isObject(v) &&
-  str(v, 'id') &&
-  str(v, 'name') &&
-  str(v, 'kind') &&
-  str(v, 'suburb') &&
-  str(v, 'notes') &&
-  typeof v.isSample === 'boolean';
 
 const TRI = ['yes', 'no', 'unknown'];
 const FLAG_KEYS = ['halal', 'kosher', 'vegetarian', 'vegan', 'beef', 'pork', 'alcohol', 'gluten'];

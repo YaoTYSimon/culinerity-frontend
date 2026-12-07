@@ -1,6 +1,6 @@
-import type { FoodItem, Nutrition, PricePoint, SupportPlace } from '../../domain/types';
+import type { FoodItem, Nutrition, PricePoint } from '../../domain/types';
 import type { CulturalNutrition, FoodInfo } from '../../food/types';
-import { ALL_CRAVING_IDS, FOOD_INFO, ITEM_RECORDS, NUTRITION, POPULAR_CRAVING_IDS, PRICES, SUPPORT_PLACES, SWAP_RECORDS } from './data';
+import { ALL_CRAVING_IDS, FOOD_INFO, ITEM_RECORDS, NUTRITION, POPULAR_CRAVING_IDS, PRICES, SWAP_RECORDS } from './data';
 
 export interface SwapRecord {
   cravingId: string;
@@ -10,7 +10,7 @@ export interface SwapRecord {
 
 /**
  * The reference data as plain values, for seeding a database. Same invented
- * sample data as the mocks (every price and place has isSample: true; cultural
+ * sample data as the mocks (every price has isSample: true; cultural
  * nutrition is computed from sourced food-table rows); this
  * module holds no database code, so core stays platform-free.
  */
@@ -25,7 +25,6 @@ export interface SeedData {
   foodInfo: FoodInfo[];
   prices: PricePoint[];
   nutrition: CulturalNutrition[];
-  supportPlaces: SupportPlace[];
 }
 
 export const SEED_DATA: SeedData = {
@@ -36,5 +35,4 @@ export const SEED_DATA: SeedData = {
   foodInfo: structuredClone(FOOD_INFO),
   prices: PRICES.map((p) => ({ ...p })),
   nutrition: NUTRITION.map((n) => ({ ...n })),
-  supportPlaces: SUPPORT_PLACES.map((p) => ({ ...p })),
 };

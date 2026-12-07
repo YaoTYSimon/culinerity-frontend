@@ -5,7 +5,6 @@ import {
   SqliteCatalogueRepository,
   SqliteNutritionRepository,
   SqlitePriceRepository,
-  SqliteSupportRepository,
 } from './repositories';
 import { createApp } from './routes';
 
@@ -27,7 +26,6 @@ const app = createApp(
     catalogue: new SqliteCatalogueRepository(db),
     prices: new SqlitePriceRepository(db),
     nutrition: new SqliteNutritionRepository(db),
-    support: new SqliteSupportRepository(db),
   },
   { log: (message) => console.error(message) },
 );

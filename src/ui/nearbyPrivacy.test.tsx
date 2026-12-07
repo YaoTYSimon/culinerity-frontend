@@ -9,6 +9,7 @@ import { createPlaceSources } from '../location/cellFetcher';
 import { LocationProviderContext } from '../location/LocationContext';
 import { createServices } from '../services/container';
 import { ServicesProvider } from '../services/ServicesContext';
+import { FreeFoodView } from './FreeFoodView';
 import { Nearby } from './Nearby';
 import { pickMenuItem } from '../test/menu';
 
@@ -68,6 +69,7 @@ describe('static guard (spec 22)', () => {
     join(ROOT, 'src/location/BrowserLocationProvider.ts'),
     join(ROOT, 'src/location/useFollow.ts'),
     join(ROOT, 'src/ui/nearbyRows.ts'),
+    ...['FreeFoodView.tsx', 'OriginControls.tsx', 'useOrigin.ts', 'usePlaces.ts', 'PlacesStatus.tsx', 'PlaceSources.tsx'].map((f) => join(ROOT, 'src/ui', f)),
     join(ROOT, 'src/ui/registerTiers.ts'),
     ...walk(join(ROOT, 'packages/core/src/places')),
     join(ROOT, 'packages/core/src/map/view.ts'),
@@ -77,7 +79,7 @@ describe('static guard (spec 22)', () => {
 
   it('scans the real files', () => {
     const rel = files.map((f) => f.slice(ROOT.length + 1));
-    expect(rel).toEqual(expect.arrayContaining(['src/ui/Nearby.tsx', 'src/ui/NearbyFilters.tsx', 'src/ui/NearbyPlaceRow.tsx', 'src/ui/NearbyMap.tsx', 'src/ui/NearbyViewSwitch.tsx', 'packages/core/src/map/view.ts', 'src/location/LocationContext.tsx', 'src/location/BrowserLocationProvider.ts', 'packages/core/src/places/rank.ts']));
+    expect(rel).toEqual(expect.arrayContaining(['src/ui/Nearby.tsx', 'src/ui/FreeFoodView.tsx', 'src/ui/useOrigin.ts', 'src/ui/NearbyFilters.tsx', 'src/ui/NearbyPlaceRow.tsx', 'src/ui/NearbyMap.tsx', 'src/ui/NearbyViewSwitch.tsx', 'packages/core/src/map/view.ts', 'src/location/LocationContext.tsx', 'src/location/BrowserLocationProvider.ts', 'packages/core/src/places/rank.ts']));
   });
   it.each(files.map((f) => [f.slice(ROOT.length + 1), f]))('%s mentions no network or storage API', (_n, f) => {
     const code = readFileSync(f, 'utf8');
@@ -203,6 +205,53 @@ describe('full flow (spec 23, 24)', () => {
     });
     container.querySelectorAll('img').forEach((img) => expect(leaks(img.src, DIGITS)).toBe(false));
   });
+});
+
+describe('Free food keeps the position and the filters on the device', () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    vi.restoreAllMocks();
+    localStorage.clear();
+  });
+
+  it('sends, stores, logs and links nothing, with a location, a suburb and every filter', async () => {
+    localStorage.clear();
+    const fetchSpy = vi.fn();
+    globalThis.fetch = fetchSpy as unknown as typeof fetch;
+    const logs = (['log', 'info', 'warn', 'error', 'debug'] as const).map((m) => vi.spyOn(console, m).mockImplementation(() => {}));
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    const push = vi.spyOn(history, 'pushState');
+    const replace = vi.spyOn(history, 'replaceState');
+    const xhr = vi.spyOn(XMLHttpRequest.prototype, 'open');
+    const href = window.location.href;
+    const { container } = render(
+      <ServicesProvider services={{ ...createServices(), places: new StaticPlaceSource() }}>
+        <LocationProviderContext.Provider value={provider}><FreeFoodView profileSuburb="Carlton" today="2026-12-07" /></LocationProviderContext.Provider>
+      </ServicesProvider>,
+    );
+    await act(async () => {});
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
+    fireEvent.click(screen.getByRole('button', { name: 'Open today' }));
+    openFilters();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Halal' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    fireEvent.change(screen.getByLabelText('Your address or suburb'), { target: { value: 'Footscray' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Use this' }));
+    const links = screen.getAllByRole('link', { name: /in Maps/ });
+    expect(links.length).toBeGreaterThan(0);
+    links.forEach((l) => expect(leaks(decodeURIComponent(l.getAttribute('href') ?? ''), [...DIGITS, '-37.813'])).toBe(false));
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(xhr).not.toHaveBeenCalled();
+    expect(setItem).not.toHaveBeenCalled();
+    expect(push).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
+    expect(window.location.href).toBe(href);
+    expect(document.cookie).toBe('');
+    logs.forEach((l) => expect(l).not.toHaveBeenCalled());
+    expect(leaks(container.innerHTML, ['-37.81234', '144.96321'])).toBe(false);
+  }, 20_000);
 });
 
 describe('follow me keeps the position on the device', () => {

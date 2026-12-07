@@ -1,14 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { ScoredNutrition } from '../../domain/swaps/health';
 import { MockCatalogue } from './mockCatalogue';
-import { MockFoodSupportSource } from './mockFoodSupportSource';
 import { MockNutritionSource } from './mockNutritionSource';
 import { MockPriceSource } from './mockPriceSource';
 
 const catalogue = new MockCatalogue();
 const prices = new MockPriceSource();
 const nutrition = new MockNutritionSource();
-const support = new MockFoodSupportSource();
 
 describe('MockCatalogue', () => {
   it.each(['chocolate', 'milk chocolate', 'dark chocolate', 'chocolate bar'])('finds the chocolate bar for "%s"', async (q) => {
@@ -123,27 +121,5 @@ describe('MockPriceSource', () => {
 describe('MockNutritionSource', () => {
   it('resolves null for unknown items', async () => {
     await expect(nutrition.getNutrition('unknown')).resolves.toBeNull();
-  });
-});
-
-describe('MockFoodSupportSource', () => {
-  it('has 3+ sample places', async () => {
-    const all = await support.findSupport();
-    expect(all.length).toBeGreaterThanOrEqual(3);
-    expect(all.every((p) => p.isSample === true)).toBe(true);
-  });
-  it('lists the Monash Caulfield pantry first for Caulfield', async () => {
-    const r = await support.findSupport('Caulfield');
-    expect(r[0].name).toMatch(/Monash/);
-    expect(r[0].notes).toBe('Tuesdays from 1pm. Limited stock, registration needed.');
-  });
-  it('carries times and conditions in short notes, and never claims no proof is needed', async () => {
-    const all = await support.findSupport();
-    expect(all.map((p) => p.notes)).toEqual(expect.arrayContaining([
-      'Open every day. Take what you need, leave what you can.',
-      'Weekly shared meal, open to everyone. No registration.',
-      'Weekdays, 10 to 3. Groceries and fresh produce when available.',
-    ]));
-    expect(all.every((p) => p.notes.length <= 90 && !/proof|prove/i.test(p.notes))).toBe(true);
   });
 });

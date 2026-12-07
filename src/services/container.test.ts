@@ -26,6 +26,5 @@ describe('loadServices', () => {
     expect(services.catalogue.popularCravings()).toEqual([]);
     expect(await services.prices.getPrices('burger')).toEqual([]);
     expect(await services.nutrition.getNutrition('burger')).toBeNull();
-    expect(await services.support.findSupport('Clayton')).toEqual([]);
   });
 });

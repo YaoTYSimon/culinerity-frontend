@@ -9,7 +9,7 @@ export const pa: Language['messages'] = {
   'shell.skip': 'ਮੁੱਖ ਸਮੱਗਰੀ ਤੇ ਜਾਓ',
   'shell.menu': 'ਮੀਨੂ',
   'shell.main': 'ਮੁੱਖ',
-  'shell.footer': 'ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ ਹੈ। ਕੀਮਤਾਂ ਅਤੇ ਥਾਵਾਂ ਨਮੂਨੇ ਹਨ।',
+  'shell.footer': 'ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ ਹੈ। ਕੀਮਤਾਂ ਨਮੂਨੇ ਹਨ।',
   'shell.credits': 'ਡੇਟਾ ਦੇ ਸਰੋਤ',
 
   'group.today': 'ਅੱਜ',
@@ -493,10 +493,14 @@ export const pa: Language['messages'] = {
   // Support
   'support.title': 'ਤੁਹਾਡੇ ਨੇੜੇ ਮੁਫ਼ਤ ਖਾਣਾ।',
   'support.callAhead': 'ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਫ਼ੋਨ ਕਰਕੇ ਸਮਾਂ ਪੁੱਛ ਲਓ।',
-  'support.loadFail': 'ਹੁਣ ਅਸੀਂ ਸੂਚੀ ਲੋਡ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
-  'support.directions': 'ਰਸਤਾ',
-  'support.directionsTo': '{name} ਦਾ ਰਸਤਾ',
-  'support.loading': 'ਥਾਵਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…',
+  'free.holidays': 'ਜਿਹੜੀਆਂ ਛੁੱਟੀਆਂ ਦੀਆਂ ਬੰਦੀਆਂ ਸਾਨੂੰ ਪਤਾ ਹਨ, ਉਹ ਦਰਸਾਈਆਂ ਹਨ। ਹੋਰ ਥਾਵਾਂ ਵੀ ਬੰਦ ਹੋ ਸਕਦੀਆਂ ਹਨ।',
+  'free.openToday': 'ਅੱਜ ਖੁੱਲ੍ਹਾ',
+  'free.openNote': 'ਸਿਰਫ਼ ਲਿਖੇ ਸਮੇਂ ਤੋਂ। ਪਹਿਲਾਂ ਫ਼ੋਨ ਕਰੋ।',
+  'free.idNote': 'ਸਿਰਫ਼ ਉਹ ਥਾਵਾਂ ਜੋ ਇਹ ਦੱਸਦੀਆਂ ਹਨ। ਹੋਰ ਵੀ ਮੰਗ ਸਕਦੀਆਂ ਹਨ।',
+  'free.bySuburb': 'ਉਪਨਗਰ ਅਨੁਸਾਰ। ਨੇੜੇ ਵਾਲੀਆਂ ਪਹਿਲਾਂ ਵੇਖਣ ਲਈ ਸ਼ੁਰੂਆਤੀ ਥਾਂ ਦਿਓ।',
+  'free.nearest': 'ਸਭ ਤੋਂ ਨੇੜੇ ਪਹਿਲਾਂ, ਸਿੱਧੀ ਲਕੀਰ ਵਿੱਚ',
+  'free.listLabel': 'ਮੁਫ਼ਤ ਖਾਣੇ ਦੀਆਂ ਥਾਵਾਂ',
+  'free.quick': 'ਤੇਜ਼ ਫਿਲਟਰ',
 
   // Nearby
   'nearby.noneIn10': 'ਸਾਡੀ ਸੂਚੀ ਵਿੱਚ 10 ਕਿਲੋਮੀਟਰ ਅੰਦਰ ਕੁਝ ਨਹੀਂ।',

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { PHOTO_CREDITS } from './assets/photos';
@@ -96,14 +96,14 @@ describe('App', () => {
     expect(h1).toHaveFocus();
   });
 
-  it('menu items navigate to each view', () => {
+  it('menu items navigate to each view', async () => {
     renderApp(new InMemoryProfileStore(SEEN));
     openMenu('Check-in');
     expect(screen.getByRole('heading', { level: 1, name: FIES_QUESTIONS[0] })).toBeInTheDocument();
     openMenu('My week');
     expect(screen.getByRole('heading', { level: 1, name: /nothing in your week yet/i })).toBeInTheDocument();
     openMenu('Food support');
-    expect(screen.getByRole('heading', { level: 1, name: /free food/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /free food/i })).toBeInTheDocument();
     openMenu('Home');
     expect(screen.getByRole('search')).toBeInTheDocument();
   });
@@ -129,7 +129,7 @@ describe('App', () => {
     expect(last.scoreHistory).toHaveLength(1);
     expect(screen.getByRole('img', { name: /score 0 out of 100, Critical; 100 is secure, 0 is critical/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /free food near you/i }));
-    expect(await screen.findAllByText('Sample data')).not.toHaveLength(0);
+    expect(await screen.findByRole('region', { name: 'Free food places' })).toBeInTheDocument();
     expect(screen.getByRole('region', SUPPORT)).toBeInTheDocument();
     expect(screen.getAllByText(/not medical advice/i)).toHaveLength(1);
     expect(screen.getByRole('contentinfo')).toHaveTextContent(/not medical advice/i);
@@ -143,7 +143,7 @@ describe('App', () => {
     expect(screen.getByRole('img', { name: /score 80 out of 100, Secure/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /free food near you/i })).not.toBeInTheDocument();
     openMenu('Food support');
-    expect(await screen.findAllByText('Sample data')).not.toHaveLength(0);
+    expect(await screen.findByRole('region', { name: 'Free food places' })).toBeInTheDocument();
     expect(screen.getByRole('region', SUPPORT)).toBeInTheDocument();
     expect(screen.getAllByText(/not medical advice/i)).toHaveLength(1);
     expect(screen.getByRole('contentinfo')).toHaveTextContent(/not medical advice/i);
@@ -173,7 +173,7 @@ describe('App', () => {
     renderApp();
     const footer = screen.getByRole('contentinfo');
     expect(footer).toHaveTextContent(/not medical advice/i);
-    expect(footer).toHaveTextContent(/sample prices and places/i);
+    expect(footer).toHaveTextContent(/sample prices\./i);
     expect(footer).not.toHaveTextContent('drawn');
     expect(within(footer).getByText(`Photo credits (${PHOTO_CREDITS.length})`)).toBeInTheDocument();
     const details = footer.querySelector('details');
@@ -269,10 +269,11 @@ describe('my week', () => {
     expect(screen.getByRole('heading', { level: 1, name: FIES_QUESTIONS[0] })).toHaveFocus();
   });
 
-  it('focuses the heading after navigating via the Menu', () => {
+  it('focuses the heading after navigating via the Menu', async () => {
     renderApp(new InMemoryProfileStore(SEEN));
-    openMenu('Food support');
-    expect(screen.getByRole('heading', { level: 1, name: SUPPORT.name })).toHaveFocus();
+    openMenu('Food support'); // lazy view: the heading takes focus once it loads
+    const heading = await screen.findByRole('heading', { level: 1, name: SUPPORT.name });
+    await waitFor(() => expect(heading).toHaveFocus());
     openMenu('Swaps');
     expect(screen.getByRole('heading', { level: 1, name: /Cheaper, healthier swaps/ })).toHaveFocus();
   });

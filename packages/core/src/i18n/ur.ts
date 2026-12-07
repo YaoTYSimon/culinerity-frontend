@@ -14,7 +14,7 @@ export const ur: Language['messages'] = {
   'shell.skip': 'مرکزی مواد پر جائیں',
   'shell.menu': 'مینو',
   'shell.main': 'مرکزی',
-  'shell.footer': 'طبی مشورہ نہیں۔ قیمتیں اور جگہیں نمونے کی ہیں۔',
+  'shell.footer': 'طبی مشورہ نہیں۔ قیمتیں نمونے کی ہیں۔',
   'shell.credits': 'ڈیٹا کا حوالہ',
 
   // Menu groups
@@ -497,10 +497,14 @@ export const ur: Language['messages'] = {
   // Food support
   'support.title': 'آپ کے قریب مفت کھانا۔',
   'support.callAhead': 'اوقات جاننے کے لیے پہلے فون کریں۔',
-  'support.loadFail': 'ابھی فہرست لوڈ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔',
-  'support.directions': 'راستہ',
-  'support.directionsTo': '{name} کا راستہ',
-  'support.loading': 'جگہیں لوڈ ہو رہی ہیں…',
+  'free.holidays': 'چھٹیوں کی جن بندشوں کا ہمیں علم ہے وہ نشان زد ہیں۔ دوسری جگہیں بھی بند ہو سکتی ہیں۔',
+  'free.openToday': 'آج کھلا',
+  'free.openNote': 'صرف درج اوقات کے مطابق۔ پہلے فون کریں۔',
+  'free.idNote': 'صرف وہ جگہیں جو ایسا کہتی ہیں۔ دوسری بھی مانگ سکتی ہیں۔',
+  'free.bySuburb': 'مضافات کے لحاظ سے۔ قریب ترین پہلے دیکھنے کے لیے نقطۂ آغاز دیں۔',
+  'free.nearest': 'قریب ترین پہلے، سیدھی لکیر میں',
+  'free.listLabel': 'مفت کھانے کی جگہیں',
+  'free.quick': 'فوری فلٹر',
 
   // Nearby, the rest
   'nearby.noneIn10': 'ہماری فہرست میں 10 کلومیٹر کے اندر کچھ نہیں۔',
