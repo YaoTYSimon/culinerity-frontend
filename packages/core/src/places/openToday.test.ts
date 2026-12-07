@@ -165,4 +165,15 @@ describe('listedOpenOn: doubt means not open (review of 2026-12-07)', () => {
       expect(p.note).not.toMatch(/Christmas/);
     }
   });
+
+  it('audit of 2026-12-08: not open where the source stops supporting it', () => {
+    // City of Casey: not after a public holiday (Monday 8 March 2027 is Labour Day).
+    expect(real('berwick-church-of-christ-food-pantry', '2027-03-09')).toBe(false);
+    expect(real('berwick-church-of-christ-food-pantry', '2027-03-16')).toBe(true);
+    // The church lists the pantry only to 31 December 2026.
+    expect(real('manningham-uc-carenet-pantry-templestowe', '2026-12-31')).toBe(true);
+    expect(real('manningham-uc-carenet-pantry-templestowe', '2027-01-04')).toBe(false);
+    expect(real('manningham-uc-carenet-pantry-templestowe', '2027-02-08')).toBe(false);
+    expect(real('drers-cockatoo-emergency-relief', '2027-01-14')).toBe(false);
+  });
 });

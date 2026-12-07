@@ -6607,10 +6607,10 @@ export const placeData: PlaceData = {
     },
     {
       "id": "braybrook-maidstone-nh-free-bread",
-      "publisher": "Maribyrnong City Council",
-      "title": "Food relief in Maribyrnong page (Braybrook and Maidstone Neighbourhood House: free bread Mondays 9am-12pm, excluding public holidays). Its closure dates are for 2025-26 and are not used. Pages read 2026-12-08. Coordinates: the exact point 113 MELON STREET BRAYBROOK 3019 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-08",
-      "url": "https://www.maribyrnong.vic.gov.au/Residents/Support-in-your-community/Maribyrnong-Support-Finder/Food-relief-in-Maribyrnong",
-      "licence": "Council page, Braybrook and Maidstone Neighbourhood House entry, rights not stated; facts only, no text or images copied. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "publisher": "Braybrook and Maidstone Neighbourhood House",
+      "title": "Programs page (free bread every Monday 9am-2:30pm, subject to availability; 113 Melon Street; 9317 5610), read 2026-12-08. The 9am-12pm window and the public holiday exception are as recorded from Maribyrnong City Council's Food relief in Maribyrnong page. Coordinates: the exact point 113 MELON STREET BRAYBROOK 3019 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-08",
+      "url": "https://www.bmnh.org.au/programs/",
+      "licence": "Operator page (Braybrook and Maidstone Neighbourhood House), rights not stated; facts only, no text or images copied. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-08"
     },
     {
@@ -27300,7 +27300,7 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "referral",
-      "hours": "Tuesdays 10:30am to 2pm, by referral, for Casey residents",
+      "hours": "Tuesdays 10:30am to 2pm, by referral, for Casey residents; City of Casey says not after a public holiday",
       "note": "Cost not stated. Food and essential hygiene items; what is available varies. The church says referrals usually come through local support services such as Wayss and Casey North CISS. City of Casey's list adds that the pantry does not open after a public holiday. Phone 9702 1011 (number from City of Casey's list).",
       "sourceId": "berwick-church-food-pantry",
       "verification": "primary",
@@ -27341,8 +27341,8 @@ export const placeData: PlaceData = {
         "packaged"
       ],
       "access": "open",
-      "hours": "Fridays 10am to 1pm; closed on public holidays",
-      "note": "Cost not stated. City of Casey's list gives Friday 1pm to 3pm and says you must register basic details, so phone (03) 5996 4408 first. The hub's page is old (footer 2020). It says clients can use the pantry once a fortnight, up to 26 visits, and that there is a lunch open to anyone on the first Friday of each month.",
+      "hours": "Fridays: the hub's page says 10am to 1pm and City of Casey's list says 1pm to 3pm, so phone (03) 5996 4408 first; closed on public holidays",
+      "note": "Cost not stated. City of Casey's list says you must register basic details. The hub's page is old (footer 2020). It says clients can use the pantry once a fortnight, up to 26 visits, and that there is a lunch open to anyone on the first Friday of each month.",
       "sourceId": "turning-point-support-hub-locations",
       "verification": "primary",
       "checked": "2026-12-08"
@@ -27540,9 +27540,9 @@ export const placeData: PlaceData = {
       "fit": [],
       "access": "open",
       "hours": "Mondays 9am to 12pm, not on public holidays",
-      "note": "Free bread, as listed by Maribyrnong City Council. No 2026-27 Christmas dates were found, so check first.",
+      "note": "Free bread donated by a bakery, while it lasts. The house's own page says 9am to 2:30pm; Maribyrnong City Council listed 9am to 12pm and not on public holidays, so go before 12pm. No 2026-27 Christmas dates were found, so check first. Phone 9317 5610.",
       "sourceId": "braybrook-maidstone-nh-free-bread",
-      "verification": "secondary",
+      "verification": "primary",
       "checked": "2026-12-08"
     },
     {
@@ -27627,8 +27627,8 @@ export const placeData: PlaceData = {
       "note": "Cost not stated. The pantry is in the middle entrance, reached from the driveway. Phone 03 9846 2012.",
       "notices": [
         {
-          "text": "The church lists this pantry only up to 31 December 2026. Check it is still there after that.",
-          "until": "2027-01-31"
+          "text": "May be closed from 1 January 2027: the church lists this pantry only up to 31 December 2026. Check it is still there before you go.",
+          "until": "2027-12-31"
         }
       ],
       "sourceId": "manningham-uc-carenet-pantry-templestowe",
@@ -27648,7 +27648,7 @@ export const placeData: PlaceData = {
       "fit": [],
       "access": "referral",
       "hours": "Tuesday to Thursday 9am to 11:30am and 12pm to 2pm; $7 a parcel. Phone first to check eligibility",
-      "note": "From the CIS Merri-bek flyer; the Brimbank council list gives different times. Phone 9338 1898.",
+      "note": "From the CIS Merri-bek flyer. Brimbank City Council's list gives different times (Monday to Friday) and says you must show a Centrelink or immigration card or other ID, so bring one. Phone 9338 1898.",
       "charge": {
         "amount": "$7"
       },
@@ -27675,7 +27675,7 @@ export const placeData: PlaceData = {
       "fit": [],
       "access": "open",
       "hours": "Monday and Tuesday 9:30am to 4:30pm, Friday 9:30am to 1:30pm",
-      "note": "Cost not stated. Listed as open access. The entry was last updated in December 2025 and gives no Christmas dates. Phone 03 5997 5704.",
+      "note": "Cost not stated for the food; the council directory lists a $5 yearly family membership for the centre and does not say whether the pantry needs it. The directory calls the pantry open access; the centre's own page says it is for families experiencing financial difficulties. The entry was last updated in December 2025 and gives no Christmas dates. Phone 03 5997 5704.",
       "sourceId": "lang-lang-community-centre-pantry",
       "verification": "secondary",
       "checked": "2026-12-08"
@@ -27739,9 +27739,9 @@ export const placeData: PlaceData = {
       "priceBand": "free",
       "priceBasis": "typical",
       "fit": [],
-      "access": "open",
-      "hours": "Monday to Sunday 8am to 1pm",
-      "note": "Cost not stated and no condition is listed. Listed as not closing over Christmas 2026. Phone 0412 042 069 first.",
+      "access": "referral",
+      "hours": "Monday to Sunday 8am to 1pm; phone 0412 042 069 first",
+      "note": "Cost not stated. The calendar does not say you can just walk in, and asks you to call each service about appointments and eligibility. Listed as not closing over Christmas 2026.",
       "sourceId": "from-us-2-you-lalor",
       "verification": "secondary",
       "checked": "2026-12-08"
@@ -27755,11 +27755,11 @@ export const placeData: PlaceData = {
       "address": "92A Church Street, Whittlesea VIC 3757",
       "suburb": "Whittlesea",
       "priceBand": "free",
-      "priceBasis": "stated",
+      "priceBasis": "typical",
       "fit": [],
       "access": "referral",
-      "hours": "Phone first, Monday to Thursday 10am to 3pm; pantry packs subject to availability, gold coin donation",
-      "note": "Also dog and cat food. Phone 9716 3361.",
+      "hours": "Phone first, Monday to Thursday 10am to 3pm; pantry packs subject to availability",
+      "note": "Cost not stated for pantry packs: the calendar prints a gold coin donation in this entry, which may be only for its brunch and lunch. Also dog and cat food. Phone 9716 3361.",
       "notices": [
         {
           "text": "Closed from 1pm on 18 December 2026; reopens 18 January 2027.",
@@ -27927,6 +27927,12 @@ export const placeData: PlaceData = {
       "hours": "Thursdays and Fridays 9am to 12:30pm. For people living in the listed Dandenong Ranges and nearby suburbs",
       "note": "Cost not stated. Food and financial assistance; bring identification showing an address in the area (the home page gives a Health Care card or driver’s licence as examples). You do not need to be on Centrelink. Covers, among others, Cockatoo, Emerald, Gembrook, Avonsleigh, Clematis and Mt Burnett (see the list on the page). Phone 9754 7777.",
       "sourceId": "drers-cockatoo-emergency-relief",
+      "notices": [
+        {
+          "text": "May be closed from 19 December 2026: no 2026-27 dates were found. The service's news page shows it shut over summer before, until 16 January 2024 and until 22 January 2025. Phone 9754 7777 first.",
+          "until": "2027-01-22"
+        }
+      ],
       "verification": "primary",
       "checked": "2026-12-08",
       "idNeeded": {
@@ -27950,7 +27956,7 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Mondays 10am to 1pm",
-      "note": "Cost not stated. Come and collect a basket of essentials, including fresh fruit and vegetables; the home page says there are no requirements other than being in need. The home page gives a 2pm finish and the Food Store page 1pm, so go before 1pm. Phone 0422 737 818.",
+      "note": "Cost not stated. Come and collect a basket of essentials, including fresh fruit and vegetables. The home page says there are no requirements other than being in need; the Food Store page invites people who live in the local community. The home page gives a 2pm finish and the Food Store page 1pm, so go before 1pm. Phone 0422 737 818.",
       "sourceId": "st-lukes-food-store-cockatoo",
       "verification": "primary",
       "checked": "2026-12-08"
@@ -28156,6 +28162,12 @@ export const placeData: PlaceData = {
       "hours": "No walk-in hours for food: register at 14 McIntosh Street (Monday to Friday 9:30am to 4:30pm), then collect by booked appointment",
       "note": "Cost not stated. Emergency food pantry for holders of a Health Care Card, Immi Card, student or bridging visa; also bring photo identification. After registering you are phoned and booked in at the pantry closest to home, which may not be this address.",
       "sourceId": "helping-hands-community-pantry-airport-west",
+      "notices": [
+        {
+          "text": "May be closed from 23 December 2026 to 3 January 2027: the Helping Hands home page (read 8 December) gives Tuesday 22 December as the last day of trade and says its op shops re-open Monday 4 January. It does not mention pantry registrations, so phone 1300 892 010.",
+          "until": "2027-01-03"
+        }
+      ],
       "verification": "primary",
       "checked": "2026-12-08",
       "idNeeded": {
