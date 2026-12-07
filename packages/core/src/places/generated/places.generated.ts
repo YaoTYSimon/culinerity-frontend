@@ -4328,10 +4328,10 @@ export const placeData: PlaceData = {
     {
       "id": "burgertory-werribee-src",
       "publisher": "Burgertory",
-      "title": "Operator page (the venue's own website) (Shop 1/54 Synnot St, Werribee VIC 3030; dishes named on the page: Joel, Remiel, Gabriel (Vegetarian)). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/54 SYNNOT STREET WERRIBEE 3030, 20 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'LARGEST HALAL BURGER CHAIN' (read on the operator's page https://www.burgertory.com.au/).",
+      "title": "Operator page (the venue's own website) (Shop 1/54 Synnot St, Werribee VIC 3030; dishes named on the page: Joel, Remiel, Gabriel (Vegetarian)). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/54 SYNNOT STREET WERRIBEE 3030, 20 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
       "url": "https://www.burgertory.com.au/location",
       "licence": "Operator page, rights not stated; facts only (Burgertory: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-08"
+      "accessed": "2026-12-02"
     },
     {
       "id": "beachcomber-cafe-and-beach-bar-st-kilda-src",
@@ -19723,14 +19723,7 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Joel, Remiel, Gabriel (Vegetarian). Prices and opening hours are not recorded here: check the venue before you go. The chain's home page calls it a halal burger chain; it says nothing about this store on its own.",
-      "diet": {
-        "tags": [
-          "halal"
-        ],
-        "sourceId": "burgertory-werribee-src",
-        "checked": "2026-12-08"
-      },
+      "note": "Sources undated: operator page only. Menu names Joel, Remiel, Gabriel (Vegetarian). Prices and opening hours are not recorded here: check the venue before you go.",
       "checked": "2026-12-02",
       "sourceId": "burgertory-werribee-src",
       "verification": "primary"
