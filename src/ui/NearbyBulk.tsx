@@ -27,11 +27,11 @@ export const BULK_EMPTY_TEXT = 'No places in this list close to here.';
 type Shown = Extract<BulkView, { mode: 'shown' }>;
 
 /** The "Not checked by us" tier, drawn after the checked list. Its notes sit in a live region so they are announced. */
-export function NearbyBulk({ view, reportContact }: { view: BulkView; reportContact?: string }) {
+export function NearbyBulk({ view, reportContact, resetKey }: { view: BulkView; reportContact?: string; resetKey?: unknown }) {
   const t = useT();
   if (view.mode === 'none') return null;
   if (view.mode === 'hidden') return <p className="text-base text-pretty">{t('bulk.hidden')}</p>;
-  return <BulkTier view={view} reportContact={reportContact} />;
+  return <BulkTier view={view} reportContact={reportContact} resetKey={resetKey} />;
 }
 
 /** The notes live in a polite region that mounts empty and is filled after mount, so they are announced (same pattern as Nearby's LiveCount). */
@@ -48,13 +48,13 @@ function Notes({ old, failed, empty }: { old: boolean; failed: boolean; empty: b
   );
 }
 
-function BulkTier({ view, reportContact }: { view: Shown; reportContact?: string }) {
+function BulkTier({ view, reportContact, resetKey }: { view: Shown; reportContact?: string; resetKey?: unknown }) {
   const t = useT();
   const [shown, setShown] = useState(PAGE);
   const [reliefShown, setReliefShown] = useState(RELIEF_PAGE);
   const { ranked, old, failed, release } = view;
-  // A new position or filter is a new list: start again at the first page.
-  useEffect(() => { setShown(PAGE); setReliefShown(RELIEF_PAGE); }, [ranked]);
+  // A new starting point or filter is a new list: start again at the first page. Following only re-ranks it.
+  useEffect(() => { setShown(PAGE); setReliefShown(RELIEF_PAGE); }, [resetKey]);
   // Ruling F2: food relief first, nearest first, then everything else by distance. No group, no heading, when there is none.
   const { relief, rest } = splitReliefFirst(ranked);
   const grouped = relief.length > 0;

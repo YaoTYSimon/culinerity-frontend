@@ -1194,6 +1194,22 @@ export const en = {
   'diet.stated': 'Their page says:',
   'diet.ask': 'Ask the venue about certification.',
   'diet.myRules': 'Use my food rules',
+  'diet.mode': 'Match diets',
+  'diet.any': 'Any',
+  'diet.allOf': 'All',
+  'quick.label': 'Filter by price',
+  'quick.hint': 'Pick a group to show only it, then pick more to add them. All shows every group.',
+  'quick.all': 'All',
+  'quick.shown': '{n} shown of {total}',
+  'map.cluster': '{n} places here, cheapest group: {group}. Zoom in',
+  'map.clusterKey': 'A number is several places; its mark is the cheapest there. Tap to zoom in.',
+  'follow.start': 'Follow me',
+  'follow.stop': 'Stop',
+  'follow.stopLabel': 'Stop following',
+  'follow.on': 'Following you.',
+  'follow.denied': 'Location is off for this site, so we can\'t follow you. Your list still works.',
+  'follow.unavailable': 'We lost your position. Your list still works.',
+  'follow.far': 'The not-checked places are not loaded for here. Press Use my location to load them.',
 } as const satisfies Record<string, string>;
 
 export type MessageKey = keyof typeof en;

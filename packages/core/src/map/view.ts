@@ -68,8 +68,8 @@ export function fanOut(count: number): Array<{ dx: number; dy: number }> {
 }
 
 const RATIO = MAP_VIEWBOX.w / MAP_VIEWBOX.h;
-/** Smallest frame, in map units (about 2.4 km across), so zooming in from the local view still has room. */
-export const MIN_ZOOM_WIDTH = 20;
+/** Smallest frame, in map units (about 1 km across). At this zoom nothing is clustered. */
+export const MIN_ZOOM_WIDTH = 8;
 
 function place(x: number, y: number, w: number): ViewBox {
   const h = w / RATIO;
@@ -87,6 +87,12 @@ export function zoomViewBox(vb: ViewBox, factor: number): ViewBox {
   const w = Math.min(MAP_VIEWBOX.w, Math.max(MIN_ZOOM_WIDTH, vb.w * factor));
   if (w >= MAP_VIEWBOX.w) return { ...MAP_VIEWBOX };
   return place(vb.x + vb.w / 2 - w / 2, vb.y + vb.h / 2 - w / RATIO / 2, w);
+}
+
+/** The frame a tapped cluster opens: around its places, and at least twice as close as before. */
+export function zoomToDots(vb: ViewBox, dots: ReadonlyArray<{ lat: number; lng: number }>): ViewBox {
+  const fit = viewBoxAround(dots, 0.3, MIN_ZOOM_WIDTH);
+  return fit.w <= vb.w / 2 ? fit : zoomViewBox(fit, vb.w / 2 / fit.w);
 }
 
 /** Move the frame by map units, kept on the map. */

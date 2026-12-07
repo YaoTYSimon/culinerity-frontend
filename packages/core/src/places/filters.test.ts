@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  FILTER_GROUPS, NO_FILTERS, bulkCanMatch, bulkMatches, hasActiveFilters, placeMatches, toggleFilter, type PlaceFilters,
+  FILTER_GROUPS, NO_FILTERS, bulkCanMatch, bulkMatches, hasActiveFilters, placeMatches, priceShown, toggleFilter, togglePrice, type PlaceFilters,
 } from './filters';
+import { PRICE_GROUPS } from './priceGroup';
 import { BULK_KINDS, type BulkKind, type BulkPlace } from './tier';
 import type { Place } from './types';
 
@@ -22,6 +23,7 @@ describe('filter state', () => {
   });
   it('toggles a value on and off without mutating', () => {
     const a = toggleFilter(NO_FILTERS, 'price', 'support');
+    // With everything shown, a tap shows only that one group.
     expect(a.price).toEqual(['support']);
     expect(NO_FILTERS.price).toEqual([]);
     expect(hasActiveFilters(a)).toBe(true);
@@ -146,5 +148,43 @@ describe('diet filter', () => {
     expect(bulkMatches({ ...bulk('butcher'), name: 'Western Halal Meats' }, on({ diet: ['halal'] }))).toBe(true);
     expect(bulkMatches(bulk('supermarket'), on({ diet: ['halal'] }))).toBe(false);
     expect(bulkCanMatch(on({ diet: ['halal'] }))).toBe(true);
+  });
+});
+
+describe('diet: any or all', () => {
+  const both = place({ name: 'Halal Vegan Kitchen' });
+  const one = place({ name: 'Halal Kitchen' });
+  const mixed = place({ name: 'Vegan Corner', diet: { tags: ['halal'], sourceId: 's', checked: '2026-12-01' } });
+
+  it('is any by default', () => {
+    expect(NO_FILTERS.dietAll).toBe(false);
+    expect(placeMatches(one, on({ diet: ['halal', 'vegan'] }))).toBe(true);
+  });
+  it('all needs every picked diet, from the page or the name', () => {
+    const f = on({ diet: ['halal', 'vegan'], dietAll: true });
+    expect(placeMatches(one, f)).toBe(false);
+    expect(placeMatches(both, f)).toBe(true);
+    expect(placeMatches(mixed, f)).toBe(true);
+  });
+  it('all with nothing picked limits nothing, and is not a filter by itself', () => {
+    expect(placeMatches(one, on({ dietAll: true }))).toBe(true);
+    expect(hasActiveFilters(on({ dietAll: true }))).toBe(false);
+  });
+});
+
+describe('price groups picked', () => {
+  it('everything is shown by default; the first tap shows only that group', () => {
+    expect(PRICE_GROUPS.every((g) => priceShown(NO_FILTERS, g))).toBe(true);
+    const only = togglePrice(NO_FILTERS, 'chain');
+    expect(PRICE_GROUPS.filter((g) => priceShown(only, g))).toEqual(['chain']);
+  });
+  it('further taps add and take out groups, kept in cheapest-first order', () => {
+    const two = togglePrice(togglePrice(NO_FILTERS, 'mid'), 'budget');
+    expect(two.price).toEqual(['budget', 'mid']);
+    expect(togglePrice(two, 'mid').price).toEqual(['budget']);
+  });
+  it('taking out the last group, or picking every one, is All again', () => {
+    expect(togglePrice(on({ price: ['mid'] }), 'mid').price).toEqual([]);
+    expect(PRICE_GROUPS.reduce((f, g) => togglePrice(f, g), NO_FILTERS).price).toEqual([]);
   });
 });

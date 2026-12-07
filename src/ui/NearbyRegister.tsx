@@ -63,11 +63,11 @@ function RegisterRow({ item, credit, reportContact }: { item: RankedRegister; cr
  * One official register tier, drawn after the checked and not-checked lists: the council census, then the liquor licence
  * register. Its heading names the register and its date and says it may have closed; it is never called checked.
  */
-export function NearbyRegister({ tier, rows, reportContact = REPORT_PROBLEM_CONTACT }: { tier: RegisterTier; rows: RankedRegister[]; reportContact?: string }) {
+export function NearbyRegister({ tier, rows, reportContact = REPORT_PROBLEM_CONTACT, resetKey }: { tier: RegisterTier; rows: RankedRegister[]; reportContact?: string; resetKey?: unknown }) {
   const t = useT();
   const [shown, setShown] = useState(PAGE);
-  // A new position or filter is a new list: start again at the first page.
-  useEffect(() => { setShown(PAGE); }, [rows]);
+  // A new starting point, filter or sort is a new list: start again at the first page. Following only re-ranks it.
+  useEffect(() => { setShown(PAGE); }, [resetKey]);
   if (rows.length === 0 && !tier.failed) return null;
   const text = registerText(t, tier);
   const prefix = tier.id === 'census' ? 'register' : tier.id;

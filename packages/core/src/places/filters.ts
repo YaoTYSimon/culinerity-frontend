@@ -5,7 +5,7 @@ import { BULK_KINDS } from './tier';
 import { DIET_TAGS, type DietTag, type Place, type PlaceAccess, type PlaceFit, type PlaceKind } from './types';
 
 /*
- * Nearby filters. Several pills can be on at once: within one group a place needs to match any of the picks (OR),
+ * Nearby filters. Several pills can be on at once: within one group a place needs to match any of the picks (OR; diets can ask for all),
  * and it needs to match every group that has a pick (AND). A group with nothing picked puts no limit on the list.
  * Only fields that exist in the data are used. Platform-free and pure; nothing here is stored.
  */
@@ -21,10 +21,12 @@ export interface PlaceFilters {
   food: FoodFilter[];
   access: AccessFilter[];
   diet: DietFilter[];
+  /** With several diets: true needs every one of them, false (default) any one. */
+  dietAll: boolean;
   checkedOnly: boolean;
 }
 
-export const NO_FILTERS: PlaceFilters = { type: [], price: [], food: [], access: [], diet: [], checkedOnly: false };
+export const NO_FILTERS: PlaceFilters = { type: [], price: [], food: [], access: [], diet: [], dietAll: false, checkedOnly: false };
 
 export type FilterGroupId = 'type' | 'price' | 'food' | 'access' | 'diet' | 'checked';
 
@@ -64,11 +66,23 @@ export function hasActiveFilters(f: PlaceFilters): boolean {
 
 const flip = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
+/** `price` lists the groups picked; empty means All, with every group shown. */
+export const priceShown = (f: PlaceFilters, group: PriceGroup): boolean => f.price.length === 0 || f.price.includes(group);
+
+/**
+ * Adds a price group to the picked ones or takes it out, so from All the first tap shows only that group. Taking out
+ * the last one, or picking every one, is All again.
+ */
+export function togglePrice(f: PlaceFilters, group: PriceGroup): PlaceFilters {
+  const next = PRICE_GROUPS.filter((g) => f.price.includes(g) !== (g === group));
+  return { ...f, price: next.length === PRICE_GROUPS.length ? [] : next };
+}
+
 /** A new state with one pill switched. `value` is one of the group's option values. */
 export function toggleFilter(f: PlaceFilters, group: FilterGroupId, value: string): PlaceFilters {
   switch (group) {
     case 'type': return { ...f, type: flip(f.type, value as TypeFilter) };
-    case 'price': return { ...f, price: flip(f.price, value as PriceGroup) };
+    case 'price': return togglePrice(f, value as PriceGroup);
     case 'food': return { ...f, food: flip(f.food, value as FoodFilter) };
     case 'access': return { ...f, access: flip(f.access, value as AccessFilter) };
     case 'diet': return { ...f, diet: flip(f.diet, value as DietFilter) };
@@ -90,13 +104,14 @@ const FRESH_BULK: ReadonlySet<BulkKind> = new Set(['greengrocer', 'butcher', 'fi
 
 /**
  * The Price and Diet pills, the same for every tier. Price matches the place's group (typical bands included; the row
- * says so). Diet matches what the place's own page states or what its name says; "not stated" never matches.
+ * says so). Diet matches what the place's own page states or what its name says; "not stated" never matches. With `dietAll` every picked diet is needed.
  */
 export function priceAndDietMatch(p: PriceGroupInput & Pick<Place, 'diet'>, f: PlaceFilters): boolean {
   if (f.price.length > 0 && !f.price.includes(priceGroupOf(p).group)) return false;
   if (f.diet.length === 0) return true;
   const { stated, named } = dietEvidence(p);
-  return f.diet.some((d) => stated.includes(d) || named.includes(d));
+  const has = (d: DietTag) => stated.includes(d) || named.includes(d);
+  return f.dietAll ? f.diet.every(has) : f.diet.some(has);
 }
 
 export function placeMatches(p: Place, f: PlaceFilters): boolean {

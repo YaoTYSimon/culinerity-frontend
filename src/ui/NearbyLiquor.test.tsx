@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MockPlaceSource, cellKey, type LiquorRow, type LocationProvider, type RegisterPlace } from '@culinerity/core';
 import { BulkSourceContext } from '../location/BulkContext';
@@ -97,6 +97,7 @@ describe('Nearby liquor licence tier', () => {
     await open();
     await tier();
     fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    for (let i = 0; i < 12 && document.querySelector('[data-dot="cluster"]'); i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
     const dots = document.querySelectorAll('[data-dot="register"]');
     expect(dots).toHaveLength(4);
     const legend = screen.getByRole('list', { name: 'Key to the dots' });
@@ -122,6 +123,77 @@ describe('Nearby liquor licence tier', () => {
   it('says so when cells fail to load', async () => {
     await open(source([], async () => { throw new Error('offline'); }));
     expect(within(await tier()).getByText('Some places could not load. Try again later.')).toBeInTheDocument();
+  });
+});
+
+describe('Liquor licence tier goes through the same pills and clustering as every list', () => {
+  const pills = () => screen.getByRole('group', { name: 'Filter by price' });
+  const pill = (name: RegExp) => within(pills()).getByRole('button', { name });
+
+  it('is counted by the price pills', async () => {
+    await open(source(ROWS), '2026-12-10', []);
+    await tier();
+    expect(pill(/^Chain/)).toHaveAccessibleName('Chain, 1 place');
+    expect(pill(/^Price not known/)).toHaveAccessibleName(/^Price not known, \d+ places$/);
+    const unknown = Number(pill(/^Price not known/).getAttribute('aria-label')!.match(/\d+/)![0]);
+    // The same page without the register: exactly its two unpriced places fewer.
+    cleanup();
+    await open(source(null), '2026-12-10', []);
+    expect(pill(/^Chain/)).toHaveAccessibleName('Chain, 0 places');
+    expect(pill(/^Price not known/)).toHaveAccessibleName(new RegExp(`^Price not known, ${unknown - 2} places?$`));
+  });
+
+  it('is hidden by the price pills', async () => {
+    await open(source(ROWS), '2026-12-10', []);
+    await tier();
+    fireEvent.click(pill(/^Chain/));
+    expect(names(await tier())).toEqual(['KFC Test']);
+    fireEvent.click(pill(/^Chain/));
+    fireEvent.click(pill(/^Food support/));
+    expect(screen.queryByTestId('liquor-tier')).toBeNull();
+    fireEvent.click(pill(/^All$/));
+    expect(names(await tier())).toHaveLength(3);
+  });
+
+  it('follows Diet All as well as Any', async () => {
+    await open(source([...ROWS, row(4, 'Test Halal Vegan Table')]), '2026-12-10', []);
+    await tier();
+    openFilters();
+    const check = (name: string) => fireEvent.click(screen.getByRole('checkbox', { name }));
+    check('Halal');
+    check('Vegan');
+    expect(names(await tier())).toEqual(['Test Halal Kitchen', 'Test Halal Vegan Table']);
+    fireEvent.click(screen.getByRole('radio', { name: 'All' }));
+    expect(names(await tier())).toEqual(['Test Halal Vegan Table']);
+  });
+
+  it('starts its paging again for a new filter or sort', async () => {
+    await open(source(Array.from({ length: 15 }, (_, i) => row(i + 1, `Test Table ${String(i + 1).padStart(2, '0')}`))), '2026-12-10', []);
+    const t = await tier();
+    const more = () => fireEvent.click(within(t).getByRole('button', { name: 'Show more' }));
+    more();
+    expect(names(t)).toHaveLength(15);
+    fireEvent.click(screen.getByRole('radio', { name: 'Cheapest first' }));
+    expect(names(t)).toHaveLength(12);
+    more();
+    fireEvent.click(pill(/^Price not known/));
+    expect(names(t)).toHaveLength(12);
+  });
+
+  it('is clustered on the map, and the bubble counts it', async () => {
+    const tight = Array.from({ length: 6 }, (_, i): LiquorRow => [String(i + 1), `Test Table ${i + 1}`, 'x MELBOURNE', '3000', CBD.lat + 0.004, CBD.lng + 0.004 + i * 0.00001]);
+    await open(source(tight), '2026-12-10', []);
+    await tier();
+    fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    // Only the register has places with no known price this close to that point.
+    fireEvent.click(pill(/^Price not known/));
+    const bubbles = document.querySelectorAll('[data-dot="cluster"]');
+    expect(bubbles).toHaveLength(1);
+    expect(bubbles[0]).toHaveAttribute('data-count', '6');
+    expect(bubbles[0]).toHaveAccessibleName('6 places here, cheapest group: Price not known. Zoom in');
+    expect(document.querySelectorAll('[data-dot="register"]')).toHaveLength(0);
+    for (let i = 0; i < 12 && document.querySelector('[data-dot="cluster"]'); i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    expect(document.querySelectorAll('[data-dot="register"]')).toHaveLength(6);
   });
 });
 

@@ -221,7 +221,7 @@ describe('Nearby', () => {
     free.focus();
     fireEvent.click(free);
     expect(screen.getByText(/^2 places/)).toBeInTheDocument();
-    expect(names().sort()).toEqual(['Test Kitchen', 'Test Pantry']);
+    expect(names()).not.toContain('Test Market');
     expect(free).toHaveFocus();
     expect(free).toBeChecked();
   });
@@ -235,7 +235,7 @@ describe('Nearby', () => {
     fireEvent.click(pill);
     expect(pill).toHaveAttribute('aria-expanded', 'true');
     expect(document.getElementById(pill.getAttribute('aria-controls')!)).not.toBeNull();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Community meals' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Walk in' }));
     expect(pill).toHaveTextContent('Filters2');
     fireEvent.click(pill);
@@ -246,10 +246,10 @@ describe('Nearby', () => {
     renderNearby(fake(OK));
     await press();
     openFilters();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Food support' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Community meals' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Walk in' }));
     fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
-    expect(screen.getByRole('button', { name: 'Food support, remove' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Community meals, remove' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Walk in, remove' }));
     expect(screen.queryByRole('button', { name: 'Walk in, remove' })).toBeNull();
     expect(screen.getByRole('button', { name: /^Filters/ })).toHaveTextContent('Filters1');

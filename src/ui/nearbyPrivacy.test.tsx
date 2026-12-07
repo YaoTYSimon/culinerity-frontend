@@ -4,6 +4,8 @@ import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { InMemoryProfileStore, StaticPlaceSource, cellKey, cellPath, loadBulkFor, shareText, weekSummary, type LocationProvider } from '@culinerity/core';
 import App from '../App';
+import { BulkSourceContext } from '../location/BulkContext';
+import { createPlaceSources } from '../location/cellFetcher';
 import { LocationProviderContext } from '../location/LocationContext';
 import { createServices } from '../services/container';
 import { ServicesProvider } from '../services/ServicesContext';
@@ -64,9 +66,13 @@ describe('static guard (spec 22)', () => {
     ...readdirSync(join(ROOT, 'src/ui')).filter((f) => /^Nearby.*\.tsx$/.test(f)).map((f) => join(ROOT, 'src/ui', f)),
     join(ROOT, 'src/location/LocationContext.tsx'),
     join(ROOT, 'src/location/BrowserLocationProvider.ts'),
+    join(ROOT, 'src/location/useFollow.ts'),
+    join(ROOT, 'src/ui/nearbyRows.ts'),
+    join(ROOT, 'src/ui/registerTiers.ts'),
     ...walk(join(ROOT, 'packages/core/src/places')),
     join(ROOT, 'packages/core/src/map/view.ts'),
     join(ROOT, 'packages/core/src/map/project.ts'),
+    join(ROOT, 'packages/core/src/map/cluster.ts'),
   ].filter(isSource);
 
   it('scans the real files', () => {
@@ -196,6 +202,112 @@ describe('full flow (spec 23, 24)', () => {
       expect(href).toContain(l.getAttribute('aria-label')!.replace(/^Open /, '').replace(/ in Maps$/, ''));
     });
     container.querySelectorAll('img').forEach((img) => expect(leaks(img.src, DIGITS)).toBe(false));
+  });
+});
+
+describe('follow me keeps the position on the device', () => {
+  const WALK = [{ latitude: -37.81234, longitude: 144.96321 }, { latitude: -37.80456, longitude: 144.96987 }, { latitude: -37.78765, longitude: 144.97654 }];
+  const SEEN = ['-37.812', '37.8123', '144.9632', '-37.804', '37.8045', '144.9698', '-37.787', '37.7876', '144.9765'];
+  let onFix: (p: { coords: { latitude: number; longitude: number } }) => void;
+  const geo = {
+    getCurrentPosition: vi.fn((ok: (p: unknown) => void) => ok({ coords: WALK[0] })),
+    watchPosition: vi.fn((ok: typeof onFix) => { onFix = ok; return 41; }),
+    clearWatch: vi.fn(),
+  };
+  const realFetch = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    Object.defineProperty(navigator, 'geolocation', { value: undefined, configurable: true });
+    Reflect.deleteProperty(document, 'visibilityState');
+    vi.restoreAllMocks();
+    localStorage.clear();
+  });
+
+  async function startFollowing() {
+    Object.defineProperty(navigator, 'geolocation', { value: geo, configurable: true });
+    geo.clearWatch.mockClear();
+    const fetchSpy = vi.fn(() => Promise.resolve({ ok: false, status: 404 }));
+    globalThis.fetch = fetchSpy as unknown as typeof fetch;
+    const view = render(
+      <ServicesProvider services={{ ...createServices(), places: new StaticPlaceSource() }}>
+        <Nearby />
+      </ServicesProvider>,
+    );
+    await screen.findByText(/starter list/i);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
+    fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Follow me' }));
+    return { ...view, fetchSpy };
+  }
+
+  it('sends, stores, logs and links nothing while the position moves', async () => {
+    const logs = (['log', 'info', 'warn', 'error', 'debug'] as const).map((m) => vi.spyOn(console, m).mockImplementation(() => {}));
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    const push = vi.spyOn(history, 'pushState');
+    const replace = vi.spyOn(history, 'replaceState');
+    const open = vi.spyOn(XMLHttpRequest.prototype, 'open');
+    const href = window.location.href;
+    const { container, fetchSpy } = await startFollowing();
+    const before = fetchSpy.mock.calls.length;
+    for (const coords of WALK) act(() => onFix({ coords }));
+    fireEvent.click(screen.getByRole('radio', { name: 'List' }));
+    await act(async () => {});
+    expect(fetchSpy.mock.calls.length).toBe(before);
+    expect(open).not.toHaveBeenCalled();
+    expect(setItem).not.toHaveBeenCalled();
+    expect(push).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
+    expect(window.location.href).toBe(href);
+    expect(document.cookie).toBe('');
+    logs.forEach((l) => expect(l).not.toHaveBeenCalled());
+    expect(leaks(container.innerHTML, SEEN)).toBe(false);
+  }, 20_000);
+
+  it('loads no cell of any tier while following, with the not-checked list and the liquor register both published', async () => {
+    Object.defineProperty(navigator, 'geolocation', { value: geo, configurable: true });
+    const asked: string[] = [];
+    const fetchStub = vi.fn(async (url: string) => {
+      asked.push(url);
+      const release = url.includes('liquor') ? '2026-09-30' : '2026-10-21.0';
+      const cells = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [cellKey(WALK[0].latitude + ((i % 3) - 1) * 0.015, WALK[0].longitude + (Math.floor(i / 3) - 1) * 0.015), 1]));
+      return { ok: true, status: 200, json: async () => (url.endsWith('manifest.json') ? { release, cells } : { release, places: [] }) };
+    });
+    render(
+      <ServicesProvider services={{ ...createServices(), places: new StaticPlaceSource() }}>
+        <BulkSourceContext.Provider value={createPlaceSources(fetchStub as unknown as typeof fetch)}><Nearby today="2026-12-10" /></BulkSourceContext.Provider>
+      </ServicesProvider>,
+    );
+    await screen.findByText(/starter list/i);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
+    await screen.findByRole('heading', { name: 'Not checked by us' });
+    expect(asked.filter((u) => u.startsWith('/places/liquor/cells/')).length).toBeGreaterThan(0);
+    expect(asked.filter((u) => u.startsWith('/places/cells/')).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Follow me' }));
+    const before = asked.length;
+    for (const coords of [...WALK, { latitude: -37.7, longitude: 145.05 }]) await act(async () => onFix({ coords }));
+    fireEvent.click(screen.getByRole('radio', { name: 'List' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    await act(async () => {});
+    expect(asked).toHaveLength(before);
+  }, 20_000);
+
+  it('clears the browser watch on Stop', async () => {
+    await startFollowing();
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(geo.clearWatch).toHaveBeenCalledWith(41);
+  });
+  it('clears the browser watch when Nearby is left', async () => {
+    const { unmount } = await startFollowing();
+    expect(geo.clearWatch).not.toHaveBeenCalled();
+    unmount();
+    expect(geo.clearWatch).toHaveBeenCalledWith(41);
+  });
+  it('clears the browser watch when the tab is hidden', async () => {
+    await startFollowing();
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    expect(geo.clearWatch).toHaveBeenCalledWith(41);
   });
 });
 

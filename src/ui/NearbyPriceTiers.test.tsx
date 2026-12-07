@@ -109,16 +109,92 @@ describe('price groups on the list', () => {
     expect(screen.getByText(/Chains sit between budget and mid-range/)).toBeVisible();
   });
 
-  it('the Price pills filter every tier', async () => {
+});
+
+describe('price pills above the map and list', () => {
+  const row6 = () => screen.getByRole('group', { name: 'Filter by price' });
+  const pill = (name: RegExp) => within(row6()).getByRole('button', { name });
+
+  it('count the places of each group, in cheapest-first order, with All and N shown of M', async () => {
     await open();
-    openFilters();
-    const price = screen.getByRole('group', { name: 'Price' });
-    expect(within(price).getAllByRole('checkbox')).toHaveLength(6);
-    fireEvent.click(within(price).getByRole('checkbox', { name: 'Chain' }));
+    expect(within(row6()).getAllByRole('button').map((b) => b.getAttribute('aria-label') ?? b.textContent)).toEqual([
+      'All', 'Food support, 2 places', 'Budget, 1 place', 'Chain, 2 places', 'Mid-range, 2 places', 'High-end, 1 place', 'Price not known, 1 place',
+    ]);
+    within(row6()).getAllByRole('button').forEach((b, i) => expect(b).toHaveAttribute('aria-pressed', String(i === 0)));
+    expect(screen.getByText('9 shown of 9')).toBeVisible();
+  });
+
+  const pressed = () => within(row6()).getAllByRole('button').filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => (x.getAttribute('aria-label') ?? x.textContent)!.split(',')[0]);
+
+  it('one tap shows only that group in every tier, further taps add and take out, and All resets', async () => {
+    await open();
+    expect(pressed()).toEqual(['All']);
+    fireEvent.click(pill(/^Chain/));
+    expect(pressed()).toEqual(['Chain']);
     expect(names()).toEqual(['KFC Testville']);
     expect(screen.getByText('Subway')).toBeInTheDocument();
     expect(screen.queryByText('Western Halal Meats')).toBeNull();
     expect(screen.queryByText('Shakahari Vegetarian Restaurant')).toBeNull();
+    expect(screen.getByText('2 shown of 9')).toBeVisible();
+    expect(pill(/^Chain/)).toHaveAccessibleName('Chain, 2 places');
+    fireEvent.click(pill(/^Mid/));
+    expect(pressed()).toEqual(['Chain', 'Mid-range']);
+    expect(names()).toEqual(['Corner Eatery', 'KFC Testville']);
+    expect(screen.getByText('Shakahari Vegetarian Restaurant')).toBeInTheDocument();
+    expect(screen.getByText('4 shown of 9')).toBeVisible();
+    fireEvent.click(pill(/^Chain/));
+    expect(pressed()).toEqual(['Mid-range']);
+    fireEvent.click(pill(/^Mid/));
+    expect(pressed()).toEqual(['All']);
+    expect(screen.getByText('9 shown of 9')).toBeVisible();
+    fireEvent.click(pill(/^Budget/));
+    fireEvent.click(pill(/^All$/));
+    expect(pressed()).toEqual(['All']);
+    expect(screen.getByText('9 shown of 9')).toBeVisible();
+  });
+
+  it('says how the pills work to a screen reader, and draws a hidden group struck through', async () => {
+    await open();
+    expect(row6()).toHaveAccessibleDescription('Pick a group to show only it, then pick more to add them. All shows every group.');
+    expect(row6().querySelector('.line-through')).toBeNull();
+    fireEvent.click(pill(/^Chain/));
+    expect(row6().querySelectorAll('.line-through')).toHaveLength(5);
+  });
+
+  it('counts follow the other filters', async () => {
+    await open();
+    openFilters();
+    fireEvent.click(within(screen.getByRole('group', { name: 'Diet' })).getByRole('checkbox', { name: 'Halal' }));
+    expect(pill(/^Price not known/)).toHaveAccessibleName('Price not known, 1 place');
+    expect(pill(/^Chain/)).toHaveAccessibleName('Chain, 0 places');
+    expect(screen.getByText('1 shown of 1')).toBeVisible();
+  });
+
+  it('shares one state with the Price pills inside Filters', async () => {
+    await open();
+    openFilters();
+    const price = screen.getByRole('group', { name: 'Price' });
+    expect(within(price).getAllByRole('checkbox')).toHaveLength(6);
+    within(price).getAllByRole('checkbox').forEach((c) => expect(c).not.toBeChecked());
+    fireEvent.click(pill(/^Chain/));
+    expect(within(price).getByRole('checkbox', { name: 'Chain' })).toBeChecked();
+    fireEvent.click(within(price).getByRole('checkbox', { name: 'Mid-range' }));
+    expect(pill(/^Mid/)).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('4 shown of 9')).toBeVisible();
+    // The row itself shows price, so it adds no number or removable pill to Filters; Clear still resets it.
+    expect(screen.getByRole('button', { name: /^Filters/ })).toHaveAccessibleName('Filters');
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(pill(/^All$/)).toHaveAttribute('aria-pressed', 'true');
+    within(price).getAllByRole('checkbox').forEach((c) => expect(c).not.toBeChecked());
+  });
+
+  it('sit above the map too, replace its key, and filter its marks', async () => {
+    await open();
+    fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    await screen.findByRole('img', { name: /places near you/ });
+    expect(screen.queryByRole('list', { name: 'Colours and shapes' })).toBeNull();
+    fireEvent.click(pill(/^Chain/));
+    expect(screen.getByRole('img', { name: /places near you/ })).toHaveAccessibleName(/^2 places near you/);
   });
 });
 
@@ -164,6 +240,7 @@ describe('map', () => {
     await open();
     fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
     await screen.findByRole('img', { name: /places near you/ });
+    for (let i = 0; i < 12 && document.querySelector('[data-dot="cluster"]'); i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
     const checked = screen.getAllByRole('button').filter((b) => b.getAttribute('data-dot') === 'checked');
     const chain = checked.find((d) => d.getAttribute('data-price') === 'chain')!;
     expect(chain).toHaveAccessibleName(/^KFC Testville, Chain, /);
@@ -172,9 +249,41 @@ describe('map', () => {
     expect(ring).toHaveAttribute('fill', 'transparent');
     expect(ring).toHaveAttribute('stroke', 'var(--price-chain)');
     expect(document.querySelector('[data-dot="register"] circle')).toHaveAttribute('fill', 'var(--price-mid)');
-    expect(screen.getByRole('list', { name: 'Colours and shapes' })).toBeVisible();
+    expect(screen.getByRole('group', { name: 'Filter by price' })).toBeVisible();
     expect(screen.queryByRole('radiogroup', { name: 'Sort' })).toBeNull();
     fireEvent.click(chain);
     expect(screen.getAllByText('Typical, not checked').length).toBeGreaterThan(0);
+  });
+});
+
+describe('diet Any / All', () => {
+  const pick = (name: string) => fireEvent.click(within(screen.getByRole('group', { name: 'Diet' })).getByRole('checkbox', { name }));
+  it('appears only with two diets, defaults to Any, and All narrows the list', async () => {
+    await open();
+    openFilters();
+    pick('Halal');
+    expect(screen.queryByRole('radiogroup', { name: 'Match diets' })).toBeNull();
+    pick('Vegetarian');
+    const mode = screen.getByRole('radiogroup', { name: 'Match diets' });
+    expect(within(mode).getByRole('radio', { name: 'Any' })).toBeChecked();
+    expect(screen.getByText('Western Halal Meats')).toBeInTheDocument();
+    expect(screen.getByText('Shakahari Vegetarian Restaurant')).toBeInTheDocument();
+    fireEvent.click(within(mode).getByRole('radio', { name: 'All' }));
+    expect(screen.queryByText('Western Halal Meats')).toBeNull();
+    expect(screen.queryByText('Shakahari Vegetarian Restaurant')).toBeNull();
+    expect(localStorage.length + sessionStorage.length).toBe(0);
+  });
+  it('stays reachable with Filters closed, and Clear returns to Any', async () => {
+    await open();
+    openFilters();
+    pick('Halal');
+    pick('Vegan');
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Match diets' })).getByRole('radio', { name: 'All' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    openFilters();
+    pick('Halal');
+    pick('Vegan');
+    expect(screen.getByRole('radio', { name: 'Any' })).toBeChecked();
   });
 });

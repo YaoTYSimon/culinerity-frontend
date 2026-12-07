@@ -20,16 +20,16 @@ const places = (n: number): PlaceSource => ({
     access: 'open', sourceId: 'test', verification: 'primary', checked: '2026-01-01',
   })),
 });
-const shard = (count: number) => ({
+const shard = (count: number, relief = 0) => ({
   release: RELEASE,
   places: Array.from({ length: count }, (_, i) => ({
-    id: `ovt-${i}`, name: `Bulk ${i}`, kind: 'bakery', lat: CBD.lat - 0.002 - i * 0.0004, lng: CBD.lng,
+    id: `ovt-${i}`, name: `Bulk ${i}`, kind: i < relief ? 'food-relief' : 'bakery', lat: CBD.lat - 0.002 - i * 0.0004, lng: CBD.lng,
     address: `${i} High St`, postcode: '3000', sourceDataset: 'meta', licence: 'CDLA-Permissive-2.0',
   })),
 }) as unknown as CellShard;
-const bulkSource = (count: number | null): BulkSource => ({
+const bulkSource = (count: number | null, relief = 0): BulkSource => ({
   manifest: async () => (count === null ? null : ({ release: RELEASE, cells: {} } as BulkManifest)),
-  cell: () => async (key) => (key === cellKey(CBD.lat, CBD.lng) ? shard(count ?? 0) : { release: RELEASE, places: [] }),
+  cell: () => async (key) => (key === cellKey(CBD.lat, CBD.lng) ? shard(count ?? 0, relief) : { release: RELEASE, places: [] }),
 });
 
 const census = (n: number, same = false): RegisterPlace[] => Array.from({ length: n }, (_, i) => ({
@@ -37,12 +37,12 @@ const census = (n: number, same = false): RegisterPlace[] => Array.from({ length
   address: `${i} Census St MELBOURNE`, postcode: '3000',
 }));
 
-async function open(opts: { n?: number; bulk?: number | null; typed?: string; empty?: boolean; noPosition?: boolean; register?: RegisterPlace[]; today?: string } = {}) {
+async function open(opts: { n?: number; bulk?: number | null; typed?: string; empty?: boolean; noPosition?: boolean; register?: RegisterPlace[]; today?: string; relief?: number } = {}) {
   const services = { ...createServices(), places: places(opts.empty ? 0 : (opts.n ?? 5)) };
   render(
     <ServicesProvider services={services}>
       <LocationProviderContext.Provider value={provider}>
-        <BulkSourceContext.Provider value={bulkSource(opts.bulk === undefined ? null : opts.bulk)}><Nearby today={opts.today ?? "2026-11-03"} register={opts.register ?? []} /></BulkSourceContext.Provider>
+        <BulkSourceContext.Provider value={bulkSource(opts.bulk === undefined ? null : opts.bulk, opts.relief)}><Nearby today={opts.today ?? "2026-11-03"} register={opts.register ?? []} /></BulkSourceContext.Provider>
       </LocationProviderContext.Provider>
     </ServicesProvider>,
   );
@@ -54,9 +54,12 @@ async function open(opts: { n?: number; bulk?: number | null; typed?: string; em
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
   }
 }
-const toMap = async () => { fireEvent.click(screen.getByRole('radio', { name: 'Map' })); return screen.findByRole('img', { name: /places near you/ }); };
+const toMap = async () => { fireEvent.click(screen.getByRole('radio', { name: 'Map' })); return screen.findByRole('img', { name: /places? near you/ }); };
+/** Zooms until no bubble is left, so a test can look at single marks. */
+const split = () => { for (let i = 0; i < 12 && document.querySelector('[data-dot="cluster"]'); i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' })); };
+const toSingles = async () => { const map = await toMap(); split(); return map; };
 const checkedDots = () => screen.getAllByRole('button').filter((b) => b.getAttribute('data-dot') === 'checked');
-const viewBox = () => screen.getByRole('img', { name: /places near you/ }).getAttribute('viewBox')!.split(' ').map(Number);
+const viewBox = () => screen.getByRole('img', { name: /places? near you/ }).getAttribute('viewBox')!.split(' ').map(Number);
 
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); });
 
@@ -65,7 +68,7 @@ describe('List | Map switch', () => {
     await open();
     expect(screen.getByRole('radio', { name: 'List' })).toBeChecked();
     expect(screen.getByRole('list', { name: 'Places near you' })).toBeInTheDocument();
-    expect(screen.queryByRole('img', { name: /places near you/ })).toBeNull();
+    expect(screen.queryByRole('img', { name: /places? near you/ })).toBeNull();
     await toMap();
     expect(screen.getByRole('radio', { name: 'Map' })).toBeChecked();
     expect(screen.queryByRole('list', { name: 'Places near you' })).toBeNull();
@@ -75,12 +78,12 @@ describe('List | Map switch', () => {
   it('has no switch and no map when nothing is found', async () => {
     await open({ empty: true });
     expect(screen.queryByRole('radiogroup')).toBeNull();
-    expect(screen.queryByRole('img', { name: /places near you/ })).toBeNull();
+    expect(screen.queryByRole('img', { name: /places? near you/ })).toBeNull();
   });
   it('shows no switch before there is a position', async () => {
     await open({ noPosition: true });
     expect(screen.queryByRole('radiogroup')).toBeNull();
-    expect(screen.queryByRole('img', { name: /places near you/ })).toBeNull();
+    expect(screen.queryByRole('img', { name: /places? near you/ })).toBeNull();
   });
 });
 
@@ -89,13 +92,14 @@ describe('map dots', () => {
     await open({ n: 5, bulk: 3 });
     const map = await toMap();
     expect(map).toHaveAccessibleName('8 places near you. You are here');
+    split();
     const dots = checkedDots();
     expect(dots.map((d) => d.getAttribute('aria-label')!.split(',')[0])).toEqual(['Place 00', 'Place 01', 'Place 02', 'Place 03', 'Place 04']);
     dots.forEach((d) => expect(d).toHaveAttribute('tabindex', '0'));
   });
   it('draws checked and not-checked differently: solid and focusable versus a hollow ring that is hidden from assistive tech', async () => {
     await open({ n: 2, bulk: 3 });
-    const map = await toMap();
+    const map = await toSingles();
     const rings = map.querySelectorAll('[data-dot="unchecked"]');
     expect(rings).toHaveLength(3);
     rings.forEach((r) => {
@@ -109,18 +113,18 @@ describe('map dots', () => {
   });
   it('follows the current filters', async () => {
     await open({ n: 6, bulk: 3 });
-    await toMap();
+    await toSingles();
     expect(checkedDots()).toHaveLength(6);
     fireEvent.click(screen.getByRole('radio', { name: 'List' }));
     fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Meals' }));
-    await toMap();
+    await toSingles();
     expect(checkedDots()).toHaveLength(3);
-    expect(screen.getByRole('img', { name: /places near you/ })).toHaveAccessibleName(/^3 places near you/);
+    expect(screen.getByRole('img', { name: /places? near you/ })).toHaveAccessibleName(/(^| of )3 places near you/);
   });
   it('caps not-checked dots to the nearest 300 but draws every checked dot', async () => {
     await open({ n: 14, bulk: 320 });
-    const map = await toMap();
+    const map = await toSingles();
     expect(checkedDots()).toHaveLength(14);
     fireEvent.click(screen.getByRole('button', { name: 'Whole map' }));
     expect(map.querySelectorAll('[data-dot="unchecked"]')).toHaveLength(0);
@@ -157,9 +161,11 @@ describe('local view', () => {
   it('draws the hollow rings for the not-checked tier inside the window, thick enough to read', async () => {
     await open({ n: 3, bulk: 6 });
     const map = await toMap();
+    const marks = [...map.ownerDocument.querySelectorAll('[data-dot]')];
+    marks.forEach((r) => expect(inWindow(map, r)).toBe(true));
+    split();
     const rings = [...map.querySelectorAll('[data-dot="unchecked"]')];
     expect(rings).toHaveLength(6);
-    rings.forEach((r) => expect(inWindow(map, r)).toBe(true));
     const w = viewBox()[2];
     const outline = rings[0].querySelector('path')!;
     expect(Number(outline.getAttribute('stroke-width')) / w).toBeGreaterThanOrEqual(0.004);
@@ -177,8 +183,9 @@ describe('your position', () => {
     const [outer, dot] = [...you.querySelectorAll('circle')];
     expect(dot).toHaveAttribute('fill', 'var(--accent)');
     expect(Number(outer.getAttribute('r'))).toBeGreaterThan(Number(dot.getAttribute('r')));
-    expect(Number(dot.getAttribute('r'))).toBeGreaterThan(Number(checkedDots()[0].getAttribute('data-r')));
     expect(inWindow(map, dot)).toBe(true);
+    split();
+    expect(Number(map.ownerDocument.querySelector('[data-testid="map-you"] circle:nth-of-type(2)')!.getAttribute('r'))).toBeGreaterThan(Number(checkedDots()[0].getAttribute('data-r')));
     // Later in document order than every checked dot and every ring, so it paints over them.
     const all = [...map.ownerDocument.querySelectorAll('[data-dot], [data-testid="map-you"]')];
     expect(all[all.length - 1]).toBe(you);
@@ -192,7 +199,7 @@ describe('your position', () => {
 describe('selecting a dot', () => {
   it('shows the name, distance and a Maps link that names the place only', async () => {
     await open({ n: 3 });
-    await toMap();
+    await toSingles();
     fireEvent.click(checkedDots()[1]);
     const link = screen.getByRole('link', { name: 'Open Place 01 in Maps' });
     const href = decodeURIComponent(link.getAttribute('href')!);
@@ -204,20 +211,20 @@ describe('selecting a dot', () => {
   });
   it('selects with the keyboard', async () => {
     await open({ n: 3 });
-    await toMap();
+    await toSingles();
     fireEvent.keyDown(checkedDots()[2], { key: 'Enter' });
     expect(screen.getByRole('link', { name: 'Open Place 02 in Maps' })).toBeInTheDocument();
   });
   it('a not-checked ring selects by click, with a Maps link but no Show in list', async () => {
     await open({ n: 2, bulk: 2 });
-    const map = await toMap();
+    const map = await toSingles();
     fireEvent.click(map.querySelector('[data-dot="unchecked"]')!);
     expect(screen.getByRole('link', { name: 'Open Bulk 0 in Maps' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Show in list' })).toBeNull();
   });
   it('Show in list switches to the list and focuses that row, even one past the first page', async () => {
     await open({ n: 15 });
-    await toMap();
+    await toSingles();
     fireEvent.click(checkedDots()[14]);
     fireEvent.click(screen.getByRole('button', { name: 'Show in list' }));
     expect(screen.getByRole('radio', { name: 'List' })).toBeChecked();
@@ -242,7 +249,7 @@ describe('zoom', () => {
     expect(viewBox()[2]).toBe(1000);
   });
   it('keeps dots the same size on screen: the radius shrinks with the window', async () => {
-    await open({ n: 4 });
+    await open({ n: 1 });
     await toMap();
     const r = () => Number(checkedDots()[0].getAttribute('data-r'));
     const before = r();
@@ -251,7 +258,7 @@ describe('zoom', () => {
     expect(r()).toBeLessThan(before);
   });
   it('arrow keys pan and + zooms when the map has focus', async () => {
-    await open({ n: 4 });
+    await open({ n: 1 });
     await toMap();
     fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
     const a = viewBox();
@@ -266,7 +273,7 @@ describe('council census dots', () => {
   const regDots = () => [...document.querySelectorAll('[data-dot="register"]')];
   it('draws an outline with a centre dot: a third look beside the filled and the outline marks, hidden from assistive tech and not focusable', async () => {
     await open({ n: 2, bulk: 2, register: census(3) });
-    const map = await toMap();
+    const map = await toSingles();
     const d = regDots();
     expect(d).toHaveLength(3);
     d.forEach((el) => {
@@ -279,11 +286,11 @@ describe('council census dots', () => {
     });
     expect(map.querySelector('[data-dot="unchecked"] circle')).toBeNull();
     expect(checkedDots()).toHaveLength(2);
-    expect(map).toHaveAccessibleName(/^7 places near you/);
+    expect(map).toHaveAccessibleName(/(^| of )7 places near you/);
   });
   it('shows name, tier and a Maps link on tap, with no Show in list', async () => {
     await open({ n: 1, register: census(2) });
-    await toMap();
+    await toSingles();
     fireEvent.click(regDots()[0]);
     expect(screen.getByRole('link', { name: 'Open Census 0 in Maps' })).toBeInTheDocument();
     expect(screen.getAllByText('Council census 2024, may have closed').length).toBeGreaterThan(0);
@@ -292,7 +299,7 @@ describe('council census dots', () => {
   });
   it('spreads tenancies that share one point so every dot stays separate and tappable', async () => {
     await open({ n: 1, register: census(6, true) });
-    await toMap();
+    await toSingles();
     const pts = regDots().map((el) => `${el.getAttribute('data-x')},${el.getAttribute('data-y')}`);
     expect(new Set(pts).size).toBe(6);
     fireEvent.click(regDots()[5]);
@@ -312,22 +319,78 @@ describe('council census dots', () => {
   });
   it('hides them under the same filters that hide the list tier, and keeps them under Cafes and takeaway', async () => {
     await open({ n: 3, register: census(3) });
-    await toMap();
+    await toSingles();
     expect(regDots()).toHaveLength(3);
     fireEvent.click(screen.getByRole('radio', { name: 'List' }));
     fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Walk in' }));
-    await toMap();
+    await toSingles();
     expect(regDots()).toHaveLength(0);
     fireEvent.click(screen.getByRole('radio', { name: 'List' }));
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Markets' }));
-    await toMap();
+    await toSingles();
     expect(regDots()).toHaveLength(0);
   });
   it('leaves them out once the register is more than a year old', async () => {
     await open({ n: 2, register: census(3), today: '2028-02-01' });
     await toMap();
     expect(regDots()).toHaveLength(0);
+  });
+});
+
+describe('clusters', () => {
+  const bubbles = () => [...document.querySelectorAll('[data-dot="cluster"]')];
+  const marks = () => document.querySelectorAll('[data-dot="checked"], [data-dot="unchecked"], [data-dot="register"]');
+  const counted = () => bubbles().reduce((n, b) => n + Number(b.getAttribute('data-count')), 0) + marks().length;
+
+  it('puts crowded places in a bubble that says how many and the cheapest group, as a button with a shape', async () => {
+    await open({ n: 6, bulk: 8 });
+    await toMap();
+    expect(bubbles().length).toBeGreaterThan(0);
+    expect(counted()).toBe(14);
+    const b = bubbles()[0];
+    expect(b).toHaveAttribute('role', 'button');
+    expect(b).toHaveAttribute('tabindex', '0');
+    expect(b.getAttribute('aria-label')).toMatch(/^\d+ places here, cheapest group: .+\. Zoom in$/);
+    expect(b.querySelector('text')!.textContent).toBe(b.getAttribute('data-count'));
+    expect(b.querySelector('path')).toHaveAttribute('fill', `var(--price-${b.getAttribute('data-price')})`);
+    // 44px across at the assumed 360px map width.
+    const hit = b.querySelector('circle')!;
+    expect(Number(hit.getAttribute('r')) / viewBox()[2] * 360).toBeCloseTo(22, 1);
+    expect(screen.getByText(/A number is several places/)).toBeVisible();
+  });
+  it('splits into single marks on zoom: a tap or Enter zooms closer, and at the closest zoom nothing is clustered', async () => {
+    await open({ n: 6 });
+    await toMap();
+    const before = viewBox()[2];
+    fireEvent.click(bubbles()[0]);
+    expect(viewBox()[2]).toBeLessThanOrEqual(before / 2 + 0.01);
+    expect(screen.getByRole('button', { name: 'Zoom in' })).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Whole map' }));
+    fireEvent.keyDown(bubbles()[0], { key: 'Enter' });
+    expect(viewBox()[2]).toBeLessThan(1000);
+    for (let i = 0; i < 10; i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    expect(bubbles()).toHaveLength(0);
+    expect(checkedDots()).toHaveLength(6);
+  });
+  it('never hides food support in a bubble: it is drawn on top, and stays on the whole map', async () => {
+    const support: RegisterPlace[] = [];
+    await open({ n: 4, bulk: 8, register: support, relief: 2 });
+    await toMap();
+    const free = () => [...document.querySelectorAll('[data-price="support"]:not([data-dot="cluster"])[data-dot]')];
+    expect(free()).toHaveLength(2);
+    const all = [...document.querySelectorAll('[data-dot]')];
+    const lastBubble = Math.max(...bubbles().map((b) => all.indexOf(b)));
+    free().forEach((f) => expect(all.indexOf(f)).toBeGreaterThan(lastBubble));
+    expect(bubbles().every((b) => b.getAttribute('data-price') !== 'support')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Whole map' }));
+    expect(free()).toHaveLength(2);
+  });
+  it('leaves the list as it was: every place is still listed', async () => {
+    await open({ n: 6 });
+    await toMap();
+    fireEvent.click(screen.getByRole('radio', { name: 'List' }));
+    expect(within(screen.getByRole('list', { name: 'Places near you' })).getAllByRole('listitem')).toHaveLength(6);
   });
 });

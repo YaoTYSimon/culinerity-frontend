@@ -6,4 +6,6 @@ export type LocationResult =
 /** Finds where the device is, once, when asked. Implemented in the web layer so the core stays platform-free. */
 export interface LocationProvider {
   locate(): Promise<LocationResult>;
+  /** Reports positions as the device moves, until the returned function is called. Absent where the platform cannot. */
+  watch?(on: (result: LocationResult) => void): () => void;
 }

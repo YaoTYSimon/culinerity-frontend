@@ -17,6 +17,7 @@ const VIEWS: Option<NearbyMode>[] = [
   { value: 'list', label: 'nearby.list', icon: <svg viewBox="0 0 24 24" {...ICON}><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg> },
   { value: 'map', label: 'nearby.map', icon: <svg viewBox="0 0 24 24" {...ICON}><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg> },
 ];
+const DIET_MODES: Option<'any' | 'all'>[] = [{ value: 'any', label: 'diet.any' }, { value: 'all', label: 'diet.allOf' }];
 const SORTS: Option<NearbySort>[] = [{ value: 'nearest', label: 'sort.nearest' }, { value: 'cheapest', label: 'sort.cheapest' }];
 
 /** Round pills that are a native radio group, so the arrow keys and a screen reader's "1 of 2" come free. */
@@ -46,4 +47,10 @@ export function NearbyViewSwitch({ value, onChange }: { value: NearbyMode; onCha
 export function NearbySortSwitch({ value, onChange }: { value: NearbySort; onChange: (v: NearbySort) => void }) {
   const t = useT();
   return <PillRadios name="nearby-sort" label={t('sort.label')} options={SORTS} value={value} onChange={onChange} />;
+}
+
+/** With two or more diets picked: any of them, or all of them. */
+export function DietModeSwitch({ all, onChange }: { all: boolean; onChange: (all: boolean) => void }) {
+  const t = useT();
+  return <PillRadios name="nearby-diet-mode" label={t('diet.mode')} options={DIET_MODES} value={all ? 'all' : 'any'} onChange={(v) => onChange(v === 'all')} />;
 }

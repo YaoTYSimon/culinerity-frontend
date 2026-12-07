@@ -1,13 +1,13 @@
-import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
-  MAP_COUNCILS, MAP_VIEWBOX, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomViewBox,
-  type MapDot, type PlaceKind, type PriceGroup, type RegisterId, type ViewBox,
+  MAP_COUNCILS, MAP_VIEWBOX, MIN_ZOOM_WIDTH, clusterDots, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox,
+  type DotCluster, type MapDot, type PlacedDot, type PlaceKind, type PriceGroup, type RegisterId, type ViewBox,
 } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { PillButton } from './PillButton';
-import { PriceKey, PriceLine, priceShape, type MarkTier } from './priceMarks';
+import { PriceLine, priceShape, type MarkTier } from './priceMarks';
 
 interface Props {
   /** The tier name of each register on the page, for the key and a tapped dot. */
@@ -15,8 +15,12 @@ interface Props {
   dots: MapDot[];
   /** The person's position, held by the page for this view only. The map keeps nothing. */
   origin: { lat: number; lng: number; label?: string };
+  /** The checked places the opening view is fitted to, nearest first: those before the price pills, so a tap on one does not move the map. */
+  frame: ReadonlyArray<{ lat: number; lng: number }>;
   /** Switch to the list and move focus to this checked place's row. */
   onShowInList: (placeId: string) => void;
+  /** "Follow me", where the platform can watch the position. `held`: a followed position is in use, so the frame stays put. */
+  follow?: { on: boolean; held: boolean; toggle: () => void };
 }
 
 // Sizes are fractions of the window width, so a dot is the same size on screen at every zoom.
@@ -27,6 +31,11 @@ const R_YOU = 0.02;
 const R_HIT = 0.062;
 const NEAREST = 25;
 const ZOOM_STEP = 0.6;
+// Clustering is in screen pixels. A bubble is a 44px target; the gap keeps two bubbles from overlapping.
+const CLUSTER_CELL_PX = 48;
+const CLUSTER_GAP_PX = 44;
+/** The map's width until it has been measured. */
+const DEFAULT_MAP_PX = 360;
 
 // Flat tones derived from the theme roles. Water is always the lighter, calmer tone and land the darker one:
 // on the dark themes water is the surface and land the background; on the light themes water is the background
@@ -75,36 +84,86 @@ function Swatch({ tier }: { tier: MarkTier }) {
   );
 }
 
-function MapButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+/** Several places: a round bubble with the count, carrying the mark of the cheapest group inside. `px` is one screen pixel. */
+function Bubble({ cluster, px, onOpen }: { cluster: DotCluster; px: number; onOpen: () => void }) {
+  const t = useT();
+  const { x, y, cheapest, dots } = cluster;
+  const n = dots.length;
+  const r = (n > 99 ? 19 : 16) * px;
   return (
-    <PillButton variant="surface" size="icon" aria-label={label} onClick={onClick}>
+    <g
+      data-dot="cluster" data-price={cheapest} data-count={n} data-x={x} data-y={y} role="button" tabIndex={0}
+      aria-label={t('map.cluster', { n, group: t(keyOf('price.group', cheapest)) })}
+      className="group pointer-events-auto cursor-pointer outline-none"
+      onClick={onOpen}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onOpen(); } }}
+    >
+      <circle cx={x} cy={y} r={22 * px} fill="transparent" />
+      <circle cx={x} cy={y} r={r + 4 * px} fill="none" stroke="var(--ink)" strokeWidth={2 * px} className="opacity-0 group-focus-visible:opacity-100" />
+      <circle cx={x} cy={y} r={r} fill="var(--ink)" stroke="var(--bg)" strokeWidth={2 * px} />
+      <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={13 * px} fontWeight={700} fill="var(--bg)">{n}</text>
+      <circle cx={x + r * 0.75} cy={y - r * 0.75} r={8.5 * px} fill="var(--bg)" />
+      <path d={priceShape(cheapest, x + r * 0.75, y - r * 0.75, 5 * px)} fill={`var(--price-${cheapest})`} />
+    </g>
+  );
+}
+
+function MapButton({ label, onClick, active, zoomIn, children }: { label: string; onClick: () => void; active?: boolean; zoomIn?: boolean; children: ReactNode }) {
+  return (
+    <PillButton variant={active ? 'primary' : 'surface'} size="icon" aria-label={label} data-zoom-in={zoomIn || undefined} onClick={onClick}>
       <svg viewBox="0 0 24 24" className="size-5" {...ICON}>{children}</svg>
     </PillButton>
   );
 }
 
 /** Greater Melbourne drawn on the device from a bundled outline: no tiles, no request to any host. */
-export function NearbyMap({ dots, origin, onShowInList, registerNames }: Props) {
+export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, follow }: Props) {
   const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
-  const checkedDots = useMemo(() => dots.filter((d) => d.checked), [dots]);
-  const uncheckedDots = useMemo(() => dots.filter((d) => d.tier === 'unchecked'), [dots]);
-  const registerDots = useMemo(() => dots.filter((d) => d.tier === 'register'), [dots]);
-  const registerIds = (['census', 'liquor'] as const).filter((id) => registerDots.some((d) => d.register === id));
-  // Tenancies in one building share a register point: fan each such group out (in dot radii), nearest first, so none hides another.
-  const registerFan = useMemo(() => {
+  const registerIds = (['census', 'liquor'] as const).filter((id) => dots.some((d) => d.register === id));
+  // Places at one point (tenancies in one building) fan out, in dot radii, so none hides another.
+  const fan = useMemo(() => {
     const groups = new Map<string, MapDot[]>();
-    for (const d of registerDots) groups.set(`${d.lat},${d.lng}`, [...(groups.get(`${d.lat},${d.lng}`) ?? []), d]);
+    for (const d of dots) groups.set(`${d.lat},${d.lng}`, [...(groups.get(`${d.lat},${d.lng}`) ?? []), d]);
     const out = new Map<string, { dx: number; dy: number }>();
     for (const g of groups.values()) fanOut(g.length).forEach((o, i) => out.set(g[i].id, o));
     return out;
-  }, [registerDots]);
-  const fit = useMemo(() => localViewBox(youOn ? origin : null, checkedDots, NEAREST), [checkedDots, origin, youOn]);
+  }, [dots]);
+  const fit = useMemo(() => localViewBox(youOn ? origin : null, frame, NEAREST), [frame, origin, youOn]);
   const fitKey = `${fit.x}|${fit.y}|${fit.w}`;
   const [moved, setMoved] = useState<{ key: string; vb: ViewBox } | null>(null);
-  const vb = moved && moved.key === fitKey ? moved.vb : fit;
+  // While a followed position is in use the frame is not refitted at each step; it pans only when You would leave it.
+  const held = follow?.held ?? false;
+  const key = held ? 'followed' : fitKey;
+  const lastVb = useRef<ViewBox | null>(null);
+  const vb = moved && moved.key === key ? moved.vb : (held && lastVb.current) || fit;
+  lastVb.current = vb;
+  useEffect(() => {
+    if (!held || !youOn) return;
+    const p = projectPoint(origin.lat, origin.lng);
+    const inset = (from: number, size: number, at: number) => at > from + size * 0.15 && at < from + size * 0.85;
+    const seen = inset(vb.x, vb.w, p.x) && inset(vb.y, vb.h, p.y);
+    setMoved({ key: 'followed', vb: seen ? vb : panViewBox(vb, p.x - vb.x - vb.w / 2, p.y - vb.y - vb.h / 2) });
+    // Only a new position moves the frame, never the person's own panning and zooming.
+  }, [held, origin]);
   const [pickedId, setPickedId] = useState<string | null>(null);
   const picked = dots.find((d) => d.id === pickedId) ?? null;
+  const mapBox = useRef<HTMLDivElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
+  const [mapPx, setMapPx] = useState(DEFAULT_MAP_PX);
+  useLayoutEffect(() => {
+    const el = mapBox.current;
+    if (!el) return;
+    const measure = () => {
+      const { width, height } = el.getBoundingClientRect();
+      setMapPx(Math.min(width, height * (MAP_VIEWBOX.w / MAP_VIEWBOX.h)) || DEFAULT_MAP_PX);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const drag = useRef<{ x: number; y: number; vb: ViewBox; far: boolean } | null>(null);
   const wasDrag = useRef(false);
 
@@ -113,7 +172,7 @@ export function NearbyMap({ dots, origin, onShowInList, registerNames }: Props) 
     [],
   );
 
-  const set = (next: ViewBox) => setMoved({ key: fitKey, vb: next });
+  const set = (next: ViewBox) => setMoved({ key, vb: next });
   const zoom = (f: number) => set(zoomViewBox(vb, f));
   const pan = (fx: number, fy: number) => set(panViewBox(vb, vb.w * fx, vb.h * fy));
 
@@ -153,19 +212,73 @@ export function NearbyMap({ dots, origin, onShowInList, registerNames }: Props) 
   const you = youOn ? `. ${origin.label ? t('map.youHereMiddle', { label: origin.label }) : t('map.youHere')}` : '';
   const viewBox = `${vb.x} ${vb.y} ${vb.w} ${vb.h}`;
   const you2 = youOn ? projectPoint(origin.lat, origin.lng) : null;
-  const rC = dotRadius(vb, R_CHECKED);
-  const rU = dotRadius(vb, R_UNCHECKED);
-  const rR = dotRadius(vb, R_REGISTER);
   const rY = dotRadius(vb, R_YOU);
   const line = dotRadius(vb, 0.003);
   const ringLine = dotRadius(vb, 0.005);
   const rings = ringsVisible(vb);
   const fs = dotRadius(vb, 0.032);
+  const radius = { checked: dotRadius(vb, R_CHECKED), unchecked: dotRadius(vb, R_UNCHECKED), register: dotRadius(vb, R_REGISTER) };
+  const rC = radius.checked;
+  const px = vb.w / mapPx;
+  const clustering = vb.w > MIN_ZOOM_WIDTH;
+  // Food support is drawn at every zoom; other not-checked places only once the frame is close enough to read them.
+  const placed = useMemo(
+    () => dots.filter((d) => d.checked || rings || d.price.group === 'support').map((d): PlacedDot => ({ ...projectPoint(d.lat, d.lng), dot: d })),
+    [dots, rings],
+  );
+  const { clusters, singles } = useMemo(
+    () => (clustering ? clusterDots(placed, CLUSTER_CELL_PX * px, CLUSTER_GAP_PX * px, pickedId ?? undefined, youOn ? [projectPoint(origin.lat, origin.lng)] : []) : { clusters: [] as DotCluster[], singles: placed }),
+    [placed, clustering, px, pickedId, youOn, origin],
+  );
+  /** Where a single mark is drawn. */
+  const spot = (d: MapDot, p: { x: number; y: number }) => {
+    const o = fan.get(d.id) ?? { dx: 0, dy: 0 };
+    return { x: p.x + o.dx * radius[d.tier], y: p.y + o.dy * radius[d.tier] };
+  };
+  const onTop = singles.filter((s) => s.dot.price.group === 'support').sort((a, b) => b.dot.metres - a.dot.metres);
+  const below = singles.filter((s) => s.dot.price.group !== 'support');
+
+  const openCluster = (c: DotCluster) => {
+    if (wasDrag.current) return;
+    set(zoomToDots(vb, c.dots));
+    // The bubble is about to go: keep the keyboard on the map.
+    controls.current?.querySelector<HTMLButtonElement>('[data-zoom-in]')?.focus();
+  };
+  const checkedMark = ({ dot: d, ...p }: PlacedDot) => {
+    const { x, y } = spot(d, p);
+    const label = `${d.name}, ${t(keyOf('price.group', d.price.group))}, ${distanceText(t, d.metres)}`;
+    return (
+      <g
+        key={d.id} data-dot="checked" data-price={d.price.group} data-x={x} data-y={y} data-r={rC} role="button" tabIndex={0} aria-label={label} aria-pressed={pickedId === d.id}
+        className="group pointer-events-auto cursor-pointer outline-none"
+        onClick={() => setPickedId(d.id)}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setPickedId(d.id); } }}
+      >
+        <circle cx={x} cy={y} r={dotRadius(vb, R_HIT)} fill="transparent" />
+        <circle cx={x} cy={y} r={rC * 2} fill="none" stroke="var(--ink)" strokeWidth={line * 1.5} className="opacity-0 group-focus-visible:opacity-100" />
+        <Mark group={d.price.group} tier="checked" x={x} y={y} r={rC} line={line} />
+      </g>
+    );
+  };
+  /** A not-checked or register mark: pointer only, hidden from assistive tech (the list has them). */
+  const ringMark = ({ dot: d, ...p }: PlacedDot) => {
+    const { x, y } = spot(d, p);
+    return (
+      <g
+        key={d.id} data-dot={d.tier} data-price={d.price.group} data-x={x} data-y={y} data-r={radius[d.tier]} aria-hidden="true"
+        className="pointer-events-auto"
+        onClick={() => { if (!wasDrag.current) setPickedId(d.id); }}
+      >
+        <Mark group={d.price.group} tier={d.tier} x={x} y={y} r={radius[d.tier]} line={ringLine} />
+      </g>
+    );
+  };
 
   return (
     <div className="grid gap-3">
       <div onKeyDown={onKeyDown} className="relative">
         <div
+          ref={mapBox}
           className="relative mx-auto max-h-[70vh] w-full touch-pan-y overflow-hidden rounded-[2rem] select-none"
           style={{ ...TONES, aspectRatio: `${MAP_VIEWBOX.w} / ${MAP_VIEWBOX.h}`, background: 'var(--map-water)', cursor: 'grab' }}
           onPointerDown={onPointerDown}
@@ -176,56 +289,18 @@ export function NearbyMap({ dots, origin, onShowInList, registerNames }: Props) 
         >
           <svg role="img" aria-label={places + you} viewBox={viewBox} className="absolute inset-0 size-full">
             {councils}
-            {rings && uncheckedDots.map((d) => {
-              const { x, y } = projectPoint(d.lat, d.lng);
-              return (
-                <g
-                  key={d.id} data-dot="unchecked" data-price={d.price.group} data-x={x} data-y={y} data-r={rU} aria-hidden="true"
-                  onClick={() => { if (!wasDrag.current) setPickedId(d.id); }}
-                >
-                  <Mark group={d.price.group} tier="unchecked" x={x} y={y} r={rU} line={ringLine} />
-                </g>
-              );
-            })}
-            {rings && registerDots.map((d) => {
-              const p = projectPoint(d.lat, d.lng);
-              const o = registerFan.get(d.id) ?? { dx: 0, dy: 0 };
-              const x = p.x + o.dx * rR;
-              const y = p.y + o.dy * rR;
-              return (
-                <g
-                  key={d.id} data-dot="register" data-price={d.price.group} data-x={x} data-y={y} data-r={rR} aria-hidden="true"
-                  onClick={() => { if (!wasDrag.current) setPickedId(d.id); }}
-                >
-                  <Mark group={d.price.group} tier="register" x={x} y={y} r={rR} line={ringLine} />
-                </g>
-              );
-            })}
+            {below.filter((s) => !s.dot.checked).map(ringMark)}
             {picked && (() => {
-              const base = projectPoint(picked.lat, picked.lng);
-              const o = registerFan.get(picked.id) ?? { dx: 0, dy: 0 };
-              const x = base.x + o.dx * rR;
-              const y = base.y + o.dy * rR;
+              const { x, y } = spot(picked, projectPoint(picked.lat, picked.lng));
               return <circle data-testid="map-selected" cx={x} cy={y} r={rC * 2} fill="none" stroke="var(--ink)" strokeWidth={line * 1.5} aria-hidden="true" />;
             })()}
           </svg>
           <svg role="group" aria-label={t('map.places')} viewBox={viewBox} className="pointer-events-none absolute inset-0 size-full">
-            {checkedDots.map((d) => {
-              const { x, y } = projectPoint(d.lat, d.lng);
-              const label = `${d.name}, ${t(keyOf('price.group', d.price.group))}, ${distanceText(t, d.metres)}`;
-              return (
-                <g
-                  key={d.id} data-dot="checked" data-price={d.price.group} data-x={x} data-y={y} data-r={rC} role="button" tabIndex={0} aria-label={label} aria-pressed={pickedId === d.id}
-                  className="group pointer-events-auto cursor-pointer outline-none"
-                  onClick={() => setPickedId(d.id)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setPickedId(d.id); } }}
-                >
-                  <circle cx={x} cy={y} r={dotRadius(vb, R_HIT)} fill="transparent" />
-                  <circle cx={x} cy={y} r={rC * 2} fill="none" stroke="var(--ink)" strokeWidth={line * 1.5} className="opacity-0 group-focus-visible:opacity-100" />
-                  <Mark group={d.price.group} tier="checked" x={x} y={y} r={rC} line={line} />
-                </g>
-              );
-            })}
+            {[
+              ...below.filter((s) => s.dot.checked).map((s) => ({ metres: s.dot.metres, el: checkedMark(s) })),
+              ...clusters.map((c) => ({ metres: c.metres, el: <Bubble key={`cluster-${c.dots[0].id}`} cluster={c} px={px} onOpen={() => openCluster(c)} /> })),
+            ].sort((a, b) => a.metres - b.metres).map((x) => x.el)}
+            {onTop.map((s) => (s.dot.checked ? checkedMark(s) : ringMark(s)))}
             {you2 && (
               <g data-testid="map-you" aria-hidden="true">
                 <circle cx={you2.x} cy={you2.y} r={rY * 1.9} fill="none" stroke="var(--ink)" strokeWidth={ringLine} />
@@ -240,20 +315,25 @@ export function NearbyMap({ dots, origin, onShowInList, registerNames }: Props) 
             )}
           </svg>
         </div>
-        <div className="absolute end-3 bottom-3 grid gap-2">
-          <MapButton label={t('map.zoomIn')} onClick={() => zoom(ZOOM_STEP)}><path d="M12 5v14M5 12h14" /></MapButton>
+        <div ref={controls} className="absolute end-3 bottom-3 grid gap-2">
+          {follow && (
+            <MapButton label={t(follow.on ? 'follow.stopLabel' : 'follow.start')} active={follow.on} onClick={follow.toggle}>
+              {follow.on ? <rect x="7" y="7" width="10" height="10" rx="2" /> : <><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="1.5" /></>}
+            </MapButton>
+          )}
+          <MapButton zoomIn label={t('map.zoomIn')} onClick={() => zoom(ZOOM_STEP)}><path d="M12 5v14M5 12h14" /></MapButton>
           <MapButton label={t('map.zoomOut')} onClick={() => zoom(1 / ZOOM_STEP)}><path d="M5 12h14" /></MapButton>
           <MapButton label={t('map.whole')} onClick={() => set({ ...MAP_VIEWBOX })}><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></MapButton>
         </div>
       </div>
 
+      {clusters.length > 0 && <p className="text-sm text-muted">{t('map.clusterKey')}</p>}
+
       <ul aria-label={t('map.legend')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-        {checkedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="checked" />{t('map.places')}</li>}
-        {uncheckedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="unchecked" />{t('map.notChecked')}</li>}
+        {dots.some((d) => d.tier === 'checked') && <li className="flex items-center gap-1.5"><Swatch tier="checked" />{t('map.places')}</li>}
+        {dots.some((d) => d.tier === 'unchecked') && <li className="flex items-center gap-1.5"><Swatch tier="unchecked" />{t('map.notChecked')}</li>}
         {registerIds.map((id) => <li key={id} className="flex items-center gap-1.5"><Swatch tier="register" />{registerNames[id]}</li>)}
       </ul>
-
-      <PriceKey compact />
 
       <div aria-live="polite" className="empty:hidden">
         {picked && (
