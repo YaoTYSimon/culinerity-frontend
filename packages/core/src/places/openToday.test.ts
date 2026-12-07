@@ -142,8 +142,9 @@ describe('listedOpenOn: doubt means not open (review of 2026-12-07)', () => {
   it('a day that only offers a cuppa is not a food day', () => {
     expect(real('olive-way-brunswick', '2026-12-10')).toBe(false);
     expect(real('olive-way-brunswick', '2026-12-08')).toBe(true);
-    expect(real('salvation-army-ferntree-gully-mini-market', '2026-12-08')).toBe(false);
-    expect(real('salvation-army-ferntree-gully-mini-market', '2026-12-09')).toBe(true);
+    // January dates: the Knox holiday flyer has it closed until 13 January 2027.
+    expect(real('salvation-army-ferntree-gully-mini-market', '2027-01-19')).toBe(false);
+    expect(real('salvation-army-ferntree-gully-mini-market', '2027-01-20')).toBe(true);
     expect(real('cranbourne-food-truck', '2026-12-10')).toBe(true);
   });
 
