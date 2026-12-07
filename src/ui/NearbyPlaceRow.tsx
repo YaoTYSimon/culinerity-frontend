@@ -1,11 +1,12 @@
 import { useId, useState } from 'react';
-import { activeNotices, latestNoteFor, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
-import { distanceText, priceText, shortDate } from '../i18n/format';
+import { activeNotices, dietEvidence, latestNoteFor, priceGroupOf, withFreshPrices, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { distanceText, shortDate } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { ExternalLink } from './ExternalLink';
 import { NearbyMapsLink } from './NearbyMapsLink';
+import { DietNamed, PriceLine } from './priceMarks';
 import { DietList, IdNeeded, LatestNote, NoteControl } from './NearbyRelief';
-import { AccessGlyph, Chevron, ClockGlyph, FitGlyph, KindGlyph, PriceDots, WarnGlyph } from './placeIcons';
+import { AccessGlyph, Chevron, ClockGlyph, FitGlyph, KindGlyph, WarnGlyph } from './placeIcons';
 
 export const KIND: Record<PlaceKind, string> = {
   market: 'Market',
@@ -59,15 +60,20 @@ interface RowProps {
   notes?: PlaceNote[];
   onNotesChange?: (next: PlaceNote[]) => void;
   newId?: () => string;
+  /** A diet filter is on, so the row also says what the place's own page states. */
+  showDiet?: boolean;
 }
 
-export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesChange, newId }: RowProps) {
+export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesChange, newId, showDiet }: RowProps) {
   const t = useT();
   const Heading = level === 3 ? 'h3' : 'h2';
   const { place: p, metres } = item;
   const now = today ?? melbourneToday();
   const notices = activeNotices(p, now);
   const priceState = p.prices ? pricesState(p.prices, now) : 'hidden';
+  const price = priceGroupOf(withFreshPrices(p, now));
+  const diet = dietEvidence(p);
+  const cost = price.group === 'support' && p.priceBasis === 'stated' ? (p.priceBand === 'free' ? 'free' : 'low') : undefined;
   const myNote = latestNoteFor(notes, p.id);
   const canNote = !!onNotesChange && NOTE_KINDS.has(p.kind);
   const soon = notices.find((n) => endsSoon(n, now));
@@ -85,8 +91,12 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
         </div>
         <NearbyMapsLink name={p.name} address={p.address} compact />
       </div>
+      <PriceLine info={price} cost={cost} />
+      <DietNamed tags={diet.named} />
+      {showDiet && diet.stated.length > 0 && (
+        <p className="text-sm"><span className="text-muted">{t('diet.stated')}</span> <span className="font-semibold">{diet.stated.map((d) => t(keyOf('filter.diet', d))).join(', ')}</span></p>
+      )}
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
-        <span className="inline-flex items-center gap-1.5"><PriceDots band={p.priceBand} />{priceText(t, p)}</span>
         {p.fit.map((f) => <span key={f} className="inline-flex items-center gap-1"><FitGlyph fit={f} />{t(keyOf('place.fit', f))}</span>)}
         <span className="inline-flex items-center gap-1"><AccessGlyph access={p.access} />{t(keyOf('place.access', p.access))}</span>
         {p.idNeeded && <IdNeeded />}

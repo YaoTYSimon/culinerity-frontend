@@ -1,4 +1,4 @@
-import type { BulkKind, DietTag, PlaceAccess, PlaceNoteKind, PlaceFit, PlaceKind, PriceBand } from '@culinerity/core';
+import type { BulkKind, DietTag, PlaceAccess, PlaceNoteKind, PlaceFit, PlaceKind } from '@culinerity/core';
 
 const SVG = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 
@@ -53,16 +53,6 @@ export const IdGlyph = () => <Icon d="M3 6h18v12H3zM8.5 10.5v.01M6 16c.5-1.5 1.5
 export const ClockGlyph = () => <Icon d="M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" className="size-4" />;
 export const PinGlyph = () => <Icon d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11zM12 12.5v.01" />;
 export const WarnGlyph = () => <Icon d="M12 4l9 16H3zM12 10v4M12 17v.01" className="size-4" />;
-
-/** Four steps of cost as dots: free has none filled, pricier has three. The words beside it carry the meaning. */
-export function PriceDots({ band }: { band: PriceBand }) {
-  const filled = { free: 0, budget: 1, mid: 2, pricier: 3 }[band];
-  return (
-    <span aria-hidden="true" className="inline-flex gap-0.5">
-      {[0, 1, 2].map((i) => <span key={i} className={`size-2 rounded-full ${i < filled ? 'bg-ink' : 'bg-muted opacity-40'}`} />)}
-    </span>
-  );
-}
 
 export const Chevron = ({ open }: { open: boolean }) => (
   <svg viewBox="0 0 16 16" aria-hidden="true" className={`size-4 motion-safe:transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

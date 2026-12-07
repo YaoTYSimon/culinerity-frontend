@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  NO_FILTERS, buildMapDots, centroidTable, coverage, hasActiveFilters, rankPlaces, rankRegister, registerPlaces, registerStaleness, runningPlaces, rankSentence,
-  type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
+  NO_FILTERS, buildMapDots, centroidTable, coverage, dietTagsFromRules, hasActiveFilters, rankPlaces, rankRegister, registerPlaces, registerStaleness, runningPlaces, rankSentence,
+  sortCheapest, withFreshPrices, type DietRule, type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
@@ -15,9 +15,10 @@ import { originPhrase, useOrigin } from './useOrigin';
 import { NearbyFilters } from './NearbyFilters';
 import { NearbyMap } from './NearbyMap';
 import { NearbyPlaceRow, melbourneToday, nearbyRowId } from './NearbyPlaceRow';
-import { NearbyViewSwitch, type NearbyMode } from './NearbyViewSwitch';
+import { NearbySortSwitch, NearbyViewSwitch, type NearbyMode, type NearbySort } from './NearbyViewSwitch';
 import { PageHeader } from './PageHeader';
 import { PillButton } from './PillButton';
+import { PriceKey } from './priceMarks';
 import { bulkView } from './bulkView';
 import { useBulkPlaces } from './useBulkPlaces';
 import type { View } from './views';
@@ -47,9 +48,11 @@ interface Props {
   onNotesChange?: (next: PlaceNote[]) => void;
   /** The council census places. The bundled register by default; tests give their own. */
   register?: readonly RegisterPlace[];
+  /** The person's food rules from My food, on this device. Only used when they tap "Use my food rules". */
+  foodRules?: readonly DietRule[];
 }
 
-export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, onNotesChange, register: registerSource }: Props) {
+export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, onNotesChange, register: registerSource, foodRules }: Props) {
   const t = useT();
   const { places: source } = useServices();
   const bulkSource = useBulkSource();
@@ -59,7 +62,9 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
   const [sources, setSources] = useState<PlaceSourceRecord[]>([]);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  // Filters (a diet can say a person's religion) and sort live in memory only: never stored, never in the URL.
   const [filter, setFilter] = useState<PlaceFilters>(NO_FILTERS);
+  const [sort, setSort] = useState<NearbySort>('nearest');
   const [shown, setShown] = useState(PAGE);
   const [mode, setMode] = useState<NearbyMode>('list');
   const [focusRow, setFocusRow] = useState<string | null>(null);
@@ -77,7 +82,10 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
   useEffect(() => { setShown(PAGE); }, [origin]);
 
   // A place whose source-stated end date has passed is never listed as open.
-  const running = useMemo(() => (places ? runningPlaces(places, today ?? melbourneToday()) : null), [places, today]);
+  const running = useMemo(() => {
+    const day = today ?? melbourneToday();
+    return places ? runningPlaces(places, day).map((p) => withFreshPrices(p, day)) : null;
+  }, [places, today]);
 
   const view = useMemo(() => {
     if (!origin || !running) return null;
@@ -107,13 +115,32 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
 
   const dietCount = useMemo(() => (running ? running.filter((p) => p.diet).length : 0), [running]);
   const rows = view?.rows ?? [];
+  const cheapest = sort === 'cheapest';
+  // Cheapest first keeps to 10 km (or the closest few the view fell back to), so a free meal across town is not on top.
+  const listRows = useMemo(() => {
+    const all = view?.rows ?? [];
+    if (!cheapest) return all;
+    return sortCheapest(view?.paged ? all.filter((r) => r.metres < NEAR_M) : all, (r) => r.place, (r) => r.metres);
+  }, [view, cheapest]);
+  // The three tier sections stay; each is sorted inside itself.
+  const bulkList = useMemo(
+    () => (cheapest && bulk.mode === 'shown' ? { ...bulk, ranked: sortCheapest(bulk.ranked, (r) => r.place, (r) => r.distanceM) } : bulk),
+    [bulk, cheapest],
+  );
+  const registerList = useMemo(() => (cheapest ? sortCheapest(register.rows, (r) => r.place, (r) => r.distanceM) : register.rows), [register, cheapest]);
+  const myDiet = useMemo(() => dietTagsFromRules(foodRules ?? []), [foodRules]);
   const filtering = hasActiveFilters(filter);
   const nothing = filtering && rows.length === 0 && (bulk.mode !== 'shown' || bulk.ranked.length === 0) && register.rows.length === 0;
-  const visible = view?.paged ? rows.slice(0, shown) : rows;
+  const visible = view?.paged ? listRows.slice(0, shown) : listRows;
   const dots = useMemo(() => buildMapDots(rows, bulk.mode === 'shown' ? bulk.ranked : [], undefined, register.rows), [rows, bulk, register]);
   const mapOn = mode === 'map' && dots.length > 0;
   const showInList = (id: string) => {
-    const at = rows.findIndex((r) => r.place.id === id);
+    let at = listRows.findIndex((r) => r.place.id === id);
+    // A dot beyond the cheapest-first radius is only in the nearest-first list.
+    if (at < 0 && cheapest) {
+      setSort('nearest');
+      at = rows.findIndex((r) => r.place.id === id);
+    }
     if (view?.paged && at >= 0) setShown((n) => Math.max(n, at + 1));
     setMode('list');
     setFocusRow(id);
@@ -153,11 +180,24 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
             value={filter}
             onChange={(v) => { setFilter(v); setShown(PAGE); }}
             onClear={() => { setFilter(NO_FILTERS); setShown(PAGE); }}
-            status={<LiveCount text={nothing ? t('nearby.nothing') : t('nearby.count', { n: rows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '') + (register.rows.length > 0 ? `, ${t('nearby.register', { n: register.rows.length })}` : '')} />}
+            myDiet={myDiet}
+            status={<LiveCount text={nothing ? t('nearby.nothing') : t('nearby.count', { n: listRows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '') + (register.rows.length > 0 ? `, ${t('nearby.register', { n: register.rows.length })}` : '')} />}
           />
-          {filter.diet.length > 0 && <p className="text-sm text-pretty text-muted">{t('nearby.dietNote', { n: dietCount, total: running?.length ?? 0 })}</p>}
+          {filter.diet.length > 0 && (
+            <div className="grid gap-1 text-sm text-pretty">
+              <p className="font-semibold">{t('diet.ask')}</p>
+              <p className="text-muted">{t('nearby.dietNote', { n: dietCount, total: running?.length ?? 0 })}</p>
+            </div>
+          )}
           {origin.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
           {dots.length > 0 && <NearbyViewSwitch value={mapOn ? 'map' : 'list'} onChange={setMode} />}
+          {!mapOn && dots.length > 0 && (
+            <>
+              <NearbySortSwitch value={sort} onChange={(v) => { setSort(v); setShown(PAGE); }} />
+              {cheapest && <p className="text-sm font-semibold">{t('sort.within')}</p>}
+              <Disclosure summary={t('key.title')}><div className="pb-2"><PriceKey /></div></Disclosure>
+            </>
+          )}
           {mapOn && origin && <NearbyMap dots={dots} origin={origin} onShowInList={showInList} />}
           {mapOn && (register.old || (bulk.mode === 'shown' && bulk.old)) && <p className="text-base font-semibold text-pretty">{t('bulk.old')}</p>}
           {!mapOn && tiered && rows.length > 0 && <h2 className="mt-2 font-display text-2xl leading-tight font-bold text-balance">{t('nearby.checkedTier')}</h2>}
@@ -165,16 +205,16 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
           {!mapOn && rows.length > 0 && (
             <>
               <ul aria-label={t('nearby.listLabel')} className="grid gap-7">
-                {visible.map((r) => <NearbyPlaceRow key={r.place.id} item={r} level={tiered ? 3 : 2} source={sourceById.get(r.place.sourceId)} notes={placeNotes} onNotesChange={onNotesChange} />)}
+                {visible.map((r) => <NearbyPlaceRow key={r.place.id} item={r} showDiet={filter.diet.length > 0} level={tiered ? 3 : 2} source={sourceById.get(r.place.sourceId)} notes={placeNotes} onNotesChange={onNotesChange} />)}
               </ul>
-              {view?.paged && visible.length < rows.length && (
+              {view?.paged && visible.length < listRows.length && (
                 <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
               )}
               <p className="text-sm text-muted">{t('nearby.straight')}</p>
             </>
           )}
-          {!mapOn && <div className={tiered ? 'mt-8' : undefined}><NearbyBulk view={bulk} /></div>}
-          {!mapOn && <NearbyRegister rows={register.rows} old={register.old} />}
+          {!mapOn && <div className={tiered ? 'mt-8' : undefined}><NearbyBulk view={bulkList} /></div>}
+          {!mapOn && <NearbyRegister rows={registerList} old={register.old} />}
         </div>
       )}
 
@@ -182,7 +222,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
         <Disclosure summary={t('nearby.aboutList')}>
           <div className="grid gap-1 pb-2 text-sm text-pretty text-muted">
             <p>{t('nearby.aboutCount', { n: stats.count })}</p>
-            <p>{rankSentence(score)}</p>
+            <p>{cheapest ? t('key.order') : rankSentence(score)}</p>
           </div>
         </Disclosure>
       )}

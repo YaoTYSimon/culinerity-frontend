@@ -1,10 +1,11 @@
 import { createElement, useId, useState } from 'react';
-import { bulkKindLabel, type RankedBulk } from '@culinerity/core';
+import { bulkKindLabel, dietNamedIn, priceGroupOf, type RankedBulk } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { useT } from '../i18n/I18nProvider';
 import { REPORT_PROBLEM_CONTACT, reportProblemHref } from '../content/reportProblem';
 import { ExternalLink } from './ExternalLink';
 import { NearbyMapsLink } from './NearbyMapsLink';
+import { DietNamed, PriceLine } from './priceMarks';
 import { BulkKindGlyph, Chevron } from './placeIcons';
 
 /** A site address that is safe to link: http or https only, shown as its host name. */
@@ -22,7 +23,7 @@ function siteHost(url: string | undefined): { href: string; host: string } | nul
  * One not-checked place, short: name, kind icon, postcode and distance, and a round Maps button. The group says once
  * that hours and prices are not checked; the address, website and Report a problem sit behind Details.
  */
-export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, level = 3, showDetails }: { item: RankedBulk; reportContact?: string; level?: 3 | 4; showDetails?: boolean }) {
+export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, level = 3, showDetails, showPrice }: { item: RankedBulk; reportContact?: string; level?: 3 | 4; showDetails?: boolean; showPrice?: boolean }) {
   const t = useT();
   const { place: p, distanceM } = item;
   const report = reportProblemHref(p, reportContact);
@@ -46,6 +47,8 @@ export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, le
         </div>
         <NearbyMapsLink name={p.name} address={p.address} compact />
       </div>
+      {showPrice && <PriceLine info={priceGroupOf(p)} tier="unchecked" />}
+      <DietNamed tags={dietNamedIn(p.name)} />
       {hasDetails && (
         <>
           {!controlled && <button

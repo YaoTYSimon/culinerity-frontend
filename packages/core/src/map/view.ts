@@ -1,4 +1,5 @@
 /** Pure helpers for the Nearby map: which dots to draw, and zooming and panning the viewBox. Platform-free. */
+import { priceGroupOf, type PriceInfo } from '../places/priceGroup';
 import type { PlaceKind } from '../places/types';
 import type { RankedBulk } from '../places/bulk';
 import type { RankedPlace } from '../places/rank';
@@ -9,7 +10,7 @@ export interface MapDot {
   id: string;
   /** Checked by us (solid dot, can be focused) or not checked (small ring, decoration). The register tier is not checked. */
   checked: boolean;
-  /** Which tier the dot is from: solid dot, hollow ring, or the council census diamond. */
+  /** Which tier the dot is from: filled mark, outline, or outline with a centre dot (council census). */
   tier: 'checked' | 'unchecked' | 'register';
   name: string;
   address: string;
@@ -18,6 +19,8 @@ export interface MapDot {
   metres: number;
   /** Checked and register places have a kind; not-checked places do not. */
   kind?: PlaceKind;
+  /** Colour and shape of the mark; the tier decides whether it is filled, outlined or outlined with a centre dot. */
+  price: PriceInfo;
 }
 
 /** Not-checked dots drawn at most, nearest first, so a dense area stays quick. Checked dots are never capped. */
@@ -32,18 +35,18 @@ export const MAX_REGISTER_DOTS = 300;
 export function buildMapDots(checked: readonly RankedPlace[], unchecked: readonly RankedBulk[], cap = MAX_UNCHECKED_DOTS, register: readonly RankedRegister[] = [], registerCap = MAX_REGISTER_DOTS): MapDot[] {
   const solid = checked
     .filter((r) => isInsideMap(r.place.lat, r.place.lng))
-    .map((r): MapDot => ({ id: r.place.id, checked: true, tier: 'checked', name: r.place.name, address: r.place.address, lat: r.place.lat, lng: r.place.lng, metres: r.metres, kind: r.place.kind }))
+    .map((r): MapDot => ({ id: r.place.id, checked: true, tier: 'checked', name: r.place.name, address: r.place.address, lat: r.place.lat, lng: r.place.lng, metres: r.metres, kind: r.place.kind, price: priceGroupOf(r.place) }))
     .sort((a, b) => a.metres - b.metres);
   const rings = unchecked
     .filter((r) => isInsideMap(r.place.lat, r.place.lng))
-    .map((r): MapDot => ({ id: r.place.id, checked: false, tier: 'unchecked', name: r.place.name, address: r.place.address, lat: r.place.lat, lng: r.place.lng, metres: r.distanceM }))
+    .map((r): MapDot => ({ id: r.place.id, checked: false, tier: 'unchecked', name: r.place.name, address: r.place.address, lat: r.place.lat, lng: r.place.lng, metres: r.distanceM, price: priceGroupOf(r.place) }))
     .sort((a, b) => a.metres - b.metres)
     .slice(0, Math.max(0, cap));
   const census = register
     .filter((r) => isInsideMap(r.place.lat, r.place.lng))
     .map((r): MapDot => ({
       id: r.place.id, checked: false, tier: 'register', name: r.place.name, address: `${r.place.address} ${r.place.postcode}`,
-      lat: r.place.lat, lng: r.place.lng, metres: r.distanceM, kind: r.place.kind,
+      lat: r.place.lat, lng: r.place.lng, metres: r.distanceM, kind: r.place.kind, price: priceGroupOf(r.place),
     }))
     .sort((a, b) => a.metres - b.metres || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     .slice(0, Math.max(0, registerCap));

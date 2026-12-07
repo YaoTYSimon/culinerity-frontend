@@ -32,13 +32,23 @@ describe('rankRegister', () => {
     expect(r.map((x) => x.place.id)).toEqual(['clue-1-1', 'clue-2-1']);
     expect(r.every((x) => x.distanceM <= REGISTER_RADIUS_M)).toBe(true);
   });
-  it('is left out by Cost, Access, Food and Checked only pills, and by a Type pick that is not eateries', () => {
-    expect(rankRegister([near], CBD, { ...NO_FILTERS, cost: ['free'] })).toEqual([]);
+  it('is left out by Access, Food and Checked only pills, and by a Type pick that is not eateries', () => {
     expect(rankRegister([near], CBD, { ...NO_FILTERS, access: ['walk-in'] })).toEqual([]);
     expect(rankRegister([near], CBD, { ...NO_FILTERS, food: ['meals'] })).toEqual([]);
     expect(rankRegister([near], CBD, { ...NO_FILTERS, checkedOnly: true })).toEqual([]);
     expect(registerMatches({ ...NO_FILTERS, type: ['market'] })).toBe(false);
     expect(registerMatches({ ...NO_FILTERS, type: ['eatery'] })).toBe(true);
+  });
+});
+
+describe('rankRegister price and diet', () => {
+  const kfc = mk('clue-4-1', 'KFC', -37.814);
+  const halal = mk('clue-5-1', 'Swanston Halal Food Centre', -37.815);
+  it('filters by price group and by what the name says', () => {
+    expect(rankRegister([kfc, halal], CBD, { ...NO_FILTERS, price: ['chain'] }).map((r) => r.place.name)).toEqual(['KFC']);
+    expect(rankRegister([kfc, halal], CBD, { ...NO_FILTERS, price: ['mid'] }).map((r) => r.place.name)).toEqual(['Swanston Halal Food Centre']);
+    expect(rankRegister([kfc, halal], CBD, { ...NO_FILTERS, diet: ['halal'] }).map((r) => r.place.name)).toEqual(['Swanston Halal Food Centre']);
+    expect(rankRegister([kfc], CBD, { ...NO_FILTERS, price: ['support'] })).toEqual([]);
   });
 });
 

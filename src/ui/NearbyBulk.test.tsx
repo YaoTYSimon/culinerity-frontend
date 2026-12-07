@@ -132,7 +132,7 @@ describe('Nearby not-checked tier', () => {
     expect(BULK_EMPTY_TEXT).toBe('No places in this list close to here.');
   });
 
-  it('Fresh produce keeps only fresh kinds; any Cost, Access or Checked pill leaves the tier out', async () => {
+  it('Fresh produce keeps only fresh kinds; an Access or Checked pill, or a price these shops are not in, leaves the tier out', async () => {
     await open(source());
     await screen.findByText('Bulk Bakery');
     openFilters();
@@ -141,7 +141,7 @@ describe('Nearby not-checked tier', () => {
     expect(screen.getByText('Bulk Greens')).toBeInTheDocument();
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Fresh produce' }));
-    for (const name of ['Free', 'Low cost', 'Walk in', 'Referral or appointment', 'Checked by us only']) {
+    for (const name of ['Food support', 'Budget', 'Walk in', 'Referral or appointment', 'Checked by us only']) {
       openFilters();
       fireEvent.click(screen.getByRole('checkbox', { name }));
       expect(screen.queryByRole('heading', { name: 'Not checked by us' }), name).toBeNull();
@@ -186,11 +186,11 @@ describe('Nearby not-checked tier', () => {
     fireEvent.click(within(relief).getByRole('button', { name: 'Details for Bulk Food Bank' }));
     expect(relief.textContent).toMatch(/Food relief \(listing not checked\)/);
     expect(relief.textContent).not.toMatch(/Price not known/);
+    expect(relief.textContent).toMatch(/Food supportTypical, not checked/);
     // The check line is said once for the group, not on the row.
     expect(within(group).getByText('Check opening hours and who it is for before you go')).toBeInTheDocument();
     expect(within(relief).queryByText('Check opening hours and who it is for before you go')).toBeNull();
     expect(screen.getAllByText('Hours and prices not checked').filter((e) => !e.closest('[data-testid="register-tier"]'))).toHaveLength(1);
-    expect(list.textContent).not.toMatch(/Price not known/);
     expect(group.textContent + list.textContent).not.toMatch(/\bfree\b|\$/i);
   });
 
@@ -241,7 +241,7 @@ describe('Nearby not-checked tier', () => {
     expect(screen.queryByRole('list', { name: 'Not checked by us places near you' })).toBeNull();
   });
 
-  it('rows carry no price band, hours, or cheap/healthy/budget words, and nothing is stored', async () => {
+  it('shop rows say the price is not known, with no hours or cheap/healthy/budget words, and nothing is stored', async () => {
     await open(source());
     const list = await screen.findByRole('list', { name: 'Not checked by us places near you' });
     expect(list.textContent).not.toMatch(/cheap|healthy|budget|\$/i);
@@ -249,7 +249,8 @@ describe('Nearby not-checked tier', () => {
     // Said once above the group, not on each of the two rows.
     expect(within(list).getAllByRole('listitem')).toHaveLength(2);
     expect(screen.getAllByText('Hours and prices not checked').filter((e) => !e.closest('[data-testid="register-tier"]'))).toHaveLength(1);
-    expect(list.textContent).not.toMatch(/Price not known|Check hours before you go/);
+    expect(within(list).getAllByText('Price not known')).toHaveLength(2);
+    expect(list.textContent).not.toMatch(/Check hours before you go/);
     expect(localStorage.length + sessionStorage.length).toBe(0);
   });
 });

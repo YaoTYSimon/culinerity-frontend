@@ -100,13 +100,12 @@ describe('map dots', () => {
     expect(rings).toHaveLength(3);
     rings.forEach((r) => {
       expect(r).toHaveAttribute('aria-hidden', 'true');
-      expect(r).toHaveAttribute('fill', 'transparent');
+      expect(r.querySelector('path')).toHaveAttribute('fill', 'transparent');
       expect(r).not.toHaveAttribute('tabindex');
     });
-    const solid = checkedDots()[0].querySelectorAll('circle');
-    expect([...solid].some((c) => c.getAttribute('fill') === 'var(--ink)')).toBe(true);
-    const ringR = Number(rings[0].getAttribute('r'));
-    expect(ringR).toBeLessThan(Number([...solid].find((c) => c.getAttribute('fill') === 'var(--ink)')!.getAttribute('r')));
+    const mark = checkedDots()[0].querySelector('path')!;
+    expect(mark).toHaveAttribute('fill', `var(--price-${checkedDots()[0].getAttribute('data-price')})`);
+    expect(Number(rings[0].getAttribute('data-r'))).toBeLessThan(Number(checkedDots()[0].getAttribute('data-r')));
   });
   it('follows the current filters', async () => {
     await open({ n: 6, bulk: 3 });
@@ -136,8 +135,8 @@ describe('map dots', () => {
 
 const inWindow = (map: Element, el: Element) => {
   const [x, y, w, h] = map.getAttribute('viewBox')!.split(' ').map(Number);
-  const cx = Number(el.getAttribute('cx'));
-  const cy = Number(el.getAttribute('cy'));
+  const cx = Number(el.getAttribute('data-x') ?? el.getAttribute('cx'));
+  const cy = Number(el.getAttribute('data-y') ?? el.getAttribute('cy'));
   return cx >= x && cx <= x + w && cy >= y && cy <= y + h;
 };
 
@@ -162,9 +161,10 @@ describe('local view', () => {
     expect(rings).toHaveLength(6);
     rings.forEach((r) => expect(inWindow(map, r)).toBe(true));
     const w = viewBox()[2];
-    expect(Number(rings[0].getAttribute('stroke-width')) / w).toBeGreaterThanOrEqual(0.004);
-    expect(Number(rings[0].getAttribute('r')) / w).toBeGreaterThanOrEqual(0.012);
-    expect(rings[0]).toHaveAttribute('stroke', 'var(--ink)');
+    const outline = rings[0].querySelector('path')!;
+    expect(Number(outline.getAttribute('stroke-width')) / w).toBeGreaterThanOrEqual(0.004);
+    expect(Number(rings[0].getAttribute('data-r')) / w).toBeGreaterThanOrEqual(0.012);
+    expect(outline).toHaveAttribute('stroke', `var(--price-${rings[0].getAttribute('data-price')})`);
   });
 });
 
@@ -177,8 +177,7 @@ describe('your position', () => {
     const [outer, dot] = [...you.querySelectorAll('circle')];
     expect(dot).toHaveAttribute('fill', 'var(--accent)');
     expect(Number(outer.getAttribute('r'))).toBeGreaterThan(Number(dot.getAttribute('r')));
-    const solid = checkedDots()[0].querySelectorAll('circle')[2];
-    expect(Number(dot.getAttribute('r'))).toBeGreaterThan(Number(solid.getAttribute('r')));
+    expect(Number(dot.getAttribute('r'))).toBeGreaterThan(Number(checkedDots()[0].getAttribute('data-r')));
     expect(inWindow(map, dot)).toBe(true);
     // Later in document order than every checked dot and every ring, so it paints over them.
     const all = [...map.ownerDocument.querySelectorAll('[data-dot], [data-testid="map-you"]')];
@@ -245,7 +244,7 @@ describe('zoom', () => {
   it('keeps dots the same size on screen: the radius shrinks with the window', async () => {
     await open({ n: 4 });
     await toMap();
-    const r = () => Number(checkedDots()[0].querySelectorAll('circle')[2].getAttribute('r'));
+    const r = () => Number(checkedDots()[0].getAttribute('data-r'));
     const before = r();
     fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
     expect(r() / before).toBeCloseTo(0.6, 1);
@@ -265,18 +264,20 @@ describe('zoom', () => {
 
 describe('council census dots', () => {
   const regDots = () => [...document.querySelectorAll('[data-dot="register"]')];
-  it('draws a diamond, not a circle: a third look beside the solid dot and the hollow ring, hidden from assistive tech and not focusable', async () => {
+  it('draws an outline with a centre dot: a third look beside the filled and the outline marks, hidden from assistive tech and not focusable', async () => {
     await open({ n: 2, bulk: 2, register: census(3) });
     const map = await toMap();
     const d = regDots();
     expect(d).toHaveLength(3);
     d.forEach((el) => {
-      expect(el.tagName.toLowerCase()).toBe('path');
+      const colour = `var(--price-${el.getAttribute('data-price')})`;
+      expect(el.querySelector('path')).toHaveAttribute('stroke', colour);
+      expect(el.querySelector('path')).toHaveAttribute('fill', 'transparent');
+      expect(el.querySelector('circle')).toHaveAttribute('fill', colour);
       expect(el).toHaveAttribute('aria-hidden', 'true');
       expect(el).not.toHaveAttribute('tabindex');
-      expect(el).toHaveAttribute('stroke', 'var(--ink)');
     });
-    expect(map.querySelectorAll('[data-dot="unchecked"]')[0].tagName.toLowerCase()).toBe('circle');
+    expect(map.querySelector('[data-dot="unchecked"] circle')).toBeNull();
     expect(checkedDots()).toHaveLength(2);
     expect(map).toHaveAccessibleName(/^7 places near you/);
   });
@@ -292,7 +293,7 @@ describe('council census dots', () => {
   it('spreads tenancies that share one point so every dot stays separate and tappable', async () => {
     await open({ n: 1, register: census(6, true) });
     await toMap();
-    const pts = regDots().map((el) => el.getAttribute('d'));
+    const pts = regDots().map((el) => `${el.getAttribute('data-x')},${el.getAttribute('data-y')}`);
     expect(new Set(pts).size).toBe(6);
     fireEvent.click(regDots()[5]);
     expect(screen.getByRole('link', { name: 'Open Census 5 in Maps' })).toBeInTheDocument();

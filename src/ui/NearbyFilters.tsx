@@ -1,8 +1,9 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
-import { FILTER_GROUPS, hasActiveFilters, toggleFilter, type FilterGroupId, type PlaceFilters, type PlaceKind } from '@culinerity/core';
+import { FILTER_GROUPS, hasActiveFilters, toggleFilter, type DietTag, type FilterGroupId, type PlaceFilters, type PlaceKind, type PriceGroup } from '@culinerity/core';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { PillButton } from './PillButton';
 import { KindGlyph } from './placeIcons';
+import { PriceMarkIcon } from './priceMarks';
 
 interface Props {
   value: PlaceFilters;
@@ -10,6 +11,8 @@ interface Props {
   onClear: () => void;
   /** The result count; sits beside the Clear pill. */
   status: ReactNode;
+  /** The diets in the person's own food rules (read on the device); empty when My food has none. */
+  myDiet?: DietTag[];
 }
 
 /** The place kind whose glyph stands for each Type filter. */
@@ -18,7 +21,7 @@ const TYPE_KIND: Record<string, PlaceKind> = { market: 'market', grocer: 'grocer
 const isOn = (f: PlaceFilters, group: FilterGroupId, value: string): boolean => {
   switch (group) {
     case 'type': return (f.type as string[]).includes(value);
-    case 'cost': return (f.cost as string[]).includes(value);
+    case 'price': return (f.price as string[]).includes(value);
     case 'food': return (f.food as string[]).includes(value);
     case 'access': return (f.access as string[]).includes(value);
     case 'diet': return (f.diet as string[]).includes(value);
@@ -31,9 +34,9 @@ const isOn = (f: PlaceFilters, group: FilterGroupId, value: string): boolean => 
  * Groups of toggle pills. Each is a native checkbox (Space toggles) drawn as a round pill; a pill that is on also gets a check
  * and bolder text. Picks within a group are OR, groups are AND, and a group with nothing picked limits nothing.
  */
-export function NearbyFilters({ value, onChange, onClear, status }: Props) {
+export function NearbyFilters({ value, onChange, onClear, status, myDiet = [] }: Props) {
   const t = useT();
-  const optionLabel = (group: string, v: string) => t(keyOf(`filter.${group}`, v));
+  const optionLabel = (group: string, v: string) => t(keyOf(group === 'price' ? 'price.group' : `filter.${group}`, v));
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const panelId = useId();
@@ -142,10 +145,14 @@ export function NearbyFilters({ value, onChange, onClear, status }: Props) {
                           <path d="M3 8.5l3.2 3L13 4.5" />
                         </svg>
                       )}
+                      {g.id === 'price' && <PriceMarkIcon group={o.value as PriceGroup} plain={checked} />}
                       {optionLabel(g.id, o.value)}
                     </label>
                   );
                 })}
+                {g.id === 'diet' && myDiet.length > 0 && (
+                  <PillButton variant="text" onClick={() => onChange({ ...value, diet: [...myDiet] })}>{t('diet.myRules')}</PillButton>
+                )}
               </div>
             </fieldset>
           ))}
