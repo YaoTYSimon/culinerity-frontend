@@ -32,23 +32,23 @@ export function Dock({ current, onNavigate }: Props) {
       aria-label={t('shell.main')}
       className="pointer-events-none fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[520px] justify-center pb-[calc(12px+env(safe-area-inset-bottom))]"
     >
-      <ul className="pointer-events-auto flex items-center gap-2 rounded-full bg-surface p-1.5 ring-2 ring-muted/40">
+      <ul className="pointer-events-auto flex max-w-full items-center gap-[min(0.5rem,8px)] rounded-full bg-surface p-[min(0.375rem,6px)] ring-2 ring-muted/40">
         {DOCK_ITEMS.map(({ to, labelKey, icon }) => {
           const active = isCurrent(to, current);
           return (
-            <li key={to}>
+            <li key={to} className={active ? 'min-w-0' : undefined}>
               <button
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => onNavigate(to)}
-                className={`focus-ring inline-flex h-14 min-w-14 items-center justify-center rounded-full text-sm font-semibold motion-safe:transition-[background-color,color,transform] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:active:scale-[0.94] ${
-                  active ? 'bg-accent px-4 text-accent-ink' : 'text-ink hover:bg-bg'
+                className={`focus-ring inline-flex h-[min(3.5rem,56px)] min-w-[min(3.5rem,56px)] max-w-full items-center justify-center rounded-full text-sm font-semibold motion-safe:transition-[background-color,color,transform] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:active:scale-[0.94] ${
+                  active ? 'bg-accent px-[min(1rem,16px)] text-accent-ink' : 'text-ink hover:bg-bg'
                 }`}
               >
                 {icon}
                 <span
                   className={`overflow-hidden whitespace-nowrap motion-safe:transition-[max-width,margin,opacity] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                    active ? 'ms-2 max-w-24 opacity-100' : 'ms-0 max-w-0 opacity-0'
+                    active ? 'ms-[min(0.5rem,8px)] max-w-24 text-ellipsis opacity-100' : 'ms-0 max-w-0 opacity-0'
                   }`}
                 >
                   {t(labelKey)}

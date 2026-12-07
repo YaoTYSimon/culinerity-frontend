@@ -9,6 +9,7 @@ export const tr: Language['messages'] = {
   'lang.switcher': 'Dil',
   'lang.choose': 'Bir dil seçin',
   'lang.draft': 'Taslak, henüz bir Türkçe konuşan tarafından kontrol edilmedi',
+  'lang.loadFailed': 'Bu dil yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.',
 
   // Shell
   'shell.skip': 'Ana içeriğe geç',
@@ -573,6 +574,7 @@ export const tr: Language['messages'] = {
   'common.lastWeek': 'Geçen hafta',
   'common.earlier': 'Daha önce',
   'common.loading': 'Yükleniyor…',
+  'common.loadFailed': 'Bu bölüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.',
   'common.cleared': 'Temizlendi.',
   'common.removed': 'Kaldırıldı.',
   'common.earlierUndo': 'Daha önceki bir kaldırma da geri alınabilir.',
@@ -1179,7 +1181,7 @@ export const tr: Language['messages'] = {
   'count.of': '{n} yerden {shown} tanesi|{n} yerden {shown} tanesi',
   'count.checked': '{n} tanesini biz kontrol ettik',
   'count.bySource': 'Kaynağa göre',
-  'map.cluster': 'Burada {n} yer, en ucuz grup: {group}. Yakınlaştır',
+  'map.cluster': 'Burada {n} yer, en ucuz grup: {group}, en yakını: {distance}. Yakınlaştır',
   'map.clusterKey': 'Sayı birkaç yer demektir; işareti oradaki en ucuz gruptur. Yakınlaştırmak için dokunun.',
   'follow.start': 'Beni takip et',
   'follow.stop': 'Durdur',

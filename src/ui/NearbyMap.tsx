@@ -97,7 +97,7 @@ function Bubble({ cluster, px, onOpen, offScreen }: { cluster: DotCluster; px: n
   return (
     <g
       data-dot="cluster" data-price={cheapest} data-count={n} data-x={x} data-y={y} role="button" tabIndex={offScreen ? -1 : 0}
-      aria-label={t('map.cluster', { n, group: t(keyOf('price.group', cheapest)) })}
+      aria-label={t('map.cluster', { n, group: t(keyOf('price.group', cheapest)), distance: distanceText(t, cluster.metres) })}
       className="group pointer-events-auto cursor-pointer outline-none"
       onClick={onOpen}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onOpen(); } }}

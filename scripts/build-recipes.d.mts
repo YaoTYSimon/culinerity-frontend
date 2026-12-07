@@ -1,5 +1,7 @@
 export const DATA_PATH: string;
 export const OUT_PATH: string;
+export const IDS_PATH: string;
+export function buildRecipeIds(generated: string): string;
 export const MIN_RECIPES: number;
 export const MIN_TRADITIONS: number;
 export const MAX_COST_PER_SERVE: number;

@@ -191,7 +191,7 @@ describe('Liquor licence tier goes through the same pills and clustering as ever
     const bubbles = document.querySelectorAll('[data-dot="cluster"]');
     expect(bubbles).toHaveLength(1);
     expect(bubbles[0]).toHaveAttribute('data-count', '6');
-    expect(bubbles[0]).toHaveAccessibleName('6 places here, cheapest group: Price not known. Zoom in');
+    expect(bubbles[0]).toHaveAccessibleName(/^6 places here, cheapest group: Price not known, nearest .+\. Zoom in$/);
     expect(document.querySelectorAll('[data-dot="register"]')).toHaveLength(0);
     for (let i = 0; i < 12 && document.querySelector('[data-dot="cluster"]'); i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
     expect(document.querySelectorAll('[data-dot="register"]')).toHaveLength(6);

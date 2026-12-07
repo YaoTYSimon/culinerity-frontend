@@ -51,12 +51,21 @@ function onlyLocality(words: string[]): boolean {
   return sawSuburb;
 }
 
+// Every count and filter asks again for every venue on the page, so each name is worked out once.
+const chains = new Map<string, ChainName | null>();
+
 /**
  * The chain a venue's name states, on whole words, or null. Conservative: at the start of the name unless the rest
  * says it is another business; later in the name only when everything else is a locality ("Rosebud KFC", but not
  * "Ramen Subway" or "... korean foods KFC").
  */
 export function chainOf(name: string): ChainName | null {
+  let found = chains.get(name);
+  if (found === undefined) chains.set(name, (found = findChain(name)));
+  return found;
+}
+
+function findChain(name: string): ChainName | null {
   const words = nameWords(name);
   for (const chain of CHAINS) {
     for (const brand of chain.brand) {

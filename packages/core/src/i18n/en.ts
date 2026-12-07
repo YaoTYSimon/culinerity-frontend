@@ -11,6 +11,7 @@ export const en = {
   'lang.switcher': 'Language',
   'lang.choose': 'Choose a language',
   'lang.draft': 'Draft, not yet checked by a speaker',
+  'lang.loadFailed': 'That language did not load. Check your connection and try again.',
 
   // Shell
   'shell.skip': 'Skip to main content',
@@ -576,6 +577,7 @@ export const en = {
   'common.lastWeek': 'Last week',
   'common.earlier': 'Earlier',
   'common.loading': 'Loading…',
+  'common.loadFailed': 'This part did not load. Check your connection and try again.',
   'common.cleared': 'Cleared.',
   'common.removed': 'Removed.',
   'common.earlierUndo': 'An earlier removal can also be undone.',
@@ -1210,7 +1212,7 @@ export const en = {
   'count.of': '{shown} of {n} place|{shown} of {n} places',
   'count.checked': '{n} checked by us',
   'count.bySource': 'By source',
-  'map.cluster': '{n} places here, cheapest group: {group}. Zoom in',
+  'map.cluster': '{n} places here, cheapest group: {group}, nearest {distance}. Zoom in',
   'map.clusterKey': 'A number is several places; its mark is the cheapest there. Tap to zoom in.',
   'follow.start': 'Follow me',
   'follow.stop': 'Stop',

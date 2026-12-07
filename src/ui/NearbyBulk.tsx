@@ -6,7 +6,7 @@ import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 import type { BulkView } from './bulkView';
 import { NearbyBulkRow } from './NearbyBulkRow';
-import { PillButton } from './PillButton';
+import { ShowMore } from './ShowMore';
 
 const PAGE = 12;
 
@@ -72,7 +72,7 @@ function BulkTier({ view, reportContact, resetKey }: { view: Shown; reportContac
             {relief.slice(0, reliefShown).map((r) => <NearbyBulkRow key={r.place.id} item={r} showPrice reportContact={reportContact} level={4} />)}
           </ul>
           {reliefShown < relief.length && (
-            <PillButton variant="surface" onClick={() => setReliefShown((n) => n + RELIEF_PAGE)} className="justify-self-start">{t('bulk.moreRelief')}</PillButton>
+            <ShowMore onMore={() => setReliefShown((n) => n + RELIEF_PAGE)} className="justify-self-start">{t('bulk.moreRelief')}</ShowMore>
           )}
         </div>
       )}
@@ -84,7 +84,7 @@ function BulkTier({ view, reportContact, resetKey }: { view: Shown; reportContac
             {visible.map((r) => <NearbyBulkRow key={r.place.id} item={r} showPrice reportContact={reportContact} level={level} />)}
           </ul>
           {visible.length < rest.length && (
-            <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
+            <ShowMore onMore={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</ShowMore>
           )}
         </div>
       )}

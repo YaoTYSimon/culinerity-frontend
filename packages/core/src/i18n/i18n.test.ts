@@ -6,7 +6,10 @@ import { DIET_RULES } from '../food/types';
 import { TRADEOFF_CATEGORIES } from '../tradeoffs/types';
 import { EQUIPMENT } from '../recipes/equipment';
 import { allRecipes } from '../recipes/source';
+import { loadAllLanguages } from './load';
 import { DEFAULT_LANG, LANGUAGES, detectLang, foodName, languageOf, parseLang, translate, en, type MessageKey } from './index';
+
+await loadAllLanguages();
 
 const enKeys = Object.keys(en) as MessageKey[];
 const holes = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();

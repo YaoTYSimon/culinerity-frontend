@@ -23,6 +23,7 @@ import { PageHeader } from './PageHeader';
 import { PlaceSources } from './PlaceSources';
 import { PlacesStatus } from './PlacesStatus';
 import { PillButton } from './PillButton';
+import { ShowMore } from './ShowMore';
 import { PlaceCount, counted } from './PlaceCount';
 import { PriceKey } from './priceMarks';
 import { bulkView } from './bulkView';
@@ -183,7 +184,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
   return (
     <section aria-labelledby="nearby-h" className="grid gap-5">
       <PageHeader photo="nearby-market">
-        <h1 id="nearby-h" tabIndex={-1} className="font-display text-[30px] leading-tight font-bold text-balance outline-none">{t('nearby.title')}</h1>
+        <h1 id="nearby-h" tabIndex={-1} className="font-display text-[1.875rem] leading-tight font-bold text-balance outline-none">{t('nearby.title')}</h1>
         <p className="text-base text-pretty text-muted">{t('nearby.private')}</p>
       </PageHeader>
 
@@ -247,7 +248,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
                 {visible.map((r) => <NearbyPlaceRow key={r.place.id} item={r} showDiet={filter.diet.length > 0} level={tiered ? 3 : 2} source={sourceById.get(r.place.sourceId)} notes={placeNotes} onNotesChange={onNotesChange} />)}
               </ul>
               {view?.paged && visible.length < listRows.length && (
-                <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
+                <ShowMore onMore={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</ShowMore>
               )}
               <p className="text-sm text-muted">{t('nearby.straight')}</p>
             </>

@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   NO_FILTERS, PRICE_GROUPS, dietTagsFromRules, eateryKindsFor, hasActiveFilters, placeData, priceAndDietMatch, registerEateries, whereToGet, withFreshPrices,
   type CheckedEatery, type DietRule, type PlaceFilters, type RankedBulk, type RankedRegister, type RegisterPlace,
@@ -17,6 +17,7 @@ import { RegisterRow } from './NearbyRegister';
 import { NearbySortSwitch, type NearbySort } from './NearbyViewSwitch';
 import { OriginControls } from './OriginControls';
 import { PillButton } from './PillButton';
+import { ShowMore } from './ShowMore';
 import { PlaceCount, counted } from './PlaceCount';
 import { BulkKindGlyph, Chevron, PinGlyph } from './placeIcons';
 import { PriceKey } from './priceMarks';
@@ -47,7 +48,7 @@ function Group<T>({ title, kind, note, credit, source, rows, resetKey, row }: { 
       {credit && <p className="text-sm text-muted">{credit}</p>}
       <ul aria-labelledby={id} className="grid gap-4">{visible.map(row)}</ul>
       {visible.length < rows.length && (
-        <PillButton variant="surface" aria-describedby={id} onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
+        <ShowMore aria-describedby={id} onMore={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</ShowMore>
       )}
       {source && <p className="text-sm text-muted">{source}</p>}
     </div>
@@ -78,9 +79,12 @@ function CheckedRow({ item: { place: p, distanceM }, today, showDiet }: { item: 
  * or diet to tell apart). The filters live in memory only. Nothing loads until it is opened and a place is chosen; the
  * position stays on the device and shows as distance only once the person has chosen it.
  */
-export function WhereToGet({ cravingId, profileSuburb, today, register, foodRules }: { cravingId: string; profileSuburb?: string; today?: string; register?: readonly RegisterPlace[]; foodRules?: readonly DietRule[] }) {
+export function WhereToGet({ cravingId, profileSuburb, today, register, foodRules, initialOpen = false }: { cravingId: string; profileSuburb?: string; today?: string; register?: readonly RegisterPlace[]; foodRules?: readonly DietRule[]; initialOpen?: boolean }) {
   const t = useT();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
+  const section = useRef<HTMLElement>(null);
+  // Opened from the stand-in pill (WhereToGetSlot), which this one replaces: the focus stays on the pill.
+  useEffect(() => { if (initialOpen) section.current?.querySelector('button')?.focus(); }, []);
   const [details, setDetails] = useState(false);
   const [filter, setFilter] = useState<PlaceFilters>(NO_FILTERS);
   const [sort, setSort] = useState<NearbySort>('nearest');
@@ -143,7 +147,7 @@ export function WhereToGet({ cravingId, profileSuburb, today, register, foodRule
   const registerRow = (r: RankedRegister) => <RegisterRow key={r.place.id} item={r} level={4} showDetails={details} />;
   const bulkRow = (r: RankedBulk) => <NearbyBulkRow key={r.place.id} item={r} level={4} showDetails={details} showPrice />;
   return (
-    <section aria-label={t('where.title')} className="grid gap-4">
+    <section ref={section} aria-label={t('where.title')} className="grid gap-4">
       <PillButton
         variant="surface"
         aria-expanded={open}

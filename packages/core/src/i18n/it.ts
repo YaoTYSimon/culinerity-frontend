@@ -9,6 +9,7 @@ export const it: Language['messages'] = {
   'lang.switcher': 'Lingua',
   'lang.choose': 'Scegli una lingua',
   'lang.draft': 'Bozza, non ancora controllata da un madrelingua',
+  'lang.loadFailed': 'La lingua non è stata caricata. Controlla la connessione e riprova.',
 
   // Shell
   'shell.skip': 'Vai al contenuto principale',
@@ -573,6 +574,7 @@ export const it: Language['messages'] = {
   'common.lastWeek': 'Settimana scorsa',
   'common.earlier': 'Prima',
   'common.loading': 'Caricamento…',
+  'common.loadFailed': 'Questa parte non è stata caricata. Controlla la connessione e riprova.',
   'common.cleared': 'Cancellato.',
   'common.removed': 'Rimosso.',
   'common.earlierUndo': 'Si può annullare anche una rimozione precedente.',
@@ -1179,7 +1181,7 @@ export const it: Language['messages'] = {
   'count.of': '{shown} di {n} luogo|{shown} di {n} luoghi',
   'count.checked': '{n} controllati da noi',
   'count.bySource': 'Per fonte',
-  'map.cluster': '{n} luoghi qui, gruppo più economico: {group}. Ingrandisci',
+  'map.cluster': '{n} luoghi qui, gruppo più economico: {group}, il più vicino: {distance}. Ingrandisci',
   'map.clusterKey': 'Un numero indica più luoghi; il simbolo è il più economico tra loro. Tocca per ingrandire.',
   'follow.start': 'Seguimi',
   'follow.stop': 'Ferma',
