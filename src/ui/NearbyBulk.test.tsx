@@ -141,7 +141,8 @@ describe('Nearby not-checked tier', () => {
     expect(screen.getByText('Bulk Greens')).toBeInTheDocument();
     openFilters();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Fresh produce' }));
-    for (const name of ['Food support', 'Budget', 'Walk in', 'Referral or appointment', 'Checked by us only']) {
+    // A tap on a Price pill hides that group: with these shops' group (not known) hidden, the tier goes.
+    for (const name of ['Price not known', 'Walk in', 'Referral or appointment', 'Checked by us only']) {
       openFilters();
       fireEvent.click(screen.getByRole('checkbox', { name }));
       expect(screen.queryByRole('heading', { name: 'Not checked by us' }), name).toBeNull();

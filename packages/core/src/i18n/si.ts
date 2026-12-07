@@ -1162,4 +1162,7 @@ export const si: Language['messages'] = {
   'diet.mode': 'ආහාර රටා ගැළපීම',
   'diet.any': 'ඕනෑම එකක්',
   'diet.allOf': 'සියල්ලම',
+  'quick.label': 'මිල අනුව පෙන්වන්න හෝ සඟවන්න',
+  'quick.all': 'සියල්ල',
+  'quick.shown': '{total} න් {n} ක් පෙන්වයි',
 };

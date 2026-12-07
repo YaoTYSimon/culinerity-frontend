@@ -7,12 +7,14 @@ import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { PillButton } from './PillButton';
-import { PriceKey, PriceLine, priceShape, type MarkTier } from './priceMarks';
+import { PriceLine, priceShape, type MarkTier } from './priceMarks';
 
 interface Props {
   dots: MapDot[];
   /** The person's position, held by the page for this view only. The map keeps nothing. */
   origin: { lat: number; lng: number; label?: string };
+  /** The checked places the opening view is fitted to, nearest first: those before the price pills, so a tap on one does not move the map. */
+  frame: ReadonlyArray<{ lat: number; lng: number }>;
   /** Switch to the list and move focus to this checked place's row. */
   onShowInList: (placeId: string) => void;
 }
@@ -82,7 +84,7 @@ function MapButton({ label, onClick, children }: { label: string; onClick: () =>
 }
 
 /** Greater Melbourne drawn on the device from a bundled outline: no tiles, no request to any host. */
-export function NearbyMap({ dots, origin, onShowInList }: Props) {
+export function NearbyMap({ dots, origin, frame, onShowInList }: Props) {
   const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
   const checkedDots = useMemo(() => dots.filter((d) => d.checked), [dots]);
@@ -96,7 +98,7 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
     for (const g of groups.values()) fanOut(g.length).forEach((o, i) => out.set(g[i].id, o));
     return out;
   }, [registerDots]);
-  const fit = useMemo(() => localViewBox(youOn ? origin : null, checkedDots, NEAREST), [checkedDots, origin, youOn]);
+  const fit = useMemo(() => localViewBox(youOn ? origin : null, frame, NEAREST), [frame, origin, youOn]);
   const fitKey = `${fit.x}|${fit.y}|${fit.w}`;
   const [moved, setMoved] = useState<{ key: string; vb: ViewBox } | null>(null);
   const vb = moved && moved.key === fitKey ? moved.vb : fit;
@@ -249,8 +251,6 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
         {uncheckedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="unchecked" />{t('map.notChecked')}</li>}
         {registerDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="register" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</li>}
       </ul>
-
-      <PriceKey compact />
 
       <div aria-live="polite" className="empty:hidden">
         {picked && (

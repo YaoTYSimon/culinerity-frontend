@@ -1162,4 +1162,7 @@ export const yue: Language['messages'] = {
   'diet.mode': '飲食條件配對方式',
   'diet.any': '任何一個',
   'diet.allOf': '全部',
+  'quick.label': '按價錢顯示或者隱藏',
+  'quick.all': '全部',
+  'quick.shown': '{total} 個入面顯示緊 {n} 個',
 };

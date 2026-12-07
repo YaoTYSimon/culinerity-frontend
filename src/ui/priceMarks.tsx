@@ -28,7 +28,7 @@ export function priceShape(group: PriceGroup, x: number, y: number, r: number): 
   return `${CORNERS[group].map(([dx, dy], i) => `${i ? 'L' : 'M'}${x + dx * r} ${y + dy * r}`).join('')}Z`;
 }
 
-const TEXT: Record<PriceGroup, string> = {
+export const PRICE_TEXT: Record<PriceGroup, string> = {
   support: 'text-price-support', budget: 'text-price-budget', chain: 'text-price-chain',
   mid: 'text-price-mid', high: 'text-price-high', unknown: 'text-price-unknown',
 };
@@ -37,7 +37,7 @@ const TEXT: Record<PriceGroup, string> = {
 export function PriceMarkIcon({ group, tier = 'checked', plain }: { group: PriceGroup; tier?: MarkTier; plain?: boolean }) {
   const filled = tier === 'checked';
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" data-price={group} data-tier={tier} className={`size-4 shrink-0 ${plain ? '' : TEXT[group]}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" data-price={group} data-tier={tier} className={`size-4 shrink-0 ${plain ? '' : PRICE_TEXT[group]}`}>
       <path d={priceShape(group, 12, 12, 8)} fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={filled ? 1 : 2.2} strokeLinejoin="round" />
       {tier === 'register' && <circle cx={12} cy={12} r={2.4} fill="currentColor" />}
     </svg>
@@ -49,7 +49,7 @@ export function PriceLine({ info, tier = 'checked', cost }: { info: PriceInfo; t
   const t = useT();
   return (
     <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-      <span className={`inline-flex items-center gap-1.5 font-bold ${TEXT[info.group]}`}>
+      <span className={`inline-flex items-center gap-1.5 font-bold ${PRICE_TEXT[info.group]}`}>
         <PriceMarkIcon group={info.group} tier={tier} />
         <span>{t(keyOf('price.group', info.group))}</span>
       </span>
@@ -75,21 +75,21 @@ export function DietNamed({ tags }: { tags: DietTag[] }) {
 }
 
 /** All six groups, cheapest first, each with its mark, word and meaning. */
-export function PriceKey({ compact }: { compact?: boolean }) {
+export function PriceKey() {
   const t = useT();
   return (
     <div className="grid gap-1.5 text-sm">
-      <ul aria-label={t('key.title')} className={compact ? 'flex flex-wrap gap-x-4 gap-y-1' : 'grid gap-1'}>
+      <ul aria-label={t('key.title')} className="grid gap-1">
         {PRICE_GROUPS.map((g) => (
           <li key={g} className="flex flex-wrap items-center gap-x-1.5">
             <PriceMarkIcon group={g} />
-            <span className={`font-semibold ${TEXT[g]}`}>{t(keyOf('price.group', g))}</span>
-            {!compact && <span className="text-muted">{t(keyOf('key', g))}</span>}
+            <span className={`font-semibold ${PRICE_TEXT[g]}`}>{t(keyOf('price.group', g))}</span>
+            <span className="text-muted">{t(keyOf('key', g))}</span>
           </li>
         ))}
       </ul>
       <p className="text-muted text-pretty">{t('key.order')}</p>
-      {!compact && <p className="text-muted text-pretty">{t('key.typical')}</p>}
+      <p className="text-muted text-pretty">{t('key.typical')}</p>
     </div>
   );
 }

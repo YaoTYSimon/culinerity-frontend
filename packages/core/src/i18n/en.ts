@@ -1193,6 +1193,9 @@ export const en = {
   'diet.mode': 'Match diets',
   'diet.any': 'Any',
   'diet.allOf': 'All',
+  'quick.label': 'Show or hide by price',
+  'quick.all': 'All',
+  'quick.shown': '{n} shown of {total}',
 } as const satisfies Record<string, string>;
 
 export type MessageKey = keyof typeof en;

@@ -66,11 +66,20 @@ export function hasActiveFilters(f: PlaceFilters): boolean {
 
 const flip = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
+/** `price` lists the groups shown; empty means all of them. */
+export const priceShown = (f: PlaceFilters, group: PriceGroup): boolean => f.price.length === 0 || f.price.includes(group);
+
+/** Shows or hides one price group. Hiding the last shown one goes back to all. */
+export function togglePrice(f: PlaceFilters, group: PriceGroup): PlaceFilters {
+  const next = PRICE_GROUPS.filter((g) => priceShown(f, g) !== (g === group));
+  return { ...f, price: next.length === PRICE_GROUPS.length ? [] : next };
+}
+
 /** A new state with one pill switched. `value` is one of the group's option values. */
 export function toggleFilter(f: PlaceFilters, group: FilterGroupId, value: string): PlaceFilters {
   switch (group) {
     case 'type': return { ...f, type: flip(f.type, value as TypeFilter) };
-    case 'price': return { ...f, price: flip(f.price, value as PriceGroup) };
+    case 'price': return togglePrice(f, value as PriceGroup);
     case 'food': return { ...f, food: flip(f.food, value as FoodFilter) };
     case 'access': return { ...f, access: flip(f.access, value as AccessFilter) };
     case 'diet': return { ...f, diet: flip(f.diet, value as DietFilter) };

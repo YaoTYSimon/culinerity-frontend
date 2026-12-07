@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  FILTER_GROUPS, NO_FILTERS, bulkCanMatch, bulkMatches, hasActiveFilters, placeMatches, toggleFilter, type PlaceFilters,
+  FILTER_GROUPS, NO_FILTERS, bulkCanMatch, bulkMatches, hasActiveFilters, placeMatches, priceShown, toggleFilter, togglePrice, type PlaceFilters,
 } from './filters';
+import { PRICE_GROUPS } from './priceGroup';
 import { BULK_KINDS, type BulkKind, type BulkPlace } from './tier';
 import type { Place } from './types';
 
@@ -22,7 +23,8 @@ describe('filter state', () => {
   });
   it('toggles a value on and off without mutating', () => {
     const a = toggleFilter(NO_FILTERS, 'price', 'support');
-    expect(a.price).toEqual(['support']);
+    // Price pills show and hide: with everything shown, a tap hides that one group.
+    expect(a.price).toEqual(['budget', 'chain', 'mid', 'high', 'unknown']);
     expect(NO_FILTERS.price).toEqual([]);
     expect(hasActiveFilters(a)).toBe(true);
     expect(toggleFilter(a, 'price', 'support')).toEqual(NO_FILTERS);
@@ -167,5 +169,18 @@ describe('diet: any or all', () => {
   it('all with nothing picked limits nothing, and is not a filter by itself', () => {
     expect(placeMatches(one, on({ dietAll: true }))).toBe(true);
     expect(hasActiveFilters(on({ dietAll: true }))).toBe(false);
+  });
+});
+
+describe('price groups shown and hidden', () => {
+  it('everything is shown by default; a tap hides one and a second tap brings it back', () => {
+    expect(PRICE_GROUPS.every((g) => priceShown(NO_FILTERS, g))).toBe(true);
+    const hidden = togglePrice(NO_FILTERS, 'chain');
+    expect(priceShown(hidden, 'chain')).toBe(false);
+    expect(priceShown(hidden, 'mid')).toBe(true);
+    expect(togglePrice(hidden, 'chain').price).toEqual([]);
+  });
+  it('hiding the last shown group goes back to everything, so the page is never emptied by the pills', () => {
+    expect(togglePrice(on({ price: ['mid'] }), 'mid').price).toEqual([]);
   });
 });

@@ -1178,4 +1178,7 @@ export const hi: Language['messages'] = {
   'diet.mode': 'आहार का मिलान',
   'diet.any': 'कोई भी',
   'diet.allOf': 'सभी',
+  'quick.label': 'कीमत के अनुसार दिखाएँ या छिपाएँ',
+  'quick.all': 'सभी',
+  'quick.shown': '{total} में से {n} दिख रहे हैं',
 };

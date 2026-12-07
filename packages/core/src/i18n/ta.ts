@@ -1162,4 +1162,7 @@ export const ta: Language['messages'] = {
   'diet.mode': 'உணவு முறை பொருத்தம்',
   'diet.any': 'ஏதேனும் ஒன்று',
   'diet.allOf': 'அனைத்தும்',
+  'quick.label': 'விலைப்படி காட்டு அல்லது மறை',
+  'quick.all': 'அனைத்தும்',
+  'quick.shown': '{total} இல் {n} காட்டப்படுகிறது',
 };

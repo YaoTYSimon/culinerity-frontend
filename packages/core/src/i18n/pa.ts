@@ -1170,4 +1170,7 @@ export const pa: Language['messages'] = {
   'diet.mode': 'ਖੁਰਾਕਾਂ ਦਾ ਮੇਲ',
   'diet.any': 'ਕੋਈ ਵੀ',
   'diet.allOf': 'ਸਾਰੀਆਂ',
+  'quick.label': 'ਕੀਮਤ ਅਨੁਸਾਰ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ',
+  'quick.all': 'ਸਭ',
+  'quick.shown': '{total} ਵਿੱਚੋਂ {n} ਦਿਖਾਏ',
 };

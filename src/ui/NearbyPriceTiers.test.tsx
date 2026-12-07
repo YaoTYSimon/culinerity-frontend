@@ -109,16 +109,70 @@ describe('price groups on the list', () => {
     expect(screen.getByText(/Chains sit between budget and mid-range/)).toBeVisible();
   });
 
-  it('the Price pills filter every tier', async () => {
+});
+
+describe('price pills above the map and list', () => {
+  const row6 = () => screen.getByRole('group', { name: 'Show or hide by price' });
+  const pill = (name: RegExp) => within(row6()).getByRole('button', { name });
+
+  it('count the places of each group, in cheapest-first order, with All and N shown of M', async () => {
+    await open();
+    expect(within(row6()).getAllByRole('button').map((b) => b.getAttribute('aria-label') ?? b.textContent)).toEqual([
+      'All', 'Food support, 2 places', 'Budget, 1 place', 'Chain, 2 places', 'Mid-range, 2 places', 'High-end, 1 place', 'Price not known, 1 place',
+    ]);
+    within(row6()).getAllByRole('button').forEach((b) => expect(b).toHaveAttribute('aria-pressed', 'true'));
+    expect(screen.getByText('9 shown of 9')).toBeVisible();
+  });
+
+  it('one tap hides a group in every tier, another shows it, and All resets', async () => {
+    await open();
+    fireEvent.click(pill(/^Chain/));
+    expect(pill(/^Chain/)).toHaveAttribute('aria-pressed', 'false');
+    expect(pill(/^All$/)).toHaveAttribute('aria-pressed', 'false');
+    expect(names()).not.toContain('KFC Testville');
+    expect(screen.queryByText('Subway')).toBeNull();
+    expect(screen.getByText('7 shown of 9')).toBeVisible();
+    expect(pill(/^Chain/)).toHaveAccessibleName('Chain, 2 places');
+    fireEvent.click(pill(/^Chain/));
+    expect(names()).toContain('KFC Testville');
+    fireEvent.click(pill(/^Budget/));
+    fireEvent.click(pill(/^Mid/));
+    fireEvent.click(pill(/^All$/));
+    expect(screen.getByText('9 shown of 9')).toBeVisible();
+  });
+
+  it('counts follow the other filters', async () => {
+    await open();
+    openFilters();
+    fireEvent.click(within(screen.getByRole('group', { name: 'Diet' })).getByRole('checkbox', { name: 'Halal' }));
+    expect(pill(/^Price not known/)).toHaveAccessibleName('Price not known, 1 place');
+    expect(pill(/^Chain/)).toHaveAccessibleName('Chain, 0 places');
+    expect(screen.getByText('1 shown of 1')).toBeVisible();
+  });
+
+  it('shares one state with the Price pills inside Filters', async () => {
     await open();
     openFilters();
     const price = screen.getByRole('group', { name: 'Price' });
     expect(within(price).getAllByRole('checkbox')).toHaveLength(6);
-    fireEvent.click(within(price).getByRole('checkbox', { name: 'Chain' }));
-    expect(names()).toEqual(['KFC Testville']);
-    expect(screen.getByText('Subway')).toBeInTheDocument();
-    expect(screen.queryByText('Western Halal Meats')).toBeNull();
-    expect(screen.queryByText('Shakahari Vegetarian Restaurant')).toBeNull();
+    within(price).getAllByRole('checkbox').forEach((c) => expect(c).toBeChecked());
+    fireEvent.click(pill(/^Chain/));
+    expect(within(price).getByRole('checkbox', { name: 'Chain' })).not.toBeChecked();
+    fireEvent.click(within(price).getByRole('checkbox', { name: 'Mid-range' }));
+    expect(pill(/^Mid/)).toHaveAttribute('aria-pressed', 'false');
+    // The row itself shows price, so it adds no number or removable pill to Filters; Clear still resets it.
+    expect(screen.getByRole('button', { name: /^Filters/ })).toHaveAccessibleName('Filters');
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(pill(/^All$/)).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('sit above the map too, replace its key, and filter its marks', async () => {
+    await open();
+    fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    await screen.findByRole('img', { name: /places near you/ });
+    expect(screen.queryByRole('list', { name: 'Colours and shapes' })).toBeNull();
+    fireEvent.click(pill(/^Chain/));
+    expect(screen.getByRole('img', { name: /places near you/ })).toHaveAccessibleName(/^7 places near you/);
   });
 });
 
@@ -172,7 +226,7 @@ describe('map', () => {
     expect(ring).toHaveAttribute('fill', 'transparent');
     expect(ring).toHaveAttribute('stroke', 'var(--price-chain)');
     expect(document.querySelector('[data-dot="register"] circle')).toHaveAttribute('fill', 'var(--price-mid)');
-    expect(screen.getByRole('list', { name: 'Colours and shapes' })).toBeVisible();
+    expect(screen.getByRole('group', { name: 'Show or hide by price' })).toBeVisible();
     expect(screen.queryByRole('radiogroup', { name: 'Sort' })).toBeNull();
     fireEvent.click(chain);
     expect(screen.getAllByText('Typical, not checked').length).toBeGreaterThan(0);

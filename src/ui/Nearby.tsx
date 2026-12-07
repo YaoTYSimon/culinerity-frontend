@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   NO_FILTERS, buildMapDots, centroidTable, coverage, dietTagsFromRules, hasActiveFilters, rankPlaces, rankRegister, registerPlaces, registerStaleness, runningPlaces, rankSentence,
-  sortCheapest, withFreshPrices, type DietRule, type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
+  sortCheapest, withFreshPrices, priceGroupOf, priceShown, PRICE_GROUPS, type PriceGroupInput, type DietRule, type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
@@ -15,6 +15,7 @@ import { originPhrase, useOrigin } from './useOrigin';
 import { NearbyFilters } from './NearbyFilters';
 import { NearbyMap } from './NearbyMap';
 import { NearbyPlaceRow, melbourneToday, nearbyRowId } from './NearbyPlaceRow';
+import { NearbyPricePills } from './NearbyPricePills';
 import { NearbySortSwitch, NearbyViewSwitch, type NearbyMode, type NearbySort } from './NearbyViewSwitch';
 import { PageHeader } from './PageHeader';
 import { PillButton } from './PillButton';
@@ -27,6 +28,8 @@ const PAGE = 12;
 const NEAR_M = 10_000;
 const FAR_M = 50_000;
 const FALLBACK_COUNT = 5;
+
+const inPills = (f: PlaceFilters, p: PriceGroupInput) => priceShown(f, priceGroupOf(p).group);
 
 /** A polite live region that mounts empty and is filled after mount, so the first result is announced. */
 function LiveCount({ text }: { text: string }) {
@@ -87,26 +90,44 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
     return places ? runningPlaces(places, day).map((p) => withFreshPrices(p, day)) : null;
   }, [places, today]);
 
-  const view = useMemo(() => {
+  // Everything but the price pills. They hide groups from these same lists, so their counts are exact.
+  const others = useMemo(() => ({ ...filter, price: [] }), [filter]);
+  const base = useMemo(() => {
     if (!origin || !running) return null;
-    const ranked = rankPlaces(running, origin, score, filter);
+    const ranked = rankPlaces(running, origin, score, others);
     if (ranked.length === 0) return { rows: [], note: '', paged: false };
     if (ranked.some((r) => r.metres < NEAR_M)) return { rows: ranked, note: '', paged: true };
     const closest = [...ranked].sort((a, b) => a.metres - b.metres).slice(0, FALLBACK_COUNT);
     const far = closest[0].metres > FAR_M;
     return { rows: closest, note: `${t('nearby.noneIn10')}${far ? ` ${t('nearby.starterOnly')}` : ''}`, paged: false };
-  }, [origin, running, score, filter, t]);
+  }, [origin, running, score, others, t]);
 
   const bulkState = useBulkPlaces(origin, bulkSource);
-  const bulk = useMemo(
-    () => (origin ? bulkView(bulkState, origin, filter, today ?? melbourneToday()) : ({ mode: 'none' } as const)),
-    [bulkState, origin, filter, today],
+  const bulkBase = useMemo(
+    () => (origin ? bulkView(bulkState, origin, others, today ?? melbourneToday()) : ({ mode: 'none' } as const)),
+    [bulkState, origin, others, today],
   );
   // The council census tier is bundled with the app: no request. Hidden once the read date is over 12 months old.
-  const register = useMemo(() => {
+  const registerBase = useMemo(() => {
     const age = registerStaleness(today ?? melbourneToday());
-    return origin && age !== 'hidden' ? { rows: rankRegister(registerSource ?? registerPlaces(), origin, filter), old: age === 'old' } : { rows: [], old: false };
-  }, [origin, filter, today, registerSource]);
+    return origin && age !== 'hidden' ? { rows: rankRegister(registerSource ?? registerPlaces(), origin, others), old: age === 'old' } : { rows: [], old: false };
+  }, [origin, others, today, registerSource]);
+
+  const view = useMemo(() => base && { ...base, rows: base.rows.filter((r) => inPills(filter, r.place)) }, [base, filter]);
+  const bulk = useMemo(() => {
+    if (bulkBase.mode !== 'shown') return bulkBase;
+    const ranked = bulkBase.ranked.filter((r) => inPills(filter, r.place));
+    // A filter that leaves nothing here is said once, by the page's own count.
+    return hasActiveFilters(filter) && ranked.length === 0 && !bulkBase.failed ? ({ mode: 'none' } as const) : { ...bulkBase, ranked };
+  }, [bulkBase, filter]);
+  const register = useMemo(() => ({ ...registerBase, rows: registerBase.rows.filter((r) => inPills(filter, r.place)) }), [registerBase, filter]);
+  const counts = useMemo(() => {
+    const out = Object.fromEntries(PRICE_GROUPS.map((g) => [g, 0])) as Record<(typeof PRICE_GROUPS)[number], number>;
+    for (const r of [...(base?.rows ?? []), ...(bulkBase.mode === 'shown' ? bulkBase.ranked : []), ...registerBase.rows]) out[priceGroupOf(r.place).group] += 1;
+    return out;
+  }, [base, bulkBase, registerBase]);
+  const total = PRICE_GROUPS.reduce((n, g) => n + counts[g], 0);
+  const frame = useMemo(() => [...(base?.rows ?? [])].sort((a, b) => a.metres - b.metres).map((r) => r.place), [base]);
   // The two tier headings appear together, only when the not-checked tier is on the page.
   const tiered = bulk.mode === 'shown';
 
@@ -133,7 +154,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
   const nothing = filtering && rows.length === 0 && (bulk.mode !== 'shown' || bulk.ranked.length === 0) && register.rows.length === 0;
   const visible = view?.paged ? listRows.slice(0, shown) : listRows;
   const dots = useMemo(() => buildMapDots(rows, bulk.mode === 'shown' ? bulk.ranked : [], undefined, register.rows), [rows, bulk, register]);
-  const mapOn = mode === 'map' && dots.length > 0;
+  const mapOn = mode === 'map' && total > 0;
   const showInList = (id: string) => {
     let at = listRows.findIndex((r) => r.place.id === id);
     // A dot beyond the cheapest-first radius is only in the nearest-first list.
@@ -190,15 +211,24 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
             </div>
           )}
           {origin.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
-          {dots.length > 0 && <NearbyViewSwitch value={mapOn ? 'map' : 'list'} onChange={setMode} />}
-          {!mapOn && dots.length > 0 && (
+          {total > 0 && <NearbyViewSwitch value={mapOn ? 'map' : 'list'} onChange={setMode} />}
+          {total > 0 && (
+            <NearbyPricePills
+              value={filter}
+              onChange={(v) => { setFilter(v); setShown(PAGE); }}
+              counts={counts}
+              shown={PRICE_GROUPS.reduce((n, g) => n + (priceShown(filter, g) ? counts[g] : 0), 0)}
+              total={total}
+            />
+          )}
+          {!mapOn && total > 0 && (
             <>
               <NearbySortSwitch value={sort} onChange={(v) => { setSort(v); setShown(PAGE); }} />
               {cheapest && <p className="text-sm font-semibold">{t('sort.within')}</p>}
               <Disclosure summary={t('key.title')}><div className="pb-2"><PriceKey /></div></Disclosure>
             </>
           )}
-          {mapOn && origin && <NearbyMap dots={dots} origin={origin} onShowInList={showInList} />}
+          {mapOn && origin && <NearbyMap dots={dots} origin={origin} frame={frame} onShowInList={showInList} />}
           {mapOn && (register.old || (bulk.mode === 'shown' && bulk.old)) && <p className="text-base font-semibold text-pretty">{t('bulk.old')}</p>}
           {!mapOn && tiered && rows.length > 0 && <h2 className="mt-2 font-display text-2xl leading-tight font-bold text-balance">{t('nearby.checkedTier')}</h2>}
           {!mapOn && view?.note && <p className="text-base font-semibold text-pretty">{view.note}</p>}

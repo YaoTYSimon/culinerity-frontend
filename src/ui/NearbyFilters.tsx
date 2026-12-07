@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
-import { FILTER_GROUPS, hasActiveFilters, toggleFilter, type DietTag, type FilterGroupId, type PlaceFilters, type PlaceKind, type PriceGroup } from '@culinerity/core';
+import { FILTER_GROUPS, hasActiveFilters, priceShown, toggleFilter, type DietTag, type FilterGroupId, type PlaceFilters, type PlaceKind, type PriceGroup } from '@culinerity/core';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { PillButton } from './PillButton';
 import { DietModeSwitch } from './NearbyViewSwitch';
@@ -22,7 +22,7 @@ const TYPE_KIND: Record<string, PlaceKind> = { market: 'market', grocer: 'grocer
 const isOn = (f: PlaceFilters, group: FilterGroupId, value: string): boolean => {
   switch (group) {
     case 'type': return (f.type as string[]).includes(value);
-    case 'price': return (f.price as string[]).includes(value);
+    case 'price': return priceShown(f, value as PriceGroup);
     case 'food': return (f.food as string[]).includes(value);
     case 'access': return (f.access as string[]).includes(value);
     case 'diet': return (f.diet as string[]).includes(value);
@@ -43,7 +43,8 @@ export function NearbyFilters({ value, onChange, onClear, status, myDiet = [] }:
   const panelId = useId();
   const [open, setOpen] = useState(false);
   const active = hasActiveFilters(value);
-  const on = FILTER_GROUPS.flatMap((g) => g.options.filter((o) => isOn(value, g.id, o.value)).map((o) => ({ group: g.id, ...o })));
+  // Price is already visible as its own row of pills, so it adds nothing to the count or the removable pills.
+  const on = FILTER_GROUPS.filter((g) => g.id !== 'price').flatMap((g) => g.options.filter((o) => isOn(value, g.id, o.value)).map((o) => ({ group: g.id, ...o })));
   const dietMode = value.diet.length > 1 && <DietModeSwitch all={value.dietAll} onChange={(dietAll) => onChange({ ...value, dietAll })} />;
   const clear = () => {
     onClear();

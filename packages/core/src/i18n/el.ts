@@ -1160,4 +1160,7 @@ export const el: Language['messages'] = {
   'diet.mode': 'Ταίριασμα διατροφών',
   'diet.any': 'Οποιαδήποτε',
   'diet.allOf': 'Όλες',
+  'quick.label': 'Εμφάνιση ή απόκρυψη ανά τιμή',
+  'quick.all': 'Όλα',
+  'quick.shown': 'Εμφανίζονται {n} από {total}',
 };

@@ -1168,4 +1168,7 @@ export const zhHans: Language['messages'] = {
   'diet.mode': '饮食条件匹配方式',
   'diet.any': '任一',
   'diet.allOf': '全部',
+  'quick.label': '按价格显示或隐藏',
+  'quick.all': '全部',
+  'quick.shown': '显示 {total} 个中的 {n} 个',
 };

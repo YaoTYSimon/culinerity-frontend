@@ -1169,4 +1169,7 @@ export const ar: Language['messages'] = {
   'diet.mode': 'مطابقة الأنظمة الغذائية',
   'diet.any': 'أي منها',
   'diet.allOf': 'جميعها',
+  'quick.label': 'إظهار أو إخفاء حسب السعر',
+  'quick.all': 'الكل',
+  'quick.shown': 'المعروض {n} من {total}',
 };

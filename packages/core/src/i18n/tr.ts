@@ -1162,4 +1162,7 @@ export const tr: Language['messages'] = {
   'diet.mode': 'Beslenme eşleştirme',
   'diet.any': 'Herhangi biri',
   'diet.allOf': 'Tümü',
+  'quick.label': 'Fiyata göre göster veya gizle',
+  'quick.all': 'Tümü',
+  'quick.shown': '{total} yerden {n} tanesi gösteriliyor',
 };

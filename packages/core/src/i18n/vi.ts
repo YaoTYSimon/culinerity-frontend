@@ -1162,4 +1162,7 @@ export const vi: Language['messages'] = {
   'diet.mode': 'Cách khớp chế độ ăn',
   'diet.any': 'Bất kỳ',
   'diet.allOf': 'Tất cả',
+  'quick.label': 'Hiện hoặc ẩn theo giá',
+  'quick.all': 'Tất cả',
+  'quick.shown': 'Đang hiện {n} trong {total}',
 };

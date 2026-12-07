@@ -1162,4 +1162,7 @@ export const es: Language['messages'] = {
   'diet.mode': 'Cómo combinar las dietas',
   'diet.any': 'Cualquiera',
   'diet.allOf': 'Todas',
+  'quick.label': 'Mostrar u ocultar por precio',
+  'quick.all': 'Todos',
+  'quick.shown': 'Se muestran {n} de {total}',
 };

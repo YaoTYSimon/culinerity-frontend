@@ -1162,4 +1162,7 @@ export const ur: Language['messages'] = {
   'diet.mode': 'غذاؤں کا ملاپ',
   'diet.any': 'کوئی بھی',
   'diet.allOf': 'سب',
+  'quick.label': 'قیمت کے لحاظ سے دکھائیں یا چھپائیں',
+  'quick.all': 'سب',
+  'quick.shown': '{total} میں سے {n} دکھائے گئے',
 };
