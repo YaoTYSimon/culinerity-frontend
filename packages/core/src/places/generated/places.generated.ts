@@ -1440,10 +1440,10 @@ export const placeData: PlaceData = {
     {
       "id": "footscray-best-kebab-house-src",
       "publisher": "Footscray Best Kebab House",
-      "title": "Operator page (93 Nicholson Street, Footscray, Victoria 3011; dishes named on the page: kebabs and chips; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 93 NICHOLSON STREET FOOTSCRAY 3011, read 2026-11-23; the page itself gives no coordinates",
+      "title": "Operator page (93 Nicholson Street, Footscray, Victoria 3011; dishes named on the page: kebabs and chips; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 93 NICHOLSON STREET FOOTSCRAY 3011, read 2026-11-23; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Open 7 Day - 100% Halal Meat'.",
       "url": "https://footscraybestkebab.com.au/",
       "licence": "Operator page, rights not stated; facts only (Footscray Best Kebab House: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "poons-restaurant-sunshine-src",
@@ -2224,10 +2224,10 @@ export const placeData: PlaceData = {
     {
       "id": "ren-dao-elsternwick-src",
       "publisher": "Ren Dao",
-      "title": "Operator page (the venue's own website) (275 Glenhuntly Rd, Elsternwick VIC 3185; dishes named on the page: Roast 'Duck', Curry Laksa, Coconut Butter Chicken, Katsu Curry Don, Green Curry Veges). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 275 GLEN HUNTLY ROAD ELSTERNWICK 3185, 7 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (275 Glenhuntly Rd, Elsternwick VIC 3185; dishes named on the page: Roast 'Duck', Curry Laksa, Coconut Butter Chicken, Katsu Curry Don, Green Curry Veges). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 275 GLEN HUNTLY ROAD ELSTERNWICK 3185, 7 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Ren Dao Vegetarian Restaurant Melbourne'.",
       "url": "https://rendaovegetarian.com.au/",
       "licence": "Operator page, rights not stated; facts only (Ren Dao: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "toddy-restaurant-elsternwick-src",
@@ -2416,10 +2416,10 @@ export const placeData: PlaceData = {
     {
       "id": "pardesi-vaishno-dhaba-dandenong-src",
       "publisher": "Pardesi Vaishno Dhaba",
-      "title": "Operator page (the venue's own website) (363 Lonsdale St, Dandenong VIC 3175; dishes named on the page: HomeStyle Thali, Veg Manchurian, Dhaba Special Thali, vegetable samosa, paneer tikka; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 363 LONSDALE STREET DANDENONG 3175, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (363 Lonsdale St, Dandenong VIC 3175; dishes named on the page: HomeStyle Thali, Veg Manchurian, Dhaba Special Thali, vegetable samosa, paneer tikka; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 363 LONSDALE STREET DANDENONG 3175, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'we serve authentic Indian vegetarian food'.",
       "url": "https://pardesivaishnodhaba.com.au/",
       "licence": "Operator page, rights not stated; facts only (Pardesi Vaishno Dhaba: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "mid-valleys-restaurant-cheltenham-src",
@@ -2608,10 +2608,10 @@ export const placeData: PlaceData = {
     {
       "id": "vegie-mum-doncaster-src",
       "publisher": "Vegie Mum",
-      "title": "Operator page (the venue's own website) (27 Village Ave, Doncaster VIC 3108; dishes named on the page: special fried rice, satay skewer, sweet and sour pork, curry laksa; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 27 VILLAGE AVENUE DONCASTER 3108, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (27 Village Ave, Doncaster VIC 3108; dishes named on the page: special fried rice, satay skewer, sweet and sour pork, curry laksa; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 27 VILLAGE AVENUE DONCASTER 3108, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: '4.6 - Vegetarian; every menu section is headed VEGETARIAN; Chinese staples made from mock meat'.",
       "url": "https://www.vegiemum.com.au/menu",
       "licence": "Operator page, rights not stated; facts only (Vegie Mum: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "pacino-s-restaurant-doncaster-src",
@@ -3176,10 +3176,10 @@ export const placeData: PlaceData = {
     {
       "id": "cheezious-fawkner-fawkner-src",
       "publisher": "Cheezious Fawkner",
-      "title": "Operator page (the venue's own website) (95 Anderson Rd, Fawkner VIC 3060; dishes named on the page: Cheezious Peri Peri Pizza, Crown Crust Pizza, Stuffed Crust Pizza, Mix Grill Pratha Roll, Pasta Alfredo; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 95 ANDERSON ROAD FAWKNER 3060, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (95 Anderson Rd, Fawkner VIC 3060; dishes named on the page: Cheezious Peri Peri Pizza, Crown Crust Pizza, Stuffed Crust Pizza, Mix Grill Pratha Roll, Pasta Alfredo; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 95 ANDERSON ROAD FAWKNER 3060, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: '100% Halal'.",
       "url": "https://www.cheezious.com.au/",
       "licence": "Operator page, rights not stated; facts only (Cheezious Fawkner: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "branded-burgers-and-bar-seville-src",
@@ -3536,10 +3536,10 @@ export const placeData: PlaceData = {
     {
       "id": "luv-a-kebab-pizza-melton-south-src",
       "publisher": "Luv A Kebab Pizza",
-      "title": "Operator page (the venue's own website) (1 Exford Rd, Melton South VIC 3338; dishes named on the page: Chicken Tenders Kebab, Fish Kebab, Tandoori Paneer Kebab (Veg); prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 EXFORD ROAD MELTON SOUTH 3338, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (1 Exford Rd, Melton South VIC 3338; dishes named on the page: Chicken Tenders Kebab, Fish Kebab, Tandoori Paneer Kebab (Veg); prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 EXFORD ROAD MELTON SOUTH 3338, 3 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Luv A Kebab specializes in bringing you the best halal pizza and kebabs'.",
       "url": "https://luvakebab.com.au/",
       "licence": "Operator page, rights not stated; facts only (Luv A Kebab Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "otown-glen-waverley-src",
@@ -3600,10 +3600,10 @@ export const placeData: PlaceData = {
     {
       "id": "gopals-melbourne-src",
       "publisher": "Gopals",
-      "title": "Operator page (the venue's own website) (139 Swanston St, Melbourne VIC 3000; dishes named on the page: Feast Plate, Lasagne Special, Vegan Platter; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 139-141 SWANSTON STREET MELBOURNE 3000, 12 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (139 Swanston St, Melbourne VIC 3000; dishes named on the page: Feast Plate, Lasagne Special, Vegan Platter; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 139-141 SWANSTON STREET MELBOURNE 3000, 12 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'nourishing vegetarian dishes'.",
       "url": "https://gopals.com.au/menu/",
       "licence": "Operator page, rights not stated; facts only (Gopals: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "billy-barista-docklands-src",
@@ -3616,10 +3616,10 @@ export const placeData: PlaceData = {
     {
       "id": "amasya-kebab-house-footscray-src",
       "publisher": "Amasya Kebab House",
-      "title": "Operator page (the venue's own website) (134 Nicholson St, Footscray VIC 3011; dishes named on the page: Lamb Shish, Lamb Doner, Chicken Doner; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 134 NICHOLSON STREET FOOTSCRAY 3011, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (134 Nicholson St, Footscray VIC 3011; dishes named on the page: Lamb Shish, Lamb Doner, Chicken Doner; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 134 NICHOLSON STREET FOOTSCRAY 3011, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Amasya Kebab House is Halal Certified. Our halal meat products are supplied by TEK Foods Australia, a halal-certified supplier.'.",
       "url": "https://www.amasyakebabhouse.com.au/",
       "licence": "Operator page, rights not stated; facts only (Amasya Kebab House: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "the-brotherhood-yiros-and-grill-seddon-src",
@@ -4040,10 +4040,10 @@ export const placeData: PlaceData = {
     {
       "id": "kabana-carlton-src",
       "publisher": "Kabana",
-      "title": "Operator page (the venue's own website) (167 Lygon St, Carlton VIC 3053; dishes named on the page: Sambosa, Kebab Plate, Qabuli Lamb Shank). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 167 LYGON STREET CARLTON 3053, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (167 Lygon St, Carlton VIC 3053; dishes named on the page: Sambosa, Kebab Plate, Qabuli Lamb Shank). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 167 LYGON STREET CARLTON 3053, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'a Halal restaurant in Melbourne'.",
       "url": "https://kabanarestaurant.com.au/",
       "licence": "Operator page, rights not stated; facts only (Kabana: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "fattie-prince-carlton-src",
@@ -4128,10 +4128,10 @@ export const placeData: PlaceData = {
     {
       "id": "samoon-iraqi-bakery-and-kebab-craigieburn-src",
       "publisher": "Samoon Iraqi Bakery and Kebab",
-      "title": "Operator page (the venue's own website) (38 Craigieburn Rd, Craigieburn VIC 3064; dishes named on the page: Lamb Shawarma, Chicken Tecka, Falafel Wraps). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 38 CRAIGIEBURN ROAD CRAIGIEBURN 3064, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (38 Craigieburn Rd, Craigieburn VIC 3064; dishes named on the page: Lamb Shawarma, Chicken Tecka, Falafel Wraps). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 38 CRAIGIEBURN ROAD CRAIGIEBURN 3064, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'all our dishes are prepared following halal guidelines'.",
       "url": "https://samoon.com.au/",
       "licence": "Operator page, rights not stated; facts only (Samoon Iraqi Bakery and Kebab: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-08"
     },
     {
       "id": "pizza-1b-craigieburn-src",
@@ -4432,10 +4432,10 @@ export const placeData: PlaceData = {
     {
       "id": "jay-bhavani-pakenham-indian-vegetarian-restaurant-pakenham-src",
       "publisher": "Jay Bhavani Pakenham - Indian Vegetarian Restaurant",
-      "title": "Operator page (the venue's own website) (18 Station St, Pakenham VIC 3810; dishes named on the page: Butter Vadapav, Chilli Garlic Noodles (Spicy)). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 18 STATION STREET PAKENHAM 3810, 4 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (18 Station St, Pakenham VIC 3810; dishes named on the page: Butter Vadapav, Chilli Garlic Noodles (Spicy)). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 18 STATION STREET PAKENHAM 3810, 4 m from the candidate position, read 2026-12-05; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Indian Vegetarian Restaurant in Pakenham'.",
       "url": "https://jaybhavani.com.au/pakenham/",
       "licence": "Operator page, rights not stated; facts only (Jay Bhavani Pakenham - Indian Vegetarian Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-08"
     },
     {
       "id": "christ-church-mission-open-house-st-kilda",
@@ -4488,10 +4488,10 @@ export const placeData: PlaceData = {
     {
       "id": "konjo-ethiopian-restaurant-and-craft-footscray-src",
       "publisher": "Konjo Ethiopian Restaurant & Craft",
-      "title": "Operator page (the venue's own website) (89 Irving St, Footscray VIC 3011; dishes named on the page: Atkilt wot, Lamb kai wot, Dulet kitfo). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 89 IRVING STREET FOOTSCRAY 3011, 14 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (89 Irving St, Footscray VIC 3011; dishes named on the page: Atkilt wot, Lamb kai wot, Dulet kitfo). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 89 IRVING STREET FOOTSCRAY 3011, 14 m from the candidate position, read 2026-12-05; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Meat (halal)'.",
       "url": "https://www.konjo.com.au/menu",
       "licence": "Operator page, rights not stated; facts only (Konjo Ethiopian Restaurant & Craft: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-08"
     },
     {
       "id": "mishras-kitchen-yarraville-src",
@@ -4776,10 +4776,10 @@ export const placeData: PlaceData = {
     {
       "id": "endless-eggless-pakenham-src",
       "publisher": "Endless Eggless",
-      "title": "Operator page (the venue's own website) (Shop 2/106 Henry Rd, Pakenham VIC 3810; dishes named on the page: Aloo Puri 2pc, Alfredo Pasta). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 5/106 HENRY ROAD PAKENHAM 3810, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (Shop 2/106 Henry Rd, Pakenham VIC 3810; dishes named on the page: Aloo Puri 2pc, Alfredo Pasta). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 5/106 HENRY ROAD PAKENHAM 3810, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Where Every Bite is Purely Vegetarian'.",
       "url": "https://endlesseggless.com.au/",
       "licence": "Operator page, rights not stated; facts only (Endless Eggless: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-08"
     },
     {
       "id": "towerhill-thai-restaurant-and-cafe-frankston-src",
@@ -4968,10 +4968,10 @@ export const placeData: PlaceData = {
     {
       "id": "kolachi-inn-glenroy-src",
       "publisher": "Kolachi Inn",
-      "title": "Operator page (the venue's own website) (2 Hartington St, Glenroy VIC 3046; dishes named on the page: Chicken Garlic Mayo Roll, Beef Gola Kabab Roll, Mix Platter). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2 HARTINGTON STREET GLENROY 3046, 33 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (2 Hartington St, Glenroy VIC 3046; dishes named on the page: Chicken Garlic Mayo Roll, Beef Gola Kabab Roll, Mix Platter). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2 HARTINGTON STREET GLENROY 3046, 33 m from the candidate position, read 2026-12-05; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Halal Certified'.",
       "url": "https://kolachiinn.com.au/",
       "licence": "Operator page, rights not stated; facts only (Kolachi Inn: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-08"
     },
     {
       "id": "baar-pipaal-glenroy-src",
@@ -5048,10 +5048,10 @@ export const placeData: PlaceData = {
     {
       "id": "maska-chaska-blackburn-src",
       "publisher": "Maska Chaska",
-      "title": "Operator page (the venue's own website) (128 Whitehorse Rd, Blackburn VIC 3130; dishes named on the page: Dahi Bhalla Chaat, Soya Chaap, Chole Bhature). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 128-132 WHITEHORSE ROAD BLACKBURN 3130, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (128 Whitehorse Rd, Blackburn VIC 3130; dishes named on the page: Dahi Bhalla Chaat, Soya Chaap, Chole Bhature). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 128-132 WHITEHORSE ROAD BLACKBURN 3130, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates Re-read 2026-12-08 for diet: 'Cuisine: Indian Vegetarian/Vegan'.",
       "url": "https://maskachaska.com.au/",
       "licence": "Operator page, rights not stated; facts only (Maska Chaska: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-08"
     },
     {
       "id": "kolonaki-athenian-street-food-malvern-src",
@@ -6124,6 +6124,30 @@ export const placeData: PlaceData = {
       "url": "https://www.lincyarravalley.org.au/fresh-food-program/",
       "licence": "Operator page, rights not stated; facts only (name, address, days and hours, cost, access). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-07"
+    },
+    {
+      "id": "c-care-st-kilda-src",
+      "publisher": "C Care",
+      "title": "Food Programs, Contact, home and FAQ pages ('If you or someone you know needs support with food or friendship'; 'Once you fill out a short referral form'; 'Address: 16 Pakington Street St Kilda 3182'; 'the phone is only attended 9-4 Sunday to Friday'). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 16 PAKINGTON STREET ST KILDA 3182, read 2026-12-08",
+      "url": "https://www.ccare.org.au/receive-help/food-programs",
+      "licence": "Operator page, rights not stated; facts only (name, address, access, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "glicks-balaclava-src",
+      "publisher": "Glick's",
+      "title": "Stores page (330 Carlisle Street, Balaclava VIC 3183) and About page ('Australia's largest and finest kosher bakery'). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 330 CARLISLE STREET BALACLAVA 3183, read 2026-12-08",
+      "url": "https://www.glicks.com.au/glicks_stores/",
+      "licence": "Operator page, all rights reserved; facts only (name, address, kosher statement). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "glicks-malvern-src",
+      "publisher": "Glick's",
+      "title": "Stores page (153 Glenferrie Road, Malvern VIC 3144) and About page ('Australia's largest and finest kosher bakery'). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), the point 149 GLENFERRIE ROAD MALVERN 3144, 14 m from the candidate position (Vicmap holds no point numbered 153), read 2026-12-08",
+      "url": "https://www.glicks.com.au/glicks_stores/",
+      "licence": "Operator page, all rights reserved; facts only (name, address, kosher statement). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
     }
   ],
   "places": [
@@ -10255,7 +10279,7 @@ export const placeData: PlaceData = {
       "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names kebabs and chips. Opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names kebabs and chips. Opening hours are not recorded here: check the venue before you go. Their page says '100% Halal Meat'.",
       "prices": {
         "items": [
           {
@@ -10273,6 +10297,13 @@ export const placeData: PlaceData = {
         ],
         "sourceId": "footscray-best-kebab-house-src",
         "checked": "2026-12-02"
+      },
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "footscray-best-kebab-house-src",
+        "checked": "2026-12-08"
       },
       "checked": "2026-12-02",
       "sourceId": "footscray-best-kebab-house-src",
@@ -12694,7 +12725,14 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Roast 'Duck', Curry Laksa, Coconut Butter Chicken, Katsu Curry Don, Green Curry Veges. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Roast 'Duck', Curry Laksa, Coconut Butter Chicken, Katsu Curry Don, Green Curry Veges. Prices and opening hours are not recorded here: check the venue before you go. Their page says it is a vegetarian restaurant.",
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "ren-dao-elsternwick-src",
+        "checked": "2026-12-08"
+      },
       "checked": "2026-12-02",
       "sourceId": "ren-dao-elsternwick-src",
       "verification": "primary"
@@ -13352,7 +13390,7 @@ export const placeData: PlaceData = {
       "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names HomeStyle Thali, Veg Manchurian, Dhaba Special Thali, vegetable samosa, paneer tikka. Opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names HomeStyle Thali, Veg Manchurian, Dhaba Special Thali, vegetable samosa, paneer tikka. Opening hours are not recorded here: check the venue before you go. Their page says they serve Indian vegetarian food.",
       "prices": {
         "items": [
           {
@@ -13370,6 +13408,13 @@ export const placeData: PlaceData = {
         ],
         "sourceId": "pardesi-vaishno-dhaba-dandenong-src",
         "checked": "2026-12-02"
+      },
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "pardesi-vaishno-dhaba-dandenong-src",
+        "checked": "2026-12-08"
       },
       "checked": "2026-12-02",
       "sourceId": "pardesi-vaishno-dhaba-dandenong-src",
@@ -13923,7 +13968,7 @@ export const placeData: PlaceData = {
       "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names special fried rice, satay skewer, sweet and sour pork, curry laksa. Opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names special fried rice, satay skewer, sweet and sour pork, curry laksa. Opening hours are not recorded here: check the venue before you go. Their ordering page lists it as vegetarian, with dishes made from mock meat.",
       "prices": {
         "items": [
           {
@@ -13941,6 +13986,13 @@ export const placeData: PlaceData = {
         ],
         "sourceId": "vegie-mum-doncaster-src",
         "checked": "2026-12-02"
+      },
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "vegie-mum-doncaster-src",
+        "checked": "2026-12-08"
       },
       "checked": "2026-12-02",
       "sourceId": "vegie-mum-doncaster-src",
@@ -15864,7 +15916,7 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Cheezious Peri Peri Pizza, Crown Crust Pizza, Stuffed Crust Pizza, Mix Grill Pratha Roll, Pasta Alfredo. Opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Cheezious Peri Peri Pizza, Crown Crust Pizza, Stuffed Crust Pizza, Mix Grill Pratha Roll, Pasta Alfredo. Opening hours are not recorded here: check the venue before you go. Their page says '100% Halal'.",
       "prices": {
         "items": [
           {
@@ -15874,6 +15926,13 @@ export const placeData: PlaceData = {
         ],
         "sourceId": "cheezious-fawkner-fawkner-src",
         "checked": "2026-12-02"
+      },
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "cheezious-fawkner-fawkner-src",
+        "checked": "2026-12-08"
       },
       "checked": "2026-12-02",
       "sourceId": "cheezious-fawkner-fawkner-src",
@@ -17193,7 +17252,7 @@ export const placeData: PlaceData = {
       "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Chicken Tenders Kebab, Fish Kebab, Tandoori Paneer Kebab (Veg). Opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Chicken Tenders Kebab, Fish Kebab, Tandoori Paneer Kebab (Veg). Opening hours are not recorded here: check the venue before you go. Their page says they make halal pizza and kebabs.",
       "prices": {
         "items": [
           {
@@ -17211,6 +17270,13 @@ export const placeData: PlaceData = {
         ],
         "sourceId": "luv-a-kebab-pizza-melton-south-src",
         "checked": "2026-12-02"
+      },
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "luv-a-kebab-pizza-melton-south-src",
+        "checked": "2026-12-08"
       },
       "checked": "2026-12-02",
       "sourceId": "luv-a-kebab-pizza-melton-south-src",
@@ -17473,7 +17539,7 @@ export const placeData: PlaceData = {
       "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Feast Plate, Lasagne Special, Vegan Platter. Opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Feast Plate, Lasagne Special, Vegan Platter. Opening hours are not recorded here: check the venue before you go. Their page says the food is vegetarian.",
       "prices": {
         "items": [
           {
@@ -17491,6 +17557,13 @@ export const placeData: PlaceData = {
         ],
         "sourceId": "gopals-melbourne-src",
         "checked": "2026-12-02"
+      },
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "gopals-melbourne-src",
+        "checked": "2026-12-08"
       },
       "checked": "2026-12-02",
       "sourceId": "gopals-melbourne-src",
@@ -17543,7 +17616,7 @@ export const placeData: PlaceData = {
       "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Lamb Shish, Lamb Doner, Chicken Doner. Opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Lamb Shish, Lamb Doner, Chicken Doner. Opening hours are not recorded here: check the venue before you go. Their page says it is halal certified, with halal meat from TEK Foods Australia.",
       "prices": {
         "items": [
           {
@@ -17561,6 +17634,13 @@ export const placeData: PlaceData = {
         ],
         "sourceId": "amasya-kebab-house-footscray-src",
         "checked": "2026-12-02"
+      },
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "amasya-kebab-house-footscray-src",
+        "checked": "2026-12-08"
       },
       "checked": "2026-12-02",
       "sourceId": "amasya-kebab-house-footscray-src",
@@ -18926,7 +19006,14 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Sambosa, Kebab Plate, Qabuli Lamb Shank. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Sambosa, Kebab Plate, Qabuli Lamb Shank. Prices and opening hours are not recorded here: check the venue before you go. Their page calls it a halal restaurant.",
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "kabana-carlton-src",
+        "checked": "2026-12-08"
+      },
       "checked": "2026-12-02",
       "sourceId": "kabana-carlton-src",
       "verification": "primary"
@@ -19150,7 +19237,14 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Lamb Shawarma, Chicken Tecka, Falafel Wraps. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Lamb Shawarma, Chicken Tecka, Falafel Wraps. Prices and opening hours are not recorded here: check the venue before you go. Their page says all dishes are prepared following halal guidelines.",
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "samoon-iraqi-bakery-and-kebab-craigieburn-src",
+        "checked": "2026-12-08"
+      },
       "checked": "2026-12-02",
       "sourceId": "samoon-iraqi-bakery-and-kebab-craigieburn-src",
       "verification": "primary"
@@ -19920,7 +20014,14 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Butter Vadapav, Chilli Garlic Noodles (Spicy). Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Butter Vadapav, Chilli Garlic Noodles (Spicy). Prices and opening hours are not recorded here: check the venue before you go. Their page says it is a vegetarian restaurant.",
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "jay-bhavani-pakenham-indian-vegetarian-restaurant-pakenham-src",
+        "checked": "2026-12-08"
+      },
       "checked": "2026-12-05",
       "sourceId": "jay-bhavani-pakenham-indian-vegetarian-restaurant-pakenham-src",
       "verification": "primary"
@@ -20077,7 +20178,14 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Atkilt wot, Lamb kai wot, Dulet kitfo. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Atkilt wot, Lamb kai wot, Dulet kitfo. Prices and opening hours are not recorded here: check the venue before you go. Their menu heads the meat dishes 'Meat (halal)'. The statement is about the meat.",
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "konjo-ethiopian-restaurant-and-craft-footscray-src",
+        "checked": "2026-12-08"
+      },
       "checked": "2026-12-05",
       "sourceId": "konjo-ethiopian-restaurant-and-craft-footscray-src",
       "verification": "primary"
@@ -20916,7 +21024,14 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Aloo Puri 2pc, Alfredo Pasta. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Aloo Puri 2pc, Alfredo Pasta. Prices and opening hours are not recorded here: check the venue before you go. Their page says the food is purely vegetarian.",
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "endless-eggless-pakenham-src",
+        "checked": "2026-12-08"
+      },
       "checked": "2026-12-05",
       "sourceId": "endless-eggless-pakenham-src",
       "verification": "primary"
@@ -21529,7 +21644,14 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Chicken Garlic Mayo Roll, Beef Gola Kabab Roll, Mix Platter. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Chicken Garlic Mayo Roll, Beef Gola Kabab Roll, Mix Platter. Prices and opening hours are not recorded here: check the venue before you go. Their page says 'Halal Certified'.",
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "kolachi-inn-glenroy-src",
+        "checked": "2026-12-08"
+      },
       "checked": "2026-12-05",
       "sourceId": "kolachi-inn-glenroy-src",
       "verification": "primary"
@@ -21781,7 +21903,14 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Dahi Bhalla Chaat, Soya Chaap, Chole Bhature. Prices and opening hours are not recorded here: check the venue before you go.",
+      "note": "Sources undated: operator page only. Menu names Dahi Bhalla Chaat, Soya Chaap, Chole Bhature. Prices and opening hours are not recorded here: check the venue before you go. Their page gives the cuisine as Indian vegetarian and vegan; it does not say every dish is vegan.",
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "maska-chaska-blackburn-src",
+        "checked": "2026-12-08"
+      },
       "checked": "2026-12-05",
       "sourceId": "maska-chaska-blackburn-src",
       "verification": "primary"
@@ -25036,6 +25165,75 @@ export const placeData: PlaceData = {
       "checked": "2026-12-07",
       "sourceId": "linc-social-supermarket-yarraburn-yarra-junction-src",
       "verification": "primary"
+    },
+    {
+      "id": "c-care-st-kilda",
+      "name": "C Care food support, St Kilda",
+      "kind": "food-relief",
+      "lat": -37.8657215,
+      "lng": 144.9874722,
+      "address": "16 Pakington Street, St Kilda VIC 3182",
+      "suburb": "St Kilda",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "meals",
+        "packaged",
+        "fresh"
+      ],
+      "access": "referral",
+      "note": "Cost not stated on the pages; ask. Fill in their short referral form first; the team then contacts you to work out how they can help. Their pages describe meals, pantry boxes and fruit and vegetable bags for people experiencing hardship,. Meals ordered through NDIS or home care packages are charged. The pages read do not state that the food is kosher. Phone 03 9636 3321, attended 9 to 4, Sunday to Friday.",
+      "checked": "2026-12-08",
+      "sourceId": "c-care-st-kilda-src",
+      "verification": "primary"
+    },
+    {
+      "id": "glicks-balaclava",
+      "name": "Glick's Balaclava",
+      "kind": "takeaway",
+      "lat": -37.8688834,
+      "lng": 144.9959821,
+      "address": "330 Carlisle Street, Balaclava VIC 3183",
+      "suburb": "Balaclava",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Bakery. Their page calls Glick's a kosher bakery; it names no certifier on the pages read. Their stores page lists it as closed on Saturdays and is undated, so check opening hours before you go. Prices are not recorded here.",
+      "diet": {
+        "tags": [
+          "kosher"
+        ],
+        "sourceId": "glicks-balaclava-src",
+        "checked": "2026-12-08"
+      },
+      "checked": "2026-12-08",
+      "sourceId": "glicks-balaclava-src",
+      "verification": "primary"
+    },
+    {
+      "id": "glicks-malvern",
+      "name": "Glick's Malvern",
+      "kind": "takeaway",
+      "lat": -37.861025,
+      "lng": 145.0283557,
+      "address": "153 Glenferrie Road, Malvern VIC 3144",
+      "suburb": "Malvern",
+      "priceBand": "mid",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "note": "Bakery. Their page calls Glick's a kosher bakery; it names no certifier on the pages read. Their stores page lists it as closed on Saturdays and is undated, so check opening hours before you go. Prices are not recorded here.",
+      "diet": {
+        "tags": [
+          "kosher"
+        ],
+        "sourceId": "glicks-malvern-src",
+        "checked": "2026-12-08"
+      },
+      "checked": "2026-12-08",
+      "sourceId": "glicks-malvern-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -25162,6 +25360,8 @@ export const placeData: PlaceData = {
     "Thailicious (T17/280 Berwick-Cranbourne Rd, Clyde North VIC 3978), Sushi Pier (Shop 108/793 Burke Rd, Camberwell), Sankalp Hoppers Crossing (3/57 Forsyth Rd), Roast'd Chinese BBQ & Duck (6/248 Clyde Rd, Berwick; nearest point 60 m), Busy Boy (133 Mentone Pde), PASTORE (1341 Dandenong Rd, Chadstone), Kesari Woodlea (T19, 2 Lim Way, Aintree), Eileen's Charcoal Grill (2 Noble St, Geelong), Queen Margherita Pizza Bentleigh East, Paper Cup and Co (Geelong), Bekka (22 Hall St, Moonee Ponds), Daydreamers Cafe (Beaconsfield), Ruby Riviera (South Wharf), The Breslin Bar & Grill (Southbank), Waterfront Southgate, BangPop (South Wharf), Butcher's Prime (Docklands; nearest 56 m), Times Cranbourne Cafe, Renzo's Bar (Docklands), Panda Hot Pot Carnegie: own page printed the dishes and street address but there is no Vicmap Address point within 50 m of the candidate position (read 2026-12-05).",
     "Pass 57 (read 2026-12-05), own-site restaurants from the Overture website-list candidates not yet tried, in Southbank, South Wharf, Docklands, Port Melbourne, Malvern, Geelong, the Mornington Peninsula and the outer ring: left out Tek Kebab Greenvale and Pizza Bar Diggers Rest (white-label ordering platforms), Mr Tam Asian Fusion (page carries another venue's menu), Moonfishh and Saravanaa Bhavan Wantirna (catering and set-menu pages), Mascalzone Port Melbourne (chain), Almina, Cafe Chat and Chill (catering platters), Riserva and Burgerlab prices (no dollar sign), pages that were blog posts or print no dish names (Zircon, Tikka Twist Cobblebank, Fathima's, Nepa Bliss, Missi Roti, Sushi Uokin, L'Olivo, Y14, Paradai Thai, Moonchild, Chapelli's, Universal), and dishes with 'Starts at', one-decimal, 'From' or range prices (Smashbite, FT Local Kitchen exact prices only, Island Burger Bar, Sliced Pizza, Daydreamers, Times Cranbourne, Tinker, Tonic and Grace), which are recorded as dish names only.",
     "Pass 58 (read 2026-12-05), own-site restaurants and relief pages: left out Emerald Hill Mission Open House (own hours page prints rear of 377 Dorcas Street, South Melbourne, Mon to Thu 9.30am to 12pm hot meals and food parcels, Fri hot lunch 11am to 2pm, Food Van Wed and Fri nights at Cleve Gardens St Kilda West, but Vicmap Address holds no point for 377 Dorcas Street, only 375 and 379 neighbours' ranges), Hope City Mission Croydon (Vicmap holds only unit points in the 37-51 Lusher Road range, spread over about 200 m), Salvation Army Carrum Downs and Frankston North corps (the own location pages redirect to the locations hub or return no text, and the addresses reported by search disagree, so no hours were taken), Uniting St Kilda Engagement Hub (referral only, already listed as left out), Jetty Road Kiosk Barwon Heads (own page prints 1A Jetty Road with a priced menu, but no Vicmap point within 50 m), Kantan Fitzroy (Vicmap point 77 m away), Amalfi Pizza and Pasta Pakenham (no Vicmap point), and sites that sit behind white-label ordering platforms or third-party listings (yumbojumbo, nextorder, kposordering, halaladvisor, opentable), chains and multi-venue pages, and pages with no dish names.",
-    "Pass 59 (read 2026-12-07), food support, community fridges and street pantries: left out for want of a Vicmap Address point: Project Fresh Start community fridges in Frankston (Bloom Cafe, 7A Station Street, Thursday 10am to 3pm; Orwil Street Community House, 16 Orwil Street, weekdays 9am to 3pm; school terms only, vegan meals), CAN Community Support at 180 Palmerston Street Carlton (free Wednesday halal lunch February to December, free Thursday fruit and vegetable market 9am, food parcels by appointment with a Health Care Card), Albert Street Community Cupboard (331 Albert Street Brunswick, 24 hour access per Milparinka), West Melbourne Baptist little pantry (4 Miller Street, for the North and West Melbourne community), Rosanna Fire Station Neighbourhood House pantry (232 Lower Plenty Road, 24/7 per Diamond Valley Community Support), LinC sites at 401 Warburton Highway Wandin North, 1363 Healesville-Koo Wee Rup Road Woori Yallock, 2438 Warburton Highway Yarra Junction and 15 High Street Healesville. No current operator page: McCracken Street food share pantry at Kensington Neighbourhood House (old post returns 404), Thornbury Church of Christ Smith Street pantry (own page returns HTTP 500), Gordon Street Little Pantry Footscray (social media only)."
+    "Pass 59 (read 2026-12-07), food support, community fridges and street pantries: left out for want of a Vicmap Address point: Project Fresh Start community fridges in Frankston (Bloom Cafe, 7A Station Street, Thursday 10am to 3pm; Orwil Street Community House, 16 Orwil Street, weekdays 9am to 3pm; school terms only, vegan meals), CAN Community Support at 180 Palmerston Street Carlton (free Wednesday halal lunch February to December, free Thursday fruit and vegetable market 9am, food parcels by appointment with a Health Care Card), Albert Street Community Cupboard (331 Albert Street Brunswick, 24 hour access per Milparinka), West Melbourne Baptist little pantry (4 Miller Street, for the North and West Melbourne community), Rosanna Fire Station Neighbourhood House pantry (232 Lower Plenty Road, 24/7 per Diamond Valley Community Support), LinC sites at 401 Warburton Highway Wandin North, 1363 Healesville-Koo Wee Rup Road Woori Yallock, 2438 Warburton Highway Yarra Junction and 15 High Street Healesville. No current operator page: McCracken Street food share pantry at Kensington Neighbourhood House (old post returns 404), Thornbury Church of Christ Smith Street pantry (own page returns HTTP 500), Gordon Street Little Pantry Footscray (social media only).",
+    "Pass 61 (read 2026-12-08), diet evidence and faith community food support: left out for want of a Vicmap Address point within 50 m: Halal Food Bank Melbourne (own pages: monthly halal food parcels, request by email or SMS, Unit 1/26 Amcor Way Campbellfield, warehouse unattended and open by appointment only), Vegie Bar (380 Brunswick Street Fitzroy, vegetarian and vegan; nearest point found 66 m), Smith + Daughters (107 Cambridge Street Collingwood, vegan) and Glick's Caulfield South (447 Hawthorn Road, kosher bakery).",
+    "Pass 61 diet pages read with no usable statement, so no tag: halal shown only as a dish name, a search-link or one section heading (Souvlaki GR, Layali, Marmaris, Captain Kitchen); vegetarian, vegan or gluten free offered only as options (Chew Burger, Tandoori Den, Tara's, Shiraaz, Marhaba Biryani). Shri Shiva Vishnu Temple cafe and Shirdi Sai temple (no open free meal stated for Melbourne on the pages read); no gurdwara page with public langar times was found."
   ]
 };
