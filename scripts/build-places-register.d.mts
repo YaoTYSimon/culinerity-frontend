@@ -1,8 +1,12 @@
 export const OUT_PATH: string;
 export const DEDUPE_METERS: number;
 export const CENSUS_YEAR: number;
-export function fetchRows(fetchFn?: typeof fetch): Promise<any[]>;
-export function normaliseRows(rows: any[]): { places: any[]; counts: Record<string, number> };
+export const EXTRA_API: string;
+export const EXTRA_KINDS: Record<string, number>;
+export function fetchRows(fetchFn?: typeof fetch, query?: { api?: string; where?: string }): Promise<any[]>;
+export function normaliseRows(rows: any[], kinds?: Record<string, number>): { places: any[]; counts: Record<string, number> };
+export function extraPlaces(rows: any[], seats: any[]): { places: any[]; counts: Record<string, number> };
+export function readLiquor(dir?: string): { name: string; lat: number; lng: number; tier: string }[];
 export function dedupeAgainst<T extends { id: string; name: string; lat: number; lng: number }>(places: T[], others: { name: string; lat: number; lng: number; tier: string }[], meters?: number): { kept: T[]; dropped: { id: string; name: string; of: string; tier: string }[] };
 export function readCensus(path?: string): { name: string; lat: number; lng: number; tier: string }[];
 export function readChecked(path?: string): { name: string; lat: number; lng: number; tier: string }[];

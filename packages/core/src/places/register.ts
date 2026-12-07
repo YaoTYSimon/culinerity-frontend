@@ -1,16 +1,17 @@
 import { haversineMetres, type LatLng } from './distance';
 import { bulkStaleness } from './bulk';
-import { priceAndDietMatch, type PlaceFilters } from './filters';
+import { bulkMatches, priceAndDietMatch, type PlaceFilters } from './filters';
+import type { BulkPlace } from './tier';
 import { REGISTER_FETCHED, REGISTER_ROWS } from './generated/register.generated';
 
 /*
  * The official register tiers share this code. The one bundled here is the City of Melbourne CLUE (Census of Land Use and
- * Employment) cafe and restaurant register, 2024 census: reading it makes no request and sends nothing. The liquor licence
+ * Employment) 2024 census (cafes and restaurants, takeaway and some food shops): reading it makes no request and sends nothing. The liquor licence
  * register (liquor.ts) loads by cell. A place in either is an entry in an official list, not something we checked: it may
  * have closed, moved or been renamed since. Neither has a price or an hours field, so none is shown. Platform-free and pure.
  */
 
-export type RegisterKind = 'cafe-restaurant' | 'takeaway';
+export type RegisterKind = 'cafe-restaurant' | 'takeaway' | 'supermarket' | 'greengrocer' | 'bakery';
 export type RegisterId = 'census' | 'liquor';
 
 export interface RegisterPlace {
@@ -35,7 +36,7 @@ export interface RankedRegister {
 /** A register place further than this is not near. */
 export const REGISTER_RADIUS_M = 3000;
 
-const KINDS: readonly RegisterKind[] = ['cafe-restaurant', 'takeaway'];
+const KINDS: readonly RegisterKind[] = ['cafe-restaurant', 'takeaway', 'supermarket', 'greengrocer', 'bakery'];
 
 let cache: RegisterPlace[] | null = null;
 
@@ -50,19 +51,18 @@ export const REGISTER_CENSUS_YEAR = 2024;
 export const REGISTER_READ_ON = REGISTER_FETCHED;
 
 /**
- * Only eatery kinds are in the register, with no access or fit data: an Access, Food or Checked-only pill leaves it
- * out, and a Type pick needs "Cafes and takeaway". Price and Diet are matched place by place.
+ * A register has no access or fit data, so its kinds filter as not-checked places do: Access and Checked only leave it
+ * out, Type goes by kind and Fresh produce matches fruit and vegetable shops. Price and Diet are matched place by place.
+ * Without a kind it answers for an eatery, which is all the liquor register holds.
  */
-export function registerMatches(f: PlaceFilters): boolean {
-  if (f.checkedOnly || f.access.length > 0 || f.food.length > 0) return false;
-  return f.type.length === 0 || f.type.includes('eatery');
+export function registerMatches(f: PlaceFilters, kind: RegisterKind = 'cafe-restaurant'): boolean {
+  return bulkMatches({ kind, name: '' } as BulkPlace, { ...f, price: [], diet: [] });
 }
 
-/** Nearest first, then name, then id, within `REGISTER_RADIUS_M`. Empty when a filter rules the register out. */
+/** Nearest first, then name, then id, within `REGISTER_RADIUS_M`. */
 export function rankRegister(places: readonly RegisterPlace[], pos: LatLng, filters: PlaceFilters): RankedRegister[] {
-  if (!registerMatches(filters)) return [];
   return places
-    .filter((p) => priceAndDietMatch(p, filters))
+    .filter((p) => registerMatches(filters, p.kind) && priceAndDietMatch(p, filters))
     .map((place) => ({ place, distanceM: haversineMetres(pos, place) }))
     .filter((r) => Number.isFinite(r.distanceM) && r.distanceM <= REGISTER_RADIUS_M)
     .sort((a, b) => a.distanceM - b.distanceM || a.place.name.localeCompare(b.place.name, 'en-AU') || (a.place.id < b.place.id ? -1 : a.place.id > b.place.id ? 1 : 0));

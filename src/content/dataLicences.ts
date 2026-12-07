@@ -51,7 +51,7 @@ export function buildDataLicences(overtureRelease: string | null): DataLicence[]
     {
       id: 'clue-register',
       label: 'Council census 2024',
-      text: 'City of Melbourne, "Cafe, restaurant, bistro seats" (Census of Land Use and Employment), census year 2024, licence "CC BY" with the licence link https://creativecommons.org/licenses/by/4.0/legalcode (Creative Commons Attribution 4.0 International), as shown on the City of Melbourne Open Data dataset page. Trading name, address and position are the council\'s own, used with attribution. The list is a yearly census, not checked by us: a place may have closed, moved or been renamed. It has no prices or hours. Checked 6 December 2026.',
+      text: 'City of Melbourne, "Cafe, restaurant, bistro seats" and "Business establishments location and industry classification" (Census of Land Use and Employment), census year 2024, licence "CC BY" with the licence link https://creativecommons.org/licenses/by/4.0/legalcode (Creative Commons Attribution 4.0 International), as shown on the City of Melbourne Open Data dataset pages. From the second we take only takeaway, supermarket and grocer, fruit and vegetable and bakery businesses not already in our lists. Trading name, address and position are the council\'s own, used with attribution. The list is a yearly census, not checked by us: a place may have closed, moved or been renamed. It has no prices or hours. Checked 8 December 2026.',
       url: 'https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/information/',
     },
     {

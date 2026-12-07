@@ -44,7 +44,8 @@ describe('data licences', () => {
     expect(c?.text).toContain('City of Melbourne');
     expect(c?.text).toContain('"CC BY"');
     expect(c?.text).toContain('creativecommons.org/licenses/by/4.0/legalcode');
-    expect(c?.text).toContain('6 December 2026');
+    expect(c?.text).toContain('8 December 2026');
+    expect(c?.text).toContain('Business establishments location and industry classification');
     expect(c?.text).toMatch(/not checked by us/i);
     expect(c?.url).toBe('https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/information/');
   });

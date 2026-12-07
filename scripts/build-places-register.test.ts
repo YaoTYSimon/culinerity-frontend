@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
-import { API, CENSUS_YEAR, dedupeAgainst, displayName, fetchRows, normaliseRows, readChecked, readOverture, render } from './build-places-register.mjs';
+import { API, CENSUS_YEAR, EXTRA_API, dedupeAgainst, displayName, extraPlaces, fetchRows, normaliseRows, readChecked, readLiquor, readOverture, render } from './build-places-register.mjs';
 
 // TEST DATA ONLY: invented rows in the shape the council API returns.
 const row = (o: Record<string, unknown> = {}) => ({
@@ -28,6 +28,41 @@ describe('normaliseRows', () => {
   it('splits the postcode from the address and rounds the point to 5 decimals', () => {
     const [p] = normaliseRows([row({ latitude: -37.8123456789 })]).places;
     expect(p).toMatchObject({ address: '1 Test Street MELBOURNE', postcode: '3000', lat: -37.81235 });
+  });
+});
+
+describe('extraPlaces', () => {
+  const grocer = (o: Record<string, unknown> = {}) => row({ trading_name: 'Test Grocer', industry_anzsic4_description: 'Supermarket and Grocery Stores', ...o });
+  const seats = normaliseRows([row()]).places;
+  it('keeps takeaway and food shops, numbering on from the seats venues at the property', () => {
+    const { places } = extraPlaces([
+      grocer(),
+      grocer({ trading_name: 'Test Fruit', industry_anzsic4_description: 'Fruit and Vegetable Retailing', property_id: '101' }),
+      grocer({ trading_name: 'Test Bread', industry_anzsic4_description: 'Bakery Product Manufacturing (Non-factory based)', property_id: '102' }),
+      grocer({ trading_name: 'Test Butcher', industry_anzsic4_description: 'Fresh Meat, Fish and Poultry Retailing', property_id: '103' }),
+      grocer({ trading_name: 'Seatless Cafe', industry_anzsic4_description: 'Cafes and Restaurants', property_id: '104' }),
+    ], seats);
+    expect(places.map((p: any) => [p.id, p.name, p.kind])).toEqual([['100-2', 'Test Grocer', 2], ['101-1', 'Test Fruit', 3], ['102-1', 'Test Bread', 4]]);
+  });
+  it('leaves out a venue the seats register has, a pet bakery, a bottle shop and an office address', () => {
+    const { places, counts } = extraPlaces([
+      grocer({ trading_name: 'Test Cafe', industry_anzsic4_description: 'Takeaway Food Services' }),
+      grocer({ trading_name: 'Dog Pet Bakery', property_id: '101' }),
+      grocer({ trading_name: "Dan Murphy's", property_id: '102' }),
+      grocer({ trading_name: 'Upstairs Foods', business_address: 'Room 418, Level 4 37 Test Street MELBOURNE VIC 3000', property_id: '103' }),
+    ], seats);
+    expect(places).toEqual([]);
+    expect(counts).toMatchObject({ notShopfront: 3, inSeats: 1 });
+  });
+  it('can read the liquor register it dedupes against', () => {
+    expect(readLiquor().length).toBeGreaterThan(1000);
+  });
+  it('is fetched from the establishments dataset on the council host', async () => {
+    const f = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ results: [] }) });
+    await fetchRows(f as unknown as typeof fetch, { api: EXTRA_API, where: 'x' });
+    const u = new URL(String(f.mock.calls[0][0]));
+    expect(u.origin + u.pathname).toBe(EXTRA_API);
+    expect(u.searchParams.get('where')).toBe('x');
   });
 });
 
