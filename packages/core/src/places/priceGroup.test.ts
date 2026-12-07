@@ -82,10 +82,16 @@ describe('chainOf', () => {
     ['Hungry Jack`s', "Hungry Jack's"], ['Hungry Jack’s Southland', "Hungry Jack's"], ["Domino's Pizza Footscray", "Domino's"], ['Pizza Hut St Kilda', 'Pizza Hut'],
     ['Red Rooster', 'Red Rooster'], ['Oporto - Fountain Gate', 'Oporto'], ['Nandos Derrimut', "Nando's"], ['Guzman y Gomez - Brunswick', 'Guzman y Gomez'],
     ["Grill'd Burgers - Hampton", "Grill'd"], ["Carl's Jr.", "Carl's Jr"], ['Taco Bell Hawthorn', 'Taco Bell'], ['Zambrero', 'Zambrero'],
+    // Later in the name: only after a suburb or a plain place word.
+    ['Rosebud KFC', 'KFC'], ['Narre Warren South Subway', 'Subway'], ['Melbourne Central Hungry Jacks', "Hungry Jack's"], ['Westfield Doncaster KFC Drive Thru', 'KFC'],
+    ["McDonalds's Keysborough South", "McDonald's"],
   ])('%s is %s', (name, chain) => expect(chainOf(name)).toBe(chain));
 
   it.each([
     'Kim n Chi restaurant korean foods KFC', 'Subways of Brunswick', 'The Subway Bar', 'Subway Cafe', 'Subway Wine Bar', 'KFCo Kitchen', 'Mcdonaldson Fish',
+    'Subway Station Cafe', 'Subway Station', 'Subway Entrance Kiosk', 'Ramen Subway', 'Station Subway', 'Central KFC', 'The Footscray Subway Bar',
+    "McDonald's Pharmacy", "Footscray McDonald's Chemist", "Dr McDonald's Medical Clinic", "Old McDonalds Farm", 'John McDonald Pharmacy', 'Angus McDonalds Florist',
+    'Richmond Oporto Wine Bar', 'Carlton Subway Noodle House',
     "Macca's Farm", "McDonald's Butchery", 'Pizza Hutong', 'Red Roosters Cafe Bar', 'Oporto Wine Bar', 'Dominoes', 'Domino Cafe', 'Guzman Tailors', 'Grill House', 'Rooster',
   ])('%s is not a chain', (name) => expect(chainOf(name)).toBeNull());
 });
