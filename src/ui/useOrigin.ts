@@ -35,6 +35,8 @@ export function useOrigin(profileSuburb?: string) {
   const alive = useRef(true);
   const token = useRef(0);
   const busy = useRef(false);
+  /** Text answered before the street file arrived, to be matched again when it does. */
+  const awaiting = useRef<{ text: string; token: number } | null>(null);
   const field = useRef<HTMLInputElement>(null);
   const locateButton = useRef<HTMLButtonElement>(null);
 
@@ -94,7 +96,7 @@ export function useOrigin(profileSuburb?: string) {
     setOpen(false);
     setActive(-1);
     setTyped(m.label);
-    setNote(streetNotFound && m.precision !== 'street' ? (gazPhase === 'failed' ? 'origin.streetsFailed' : 'origin.streetNotFound') : null);
+    setNote(streetNotFound && m.precision !== 'street' && gazPhase !== 'loading' ? (gazPhase === 'failed' ? 'origin.streetsFailed' : 'origin.streetNotFound') : null);
     setOrigin({ lat: m.lat, lng: m.lng, label: m.label, precision: m.precision });
   };
   const same = (a: string, b: string) => a.toLowerCase().replace(/[^a-z0-9]/g, '') === b.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -104,11 +106,24 @@ export function useOrigin(profileSuburb?: string) {
     setPhase({ kind: 'idle' });
     const r = matchAddress(text, gaz);
     const top = r.matches[0];
-    if (!top) { setNoMatch(true); setNote(null); setOpen(false); return; }
-    setNoMatch(false);
-    if (r.matches.length === 1 || (top.precision !== 'street' && same(top.label, text))) choose(top, r.streetNotFound);
-    else { setNote(r.streetNotFound ? 'origin.streetNotFound' : null); setOpen(true); setActive(0); }
+    const early = gazPhase === 'loading';
+    if (!top) { setNoMatch(true); setNote(null); setOpen(false); }
+    else if (r.matches.length === 1 || (top.precision !== 'street' && same(top.label, text))) { setNoMatch(false); choose(top, r.streetNotFound); }
+    else { setNoMatch(false); setNote(r.streetNotFound && !early ? 'origin.streetNotFound' : null); setOpen(true); setActive(0); }
+    awaiting.current = early ? { text, token: token.current } : null;
   };
+
+  useEffect(() => {
+    const waiting = awaiting.current;
+    if (!waiting || gazPhase === 'loading') return;
+    awaiting.current = null;
+    // Anything the person did since (another choice, locating, clearing) wins.
+    if (waiting.token !== token.current) return;
+    if (gaz) useText(waiting.text);
+    else if (matchAddress(waiting.text, null).streetNotFound) setNote('origin.streetsFailed');
+    // Runs once per arrival of the file; useText is read from that same render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gazPhase]);
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (listOpen && active >= 0 && options[active]) choose(options[active], result.streetNotFound);
@@ -128,6 +143,7 @@ export function useOrigin(profileSuburb?: string) {
     }
   };
   const onType = (text: string) => {
+    awaiting.current = null;
     setTyped(text);
     setOpen(true);
     setActive(-1);
