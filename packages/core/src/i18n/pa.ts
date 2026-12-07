@@ -1173,4 +1173,6 @@ export const pa: Language['messages'] = {
   'quick.label': 'ਕੀਮਤ ਅਨੁਸਾਰ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ',
   'quick.all': 'ਸਭ',
   'quick.shown': '{total} ਵਿੱਚੋਂ {n} ਦਿਖਾਏ',
+  'map.cluster': 'ਇੱਥੇ {n} ਥਾਵਾਂ, ਸਭ ਤੋਂ ਸਸਤਾ ਵਰਗ: {group}। ਜ਼ੂਮ ਕਰੋ',
+  'map.clusterKey': 'ਨੰਬਰ ਦਾ ਮਤਲਬ ਕਈ ਥਾਵਾਂ ਹੈ; ਨਿਸ਼ਾਨ ਉੱਥੇ ਸਭ ਤੋਂ ਸਸਤਾ ਵਰਗ ਹੈ। ਜ਼ੂਮ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ।',
 };

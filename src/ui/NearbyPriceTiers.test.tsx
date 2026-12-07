@@ -218,6 +218,7 @@ describe('map', () => {
     await open();
     fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
     await screen.findByRole('img', { name: /places near you/ });
+    for (let i = 0; i < 12 && document.querySelector('[data-dot="cluster"]'); i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
     const checked = screen.getAllByRole('button').filter((b) => b.getAttribute('data-dot') === 'checked');
     const chain = checked.find((d) => d.getAttribute('data-price') === 'chain')!;
     expect(chain).toHaveAccessibleName(/^KFC Testville, Chain, /);

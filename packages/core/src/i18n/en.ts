@@ -1196,6 +1196,8 @@ export const en = {
   'quick.label': 'Show or hide by price',
   'quick.all': 'All',
   'quick.shown': '{n} shown of {total}',
+  'map.cluster': '{n} places here, cheapest group: {group}. Zoom in',
+  'map.clusterKey': 'A number is several places; its mark is the cheapest there. Tap to zoom in.',
 } as const satisfies Record<string, string>;
 
 export type MessageKey = keyof typeof en;

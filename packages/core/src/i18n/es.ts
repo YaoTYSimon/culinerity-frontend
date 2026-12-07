@@ -1165,4 +1165,6 @@ export const es: Language['messages'] = {
   'quick.label': 'Mostrar u ocultar por precio',
   'quick.all': 'Todos',
   'quick.shown': 'Se muestran {n} de {total}',
+  'map.cluster': '{n} lugares aquí, grupo más barato: {group}. Ampliar',
+  'map.clusterKey': 'Un número son varios lugares; su marca es lo más barato allí. Toca para ampliar.',
 };

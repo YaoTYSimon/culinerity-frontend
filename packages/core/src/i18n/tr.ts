@@ -1165,4 +1165,6 @@ export const tr: Language['messages'] = {
   'quick.label': 'Fiyata göre göster veya gizle',
   'quick.all': 'Tümü',
   'quick.shown': '{total} yerden {n} tanesi gösteriliyor',
+  'map.cluster': 'Burada {n} yer, en ucuz grup: {group}. Yakınlaştır',
+  'map.clusterKey': 'Sayı birkaç yer demektir; işareti oradaki en ucuz gruptur. Yakınlaştırmak için dokunun.',
 };

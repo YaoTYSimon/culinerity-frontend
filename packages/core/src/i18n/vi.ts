@@ -1165,4 +1165,6 @@ export const vi: Language['messages'] = {
   'quick.label': 'Hiện hoặc ẩn theo giá',
   'quick.all': 'Tất cả',
   'quick.shown': 'Đang hiện {n} trong {total}',
+  'map.cluster': '{n} địa điểm ở đây, nhóm rẻ nhất: {group}. Phóng to',
+  'map.clusterKey': 'Con số là nhiều địa điểm; ký hiệu là nhóm rẻ nhất ở đó. Chạm để phóng to.',
 };

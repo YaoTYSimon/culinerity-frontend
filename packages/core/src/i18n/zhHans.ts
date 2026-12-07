@@ -1171,4 +1171,6 @@ export const zhHans: Language['messages'] = {
   'quick.label': '按价格显示或隐藏',
   'quick.all': '全部',
   'quick.shown': '显示 {total} 个中的 {n} 个',
+  'map.cluster': '此处有 {n} 个地点，最便宜的类别：{group}。点按放大',
+  'map.clusterKey': '数字代表多个地点，旁边的标记是其中最便宜的类别。点按放大。',
 };

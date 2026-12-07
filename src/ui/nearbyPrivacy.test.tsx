@@ -67,6 +67,7 @@ describe('static guard (spec 22)', () => {
     ...walk(join(ROOT, 'packages/core/src/places')),
     join(ROOT, 'packages/core/src/map/view.ts'),
     join(ROOT, 'packages/core/src/map/project.ts'),
+    join(ROOT, 'packages/core/src/map/cluster.ts'),
   ].filter(isSource);
 
   it('scans the real files', () => {

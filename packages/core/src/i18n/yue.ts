@@ -1165,4 +1165,6 @@ export const yue: Language['messages'] = {
   'quick.label': '按價錢顯示或者隱藏',
   'quick.all': '全部',
   'quick.shown': '{total} 個入面顯示緊 {n} 個',
+  'map.cluster': '呢度有 {n} 個地方，最平嘅類別：{group}。放大',
+  'map.clusterKey': '數字即係幾個地方，個記號係嗰度最平嘅類別。撳一下放大。',
 };

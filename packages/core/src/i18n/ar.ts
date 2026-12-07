@@ -1172,4 +1172,6 @@ export const ar: Language['messages'] = {
   'quick.label': 'إظهار أو إخفاء حسب السعر',
   'quick.all': 'الكل',
   'quick.shown': 'المعروض {n} من {total}',
+  'map.cluster': 'عدد الأماكن هنا: {n}، أرخص فئة: {group}. تكبير',
+  'map.clusterKey': 'الرقم يعني عدة أماكن، وعلامته هي الأرخص بينها. اضغط للتكبير.',
 };
