@@ -499,6 +499,7 @@ export const pa: Language['messages'] = {
   'free.idNote': 'ਸਿਰਫ਼ ਉਹ ਥਾਵਾਂ ਜੋ ਇਹ ਦੱਸਦੀਆਂ ਹਨ। ਹੋਰ ਵੀ ਮੰਗ ਸਕਦੀਆਂ ਹਨ।',
   'free.bySuburb': 'ਉਪਨਗਰ ਅਨੁਸਾਰ। ਨੇੜੇ ਵਾਲੀਆਂ ਪਹਿਲਾਂ ਵੇਖਣ ਲਈ ਸ਼ੁਰੂਆਤੀ ਥਾਂ ਦਿਓ।',
   'free.nearest': 'ਸਭ ਤੋਂ ਨੇੜੇ ਪਹਿਲਾਂ, ਸਿੱਧੀ ਲਕੀਰ ਵਿੱਚ',
+  'free.nearestFirst': 'ਸਭ ਤੋਂ ਨੇੜੇ ਪਹਿਲਾਂ',
   'free.listLabel': 'ਮੁਫ਼ਤ ਖਾਣੇ ਦੀਆਂ ਥਾਵਾਂ',
   'free.quick': 'ਤੇਜ਼ ਫਿਲਟਰ',
 

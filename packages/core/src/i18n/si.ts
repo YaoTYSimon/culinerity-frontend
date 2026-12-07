@@ -503,6 +503,7 @@ export const si: Language['messages'] = {
   'free.idNote': 'එසේ පවසන තැන් පමණි. අනෙක් තැන්ද ඉල්ලිය හැක.',
   'free.bySuburb': 'උපනගරය අනුව. ළඟම තැන් මුලින් බැලීමට ආරම්භක ස්ථානයක් දෙන්න.',
   'free.nearest': 'ළඟම තැන් මුලින්, සරල රේඛාවකින්',
+  'free.nearestFirst': 'ළඟම තැන් මුලින්',
   'free.listLabel': 'නොමිලේ ආහාර තැන්',
   'free.quick': 'ඉක්මන් පෙරහන්',
 

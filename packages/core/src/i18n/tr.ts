@@ -503,6 +503,7 @@ export const tr: Language['messages'] = {
   'free.idNote': 'Yalnızca bunu belirten yerler. Diğerleri de isteyebilir.',
   'free.bySuburb': 'Semte göre. En yakınları önce görmek için bir başlangıç noktası ekleyin.',
   'free.nearest': 'Önce en yakın, kuş uçuşu',
+  'free.nearestFirst': 'Önce en yakın',
   'free.listLabel': 'Ücretsiz yemek yerleri',
   'free.quick': 'Hızlı filtreler',
 

@@ -499,6 +499,7 @@ export const vi: Language['messages'] = {
   'free.idNote': 'Chỉ những nơi có ghi rõ. Nơi khác cũng có thể yêu cầu.',
   'free.bySuburb': 'Theo khu vực. Thêm điểm xuất phát để xem nơi gần nhất trước.',
   'free.nearest': 'Gần nhất trước, theo đường thẳng',
+  'free.nearestFirst': 'Gần nhất trước',
   'free.listLabel': 'Nơi có đồ ăn miễn phí',
   'free.quick': 'Bộ lọc nhanh',
   'nearby.noneIn10': 'Không có gì trong danh sách của chúng tôi trong vòng 10 km.',

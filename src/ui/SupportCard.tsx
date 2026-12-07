@@ -26,12 +26,12 @@ const lifelineLine = (
 );
 
 /** The help lines for a support set, in the card's order. `parent` words the Kids Helpline line for a parent. */
-function HelpLines({ support: s, onOpenSupport, parent = false }: { support: Support; onOpenSupport: () => void; parent?: boolean }) {
+function HelpLines({ support: s, onOpenSupport, parent = false }: { support: Support; onOpenSupport?: () => void; parent?: boolean }) {
   const t = useT();
   return (
     <>
       {s.findFood && <div><ExternalLink href={FOODBANK_FIND_FOOD}>{t('tradeoff.findFood')}</ExternalLink></div>}
-      {s.foodSupportView && (
+      {s.foodSupportView && onOpenSupport && (
         <div><PillButton variant="text" className="-ms-3" onClick={onOpenSupport}>{t('tradeoff.foodSupportBtn')}</PillButton></div>
       )}
       {s.helplines.includes('national-debt-helpline') && debtLine}
@@ -50,8 +50,11 @@ const EVERYTHING: Support = {
   tier: 'food+child', findFood: true, foodSupportView: true, helplines: ['national-debt-helpline', 'lifeline', 'kids-helpline', 'safe-steps'],
 };
 
-/** Always on the view, so help is reachable without logging anything. */
-export function HelpDisclosure({ onOpenSupport }: { onOpenSupport: () => void }) {
+/**
+ * Always on the view, so help is reachable without logging anything. Without `onOpenSupport` (on the food support
+ * screen itself) there is no button to that screen.
+ */
+export function HelpDisclosure({ onOpenSupport }: { onOpenSupport?: () => void }) {
   const t = useT();
   return (
     <Disclosure summary={t('tradeoff.help')}>

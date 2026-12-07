@@ -505,6 +505,7 @@ export const en = {
   'free.idNote': 'Only places that say so. Others may ask too.',
   'free.bySuburb': 'By suburb. Add a start point to see the nearest first.',
   'free.nearest': 'Nearest first, in a straight line',
+  'free.nearestFirst': 'Nearest first',
   'free.listLabel': 'Free food places',
   'free.quick': 'Quick filters',
 

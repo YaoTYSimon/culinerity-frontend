@@ -48,6 +48,7 @@ const openFilters = () => {
   if (b.getAttribute('aria-expanded') === 'false') fireEvent.click(b);
 };
 const toggle = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+const openStart = () => toggle('Nearest first');
 
 describe('Free food near you', () => {
   it('has one h1, says to call first, shows no sample data and no budget shop', async () => {
@@ -69,6 +70,7 @@ describe('Free food near you', () => {
 
   it('sorts nearest first once the location is used, and goes back when it is cleared', async () => {
     await show();
+    openStart();
     await act(async () => { toggle('Use my location'); });
     expect(names()[0]).toBe('Tuesday Meal');
     expect(row('Tuesday Meal').getByText(/under 100 m/)).toBeInTheDocument();
@@ -78,11 +80,67 @@ describe('Free food near you', () => {
 
   it('takes a typed suburb through the same entry as Nearby', async () => {
     await show({ profileSuburb: 'Carlton' });
+    openStart();
     const field = screen.getByLabelText('Your address or suburb');
     expect(field).toHaveValue('Carlton');
     fireEvent.change(field, { target: { value: 'Footscray' } });
     toggle('Use this');
     expect(screen.getByText('from the middle of Footscray')).toBeInTheDocument();
+  });
+
+  it('folds the location entry behind a "Nearest first" button, below the holiday warning', async () => {
+    await show();
+    const button = screen.getByRole('button', { name: 'Nearest first' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+    expect(panel).not.toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Use my location' })).toBeNull();
+    const warning = screen.getByText('Holiday closures we know of are marked. Others may close too.');
+    expect(warning).toBeVisible();
+    expect(warning.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    openStart();
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(panel).toContainElement(screen.getByRole('button', { name: 'Use my location' }));
+    expect(panel).toContainElement(screen.getByLabelText('Your address or suburb'));
+  });
+
+  it('keeps the start point and says so when the entry is folded again', async () => {
+    await show();
+    openStart();
+    await act(async () => { toggle('Use my location'); });
+    openStart();
+    expect(screen.getByText('Nearest first, in a straight line')).toBeVisible();
+    expect(names()[0]).toBe('Tuesday Meal');
+  });
+
+  it('says "Free" or "Low cost" only where the source states it, and never "Typical, not checked"', async () => {
+    const { container } = await show({}, source([
+      place('Stated Free'),
+      place('Unstated', { priceBasis: 'typical' }),
+      place('Stated Cheap', { priceBand: 'budget' }),
+    ]));
+    for (const name of ['Stated Free', 'Unstated', 'Stated Cheap']) {
+      expect(row(name).getByText('Food support')).toBeVisible();
+      expect(screen.getByRole('heading', { name }).closest('li')!.querySelector('svg[data-price="support"]')).not.toBeNull();
+    }
+    expect(row('Stated Free').getByText('Free')).toBeVisible();
+    expect(row('Unstated').queryByText('Free')).toBeNull();
+    expect(row('Unstated').queryByText('Low cost')).toBeNull();
+    expect(row('Stated Cheap').getByText('Low cost')).toBeVisible();
+    expect(row('Stated Cheap').queryByText('Free')).toBeNull();
+    expect(container.textContent).not.toMatch(/Typical, not checked|From their/);
+  });
+
+  it('has the same "Need a hand?" help as Trade-offs, without a button back to this screen', async () => {
+    await show();
+    const details = screen.getByText('Need a hand?').closest('details')!;
+    expect(details.open).toBe(false);
+    const inside = within(details);
+    expect(inside.getByRole('link', { name: /Find free food near you/ })).toBeInTheDocument();
+    for (const number of ['1800 007 007', '13 11 14', '1800 55 1800', '1800 015 188']) {
+      expect(inside.getByRole('link', { name: number })).toBeInTheDocument();
+    }
+    expect(inside.queryByRole('button', { name: 'See food support places' })).toBeNull();
   });
 
   it('"Open today" keeps only places whose recorded hours name today, never unknown hours', async () => {
