@@ -32,7 +32,7 @@ const PAGE = 3;
 export const WHERE_LABEL = 'Where to get it';
 
 /** One source's places that fit: a heading, a few rows and the rest behind "Show more". */
-function Group<T>({ title, kind, note, credit, rows, resetKey, row }: { title: string; kind: 'supermarket' | 'takeaway'; note?: string; credit?: string; rows: T[]; resetKey: unknown; row: (item: T) => ReactNode }) {
+function Group<T>({ title, kind, note, credit, source, rows, resetKey, row }: { title: string; kind: 'supermarket' | 'takeaway'; note?: string; credit?: string; source?: string; rows: T[]; resetKey: unknown; row: (item: T) => ReactNode }) {
   const t = useT();
   const id = useId();
   const page = kind === 'supermarket' ? rows.length : PAGE;
@@ -49,6 +49,7 @@ function Group<T>({ title, kind, note, credit, rows, resetKey, row }: { title: s
       {visible.length < rows.length && (
         <PillButton variant="surface" aria-describedby={id} onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
       )}
+      {source && <p className="text-sm text-muted">{source}</p>}
     </div>
   );
 }
@@ -183,7 +184,7 @@ export function WhereToGet({ cravingId, profileSuburb, today, register, foodRule
                     <Group title={t('where.takeaway')} kind="takeaway" note={t('nearby.checkedTier')} rows={picked.checked} resetKey={listKey} row={(r) => <CheckedRow key={r.place.id} item={r} today={day} showDiet={showDiet} />} />
                     <Group title={picked.checked.length > 0 ? t('where.moreTakeaway') : t('where.takeaway')} kind="takeaway" rows={picked.eateries} resetKey={listKey} row={bulkRow} />
                     {picked.registers.map((g) => (
-                      <Group key={g.tier.id} title={registerText(t, g.tier).tier} kind="takeaway" note={t('bulk.groupText')} credit={registerText(t, g.tier).credit} rows={g.rows} resetKey={listKey} row={registerRow} />
+                      <Group key={g.tier.id} title={registerText(t, g.tier).tier} kind="takeaway" note={t('bulk.groupText')} credit={registerText(t, g.tier).credit} source={registerText(t, g.tier).source} rows={g.rows} resetKey={listKey} row={registerRow} />
                     ))}
                     {shown > 0 && <button
                       type="button"

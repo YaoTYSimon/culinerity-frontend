@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { placeData } from './generated/places.generated';
 import { listedOpenOn } from './openToday';
 
 // 2026-12-07 is a Monday.
@@ -112,5 +113,44 @@ describe('listedOpenOn: only what the recorded hours say', () => {
       expect(listedOpenOn({ hours: 'Open 24 hours, 7 days' }, '2026-12-25')).toBe(true);
       expect(listedOpenOn({ hours: 'Mondays at 5pm, including public holidays' }, '2026-12-28')).toBe(true);
     });
+  });
+});
+
+describe('listedOpenOn: doubt means not open (review of 2026-12-07)', () => {
+  const real = (id: string, day: string) => listedOpenOn(placeData.places.find((p) => p.id === id)!, day);
+
+  it('a staffed seven day listing is not enough at Christmas and New Year', () => {
+    for (const day of ['2026-12-25', '2026-12-28', '2027-01-02']) expect(real('eastern-food-rescue-daily-market-ringwood', day)).toBe(false);
+    expect(real('eastern-food-rescue-daily-market-ringwood', '2026-12-12')).toBe(true);
+    expect(real('eastern-food-rescue-street-pantry-ringwood', '2026-12-25')).toBe(true);
+    expect(real('shm-dining-hall', '2026-12-25')).toBe(true);
+  });
+
+  it('weekly hours are not enough on any Victorian public holiday, moving ones included', () => {
+    for (const day of ['2027-01-26', '2027-03-08', '2027-03-26', '2027-03-29', '2027-06-14', '2027-11-02']) {
+      expect(listedOpenOn({ hours: 'Monday to Friday 10am to 2pm' }, day)).toBe(false);
+    }
+    expect(listedOpenOn({ hours: 'Mondays at 5pm, including public holidays' }, '2027-03-08')).toBe(true);
+    expect(listedOpenOn({ hours: 'Open 7 days, closed public holidays' }, '2027-03-08')).toBe(false);
+    expect(listedOpenOn({ hours: 'Monday to Friday 10am to 2pm' }, '2027-03-09')).toBe(true);
+  });
+
+  it('a phone line for a support worker is not opening hours', () => {
+    for (const day of ['2026-12-07', '2026-12-11', '2027-01-18']) expect(real('ppcg-share-the-food-st-kilda', day)).toBe(false);
+  });
+
+  it('a day that only offers a cuppa is not a food day', () => {
+    expect(real('olive-way-brunswick', '2026-12-10')).toBe(false);
+    expect(real('olive-way-brunswick', '2026-12-08')).toBe(true);
+    expect(real('salvation-army-ferntree-gully-mini-market', '2026-12-08')).toBe(false);
+    expect(real('salvation-army-ferntree-gully-mini-market', '2026-12-09')).toBe(true);
+    expect(real('cranbourne-food-truck', '2026-12-10')).toBe(true);
+  });
+
+  it('a note that warns of a Christmas break means December and January are not shown as open', () => {
+    expect(real('the-shak-mill-park', '2026-12-12')).toBe(false);
+    expect(real('rbcares-the-well-rowville', '2026-12-08')).toBe(false);
+    expect(real('rbcares-the-well-rowville', '2027-01-12')).toBe(false);
+    expect(real('rbcares-the-well-rowville', '2027-02-09')).toBe(true);
   });
 });
