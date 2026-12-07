@@ -246,7 +246,7 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
       </Disclosure>
       <Disclosure summary="Places data credits">
         <ul aria-label="Places data credits" className="grid gap-3 pt-2 text-sm text-pretty">
-          {buildDataLicences(null).filter((l) => l.id === 'overture' || l.id === 'cdla-permissive-2.0' || l.id === 'vicmap-lga' || l.id === 'clue-register' || l.id === 'liquor-register').map((l) => (
+          {buildDataLicences(null).filter((l) => l.id === 'overture' || l.id === 'cdla-permissive-2.0' || l.id === 'vicmap-lga' || l.id === 'clue-register' || l.id === 'liquor-register' || l.id === 'casey-food-relief').map((l) => (
             <li key={l.id} className="grid justify-items-start">
               <p><span className="font-semibold">{l.label}.</span> {l.text}</p>
               <ExternalLink href={l.url}>{l.label}</ExternalLink>
