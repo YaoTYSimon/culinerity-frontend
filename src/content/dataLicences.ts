@@ -7,7 +7,7 @@ export interface DataLicence {
 
 /**
  * Credits for the bulk places list. Overture-only: no OpenStreetMap, and Foursquare-derived records are left out.
- * The City of Melbourne CLUE register is a separate, labelled tier ("Council census 2024, may have closed").
+ * The City of Melbourne CLUE register and the liquor licence register are separate, labelled tiers that may be out of date.
  */
 export function buildDataLicences(overtureRelease: string | null): DataLicence[] {
   const release = overtureRelease ? `release ${overtureRelease}` : 'The release is named here when the places list is added';
@@ -53,6 +53,12 @@ export function buildDataLicences(overtureRelease: string | null): DataLicence[]
       label: 'Council census 2024',
       text: 'City of Melbourne, "Cafe, restaurant, bistro seats" (Census of Land Use and Employment), census year 2024, licence "CC BY" with the licence link https://creativecommons.org/licenses/by/4.0/legalcode (Creative Commons Attribution 4.0 International), as shown on the City of Melbourne Open Data dataset page. Trading name, address and position are the council\'s own, used with attribution. The list is a yearly census, not checked by us: a place may have closed, moved or been renamed. It has no prices or hours. Checked 6 December 2026.',
       url: 'https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/information/',
+    },
+    {
+      id: 'liquor-register',
+      label: 'Liquor licence register',
+      text: 'Liquor Control Victoria, "Victorian liquor licences by location" (DataVic), all active licences as of 30 September 2026, licence "Creative Commons Attribution 4.0 International" (https://creativecommons.org/licenses/by/4.0/), as shown on the dataset page. We changed it: only restaurant and cafe licences in Greater Melbourne, Geelong and the Mornington Peninsula; names and addresses recased and points rounded; rows with no trading name, or with a map point that does not fit the postcode, left out; places already in our other lists left out. Licensee names are not kept. A licence is not checked by us: a place may have closed or moved, and the register has no prices or opening hours we show. Checked 7 December 2026.',
+      url: 'https://discover.data.vic.gov.au/dataset/victorian-liquor-licences-by-location',
     },
   ];
 }

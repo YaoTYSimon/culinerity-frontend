@@ -1,10 +1,23 @@
 import { describe, expect, it, vi } from 'vitest';
-import { loadBulkFor } from '@culinerity/core';
-import { createBulkSource } from './cellFetcher';
+import { loadBulkFor, loadLiquorFor } from '@culinerity/core';
+import { createBulkSource, createPlaceSources } from './cellFetcher';
 
 const ok = (body: unknown) => ({ ok: true, status: 200, json: async () => body }) as Response;
 const MANIFEST = { release: '2026-10-21.0', cells: { '44_52': { n: 1 }, '44_53': { n: 1 } } };
 const SHARD = { release: '2026-10-21.0', places: [{ id: 'ovt-a', name: 'A', kind: 'bakery', lat: -37.8, lng: 144.96, address: '1 A St', sourceDataset: 'meta', licence: 'CDLA-Permissive-2.0' }] };
+
+describe('createPlaceSources', () => {
+  it('reads the liquor register from its own manifest and cells the same way: no coordinate, no cookie, no referrer', async () => {
+    const f = vi.fn(async (url: RequestInfo | URL, _init?: RequestInit) => ok(String(url).endsWith('manifest.json') ? MANIFEST : { release: MANIFEST.release, places: [] }));
+    const src = createPlaceSources(f as unknown as typeof fetch).liquor!;
+    await loadLiquorFor({ lat: -37.8136, lng: 144.9631 }, src.cell((await src.manifest())!));
+    expect(f.mock.calls.length).toBeGreaterThan(1);
+    for (const [url, init] of f.mock.calls) {
+      expect(String(url)).toMatch(/^\/places\/liquor\/(manifest|cells\/\d+_\d+)\.json$/);
+      expect(init).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' });
+    }
+  });
+});
 
 describe('createBulkSource', () => {
   it('every request is the manifest or a cell path, credentials omitted, no referrer, no coordinate', async () => {

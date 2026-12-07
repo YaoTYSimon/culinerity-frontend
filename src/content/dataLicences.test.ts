@@ -48,6 +48,17 @@ describe('data licences', () => {
     expect(c?.text).toMatch(/not checked by us/i);
     expect(c?.url).toBe('https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/information/');
   });
+  it('credits Liquor Control Victoria for the liquor licence register with the wording, the changes and a checked date', () => {
+    const l = DATA_LICENCES.find((x) => x.id === 'liquor-register');
+    expect(l?.text).toContain('Liquor Control Victoria');
+    expect(l?.text).toContain('"Creative Commons Attribution 4.0 International"');
+    expect(l?.text).toContain('creativecommons.org/licenses/by/4.0/');
+    expect(l?.text).toContain('30 September 2026');
+    expect(l?.text).toContain('7 December 2026');
+    expect(l?.text).toMatch(/we changed it/i);
+    expect(l?.text).toMatch(/not checked by us/i);
+    expect(l?.url).toBe('https://discover.data.vic.gov.au/dataset/victorian-liquor-licences-by-location');
+  });
   it('has no Foursquare, OpenStreetMap or ODbL entry', () => {
     const all = JSON.stringify(DATA_LICENCES);
     expect(all).not.toMatch(/foursquare|openstreetmap|odbl/i);

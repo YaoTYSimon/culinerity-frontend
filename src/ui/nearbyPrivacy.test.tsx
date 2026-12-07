@@ -139,7 +139,8 @@ describe('full flow (spec 23, 24)', () => {
   it('makes no network request except the same-origin manifest and coarse cell paths', async () => {
     await walkFlow();
     for (const [url, init] of fetchSpy.mock.calls) {
-      expect(String(url)).toMatch(/^\/places\/(manifest|cells\/\d+_\d+)\.json$/);
+      // The not-checked list and the liquor licence register: static files named by a coarse cell, nothing else.
+      expect(String(url)).toMatch(/^\/places\/(liquor\/)?(manifest|cells\/\d+_\d+)\.json$/);
       expect(init).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' });
       expect(leaks(String(url), [...DIGITS, '-37.813', '144.963', 'Footscray'])).toBe(false);
     }
