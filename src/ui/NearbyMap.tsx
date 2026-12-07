@@ -34,6 +34,8 @@ const ZOOM_STEP = 0.6;
 // Clustering is in screen pixels. A bubble is a 44px target; the gap keeps two bubbles from overlapping.
 const CLUSTER_CELL_PX = 48;
 const CLUSTER_GAP_PX = 44;
+/** Past this many marks, an unclustered (closest) view draws only those in or near the window. */
+const DRAW_ALL = 1500;
 /** The map's width until it has been measured. */
 const DEFAULT_MAP_PX = 360;
 
@@ -226,10 +228,13 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, fo
     () => dots.filter((d) => d.checked || rings || d.price.group === 'support').map((d): PlacedDot => ({ ...projectPoint(d.lat, d.lng), dot: d })),
     [dots, rings],
   );
-  const { clusters, singles } = useMemo(
-    () => (clustering ? clusterDots(placed, CLUSTER_CELL_PX * px, CLUSTER_GAP_PX * px, pickedId ?? undefined, youOn ? [projectPoint(origin.lat, origin.lng)] : []) : { clusters: [] as DotCluster[], singles: placed }),
+  const grouped = useMemo(
+    () => (clustering ? clusterDots(placed, CLUSTER_CELL_PX * px, CLUSTER_GAP_PX * px, pickedId ?? undefined, youOn ? [projectPoint(origin.lat, origin.lng)] : []) : null),
     [placed, clustering, px, pickedId, youOn, origin],
   );
+  const clusters = grouped?.clusters ?? [];
+  const nearView = (p: PlacedDot) => p.x > vb.x - vb.w / 2 && p.x < vb.x + vb.w * 1.5 && p.y > vb.y - vb.h / 2 && p.y < vb.y + vb.h * 1.5;
+  const singles = grouped?.singles ?? (placed.length > DRAW_ALL ? placed.filter(nearView) : placed);
   /** Where a single mark is drawn. */
   const spot = (d: MapDot, p: { x: number; y: number }) => {
     const o = fan.get(d.id) ?? { dx: 0, dy: 0 };

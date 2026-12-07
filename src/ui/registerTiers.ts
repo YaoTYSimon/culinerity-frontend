@@ -6,6 +6,7 @@ import {
 import { shortDate } from '../i18n/format';
 import type { TFunction } from '../i18n/I18nProvider';
 import type { BulkSource } from '../location/cellFetcher';
+import { counted } from './PlaceCount';
 import { useCellPlaces } from './useBulkPlaces';
 
 /** One official register as a page shows it: which one, its places near here (not yet ranked) and how old it is. */
@@ -31,7 +32,7 @@ export function registerText(t: TFunction, { id, dated }: Pick<RegisterTier, 'id
     tier: t(keys.tier, vars),
     credit: t(keys.credit, vars),
     source: t(keys.source, vars),
-    count: (n: number) => t(keys.count, { n }),
+    count: (n: number) => counted(t, keys.count, n),
   };
 }
 

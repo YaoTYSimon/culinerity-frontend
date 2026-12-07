@@ -4,6 +4,7 @@ import { useT } from '../i18n/I18nProvider';
 import { photoUrl } from '../assets/photos';
 import { useServices } from '../services/ServicesContext';
 import { PillButton } from './PillButton';
+import { PriceLine } from './priceMarks';
 import { SpeakButton } from './SpeakButton';
 import { RoundPhoto } from './RoundPhoto';
 
@@ -72,6 +73,8 @@ export function SupportPanel({ suburb }: { suburb?: string }) {
             <li key={p.id} className="grid justify-items-start gap-1">
               <h2 className="text-base font-semibold">{p.name}</h2>
               <p className="text-sm text-muted">{p.suburb}</p>
+              {/* Everything here is free support and not checked by us, so the mark is the outline one and there is no price filter. */}
+              <PriceLine info={{ group: 'support', evidence: 'none' }} tier="unchecked" />
               <p className="text-sm text-pretty">{p.notes}</p>
               <a
                 href={directionsUrl(p)}

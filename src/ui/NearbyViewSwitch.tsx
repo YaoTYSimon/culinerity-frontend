@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import type { MessageKey } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 
@@ -21,8 +21,10 @@ const DIET_MODES: Option<'any' | 'all'>[] = [{ value: 'any', label: 'diet.any' }
 const SORTS: Option<NearbySort>[] = [{ value: 'nearest', label: 'sort.nearest' }, { value: 'cheapest', label: 'sort.cheapest' }];
 
 /** Round pills that are a native radio group, so the arrow keys and a screen reader's "1 of 2" come free. */
-function PillRadios<T extends string>({ name, label, options, value, onChange }: { name: string; label: string; options: Option<T>[]; value: T; onChange: (v: T) => void }) {
+function PillRadios<T extends string>({ label, options, value, onChange }: { label: string; options: Option<T>[]; value: T; onChange: (v: T) => void }) {
   const t = useT();
+  // Each switch on a page is its own radio group.
+  const name = useId();
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => (
@@ -41,16 +43,16 @@ function PillRadios<T extends string>({ name, label, options, value, onChange }:
 
 export function NearbyViewSwitch({ value, onChange }: { value: NearbyMode; onChange: (v: NearbyMode) => void }) {
   const t = useT();
-  return <PillRadios name="nearby-view" label={t('nearby.showAs')} options={VIEWS} value={value} onChange={onChange} />;
+  return <PillRadios label={t('nearby.showAs')} options={VIEWS} value={value} onChange={onChange} />;
 }
 
 export function NearbySortSwitch({ value, onChange }: { value: NearbySort; onChange: (v: NearbySort) => void }) {
   const t = useT();
-  return <PillRadios name="nearby-sort" label={t('sort.label')} options={SORTS} value={value} onChange={onChange} />;
+  return <PillRadios label={t('sort.label')} options={SORTS} value={value} onChange={onChange} />;
 }
 
 /** With two or more diets picked: any of them, or all of them. */
 export function DietModeSwitch({ all, onChange }: { all: boolean; onChange: (all: boolean) => void }) {
   const t = useT();
-  return <PillRadios name="nearby-diet-mode" label={t('diet.mode')} options={DIET_MODES} value={all ? 'all' : 'any'} onChange={(v) => onChange(v === 'all')} />;
+  return <PillRadios label={t('diet.mode')} options={DIET_MODES} value={all ? 'all' : 'any'} onChange={(v) => onChange(v === 'all')} />;
 }

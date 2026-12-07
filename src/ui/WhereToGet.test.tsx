@@ -99,7 +99,7 @@ describe('WhereToGet', () => {
     expect(screen.getAllByText(/\d+ m|km|under 100 m/).length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { name: 'Supermarkets' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Takeaway' })).toBeInTheDocument();
-    expect(screen.queryByText(/\$\d/)).toBeNull();
+    for (const list of ['Supermarkets', 'Takeaway']) expect(screen.getAllByRole('list', { name: list })[0].textContent).not.toMatch(/\$\d/);
   });
 
   it('shows no takeaway group for a shop-bought craving', async () => {
@@ -150,5 +150,92 @@ describe('WhereToGet', () => {
     fireEvent.click(t);
     expect(screen.getByRole('button', { name: 'Hide details' })).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getAllByText(/1 High St/)[0]).toBeVisible();
+  });
+});
+
+describe('WhereToGet filters, shared with Nearby', () => {
+  const PLACE_DATA_FREE: RegisterPlace[] = [
+    { id: 'clue-3-1', name: 'Halal Pizza House', kind: 'takeaway', lat: CBD.lat + 0.002, lng: CBD.lng, address: '3 Census St MELBOURNE', postcode: '3000' },
+    { id: 'clue-4-1', name: 'Domino\u2019s Pizza Census', kind: 'takeaway', lat: CBD.lat + 0.003, lng: CBD.lng, address: '4 Census St MELBOURNE', postcode: '3000' },
+  ];
+  const row = (name: string) => screen.getByRole('heading', { name }).closest('li') as HTMLElement;
+  const pills = () => screen.getByRole('group', { name: 'Filter by price' });
+  const pill = (name: RegExp) => within(pills()).getByRole('button', { name });
+  const start = async () => {
+    mount('pizza', PLACE_DATA_FREE);
+    openIt();
+    await locate();
+    await screen.findByText('Halal Pizza House');
+  };
+
+  it('gives every row, from every source, the price mark and word', async () => {
+    await start();
+    expect(row("Domino's Pizza").querySelector('svg[data-price="chain"][data-tier="unchecked"]')).not.toBeNull();
+    expect(row('Halal Pizza House').querySelector('svg[data-price="budget"][data-tier="register"]')).not.toBeNull();
+    expect(row('Coles Central').querySelector('svg[data-price="unknown"]')).not.toBeNull();
+    expect(within(row('Halal Pizza House')).getByText('Budget')).toBeVisible();
+    for (const h of screen.getAllByRole('heading', { level: 4 })) expect(h.closest('li')!.querySelector('svg[data-price]'), h.textContent!).not.toBeNull();
+  });
+
+  it('has the price pills with real counts, and one tap shows only that group', async () => {
+    await start();
+    const listed = () => screen.getAllByRole('heading', { level: 4 }).length;
+    const total = within(pills()).getAllByRole('button').slice(1).reduce((n, b) => n + Number(b.getAttribute('aria-label')!.match(/(\d+) places?$/)![1]), 0);
+    expect(screen.getByTestId('place-count').textContent).toBe(`${total} places`);
+    const budget = Number(pill(/^Budget/).getAttribute('aria-label')!.match(/\d+/)![0]);
+    fireEvent.click(pill(/^Budget/));
+    expect(listed()).toBe(budget);
+    expect(screen.getByText('Halal Pizza House')).toBeInTheDocument();
+    expect(screen.queryByText('Coles Central')).toBeNull();
+    expect(screen.getByTestId('place-count').textContent).toBe(`${budget} of ${total} places`);
+  });
+
+  it('filters by diet with Any or All, and says to confirm with the venue', async () => {
+    await start();
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    expect(screen.queryByRole('group', { name: 'Type' })).toBeNull();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Halal' }));
+    expect(screen.getByText('Halal Pizza House')).toBeInTheDocument();
+    expect(screen.queryByText("Domino's Pizza")).toBeNull();
+    expect(screen.queryByText('Coles Central')).toBeNull();
+    expect(screen.getByText('Ask the venue about certification.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Vegan' }));
+    expect(screen.getByRole('radio', { name: 'Any' })).toBeChecked();
+    fireEvent.click(screen.getByRole('radio', { name: 'All' }));
+    expect(screen.queryByText('Halal Pizza House')).toBeNull();
+    expect(screen.getByText('Nothing matches')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Show details' })).toBeNull();
+    expect(JSON.stringify([{ ...localStorage }, { ...sessionStorage }])).not.toMatch(/halal|vegan/i);
+  });
+
+  it('sorts cheapest first inside each source', async () => {
+    await start();
+    const census = () => within(screen.getByRole('list', { name: 'Council census 2024, may have closed' })).getAllByRole('heading').map((h) => h.textContent);
+    expect(census()[0]).toBe('Halal Pizza House');
+    fireEvent.click(screen.getByRole('radio', { name: 'Cheapest first' }));
+    expect(screen.getByRole('radio', { name: 'Cheapest first' })).toBeChecked();
+    expect(census()).toEqual(['Halal Pizza House', 'Domino\u2019s Pizza Census']);
+  });
+
+  it('lists three of a source and the rest behind Show more', async () => {
+    const many: RegisterPlace[] = Array.from({ length: 5 }, (_, i) => ({ id: `clue-9-${i}`, name: `Pizza Stop ${i}`, kind: 'takeaway' as const, lat: CBD.lat + 0.001 * (i + 1), lng: CBD.lng, address: 'x MELBOURNE', postcode: '3000' }));
+    mount('pizza', many);
+    openIt();
+    await locate();
+    await screen.findByText('Pizza Stop 0');
+    expect(screen.queryByText('Pizza Stop 4')).toBeNull();
+    const census = screen.getByRole('heading', { name: 'Council census 2024, may have closed' }).parentElement!;
+    fireEvent.click(within(census).getByRole('button', { name: 'Show more' }));
+    expect(screen.getByText('Pizza Stop 4')).toBeInTheDocument();
+  });
+
+  it('has no filters for a shop-bought craving', async () => {
+    mount('chocolate');
+    openIt();
+    await locate();
+    await screen.findByText('Coles Central');
+    expect(screen.queryByRole('group', { name: 'Filter by price' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Filters/ })).toBeNull();
+    expect(screen.queryByRole('radiogroup', { name: 'Sort' })).toBeNull();
   });
 });

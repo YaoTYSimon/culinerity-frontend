@@ -122,12 +122,13 @@ describe('map dots', () => {
     expect(checkedDots()).toHaveLength(3);
     expect(screen.getByRole('img', { name: /places? near you/ })).toHaveAccessibleName(/(^| of )3 places near you/);
   });
-  it('caps not-checked dots to the nearest 300 but draws every checked dot', async () => {
+  it('draws every not-checked place, so the map total is the list total', async () => {
     await open({ n: 14, bulk: 320 });
-    const map = await toSingles();
-    expect(checkedDots()).toHaveLength(14);
+    const map = await toMap();
+    expect(map).toHaveAccessibleName(/ of 334 places near you/);
     fireEvent.click(screen.getByRole('button', { name: 'Whole map' }));
-    expect(map.querySelectorAll('[data-dot="unchecked"]')).toHaveLength(0);
+    expect(map).toHaveAccessibleName(/^334 places near you/);
+    expect(screen.getByTestId('place-count').textContent).toBe('334 places');
   });
   it('draws the user dot only when there is a position, and says where it is', async () => {
     await open({ typed: 'Footscray' });
@@ -149,7 +150,7 @@ describe('local view', () => {
     await open({ n: 30, bulk: 320 });
     const map = await toMap();
     expect(viewBox()[2]).toBeLessThan(200);
-    expect(map.getAttribute('aria-label')).toMatch(/^\d+ of 330 places near you/);
+    expect(map.getAttribute('aria-label')).toMatch(/^\d+ of 350 places near you/);
   });
   it('Whole map shows everything and zooming in from the local view still works', async () => {
     await open({ n: 4 });

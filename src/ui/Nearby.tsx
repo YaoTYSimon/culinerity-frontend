@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   NO_FILTERS, buildMapDots, haversineMetres, centroidTable, coverage, dietTagsFromRules, hasActiveFilters, rankPlaces, rankRegister, registerMatches, runningPlaces, rankSentence,
-  withFreshPrices, priceShown, PRICE_GROUPS, type DietRule, type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
+  withFreshPrices, PRICE_GROUPS, type DietRule, type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
@@ -22,6 +22,7 @@ import { NearbyPricePills } from './NearbyPricePills';
 import { NearbySortSwitch, NearbyViewSwitch, type NearbyMode, type NearbySort } from './NearbyViewSwitch';
 import { PageHeader } from './PageHeader';
 import { PillButton } from './PillButton';
+import { PlaceCount, counted } from './PlaceCount';
 import { PriceKey } from './priceMarks';
 import { bulkView } from './bulkView';
 import { cheapestFirst, countByGroup, inPills } from './nearbyRows';
@@ -34,14 +35,6 @@ const FAR_M = 50_000;
 const FALLBACK_COUNT = 5;
 /** Following further than this from the starting point, the not-checked cells loaded for it no longer cover you. */
 const BULK_REACH_M = 1500;
-
-/** A polite live region that mounts empty and is filled after mount, so the first result is announced. Quiet while following. */
-function LiveCount({ text, quiet }: { text: string; quiet: boolean }) {
-  const [said, setSaid] = useState('');
-  useEffect(() => { setSaid(text); }, [text]);
-  return <div aria-live={quiet ? 'off' : 'polite'} className="text-base font-semibold">{said}</div>;
-}
-
 
 interface Props {
   score?: number;
@@ -168,9 +161,17 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
   const filtering = hasActiveFilters(filter);
   const nothing = filtering && rows.length === 0 && (bulk.mode !== 'shown' || bulk.ranked.length === 0) && registerRows.length === 0;
   const visible = view?.paged ? listRows.slice(0, shown) : listRows;
+  // The one count: what the map draws or the lists hold, split by source behind a tap once a second source is here.
+  const checkedN = (mode === 'map' ? rows : listRows).length;
+  const bulkN = bulk.mode === 'shown' ? bulk.ranked.length : 0;
+  const otherParts = [
+    ...(bulkN > 0 ? [counted(t, 'nearby.notChecked', bulkN)] : []),
+    ...registers.filter((g) => g.rows.length > 0).map((g) => registerText(t, g.tier).count(g.rows.length)),
+  ];
+  const parts = otherParts.length === 0 ? [] : [...(checkedN > 0 ? [counted(t, 'count.checked', checkedN)] : []), ...otherParts];
   // A new starting point, filter or sort is a new list: paging starts again. Following only re-ranks it.
   const listKey = useMemo(() => ({}), [chosen, filter, sort]);
-  const dots = useMemo(() => buildMapDots(rows, bulk.mode === 'shown' ? bulk.ranked : [], undefined, registerRows), [rows, bulk, registerRows]);
+  const dots = useMemo(() => buildMapDots(rows, bulk.mode === 'shown' ? bulk.ranked : [], registerRows), [rows, bulk, registerRows]);
   const mapOn = mode === 'map' && total > 0;
   const showInList = (id: string) => {
     let at = listRows.findIndex((r) => r.place.id === id);
@@ -219,7 +220,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
             onChange={(v) => { setFilter(v); setShown(PAGE); }}
             onClear={() => { setFilter(NO_FILTERS); setShown(PAGE); }}
             myDiet={myDiet}
-            status={<LiveCount quiet={follow.active} text={nothing ? t('nearby.nothing') : t('nearby.count', { n: listRows.length }) + (bulk.mode === 'shown' ? `, ${t('nearby.notChecked', { n: bulk.ranked.length })}` : '') + registers.filter((g) => g.rows.length > 0).map((g) => `, ${registerText(t, g.tier).count(g.rows.length)}`).join('')} />}
+            status={<PlaceCount quiet={follow.active} nothing={nothing} shown={checkedN + bulkN + registerRows.length} total={total} parts={parts} />}
           />
           {filter.diet.length > 0 && (
             <div className="grid gap-1 text-sm text-pretty">
@@ -234,8 +235,6 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
               value={filter}
               onChange={(v) => { setFilter(v); setShown(PAGE); }}
               counts={counts}
-              shown={PRICE_GROUPS.reduce((n, g) => n + (priceShown(filter, g) ? counts[g] : 0), 0)}
-              total={total}
             />
           )}
           {!mapOn && total > 0 && (

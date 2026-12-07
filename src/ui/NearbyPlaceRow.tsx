@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { activeNotices, dietEvidence, latestNoteFor, priceGroupOf, withFreshPrices, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { activeNotices, dietEvidence, latestNoteFor, priceGroupOf, withFreshPrices, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, type Place, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
 import { distanceText, shortDate } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { ExternalLink } from './ExternalLink';
@@ -44,6 +44,26 @@ export function hourLines(hours: string): string[] {
 }
 
 /**
+ * A checked place's price group and diet words, the same on every list that has one. `showDiet`: a diet filter is on,
+ * so it also says what the place's own page states.
+ */
+export function CheckedMarks({ place: p, today, showDiet }: { place: Place; today: string; showDiet?: boolean }) {
+  const t = useT();
+  const price = priceGroupOf(withFreshPrices(p, today));
+  const diet = dietEvidence(p);
+  const cost = price.group === 'support' && p.priceBasis === 'stated' ? (p.priceBand === 'free' ? 'free' : 'low') : undefined;
+  return (
+    <>
+      <PriceLine info={price} cost={cost} />
+      <DietNamed tags={diet.named} />
+      {showDiet && diet.stated.length > 0 && (
+        <p className="text-sm"><span className="text-muted">{t('diet.stated')}</span> <span className="font-semibold">{diet.stated.map((d) => t(keyOf('filter.diet', d))).join(', ')}</span></p>
+      )}
+    </>
+  );
+}
+
+/**
  * One place, short by default: name, one meta line, price, food and access as icon plus one word, one hours line,
  * and a round Maps button. Details opens the note, full hours, notices, the check date and the source.
  * The Maps link names the place only, never the person.
@@ -71,9 +91,6 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
   const now = today ?? melbourneToday();
   const notices = activeNotices(p, now);
   const priceState = p.prices ? pricesState(p.prices, now) : 'hidden';
-  const price = priceGroupOf(withFreshPrices(p, now));
-  const diet = dietEvidence(p);
-  const cost = price.group === 'support' && p.priceBasis === 'stated' ? (p.priceBand === 'free' ? 'free' : 'low') : undefined;
   const myNote = latestNoteFor(notes, p.id);
   const canNote = !!onNotesChange && NOTE_KINDS.has(p.kind);
   const soon = notices.find((n) => endsSoon(n, now));
@@ -91,11 +108,7 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
         </div>
         <NearbyMapsLink name={p.name} address={p.address} compact />
       </div>
-      <PriceLine info={price} cost={cost} />
-      <DietNamed tags={diet.named} />
-      {showDiet && diet.stated.length > 0 && (
-        <p className="text-sm"><span className="text-muted">{t('diet.stated')}</span> <span className="font-semibold">{diet.stated.map((d) => t(keyOf('filter.diet', d))).join(', ')}</span></p>
-      )}
+      <CheckedMarks place={p} today={now} showDiet={showDiet} />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
         {p.fit.map((f) => <span key={f} className="inline-flex items-center gap-1"><FitGlyph fit={f} />{t(keyOf('place.fit', f))}</span>)}
         <span className="inline-flex items-center gap-1"><AccessGlyph access={p.access} />{t(keyOf('place.access', p.access))}</span>

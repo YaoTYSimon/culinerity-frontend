@@ -1,111 +1,146 @@
-import { useId, useMemo, useState } from 'react';
-import { NO_FILTERS, eateryKindsFor, placeData, registerEateries, whereToGet, type CheckedEatery, type RankedBulk, type RankedRegister, type RegisterPlace } from '@culinerity/core';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import {
+  NO_FILTERS, PRICE_GROUPS, dietTagsFromRules, eateryKindsFor, hasActiveFilters, placeData, priceAndDietMatch, registerEateries, whereToGet, withFreshPrices,
+  type CheckedEatery, type DietRule, type PlaceFilters, type RankedBulk, type RankedRegister, type RegisterPlace,
+} from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
+import { Disclosure } from './Disclosure';
 import { GroupNote } from './NearbyBulk';
 import { NearbyBulkRow } from './NearbyBulkRow';
+import { NearbyFilters } from './NearbyFilters';
 import { NearbyMapsLink } from './NearbyMapsLink';
-import { melbourneToday } from './NearbyPlaceRow';
+import { CheckedMarks, melbourneToday } from './NearbyPlaceRow';
+import { NearbyPricePills } from './NearbyPricePills';
+import { RegisterRow } from './NearbyRegister';
+import { NearbySortSwitch, type NearbySort } from './NearbyViewSwitch';
 import { OriginControls } from './OriginControls';
 import { PillButton } from './PillButton';
+import { PlaceCount, counted } from './PlaceCount';
 import { BulkKindGlyph, Chevron, PinGlyph } from './placeIcons';
+import { PriceKey } from './priceMarks';
 import { bulkView } from './bulkView';
-import { registerText, useRegisterTiers, type RegisterTier } from './registerTiers';
+import { cheapestFirst, countByGroup, inPills, type TierRow } from './nearbyRows';
+import { registerText, useRegisterTiers } from './registerTiers';
 import { useBulkPlaces } from './useBulkPlaces';
 import { originPhrase, useOrigin } from './useOrigin';
 
+/** Rows of one source shown at first; "Show more" adds the same again. */
+const PAGE = 3;
+
 export const WHERE_LABEL = 'Where to get it';
 
-function Group({ title, kind, rows, showDetails }: { title: string; kind: 'supermarket' | 'takeaway'; rows: RankedBulk[]; showDetails: boolean }) {
+/** One source's places that fit: a heading, a few rows and the rest behind "Show more". */
+function Group<T>({ title, kind, note, credit, rows, resetKey, row }: { title: string; kind: 'supermarket' | 'takeaway'; note?: string; credit?: string; rows: T[]; resetKey: unknown; row: (item: T) => ReactNode }) {
+  const t = useT();
   const id = useId();
+  const page = kind === 'supermarket' ? rows.length : PAGE;
+  const [shown, setShown] = useState(PAGE);
+  useEffect(() => { setShown(PAGE); }, [resetKey]);
   if (rows.length === 0) return null;
+  const visible = rows.slice(0, Math.max(page, shown));
   return (
     <div className="grid gap-3">
       <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind={kind} />{title}</h3>
-      <ul aria-labelledby={id} className="grid gap-4">
-        {rows.map((r) => <NearbyBulkRow key={r.place.id} item={r} level={4} showDetails={showDetails} />)}
-      </ul>
+      {note && <GroupNote text={note} />}
+      {credit && <p className="text-sm text-muted">{credit}</p>}
+      <ul aria-labelledby={id} className="grid gap-4">{visible.map(row)}</ul>
+      {visible.length < rows.length && (
+        <PillButton variant="surface" aria-describedby={id} onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
+      )}
     </div>
   );
 }
 
-/** Venues we have read the menu of. Same short row: name, distance, round Maps button. */
-function CheckedGroup({ rows }: { rows: CheckedEatery[] }) {
+/** A venue we have read the menu of. Same short row: name, distance, round Maps button, price group. */
+function CheckedRow({ item: { place: p, distanceM }, today, showDiet }: { item: CheckedEatery; today: string; showDiet: boolean }) {
   const t = useT();
-  const id = useId();
-  if (rows.length === 0) return null;
   return (
-    <div className="grid gap-3">
-      <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind="takeaway" />{t('where.takeaway')}</h3>
-      <GroupNote text={t('nearby.checkedTier')} />
-      <ul aria-labelledby={id} className="grid gap-4">
-        {rows.map(({ place: p, distanceM }) => (
-          <li key={p.id} className="flex items-start justify-between gap-3">
-            <div className="grid min-w-0 gap-0.5">
-              <h4 className="line-clamp-2 text-base font-semibold text-pretty break-words">{p.name}</h4>
-              <p className="text-sm text-muted">{[p.suburb, distanceText(t, distanceM)].join(' · ')}</p>
-            </div>
-            <NearbyMapsLink name={p.name} address={p.address} compact />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** One register's places that fit the craving. Never called checked: the heading says it may have closed. */
-function RegisterGroup({ tier, rows }: { tier: RegisterTier; rows: RankedRegister[] }) {
-  const t = useT();
-  const id = useId();
-  if (rows.length === 0) return null;
-  const text = registerText(t, tier);
-  return (
-    <div className="grid gap-3">
-      <h3 id={id} className="flex items-center gap-2 text-base font-semibold"><BulkKindGlyph kind="takeaway" />{text.tier}</h3>
-      <GroupNote text={t('bulk.groupText')} />
-      <p className="text-sm text-muted">{text.credit}</p>
-      <ul aria-labelledby={id} className="grid gap-4">
-        {rows.map(({ place: p, distanceM }) => (
-          <li key={p.id} className="flex items-start justify-between gap-3">
-            <div className="grid min-w-0 gap-0.5">
-              <h4 className="line-clamp-2 text-base font-semibold text-pretty break-words">{p.name}</h4>
-              <p className="text-sm text-muted">{[p.postcode, distanceText(t, distanceM)].join(' · ')}</p>
-            </div>
-            <NearbyMapsLink name={p.name} address={`${p.address} ${p.postcode}`} compact />
-          </li>
-        ))}
-      </ul>
-    </div>
+    <li className="grid gap-1">
+      <div className="flex items-start justify-between gap-3">
+        <div className="grid min-w-0 gap-0.5">
+          <h4 className="line-clamp-2 text-base font-semibold text-pretty break-words">{p.name}</h4>
+          <p className="text-sm text-muted">{[p.suburb, distanceText(t, distanceM)].join(' · ')}</p>
+        </div>
+        <NearbyMapsLink name={p.name} address={p.address} compact />
+      </div>
+      <CheckedMarks place={p} today={today} showDiet={showDiet} />
+    </li>
   );
 }
 
 /**
  * A collapsed "Where to get it" under a craving's swaps: the nearest supermarket of each brand and, for ready-made cravings,
- * the nearest takeaways, all from the "Not checked by us" list. Nothing loads until it is opened and a place is chosen;
- * the position stays on the device and shows as distance only once the person has chosen it.
+ * the takeaways that fit, from the checked list, the not-checked list and both registers. Ready-made cravings also get
+ * Nearby's diet filter, price pills and cheapest-first sort (a shop-bought one has only supermarkets, which have no price
+ * or diet to tell apart). The filters live in memory only. Nothing loads until it is opened and a place is chosen; the
+ * position stays on the device and shows as distance only once the person has chosen it.
  */
-export function WhereToGet({ cravingId, profileSuburb, today, register }: { cravingId: string; profileSuburb?: string; today?: string; register?: readonly RegisterPlace[] }) {
+export function WhereToGet({ cravingId, profileSuburb, today, register, foodRules }: { cravingId: string; profileSuburb?: string; today?: string; register?: readonly RegisterPlace[]; foodRules?: readonly DietRule[] }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [details, setDetails] = useState(false);
+  const [filter, setFilter] = useState<PlaceFilters>(NO_FILTERS);
+  const [sort, setSort] = useState<NearbySort>('nearest');
   const panel = useId();
   const o = useOrigin(profileSuburb);
   const { origin } = o;
   const source = useBulkSource();
+  const day = today ?? melbourneToday();
   const bulkState = useBulkPlaces(open ? origin : null, source);
   const view = useMemo(
-    () => (origin ? bulkView(bulkState, origin, NO_FILTERS, today ?? melbourneToday()) : ({ mode: 'none' } as const)),
-    [bulkState, origin, today],
+    () => (origin ? bulkView(bulkState, origin, NO_FILTERS, day) : ({ mode: 'none' } as const)),
+    [bulkState, origin, day],
   );
-  const found = useMemo(() => (view.mode === 'shown' ? whereToGet(view.ranked, cravingId, undefined, { checked: placeData.places, origin: origin ?? undefined, today: today ?? melbourneToday() }) : null), [view, cravingId, origin, today]);
+  const readyMade = eateryKindsFor(cravingId).length > 0;
+  const found = useMemo(
+    () => (view.mode === 'shown' ? whereToGet(view.ranked, cravingId, Infinity, { checked: placeData.places.map((p) => withFreshPrices(p, day)), origin: origin ?? undefined, today: day }) : null),
+    [view, cravingId, origin, day],
+  );
   // The registers show even when the not-checked list is off. Only a ready-made craving asks for them.
-  const tiers = useRegisterTiers(open && eateryKindsFor(cravingId).length > 0 ? origin : null, source.liquor, today ?? melbourneToday(), register);
+  const tiers = useRegisterTiers(open && readyMade ? origin : null, source.liquor, day, register);
   const registers = useMemo(
-    () => (origin ? tiers.map((tier) => ({ tier, rows: registerEateries(tier.places, origin, cravingId) })).filter((g) => g.rows.length > 0) : []),
+    () => (origin ? tiers.map((tier) => ({ tier, rows: registerEateries(tier.places, origin, cravingId, Infinity) })) : []),
     [tiers, origin, cravingId],
   );
-  const any = (found !== null && (found.supermarkets.length > 0 || found.eateries.length > 0 || found.checkedEateries.length > 0)) || registers.length > 0;
+
+  // The same two steps as Nearby: the diet filter first, which the pill counts follow, then the pills and the order.
+  const lists = useMemo(() => {
+    const diet = <T extends TierRow>(rows: readonly T[]) => rows.filter((r) => priceAndDietMatch(r.place, { ...filter, price: [] }));
+    return {
+      supermarkets: diet<RankedBulk>(found?.supermarkets ?? []),
+      checked: diet<CheckedEatery>(found?.checkedEateries ?? []),
+      eateries: diet<RankedBulk>(found?.eateries ?? []),
+      registers: registers.map((g) => ({ tier: g.tier, rows: diet<RankedRegister>(g.rows) })),
+    };
+  }, [found, registers, filter]);
+  const picked = useMemo(() => {
+    const pick = <T extends TierRow>(rows: T[]) => (sort === 'cheapest' ? cheapestFirst(inPills(rows, filter)) : inPills(rows, filter));
+    return {
+      supermarkets: pick(lists.supermarkets),
+      checked: pick(lists.checked),
+      eateries: pick(lists.eateries),
+      registers: lists.registers.map((g) => ({ tier: g.tier, rows: pick(g.rows) })),
+    };
+  }, [lists, filter, sort]);
+  const counts = countByGroup([lists.supermarkets, lists.checked, lists.eateries, ...lists.registers.map((g) => g.rows)]);
+  const total = PRICE_GROUPS.reduce((n, g) => n + counts[g], 0);
+  const unchecked = picked.supermarkets.length + picked.eateries.length;
+  const shown = unchecked + picked.checked.length + picked.registers.reduce((n, g) => n + g.rows.length, 0);
+  const parts = [
+    ...(picked.checked.length > 0 ? [counted(t, 'count.checked', picked.checked.length)] : []),
+    ...(unchecked > 0 ? [counted(t, 'nearby.notChecked', unchecked)] : []),
+    ...picked.registers.filter((g) => g.rows.length > 0).map((g) => registerText(t, g.tier).count(g.rows.length)),
+  ];
+  // Whether there is anything at all here, whatever is filtered out of it.
+  const any = (found !== null && (found.supermarkets.length > 0 || found.eateries.length > 0 || found.checkedEateries.length > 0)) || registers.some((g) => g.rows.length > 0);
+  const filtering = hasActiveFilters(filter);
+  // A new starting point, craving, filter or sort is a new list: "Show more" starts again.
+  const listKey = useMemo(() => ({}), [origin, cravingId, filter, sort]);
+  const showDiet = filter.diet.length > 0;
+  const registerRow = (r: RankedRegister) => <RegisterRow key={r.place.id} item={r} level={4} showDetails={details} />;
+  const bulkRow = (r: RankedBulk) => <NearbyBulkRow key={r.place.id} item={r} level={4} showDetails={details} showPrice />;
   return (
     <section aria-label={t('where.title')} className="grid gap-4">
       <PillButton
@@ -123,16 +158,34 @@ export function WhereToGet({ cravingId, profileSuburb, today, register }: { crav
           <>
             <OriginControls state={o} idPrefix={`where-${cravingId}`} profileSuburb={profileSuburb} />
             {origin?.label && <p className="text-sm text-muted">{originPhrase(origin, t)}</p>}
-            {(found || registers.length > 0) && (
-              <div className="grid gap-5">
+            {(found || registers.some((g) => g.rows.length > 0)) && (
+              <div className="grid min-w-0 gap-5">
+                {any && readyMade && (
+                  <div className="grid min-w-0 gap-4">
+                    <NearbyFilters
+                      value={filter}
+                      onChange={setFilter}
+                      onClear={() => setFilter(NO_FILTERS)}
+                      myDiet={dietTagsFromRules(foodRules ?? [])}
+                      groups={['diet']}
+                      status={<PlaceCount nothing={filtering && shown === 0} shown={shown} total={total} parts={parts} />}
+                    />
+                    {showDiet && <p className="text-sm font-semibold text-pretty">{t('diet.ask')}</p>}
+                    {total > 0 && <NearbyPricePills value={filter} onChange={setFilter} counts={counts} />}
+                    {total > 0 && <NearbySortSwitch value={sort} onChange={setSort} />}
+                    <Disclosure summary={t('key.title')}><div className="pb-2"><PriceKey /></div></Disclosure>
+                  </div>
+                )}
                 {found && <GroupNote text={t('bulk.tier')} />}
                 {any ? (
                   <>
-                    {found && <Group title={t('where.supermarkets')} kind="supermarket" rows={found.supermarkets} showDetails={details} />}
-                    {found && <CheckedGroup rows={found.checkedEateries} />}
-                    {found && <Group title={found.checkedEateries.length > 0 ? t('where.moreTakeaway') : t('where.takeaway')} kind="takeaway" rows={found.eateries} showDetails={details} />}
-                    {registers.map((g) => <RegisterGroup key={g.tier.id} tier={g.tier} rows={g.rows} />)}
-                    {found && <button
+                    <Group title={t('where.supermarkets')} kind="supermarket" rows={picked.supermarkets} resetKey={listKey} row={bulkRow} />
+                    <Group title={t('where.takeaway')} kind="takeaway" note={t('nearby.checkedTier')} rows={picked.checked} resetKey={listKey} row={(r) => <CheckedRow key={r.place.id} item={r} today={day} showDiet={showDiet} />} />
+                    <Group title={picked.checked.length > 0 ? t('where.moreTakeaway') : t('where.takeaway')} kind="takeaway" rows={picked.eateries} resetKey={listKey} row={bulkRow} />
+                    {picked.registers.map((g) => (
+                      <Group key={g.tier.id} title={registerText(t, g.tier).tier} kind="takeaway" note={t('bulk.groupText')} credit={registerText(t, g.tier).credit} rows={g.rows} resetKey={listKey} row={registerRow} />
+                    ))}
+                    {shown > 0 && <button
                       type="button"
                       aria-expanded={details}
                       onClick={() => setDetails((d) => !d)}

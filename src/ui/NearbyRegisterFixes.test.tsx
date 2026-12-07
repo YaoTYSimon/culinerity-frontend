@@ -59,7 +59,7 @@ const toMap = async () => { fireEvent.click(screen.getByRole('radio', { name: 'M
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); });
 
 const OLD = '2027-06-20';
-const countLine = () => [...document.querySelectorAll('[aria-live="polite"]')].find((e) => e.className === 'text-base font-semibold')?.textContent;
+const countLine = () => screen.queryByTestId('place-count')?.textContent;
 
 describe('map mode staleness note', () => {
   it('says the lists may be out of date in map mode, as in list mode, when the register is old', async () => {
@@ -85,13 +85,21 @@ describe('map mode staleness note', () => {
 });
 
 describe('count line', () => {
-  it('includes the council census count in the same pattern', async () => {
+  it('is a short total, with the counts by source folded away', async () => {
     await open({ n: 2, bulk: 3, register: census(4) });
-    await waitFor(() => expect(countLine()).toBe('2 places, 3 not checked by us, 4 in the council census, may have closed'));
+    await waitFor(() => expect(countLine()).toBe('9 places'));
+    const more = screen.getByRole('button', { name: 'By source' });
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('4 in the council census, may have closed')).toBeNull();
+    fireEvent.click(more);
+    expect(more).toHaveAttribute('aria-expanded', 'true');
+    expect(within(screen.getByRole('list', { name: 'By source' })).getAllByRole('listitem').map((li) => li.textContent))
+      .toEqual(['2 checked by us', '3 not checked by us', '4 in the council census, may have closed']);
   });
-  it('leaves it out when there is no register tier', async () => {
+  it('has no breakdown when there is only the checked list', async () => {
     await open({ n: 2, register: [] });
     await waitFor(() => expect(countLine()).toBe('2 places'));
+    expect(screen.queryByRole('button', { name: 'By source' })).toBeNull();
   });
 });
 

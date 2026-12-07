@@ -14,6 +14,8 @@ interface Props {
   status: ReactNode;
   /** The diets in the person's own food rules (read on the device); empty when My food has none. */
   myDiet?: DietTag[];
+  /** Which groups the panel offers; every one by default. A list that has only some of the data offers only those. */
+  groups?: readonly FilterGroupId[];
 }
 
 /** The place kind whose glyph stands for each Type filter. */
@@ -35,7 +37,8 @@ const isOn = (f: PlaceFilters, group: FilterGroupId, value: string): boolean => 
  * Groups of toggle pills. Each is a native checkbox (Space toggles) drawn as a round pill; a pill that is on also gets a check
  * and bolder text. Picks within a group are OR, groups are AND, and a group with nothing picked limits nothing.
  */
-export function NearbyFilters({ value, onChange, onClear, status, myDiet = [] }: Props) {
+export function NearbyFilters({ value, onChange, onClear, status, myDiet = [], groups }: Props) {
+  const offered = groups ? FILTER_GROUPS.filter((g) => groups.includes(g.id)) : FILTER_GROUPS;
   const t = useT();
   const optionLabel = (group: string, v: string) => t(keyOf(group === 'price' ? 'price.group' : `filter.${group}`, v));
   const root = useRef<HTMLDivElement>(null);
@@ -44,7 +47,7 @@ export function NearbyFilters({ value, onChange, onClear, status, myDiet = [] }:
   const [open, setOpen] = useState(false);
   const active = hasActiveFilters(value);
   // Price is already visible as its own row of pills, so it adds nothing to the count or the removable pills.
-  const on = FILTER_GROUPS.filter((g) => g.id !== 'price').flatMap((g) => g.options.filter((o) => isOn(value, g.id, o.value)).map((o) => ({ group: g.id, ...o })));
+  const on = offered.filter((g) => g.id !== 'price').flatMap((g) => g.options.filter((o) => isOn(value, g.id, o.value)).map((o) => ({ group: g.id, ...o })));
   const dietMode = value.diet.length > 1 && <DietModeSwitch all={value.dietAll} onChange={(dietAll) => onChange({ ...value, dietAll })} />;
   const clear = () => {
     onClear();
@@ -107,7 +110,7 @@ export function NearbyFilters({ value, onChange, onClear, status, myDiet = [] }:
       {!open && dietMode}
       {open && (
         <div id={panelId} className="grid gap-3">
-          {FILTER_GROUPS.map((g) => (
+          {offered.map((g) => (
             <fieldset key={g.id} className="m-0 grid min-w-0 gap-1 border-0 p-0">
               <legend className="mb-1 p-0 text-xs font-semibold text-muted">{t(keyOf('filter', g.id))}</legend>
               <div className={g.id === 'type' ? 'flex flex-wrap gap-x-3 gap-y-4' : 'flex flex-wrap gap-2'}>
