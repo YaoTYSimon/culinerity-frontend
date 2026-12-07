@@ -6732,6 +6732,174 @@ export const placeData: PlaceData = {
       "url": "https://www.brimbank.vic.gov.au/living-here/our-wellbeing-and-safety/crisis-support-services#tin-shed-st-albans-parcels",
       "licence": "Brimbank City Council crisis support page, tin-shed-st-albans-parcels entry, rights not stated; facts only. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-08"
+    },
+    {
+      "id": "st-paraskevi-our-daily-bread-st-albans",
+      "publisher": "Saint Paraskevi Greek Orthodox Church, St Albans",
+      "title": "Our Daily Bread page, posted 5 July 2026. Read 2026-12-08. Coordinates: Vicmap Address point 22 MARSDEN CRESCENT ST ALBANS 3021, read 2026-12-08",
+      "url": "https://www.stparaskevi.org.au/our-daily-bread-saint-paraskevi-church-st-albans/",
+      "licence": "Saint Paraskevi Greek Orthodox Church, St Albans page, st-paraskevi-our-daily-bread-st-albans entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "anglicare-emergency-relief-st-albans-martyr",
+      "publisher": "Brimbank City Council",
+      "title": "Crisis support services page (last updated 7 September 2026), Anglicare Emergency Relief, St Albans. Read 2026-12-08. Coordinates: Vicmap Transport road centreline intersection of ALEXINA STREET and EAST ESPLANADE, St Albans (the corner, not a building point), read 2026-12-08",
+      "url": "https://www.brimbank.vic.gov.au/living-here/our-wellbeing-and-safety/crisis-support-services#anglicare-st-albans",
+      "licence": "Brimbank City Council page, anglicare-emergency-relief-st-albans-martyr entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "anglicare-emergency-relief-taylors-lakes",
+      "publisher": "Brimbank City Council",
+      "title": "Crisis support services page (last updated 7 September 2026), Anglicare Emergency Relief, Sydenham. Read 2026-12-08. Coordinates: Vicmap Transport road centreline intersection of KINGS ROAD and BELLBIRD AVENUE, Taylors Lakes (the corner, not a building point), read 2026-12-08",
+      "url": "https://www.brimbank.vic.gov.au/living-here/our-wellbeing-and-safety/crisis-support-services#anglicare-sydenham",
+      "licence": "Brimbank City Council page, anglicare-emergency-relief-taylors-lakes entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "wyndham-park-community-food-store-werribee",
+      "publisher": "Wyndham Park Community Centre",
+      "title": "Food Relief page (modified 10 March 2026) and home page 2026 end-of-year closure notice: $5 contribution, bring identification. Read 2026-12-08. Coordinates: the same point as the dataset's Community Grocer at this address (source community-grocer-markets), read 2026-12-08",
+      "url": "https://www.wyndhamparkcc.com.au/food-relief/",
+      "licence": "Wyndham Park Community Centre page, wyndham-park-community-food-store-werribee entry, rights not stated; facts only. Coordinates: as recorded for community-grocer-markets",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "drers-cockatoo-emergency-relief",
+      "publisher": "Dandenong Ranges Emergency Relief Service",
+      "title": "Home page, and Latest news (6 March 2026 new Cockatoo branch: bring identification showing an address in our area). Read 2026-12-08. Coordinates: Vicmap Address point 7-17 MCBRIDE STREET COCKATOO 3781, read 2026-12-08",
+      "url": "https://www.drers.org.au/",
+      "licence": "Dandenong Ranges Emergency Relief Service page, drers-cockatoo-emergency-relief entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "st-lukes-food-store-cockatoo",
+      "publisher": "St Luke’s Anglican Church Cockatoo",
+      "title": "Food Store page (site map dated 7 November 2026) and home page. Read 2026-12-08. Coordinates: Vicmap Address point 1/1-3 MCBRIDE STREET COCKATOO 3781, read 2026-12-08",
+      "url": "https://www.stlukesatcockatoo.com.au/about-3-2",
+      "licence": "St Luke’s Anglican Church Cockatoo page, st-lukes-food-store-cockatoo entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "adra-community-bus-pakenham",
+      "publisher": "ADRA Australia",
+      "title": "ADRA Community Bus, Pakenham page (modified 15 April 2026). Read 2026-12-08. Coordinates: Vicmap Address point 6 HENRY STREET PAKENHAM 3810, read 2026-12-08",
+      "url": "https://adra.org.au/project/adra-bus/",
+      "licence": "ADRA Australia page, adra-community-bus-pakenham entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "notting-hill-nh-food-assistance",
+      "publisher": "Notting Hill Neighbourhood House",
+      "title": "Food Assistance and Fresh Bread Collection pages (both modified 10 August 2026) and the home page summer break notice. Read 2026-12-08. Coordinates: Vicmap Address point 33-37 WESTERFIELD DRIVE NOTTING HILL 3168, read 2026-12-08",
+      "url": "https://www.nottinghillnh.org.au/services/blog-post-title-four-lr658-tcthp-f3shz",
+      "licence": "Notting Hill Neighbourhood House page, notting-hill-nh-food-assistance entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "amaroo-food-relief-chadstone",
+      "publisher": "Amaroo Neighbourhood Centre",
+      "title": "Assistance (Food Relief) page. Read 2026-12-08. Coordinates: Vicmap Address point 32-34 AMAROO STREET CHADSTONE 3148, read 2026-12-08",
+      "url": "https://www.amaroonc.org.au/assistance",
+      "licence": "Amaroo Neighbourhood Centre page, amaroo-food-relief-chadstone entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "amaroo-community-lunch-chadstone",
+      "publisher": "Amaroo Neighbourhood Centre",
+      "title": "Home page, What’s On October to December: Community Lunch. Read 2026-12-08. Coordinates: Vicmap Address point 32-34 AMAROO STREET CHADSTONE 3148, read 2026-12-08",
+      "url": "https://www.amaroonc.org.au/",
+      "licence": "Amaroo Neighbourhood Centre page, amaroo-community-lunch-chadstone entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "power-nh-community-pantry-ashwood",
+      "publisher": "Power Neighbourhood House",
+      "title": "Community activities page, Community Pantry (site map dated 4 December 2026). Read 2026-12-08. Coordinates: Vicmap Address point 54 POWER AVENUE ASHWOOD 3147, read 2026-12-08",
+      "url": "https://www.powernh.org.au/community-activities",
+      "licence": "Power Neighbourhood House page, power-nh-community-pantry-ashwood entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "many-rooms-kitchen-mount-waverley",
+      "publisher": "Many Rooms (City on a Hill)",
+      "title": "Home page, The Kitchen, Mount Waverley (modified 21 October 2026). Read 2026-12-08. Coordinates: Vicmap Address point 45 MILLER CRESCENT MOUNT WAVERLEY 3149, read 2026-12-08",
+      "url": "https://manyrooms.org.au/#kitchen-mount-waverley",
+      "licence": "Many Rooms (City on a Hill) page, many-rooms-kitchen-mount-waverley entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "open-hands-carnegie-church",
+      "publisher": "Carnegie Church of Christ",
+      "title": "Open Hands page (undated), agreeing with the Glen Eira City Council community contacts page. Read 2026-12-08. Coordinates: Vicmap Features of Interest point 'Church Of Christ Carnegie', read 2026-12-08",
+      "url": "https://www.carnegiechurch.com/open-hands/",
+      "licence": "Carnegie Church of Christ page, open-hands-carnegie-church entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "tonys-cafe-glen-huntly",
+      "publisher": "Glen Eira City Council",
+      "title": "Community connections and contacts page, Tonys Cafe entry. Read 2026-12-08. Coordinates: Vicmap Features of Interest point 'St Anthonys Parish Hall', read 2026-12-08",
+      "url": "https://www.gleneira.vic.gov.au/services/community-support/community-connections-and-contacts",
+      "licence": "Glen Eira City Council page, tonys-cafe-glen-huntly entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "helping-hands-community-pantry-airport-west",
+      "publisher": "Helping Hands Mission",
+      "title": "Community Pantry page: bring a form of photo identification. Read 2026-12-08. Coordinates: the same point as the dataset's dining room at this address (source helping-hands-dining-room), read 2026-12-08",
+      "url": "https://www.helpinghandsmission.org.au/community-pantry",
+      "licence": "Helping Hands Mission page, helping-hands-community-pantry-airport-west entry, rights not stated; facts only. Coordinates: as recorded for helping-hands-dining-room",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "can-community-food-pantry-carlton",
+      "publisher": "CAN Community Support",
+      "title": "Community Food Pantry page (modified 14 January 2026). Read 2026-12-08. Coordinates: Vicmap Features of Interest point 'All Nations Uniting Church', read 2026-12-08",
+      "url": "https://cancommunitysupport.org.au/community-food-pantry/",
+      "licence": "CAN Community Support page, can-community-food-pantry-carlton entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "can-wednesday-lunch-carlton",
+      "publisher": "CAN Community Support",
+      "title": "Wednesday Community Lunch page: all food is halal. Read 2026-12-08. Coordinates: Vicmap Features of Interest point 'All Nations Uniting Church', read 2026-12-08",
+      "url": "https://cancommunitysupport.org.au/wednesday-community-lunch/",
+      "licence": "CAN Community Support page, can-wednesday-lunch-carlton entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "can-free-fresh-food-market-carlton",
+      "publisher": "CAN Community Support",
+      "title": "Free Fresh Food Market page (modified 14 January 2026). Read 2026-12-08. Coordinates: Vicmap Features of Interest point 'All Nations Uniting Church', read 2026-12-08",
+      "url": "https://cancommunitysupport.org.au/free-fresh-food-market/",
+      "licence": "CAN Community Support page, can-free-fresh-food-market-carlton entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "salvos-magpie-nest-cafe-melbourne",
+      "publisher": "The Salvation Army Melbourne 614",
+      "title": "Magpie Nest Cafe page. Read 2026-12-08. Coordinates: the operator page's own map link (maps.app.goo.gl/MenSoYDtPg8QUNxw8, resolved to its !3d/!4d point), read 2026-12-08",
+      "url": "https://www.salvationarmy.org.au/melbourne614/cafe/",
+      "licence": "The Salvation Army Melbourne 614 page, salvos-magpie-nest-cafe-melbourne entry, rights not stated; facts only. Coordinates: operator's own map link",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "many-rooms-kitchen-north-melbourne",
+      "publisher": "Many Rooms (City on a Hill)",
+      "title": "Home page, The Kitchen, Melbourne (modified 21 October 2026). Read 2026-12-08. Coordinates: Vicmap Features of Interest point 'North Melbourne Community Centre', read 2026-12-08",
+      "url": "https://manyrooms.org.au/#kitchen-north-melbourne",
+      "licence": "Many Rooms (City on a Hill) page, many-rooms-kitchen-north-melbourne entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "many-rooms-van-st-pauls-melbourne",
+      "publisher": "Many Rooms (City on a Hill)",
+      "title": "Home page, The Kitchen, Many Rooms Van (modified 21 October 2026). Read 2026-12-08. Coordinates: Vicmap Features of Interest point 'St Pauls Cathedral', read 2026-12-08",
+      "url": "https://manyrooms.org.au/#kitchen-van",
+      "licence": "Many Rooms (City on a Hill) page, many-rooms-van-st-pauls-melbourne entry, rights not stated; facts only. Coordinates: Vicmap, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
     }
   ],
   "places": [
@@ -27651,6 +27819,482 @@ export const placeData: PlaceData = {
       "sourceId": "tin-shed-st-albans-parcels",
       "verification": "secondary",
       "checked": "2026-12-08"
+    },
+    {
+      "id": "st-paraskevi-our-daily-bread-st-albans",
+      "name": "Our Daily Bread free Thursday meal, Saint Paraskevi Church, St Albans",
+      "kind": "community-meal",
+      "lat": -37.745424,
+      "lng": 144.79962,
+      "address": "22 Marsden Crescent, St Albans VIC 3021",
+      "suburb": "St Albans",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Thursdays 5:30pm to 6:30pm",
+      "note": "Free, freshly prepared hot meals. The page says it cares for people experiencing hardship in the City of Brimbank, and also offers clothing and coverings. No referral or ID is mentioned. Phone Dimitra 0426 718 401.",
+      "sourceId": "st-paraskevi-our-daily-bread-st-albans",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "anglicare-emergency-relief-st-albans-martyr",
+      "name": "Anglicare Emergency Relief at The Martyr Anglican Church, St Albans",
+      "kind": "food-relief",
+      "lat": -37.739541,
+      "lng": 144.797364,
+      "address": "The Martyr Anglican Church, corner of Alexina Street and East Esplanade, St Albans VIC 3021",
+      "suburb": "St Albans",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Walk in on the 1st and 3rd Monday of the month, 9:30am to 12:30pm",
+      "note": "Cost not stated. Listed by Brimbank City Council (page last updated 7 September 2026): food parcels, medication scripts and Telstra vouchers, primarily for people in postcodes 3021 or 3023, though it will support people from other suburbs. Anglicare general line 1800 809 722. The pin is the street corner. Check before you go.",
+      "sourceId": "anglicare-emergency-relief-st-albans-martyr",
+      "verification": "secondary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "anglicare-emergency-relief-taylors-lakes",
+      "name": "Anglicare Emergency Relief vouchers at St Luke’s Anglican Church, Taylors Lakes",
+      "kind": "food-relief",
+      "lat": -37.695986,
+      "lng": 144.781662,
+      "address": "St Luke’s Anglican Church, corner of Kings Road and Bellbird Avenue, Taylors Lakes VIC 3038",
+      "suburb": "Taylors Lakes",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "hours": "Wednesdays 10am to 1pm, walk in, no appointment required",
+      "note": "Cost not stated. This is supermarket vouchers, not food parcels: Brimbank City Council (page last updated 7 September 2026) lists Coles and Woolworths vouchers, medication scripts and Telstra vouchers, primarily for postcodes 3036, 3037 or 3038, though it will support people from other suburbs. Phone 0438 589 630. The pin is the street corner. Check before you go.",
+      "sourceId": "anglicare-emergency-relief-taylors-lakes",
+      "verification": "secondary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "wyndham-park-community-food-store-werribee",
+      "name": "Wyndham Park Community Food Store, Werribee",
+      "kind": "food-relief",
+      "lat": -37.8853481,
+      "lng": 144.6754268,
+      "address": "55-57 Kookaburra Avenue, Werribee VIC 3030",
+      "suburb": "Werribee",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "charge": {
+        "amount": "$5"
+      },
+      "fit": [
+        "fresh",
+        "packaged"
+      ],
+      "access": "referral",
+      "hours": "Thursdays 9:30am to 11:30am. For residents of Werribee and Hoppers Crossing",
+      "note": "A $5 contribution. Bring your own bags, some identification and the centre’s food relief referral form (on its page). Groceries, fresh fruit and vegetables and bread, sometimes toiletries, meat and dairy. Urgent help: 03 9742 7298, weekdays 9am to 3pm.",
+      "notices": [
+        {
+          "text": "Closed from 17 December 2026 to 17 January 2027: the centre’s home page gives its end-of-year break as starting “Friday 17th of December” (17 December 2026 is a Thursday) and re-opening Monday 18 January 2027. Phone 03 9742 7298 before the 17th.",
+          "until": "2027-01-17"
+        }
+      ],
+      "sourceId": "wyndham-park-community-food-store-werribee",
+      "verification": "primary",
+      "checked": "2026-12-08",
+      "idNeeded": {
+        "sourceId": "wyndham-park-community-food-store-werribee",
+        "checked": "2026-12-08"
+      }
+    },
+    {
+      "id": "drers-cockatoo-emergency-relief",
+      "name": "Dandenong Ranges Emergency Relief Service, Cockatoo branch",
+      "kind": "food-relief",
+      "lat": -37.935648,
+      "lng": 145.492072,
+      "address": "The BASE, 7-17 McBride Street, Cockatoo VIC 3781",
+      "suburb": "Cockatoo",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "referral",
+      "hours": "Thursdays and Fridays 9am to 12:30pm. For people living in the listed Dandenong Ranges and nearby suburbs",
+      "note": "Cost not stated. Food and financial assistance; bring identification showing an address in the area (the home page gives a Health Care card or driver’s licence as examples). You do not need to be on Centrelink. Covers, among others, Cockatoo, Emerald, Gembrook, Avonsleigh, Clematis and Mt Burnett (see the list on the page). Phone 9754 7777.",
+      "sourceId": "drers-cockatoo-emergency-relief",
+      "verification": "primary",
+      "checked": "2026-12-08",
+      "idNeeded": {
+        "sourceId": "drers-cockatoo-emergency-relief",
+        "checked": "2026-12-08"
+      }
+    },
+    {
+      "id": "st-lukes-food-store-cockatoo",
+      "name": "St Luke’s Food Store, Cockatoo",
+      "kind": "food-relief",
+      "lat": -37.935494,
+      "lng": 145.490048,
+      "address": "1-3 McBride Street, Cockatoo VIC 3781",
+      "suburb": "Cockatoo",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "fresh",
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Mondays 10am to 1pm",
+      "note": "Cost not stated. Come and collect a basket of essentials, including fresh fruit and vegetables; the home page says there are no requirements other than being in need. The home page gives a 2pm finish and the Food Store page 1pm, so go before 1pm. Phone 0422 737 818.",
+      "sourceId": "st-lukes-food-store-cockatoo",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "adra-community-bus-pakenham",
+      "name": "ADRA Community Bus food parcels, Pakenham Library",
+      "kind": "food-relief",
+      "lat": -38.072926,
+      "lng": 145.481241,
+      "address": "Pakenham Library, 6 Henry Street, Pakenham VIC 3810",
+      "suburb": "Pakenham",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Thursdays 6pm to 8pm",
+      "note": "Cost not stated. Food parcels, groceries and clothing for families and individuals in crisis, run by volunteers from the local Adventist church and community. The page says it can cater for food intolerances and cultural preferences.",
+      "sourceId": "adra-community-bus-pakenham",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "notting-hill-nh-food-assistance",
+      "name": "Notting Hill Neighbourhood House free food parcels and bread",
+      "kind": "food-relief",
+      "lat": -37.906235,
+      "lng": 145.14939,
+      "address": "37 Westerfield Drive, Notting Hill VIC 3168",
+      "suburb": "Notting Hill",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "fresh",
+        "packaged"
+      ],
+      "access": "referral",
+      "hours": "Food parcels: Wednesdays 11am to 2pm, after registering. Bread: Wednesdays from 11am during the school term",
+      "note": "Parcels are free and packed to suit household size, dietary needs and cultural preferences; contact the house to register. One heading on the food page says fortnightly while its text says Wednesdays, and the Term 4 timetable runs to 3pm, so ring first. Bread asks a gold coin donation: collect a token and join the line from 10:50am, bring a bag. Phone (03) 9561 0114.",
+      "notices": [
+        {
+          "text": "Closed from 12 December 2026 to 30 January 2027 for the summer break; the house re-opens 31 January (its home page).",
+          "until": "2027-01-30"
+        }
+      ],
+      "sourceId": "notting-hill-nh-food-assistance",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "amaroo-food-relief-chadstone",
+      "name": "Amaroo Neighbourhood Centre food relief and free bread, Chadstone",
+      "kind": "food-relief",
+      "lat": -37.879054,
+      "lng": 145.099586,
+      "address": "34 Amaroo Street, Chadstone VIC 3148",
+      "suburb": "Chadstone",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "fresh",
+        "packaged",
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Food relief Monday to Friday 10am to 4pm, once a month, with a concession or Health Care Card. Free bread Wednesdays and Fridays from 10am at the op shop",
+      "note": "Free fruit, vegetables and bread. Food relief (pantry staples and frozen meals) is for low-income people holding a valid Centrelink Concession or Health Care Card; bread is first come, first served. Phone 03 9807 2625.",
+      "sourceId": "amaroo-food-relief-chadstone",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "amaroo-community-lunch-chadstone",
+      "name": "Amaroo fortnightly community lunch, Chadstone",
+      "kind": "community-meal",
+      "lat": -37.879054,
+      "lng": 145.099586,
+      "address": "34 Amaroo Street, Chadstone VIC 3148",
+      "suburb": "Chadstone",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "charge": {
+        "amount": "$5",
+        "donation": true
+      },
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Mondays 12:30pm, fortnightly (October to December 2026 program)",
+      "note": "A three-course meal for a $5 donation. The page does not say which Mondays, so phone 03 9807 2625 first.",
+      "sourceId": "amaroo-community-lunch-chadstone",
+      "verification": "primary",
+      "checked": "2026-12-08",
+      "endsOn": "2026-12-31"
+    },
+    {
+      "id": "power-nh-community-pantry-ashwood",
+      "name": "Power Neighbourhood House community pantry, Ashwood",
+      "kind": "food-relief",
+      "lat": -37.873409,
+      "lng": 145.097422,
+      "address": "54 Power Avenue, Ashwood VIC 3147",
+      "suburb": "Ashwood",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "No opening times are given for the pantry",
+      "note": "Cost not stated; the page says “take what you need and give what you can”. Non-perishable food, toiletries and household items, for everyone in the local community.",
+      "sourceId": "power-nh-community-pantry-ashwood",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "many-rooms-kitchen-mount-waverley",
+      "name": "Many Rooms monthly community dinner, Mount Waverley",
+      "kind": "community-meal",
+      "lat": -37.874512,
+      "lng": 145.1275,
+      "address": "Mount Waverley Youth Centre, 45 Miller Crescent, Mount Waverley VIC 3149",
+      "suburb": "Mount Waverley",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "First Friday of the month, dinner from 6:30pm",
+      "note": "Free dine-in meal for anyone experiencing loneliness, isolation or financial hardship. No registration; everyone is welcome.",
+      "notices": [
+        {
+          "text": "The 2026 dates end on 4 December and no 2027 dates were published on 8 December: check the page before you go.",
+          "until": "2027-02-05"
+        }
+      ],
+      "sourceId": "many-rooms-kitchen-mount-waverley",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "open-hands-carnegie-church",
+      "name": "Open Hands food parcels and morning tea, Carnegie Church",
+      "kind": "food-relief",
+      "lat": -37.886351,
+      "lng": 145.05558,
+      "address": "40 Toolambool Road, Carnegie VIC 3163",
+      "suburb": "Carnegie",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "fresh",
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Wednesdays 10am to 11:30am",
+      "note": "Morning tea, free vegetables when available and a selection of non-perishable groceries, for local people finding it hard to make ends meet or who are lonely. No food vouchers. Glen Eira City Council lists the same day and times. Phone 9572 2550.",
+      "sourceId": "open-hands-carnegie-church",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "tonys-cafe-glen-huntly",
+      "name": "Tony’s Cafe meals and groceries, St Anthony’s Hall, Glen Huntly",
+      "kind": "community-meal",
+      "lat": -37.886974,
+      "lng": 145.046016,
+      "address": "St Anthony’s Hall, corner of Grange and Neerim Roads, Glen Huntly VIC 3163",
+      "suburb": "Glen Huntly",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "meals",
+        "fresh",
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Tuesdays 12:30pm to 1:30pm and Thursdays 3pm to 5:30pm",
+      "note": "Cost not stated. Listed by Glen Eira City Council: fresh hot meals, produce and grocery items for those in need. No holiday dates are given, so check before you go.",
+      "sourceId": "tonys-cafe-glen-huntly",
+      "verification": "secondary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "helping-hands-community-pantry-airport-west",
+      "name": "Helping Hands Community Pantry registration, Airport West",
+      "kind": "food-relief",
+      "lat": -37.721411,
+      "lng": 144.8900384,
+      "address": "14 McIntosh Street, Airport West VIC 3042",
+      "suburb": "Airport West",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "fresh",
+        "packaged"
+      ],
+      "access": "referral",
+      "hours": "No walk-in hours for food: register at 14 McIntosh Street (Monday to Friday 9:30am to 4:30pm), then collect by booked appointment",
+      "note": "Cost not stated. Emergency food pantry for holders of a Health Care Card, Immi Card, student or bridging visa; also bring photo identification. After registering you are phoned and booked in at the pantry closest to home, which may not be this address.",
+      "sourceId": "helping-hands-community-pantry-airport-west",
+      "verification": "primary",
+      "checked": "2026-12-08",
+      "idNeeded": {
+        "sourceId": "helping-hands-community-pantry-airport-west",
+        "checked": "2026-12-08"
+      }
+    },
+    {
+      "id": "can-community-food-pantry-carlton",
+      "name": "CAN Community Support food parcels, Carlton",
+      "kind": "food-relief",
+      "lat": -37.795824,
+      "lng": 144.969,
+      "address": "Rear of 180 Palmerston Street, Carlton VIC 3053",
+      "suburb": "Carlton",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "packaged"
+      ],
+      "access": "referral",
+      "hours": "By appointment. Pantry open Tuesdays 11am to 2pm, Wednesdays 10am to 12pm, Thursdays 10:30am to 1:30pm. For City of Melbourne or Yarra residents, or people with no fixed address",
+      "note": "Cost not stated. One food parcel a month per household; you must hold a Health Care Card. Phone (03) 9347 7077 to book. Bring your own bags.",
+      "sourceId": "can-community-food-pantry-carlton",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "can-wednesday-lunch-carlton",
+      "name": "CAN Community Support free Wednesday lunch, Carlton",
+      "kind": "community-meal",
+      "lat": -37.795824,
+      "lng": 144.969,
+      "address": "Rear of 180 Palmerston Street, Carlton VIC 3053",
+      "suburb": "Carlton",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Wednesdays 12 noon, February to December",
+      "note": "Free hot meal for anyone; gold coin donations appreciated. The page says all food is halal. Phone (03) 9347 7077.",
+      "notices": [
+        {
+          "text": "Closed from 1 January 2027 to 31 January 2027: the page says lunch runs February to December.",
+          "until": "2027-01-31"
+        }
+      ],
+      "sourceId": "can-wednesday-lunch-carlton",
+      "verification": "primary",
+      "checked": "2026-12-08",
+      "diet": {
+        "tags": [
+          "halal"
+        ],
+        "sourceId": "can-wednesday-lunch-carlton",
+        "checked": "2026-12-08"
+      }
+    },
+    {
+      "id": "can-free-fresh-food-market-carlton",
+      "name": "CAN Community Support free fresh food market, Carlton",
+      "kind": "food-relief",
+      "lat": -37.795824,
+      "lng": 144.969,
+      "address": "Outside at the rear of 180 Palmerston Street, Carlton VIC 3053",
+      "suburb": "Carlton",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "fresh"
+      ],
+      "access": "open",
+      "hours": "Thursdays from 9am until the food runs out",
+      "note": "Free fruit and vegetables for anyone, first in, best dressed. Bring your own bags. No holiday dates are given.",
+      "sourceId": "can-free-fresh-food-market-carlton",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "salvos-magpie-nest-cafe-melbourne",
+      "name": "Magpie Nest Cafe free meals (Salvation Army Melbourne 614)",
+      "kind": "community-meal",
+      "lat": -37.8120259,
+      "lng": 144.9713216,
+      "address": "Ground floor, 69 Bourke Street, Melbourne VIC 3000 (entrance via Westwood Place)",
+      "suburb": "Melbourne",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Monday to Friday: breakfast 9am to 10:30am, lunch 11:30am to 1pm, dinner 5pm to 7pm. No dinner here on the first Tuesday of each month",
+      "note": "Free meals; everyone is welcome. On the first Tuesday the page sends people to a community meal at Grill’d Southern Cross Station, 4:30pm to 7:30pm. No public holiday or Christmas dates are given.",
+      "sourceId": "salvos-magpie-nest-cafe-melbourne",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "many-rooms-kitchen-north-melbourne",
+      "name": "Many Rooms Saturday community meal, North Melbourne",
+      "kind": "community-meal",
+      "lat": -37.793274,
+      "lng": 144.940151,
+      "address": "North Melbourne Community Centre, North Melbourne VIC 3051",
+      "suburb": "North Melbourne",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Saturdays 11:15am to 1pm",
+      "note": "Cost not stated. Weekly dine-in community meal for marginalised people. No holiday dates are given.",
+      "sourceId": "many-rooms-kitchen-north-melbourne",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "many-rooms-van-st-pauls-melbourne",
+      "name": "Many Rooms meal van, St Paul’s Cathedral car park",
+      "kind": "community-meal",
+      "lat": -37.816849,
+      "lng": 144.967669,
+      "address": "St Paul’s Cathedral car park, Melbourne VIC 3000",
+      "suburb": "Melbourne",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Tuesdays and Fridays 5:30pm to 7pm",
+      "note": "Cost not stated. Warm takeaway meals and care packs for people experiencing disadvantage. The pin is the cathedral, not the van’s exact spot in the car park.",
+      "sourceId": "many-rooms-van-st-pauls-melbourne",
+      "verification": "primary",
+      "checked": "2026-12-08"
     }
   ],
   "notFound": [
@@ -27781,6 +28425,7 @@ export const placeData: PlaceData = {
     "Pass 61 diet pages read with no usable statement, so no tag: halal shown only as a dish name, a search-link or one section heading (Souvlaki GR, Layali, Marmaris, Captain Kitchen); vegetarian, vegan or gluten free offered only as options (Chew Burger, Tandoori Den, Tara's, Shiraaz, Marhaba Biryani). Shri Shiva Vishnu Temple cafe and Shirdi Sai temple (no open free meal stated for Melbourne on the pages read); no gurdwara page with public langar times was found.",
     "Pass 62 (read 2026-12-08), food support left out because no coordinate could be sourced (the Vicmap Address service returned no match or timed out, and the pages publish no map point): CAN Community Support, Carlton (rear of 180 Palmerston Street; free Wednesday lunch, all halal, and Thursday free fresh food market, February to December); Dallas Neighbourhood House parcels (180-182 Widford Street; $10, Tuesday 9:30-11am, closed 16 December to 18 January); Muslim Women's Council parcels (220 Moreland Road); VincentCare Ozanam House (179-191 Flemington Road); Frankston Brekky Club (16-18 High Street), Salvation Army Carrum Downs, Salt Foundation, Turningpoint and Pantry Plus from the September 2026 Frankston list; Tin Shed Neighbourhood House and the Anglicare St Albans and Sydenham sites from the Brimbank list; Donnybrook Community Pantry (183 Olivine Boulevard). Retry when Vicmap answers.",
     "Pass 62: also not added from the Whittlesea 2026 calendar: Salvation Army Mill Park (corner address; closed 4 December to 12 January), Hope Centre (closed 26 November to 3 February), Turbans 4 Australia and Vittle Feast (no coordinate looked up).",
-    "Pass 63 (2026-12-08), coordinate retry for the places named in the pass 59, 61 and 62 entries: Tin Shed Neighbourhood House and Vittle Feast added. Still no Vicmap Address point for the stated street number: CAN Community Support (180 Palmerston Street Carlton), Dallas Neighbourhood House (180-182 Widford Street), Muslim Women's Council (220 Moreland Road), VincentCare Ozanam House (Flemington Road), Albert Street Community Cupboard (331), West Melbourne Baptist pantry (4 Miller Street), Rosanna Fire Station Neighbourhood House (232 Lower Plenty Road; 230 and 236 only), Emerald Hill Mission (377 Dorcas Street), Halal Food Bank (26 Amcor Way; 24A and 24B only), Frankston Brekky Club, Salt Foundation, Salvation Army Carrum Downs, Turningpoint, Pantry Plus (252 Frankston-Flinders Road), Project Fresh Start fridges, Hope Centre (5/17 Enterprise Drive), Donnybrook Community Pantry (183; only 183W, not used), and the LinC sites. Corner addresses with no number (Anglicare St Albans and Sydenham, Salvation Army Mill Park) were not looked up."
+    "Pass 63 (2026-12-08), coordinate retry for the places named in the pass 59, 61 and 62 entries: Tin Shed Neighbourhood House and Vittle Feast added. Still no Vicmap Address point for the stated street number: CAN Community Support (180 Palmerston Street Carlton), Dallas Neighbourhood House (180-182 Widford Street), Muslim Women's Council (220 Moreland Road), VincentCare Ozanam House (Flemington Road), Albert Street Community Cupboard (331), West Melbourne Baptist pantry (4 Miller Street), Rosanna Fire Station Neighbourhood House (232 Lower Plenty Road; 230 and 236 only), Emerald Hill Mission (377 Dorcas Street), Halal Food Bank (26 Amcor Way; 24A and 24B only), Frankston Brekky Club, Salt Foundation, Salvation Army Carrum Downs, Turningpoint, Pantry Plus (252 Frankston-Flinders Road), Project Fresh Start fridges, Hope Centre (5/17 Enterprise Drive), Donnybrook Community Pantry (183; only 183W, not used), and the LinC sites. Corner addresses with no number (Anglicare St Albans and Sydenham, Salvation Army Mill Park) were not looked up.",
+    "Pass 64 (2026-12-08) leads not listed. Brimbank: St Albans Community Cafe (2021 text), Helping Hands Sunshine (COVIDSafe wording, conflicting), Sunshine Doorway (phone voucher), West Welcome Wagon and The Humble Mission (delivery), Assist Ability (council and own page give different addresses), Vantage Point (COVID text), commUnity+ Deer Park (search snippet only). Wyndham: Wyndham Park $5 lunches (dates on social media only), Salvos Friday outreach (snippet only), Epiphany Tarneit (2022-23 news), Tarneit gurdwara (directory only; own site not found). Cardinia: Sikh Volunteers Pakenham van (no street address), We All Eat (no collection address), Have Hope Inc (no days), Fernlea House, Sammy's pantry (Facebook only), Salvos Pakenham (own pages 404), Pakenham Christian Assembly (snippet). Monash: Glen Waverley Anglican dinner (ticketing listing only), Monash Waverley CIS and Mackie Road House (own site not reached). Glen Eira: Compass (site-wide address only), Souper Charity (collection point not published), Murrumbeena Uniting (2023 flyer), People's Pantry (social media only). Bayside: nothing new (community centres list only $2 morning teas or a stale dinner; the council page names BayCISS, already listed). Moonee Valley: Wingate Avenue food relief closed for 2026, reopening 2027 with no date; Flemington People's Pantry (no times); St Brendan's (no response); Rotary pantry and Ascot Vale Little Pantry (old). City of Melbourne: Ozanam House (no meal times), Hotham Mission (school referral only), West Melbourne Baptist (monthly $10 community dinner; no Vicmap point for 4 Miller Street), Kensington House (no food program). Several council pages returned 403 or a challenge and were left."
   ]
 };
