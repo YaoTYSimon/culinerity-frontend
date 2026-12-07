@@ -1167,4 +1167,11 @@ export const tr: Language['messages'] = {
   'quick.shown': '{total} yerden {n} tanesi gösteriliyor',
   'map.cluster': 'Burada {n} yer, en ucuz grup: {group}. Yakınlaştır',
   'map.clusterKey': 'Sayı birkaç yer demektir; işareti oradaki en ucuz gruptur. Yakınlaştırmak için dokunun.',
+  'follow.start': 'Beni takip et',
+  'follow.stop': 'Durdur',
+  'follow.stopLabel': 'Takibi durdur',
+  'follow.on': 'Sizi takip ediyoruz.',
+  'follow.denied': 'Bu site için konum kapalı olduğundan sizi takip edemiyoruz. Listeniz yine çalışır.',
+  'follow.unavailable': 'Konumunuzu kaybettik. Listeniz yine çalışır.',
+  'follow.far': 'Kontrol edilmemiş yerler burası için yüklenmedi. Yüklemek için Konumumu kullan\'a basın.',
 };

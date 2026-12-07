@@ -1167,4 +1167,11 @@ export const vi: Language['messages'] = {
   'quick.shown': 'Đang hiện {n} trong {total}',
   'map.cluster': '{n} địa điểm ở đây, nhóm rẻ nhất: {group}. Phóng to',
   'map.clusterKey': 'Con số là nhiều địa điểm; ký hiệu là nhóm rẻ nhất ở đó. Chạm để phóng to.',
+  'follow.start': 'Theo vị trí của tôi',
+  'follow.stop': 'Dừng',
+  'follow.stopLabel': 'Ngừng theo dõi vị trí',
+  'follow.on': 'Đang theo vị trí của bạn.',
+  'follow.denied': 'Trang này đang tắt vị trí nên không thể theo bạn. Danh sách vẫn dùng được.',
+  'follow.unavailable': 'Không lấy được vị trí của bạn. Danh sách vẫn dùng được.',
+  'follow.far': 'Các địa điểm chưa kiểm tra chưa được tải cho khu này. Bấm Dùng vị trí của tôi để tải.',
 };

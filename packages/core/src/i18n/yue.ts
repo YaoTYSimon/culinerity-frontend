@@ -1167,4 +1167,11 @@ export const yue: Language['messages'] = {
   'quick.shown': '{total} 個入面顯示緊 {n} 個',
   'map.cluster': '呢度有 {n} 個地方，最平嘅類別：{group}。放大',
   'map.clusterKey': '數字即係幾個地方，個記號係嗰度最平嘅類別。撳一下放大。',
+  'follow.start': '跟住我嘅位置',
+  'follow.stop': '停止',
+  'follow.stopLabel': '停止跟住',
+  'follow.on': '跟緊你嘅位置。',
+  'follow.denied': '呢個網站熄咗定位，所以跟唔到你。你嘅清單照用得。',
+  'follow.unavailable': '搵唔到你嘅位置。你嘅清單照用得。',
+  'follow.far': '呢度未核實嘅地方仲未載入。撳「用我嘅位置」載入。',
 };

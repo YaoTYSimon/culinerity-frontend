@@ -62,11 +62,11 @@ function RegisterRow({ item, reportContact }: { item: RankedRegister; reportCont
  * The council census tier, drawn after the checked and not-checked lists. It is bundled, so it needs no request.
  * Its name says it is a yearly census and may be out of date; it is never called checked.
  */
-export function NearbyRegister({ rows, old, reportContact = REPORT_PROBLEM_CONTACT }: { rows: RankedRegister[]; old: boolean; reportContact?: string }) {
+export function NearbyRegister({ rows, old, reportContact = REPORT_PROBLEM_CONTACT, resetKey }: { rows: RankedRegister[]; old: boolean; reportContact?: string; resetKey?: unknown }) {
   const t = useT();
   const [shown, setShown] = useState(PAGE);
-  // A new position or filter is a new list: start again at the first page.
-  useEffect(() => { setShown(PAGE); }, [rows]);
+  // A new starting point or filter is a new list: start again at the first page. Following only re-ranks it.
+  useEffect(() => { setShown(PAGE); }, [resetKey]);
   if (rows.length === 0) return null;
   return (
     <section aria-labelledby="nearby-register-h" data-testid="register-tier" className="mt-8 grid gap-4">

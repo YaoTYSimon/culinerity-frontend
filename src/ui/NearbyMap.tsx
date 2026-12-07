@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
   MAP_COUNCILS, MAP_VIEWBOX, MIN_ZOOM_WIDTH, REGISTER_CENSUS_YEAR, clusterDots, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox,
   type DotCluster, type MapDot, type PlacedDot, type PlaceKind, type PriceGroup, type ViewBox,
@@ -17,6 +17,8 @@ interface Props {
   frame: ReadonlyArray<{ lat: number; lng: number }>;
   /** Switch to the list and move focus to this checked place's row. */
   onShowInList: (placeId: string) => void;
+  /** "Follow me", where the platform can watch the position. `held`: a followed position is in use, so the frame stays put. */
+  follow?: { on: boolean; held: boolean; toggle: () => void };
 }
 
 // Sizes are fractions of the window width, so a dot is the same size on screen at every zoom.
@@ -104,16 +106,16 @@ function Bubble({ cluster, px, onOpen }: { cluster: DotCluster; px: number; onOp
   );
 }
 
-function MapButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+function MapButton({ label, onClick, active, zoomIn, children }: { label: string; onClick: () => void; active?: boolean; zoomIn?: boolean; children: ReactNode }) {
   return (
-    <PillButton variant="surface" size="icon" aria-label={label} onClick={onClick}>
+    <PillButton variant={active ? 'primary' : 'surface'} size="icon" aria-label={label} data-zoom-in={zoomIn || undefined} onClick={onClick}>
       <svg viewBox="0 0 24 24" className="size-5" {...ICON}>{children}</svg>
     </PillButton>
   );
 }
 
 /** Greater Melbourne drawn on the device from a bundled outline: no tiles, no request to any host. */
-export function NearbyMap({ dots, origin, frame, onShowInList }: Props) {
+export function NearbyMap({ dots, origin, frame, onShowInList, follow }: Props) {
   const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
   // Places at one point (tenancies in one building) fan out, in dot radii, so none hides another.
@@ -127,11 +129,24 @@ export function NearbyMap({ dots, origin, frame, onShowInList }: Props) {
   const fit = useMemo(() => localViewBox(youOn ? origin : null, frame, NEAREST), [frame, origin, youOn]);
   const fitKey = `${fit.x}|${fit.y}|${fit.w}`;
   const [moved, setMoved] = useState<{ key: string; vb: ViewBox } | null>(null);
-  const vb = moved && moved.key === fitKey ? moved.vb : fit;
+  // While a followed position is in use the frame is not refitted at each step; it pans only when You would leave it.
+  const held = follow?.held ?? false;
+  const key = held ? 'followed' : fitKey;
+  const lastVb = useRef<ViewBox | null>(null);
+  const vb = moved && moved.key === key ? moved.vb : (held && lastVb.current) || fit;
+  lastVb.current = vb;
+  useEffect(() => {
+    if (!held || !youOn) return;
+    const p = projectPoint(origin.lat, origin.lng);
+    const inset = (from: number, size: number, at: number) => at > from + size * 0.15 && at < from + size * 0.85;
+    const seen = inset(vb.x, vb.w, p.x) && inset(vb.y, vb.h, p.y);
+    setMoved({ key: 'followed', vb: seen ? vb : panViewBox(vb, p.x - vb.x - vb.w / 2, p.y - vb.y - vb.h / 2) });
+    // Only a new position moves the frame, never the person's own panning and zooming.
+  }, [held, origin]);
   const [pickedId, setPickedId] = useState<string | null>(null);
   const picked = dots.find((d) => d.id === pickedId) ?? null;
   const mapBox = useRef<HTMLDivElement>(null);
-  const zoomInButton = useRef<HTMLDivElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
   const [mapPx, setMapPx] = useState(DEFAULT_MAP_PX);
   useLayoutEffect(() => {
     const el = mapBox.current;
@@ -154,7 +169,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList }: Props) {
     [],
   );
 
-  const set = (next: ViewBox) => setMoved({ key: fitKey, vb: next });
+  const set = (next: ViewBox) => setMoved({ key, vb: next });
   const zoom = (f: number) => set(zoomViewBox(vb, f));
   const pan = (fx: number, fy: number) => set(panViewBox(vb, vb.w * fx, vb.h * fy));
 
@@ -224,7 +239,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList }: Props) {
     if (wasDrag.current) return;
     set(zoomToDots(vb, c.dots));
     // The bubble is about to go: keep the keyboard on the map.
-    zoomInButton.current?.querySelector('button')?.focus();
+    controls.current?.querySelector<HTMLButtonElement>('[data-zoom-in]')?.focus();
   };
   const checkedMark = ({ dot: d, ...p }: PlacedDot) => {
     const { x, y } = spot(d, p);
@@ -297,8 +312,13 @@ export function NearbyMap({ dots, origin, frame, onShowInList }: Props) {
             )}
           </svg>
         </div>
-        <div ref={zoomInButton} className="absolute end-3 bottom-3 grid gap-2">
-          <MapButton label={t('map.zoomIn')} onClick={() => zoom(ZOOM_STEP)}><path d="M12 5v14M5 12h14" /></MapButton>
+        <div ref={controls} className="absolute end-3 bottom-3 grid gap-2">
+          {follow && (
+            <MapButton label={t(follow.on ? 'follow.stopLabel' : 'follow.start')} active={follow.on} onClick={follow.toggle}>
+              {follow.on ? <rect x="7" y="7" width="10" height="10" rx="2" /> : <><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="1.5" /></>}
+            </MapButton>
+          )}
+          <MapButton zoomIn label={t('map.zoomIn')} onClick={() => zoom(ZOOM_STEP)}><path d="M12 5v14M5 12h14" /></MapButton>
           <MapButton label={t('map.zoomOut')} onClick={() => zoom(1 / ZOOM_STEP)}><path d="M5 12h14" /></MapButton>
           <MapButton label={t('map.whole')} onClick={() => set({ ...MAP_VIEWBOX })}><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></MapButton>
         </div>

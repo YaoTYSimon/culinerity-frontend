@@ -64,3 +64,41 @@ describe('BrowserLocationProvider', () => {
     [log, warn, error, info, debug].forEach((spy) => expect(spy).not.toHaveBeenCalled());
   });
 });
+
+describe('BrowserLocationProvider.watch', () => {
+  const setup = () => {
+    let ok!: Success;
+    let fail!: Failure;
+    const geo = { getCurrentPosition: vi.fn(), watchPosition: vi.fn((s: Success, f: Failure) => { ok = s; fail = f; return 7; }), clearWatch: vi.fn() };
+    Object.defineProperty(navigator, 'geolocation', { value: geo, configurable: true });
+    const got: unknown[] = [];
+    const stop = new BrowserLocationProvider().watch((r) => got.push(r));
+    return { geo, got, stop, ok: () => ok, fail: () => fail };
+  };
+
+  it('reports each position until stopped, then clears the watch and ignores late answers', () => {
+    const { geo, got, stop, ok } = setup();
+    ok()({ coords: { latitude: -37.8, longitude: 144.9 } });
+    ok()({ coords: { latitude: -37.81, longitude: 144.9 } });
+    expect(got).toEqual([{ ok: true, lat: -37.8, lng: 144.9 }, { ok: true, lat: -37.81, lng: 144.9 }]);
+    stop();
+    expect(geo.clearWatch).toHaveBeenCalledWith(7);
+    ok()({ coords: { latitude: -37.82, longitude: 144.9 } });
+    expect(got).toHaveLength(2);
+    expect(geo.getCurrentPosition).not.toHaveBeenCalled();
+  });
+
+  it('reports refusal; a slow fix (timeout) is not an error', () => {
+    const { got, fail } = setup();
+    fail()({ code: 3 });
+    fail()({ code: 1 });
+    expect(got).toEqual([{ ok: false, reason: 'denied' }]);
+  });
+
+  it('says unavailable when there is no geolocation, and stopping is safe', () => {
+    Object.defineProperty(navigator, 'geolocation', { value: undefined, configurable: true });
+    const got: unknown[] = [];
+    new BrowserLocationProvider().watch((r) => got.push(r))();
+    expect(got).toEqual([{ ok: false, reason: 'unavailable' }]);
+  });
+});

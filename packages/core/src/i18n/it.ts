@@ -1167,4 +1167,11 @@ export const it: Language['messages'] = {
   'quick.shown': '{n} mostrati su {total}',
   'map.cluster': '{n} luoghi qui, gruppo più economico: {group}. Ingrandisci',
   'map.clusterKey': 'Un numero indica più luoghi; il simbolo è il più economico tra loro. Tocca per ingrandire.',
+  'follow.start': 'Seguimi',
+  'follow.stop': 'Ferma',
+  'follow.stopLabel': 'Smetti di seguirmi',
+  'follow.on': 'Ti stiamo seguendo.',
+  'follow.denied': 'La posizione è disattivata per questo sito, quindi non possiamo seguirti. L\'elenco funziona comunque.',
+  'follow.unavailable': 'Abbiamo perso la tua posizione. L\'elenco funziona comunque.',
+  'follow.far': 'I luoghi non controllati non sono caricati per questa zona. Premi Usa la mia posizione per caricarli.',
 };

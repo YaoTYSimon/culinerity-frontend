@@ -1173,4 +1173,11 @@ export const zhHans: Language['messages'] = {
   'quick.shown': '显示 {total} 个中的 {n} 个',
   'map.cluster': '此处有 {n} 个地点，最便宜的类别：{group}。点按放大',
   'map.clusterKey': '数字代表多个地点，旁边的标记是其中最便宜的类别。点按放大。',
+  'follow.start': '跟随我的位置',
+  'follow.stop': '停止',
+  'follow.stopLabel': '停止跟随',
+  'follow.on': '正在跟随你的位置。',
+  'follow.denied': '本网站的定位已关闭，无法跟随你。列表仍可使用。',
+  'follow.unavailable': '无法获取你的位置。列表仍可使用。',
+  'follow.far': '这里的未核实地点尚未载入。按“使用我的位置”载入。',
 };

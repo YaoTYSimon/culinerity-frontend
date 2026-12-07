@@ -37,3 +37,12 @@ export function roundOrigin(p: LatLng): LatLng {
   const r = (n: number) => Math.round(n * 1000) / 1000;
   return { lat: r(p.lat), lng: r(p.lng) };
 }
+
+/** While following, a new position is taken only after about this far, so the list does not jump about. */
+export const FOLLOW_STEP_M = 50;
+
+/** A followed position, kept to about 10 m (the 50 m step needs finer than `roundOrigin`). In memory only. */
+export function roundFix(p: LatLng): LatLng {
+  const r = (n: number) => Math.round(n * 10_000) / 10_000;
+  return { lat: r(p.lat), lng: r(p.lng) };
+}
