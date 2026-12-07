@@ -12,6 +12,8 @@ import { PriceLine, priceShape, type MarkTier } from './priceMarks';
 interface Props {
   /** The tier name of each register on the page, for the key and a tapped dot. */
   registerNames: Partial<Record<RegisterId, string>>;
+  /** Each register's source and licence line, shown under the map. */
+  registerSources: Partial<Record<RegisterId, string>>;
   dots: MapDot[];
   /** The person's position, held by the page for this view only. The map keeps nothing. */
   origin: { lat: number; lng: number; label?: string };
@@ -87,14 +89,14 @@ function Swatch({ tier }: { tier: MarkTier }) {
 }
 
 /** Several places: a round bubble with the count, carrying the mark of the cheapest group inside. `px` is one screen pixel. */
-function Bubble({ cluster, px, onOpen }: { cluster: DotCluster; px: number; onOpen: () => void }) {
+function Bubble({ cluster, px, onOpen, offScreen }: { cluster: DotCluster; px: number; onOpen: () => void; offScreen: boolean }) {
   const t = useT();
   const { x, y, cheapest, dots } = cluster;
   const n = dots.length;
   const r = (n > 99 ? 19 : 16) * px;
   return (
     <g
-      data-dot="cluster" data-price={cheapest} data-count={n} data-x={x} data-y={y} role="button" tabIndex={0}
+      data-dot="cluster" data-price={cheapest} data-count={n} data-x={x} data-y={y} role="button" tabIndex={offScreen ? -1 : 0}
       aria-label={t('map.cluster', { n, group: t(keyOf('price.group', cheapest)) })}
       className="group pointer-events-auto cursor-pointer outline-none"
       onClick={onOpen}
@@ -119,7 +121,7 @@ function MapButton({ label, onClick, active, zoomIn, children }: { label: string
 }
 
 /** Greater Melbourne drawn on the device from a bundled outline: no tiles, no request to any host. */
-export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, follow }: Props) {
+export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, registerSources, follow }: Props) {
   const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
   const registerIds = (['census', 'liquor'] as const).filter((id) => dots.some((d) => d.register === id));
@@ -153,12 +155,15 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, fo
   const mapBox = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
   const [mapPx, setMapPx] = useState(DEFAULT_MAP_PX);
+  /** The box's width over its height, over the map's own: above 1 the box shows more map at the sides, below 1 above and below. */
+  const [stretch, setStretch] = useState(1);
   useLayoutEffect(() => {
     const el = mapBox.current;
     if (!el) return;
     const measure = () => {
       const { width, height } = el.getBoundingClientRect();
       setMapPx(Math.min(width, height * (MAP_VIEWBOX.w / MAP_VIEWBOX.h)) || DEFAULT_MAP_PX);
+      setStretch((width / height) * (MAP_VIEWBOX.h / MAP_VIEWBOX.w) || 1);
     };
     measure();
     if (typeof ResizeObserver === 'undefined') return;
@@ -235,6 +240,10 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, fo
   const clusters = grouped?.clusters ?? [];
   const nearView = (p: PlacedDot) => p.x > vb.x - vb.w / 2 && p.x < vb.x + vb.w * 1.5 && p.y > vb.y - vb.h / 2 && p.y < vb.y + vb.h * 1.5;
   const singles = grouped?.singles ?? (placed.length > DRAW_ALL ? placed.filter(nearView) : placed);
+  // Drawn but not on screen: such a mark or bubble is left out of the tab order.
+  const overX = (vb.w * (Math.max(stretch, 1) - 1)) / 2;
+  const overY = (vb.h * (Math.max(1 / stretch, 1) - 1)) / 2;
+  const offScreen = (p: { x: number; y: number }) => p.x < vb.x - overX || p.x > vb.x + vb.w + overX || p.y < vb.y - overY || p.y > vb.y + vb.h + overY;
   /** Where a single mark is drawn. */
   const spot = (d: MapDot, p: { x: number; y: number }) => {
     const o = fan.get(d.id) ?? { dx: 0, dy: 0 };
@@ -254,7 +263,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, fo
     const label = `${d.name}, ${t(keyOf('price.group', d.price.group))}, ${distanceText(t, d.metres)}`;
     return (
       <g
-        key={d.id} data-dot="checked" data-price={d.price.group} data-x={x} data-y={y} data-r={rC} role="button" tabIndex={0} aria-label={label} aria-pressed={pickedId === d.id}
+        key={d.id} data-dot="checked" data-price={d.price.group} data-x={x} data-y={y} data-r={rC} role="button" tabIndex={offScreen({ x, y }) ? -1 : 0} aria-label={label} aria-pressed={pickedId === d.id}
         className="group pointer-events-auto cursor-pointer outline-none"
         onClick={() => setPickedId(d.id)}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setPickedId(d.id); } }}
@@ -303,7 +312,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, fo
           <svg role="group" aria-label={t('map.places')} viewBox={viewBox} className="pointer-events-none absolute inset-0 size-full">
             {[
               ...below.filter((s) => s.dot.checked).map((s) => ({ metres: s.dot.metres, el: checkedMark(s) })),
-              ...clusters.map((c) => ({ metres: c.metres, el: <Bubble key={`cluster-${c.dots[0].id}`} cluster={c} px={px} onOpen={() => openCluster(c)} /> })),
+              ...clusters.map((c) => ({ metres: c.metres, el: <Bubble key={`cluster-${c.dots[0].id}`} cluster={c} px={px} onOpen={() => openCluster(c)} offScreen={offScreen(c)} /> })),
             ].sort((a, b) => a.metres - b.metres).map((x) => x.el)}
             {onTop.map((s) => (s.dot.checked ? checkedMark(s) : ringMark(s)))}
             {you2 && (
@@ -338,6 +347,12 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, fo
         {dots.some((d) => d.tier === 'checked') && <li className="flex items-center gap-1.5"><Swatch tier="checked" />{t('map.places')}</li>}
         {dots.some((d) => d.tier === 'unchecked') && <li className="flex items-center gap-1.5"><Swatch tier="unchecked" />{t('map.notChecked')}</li>}
         {registerIds.map((id) => <li key={id} className="flex items-center gap-1.5"><Swatch tier="register" />{registerNames[id]}</li>)}
+      </ul>
+
+      <ul aria-label={t('map.credits')} className="grid gap-1 text-xs text-pretty text-muted">
+        <li>{t('map.creditOutline')}</li>
+        {dots.some((d) => d.tier === 'unchecked') && <li>{t('map.creditBulk')}</li>}
+        {registerIds.map((id) => <li key={id}>{registerSources[id]}</li>)}
       </ul>
 
       <div aria-live="polite" className="empty:hidden">

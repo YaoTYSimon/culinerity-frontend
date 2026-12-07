@@ -6785,6 +6785,10 @@ export const placeData: PlaceData = {
       "suburb": "Coburg",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$5",
+        "donation": true
+      },
       "fit": [
         "meals"
       ],
@@ -6838,6 +6842,10 @@ export const placeData: PlaceData = {
       "suburb": "Braybrook",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$5",
+        "donation": true
+      },
       "fit": [],
       "access": "referral",
       "hours": "Wednesdays 1:00pm to 2:30pm. For residents experiencing food insecurity who live in postcodes 3012, 3019 or 3020. Hampers: $5 donation",
@@ -6961,6 +6969,10 @@ export const placeData: PlaceData = {
       "suburb": "Melton South",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$3",
+        "donation": true
+      },
       "fit": [
         "fresh",
         "packaged"
@@ -8387,6 +8399,9 @@ export const placeData: PlaceData = {
       "suburb": "Prahran",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$4"
+      },
       "fit": [
         "meals"
       ],
@@ -8603,7 +8618,13 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Saturday 1pm (bookings appreciated)",
-      "note": "The list says it is a free community lunch and that bookings are appreciated, not required. The list is undated, and its 2024 Christmas companion shows The Shak closing in early December until 1 February, so check before you go. Email theshak@millparkbaptistchurch.org.au. The church's own page gives the same address.",
+      "notices": [
+        {
+          "text": "A 2024 Christmas list shows The Shak closing in early December until 1 February. Check before you go.",
+          "until": "2027-02-01"
+        }
+      ],
+      "note": "The list says it is a free community lunch and that bookings are appreciated, not required. The list is undated. Email theshak@millparkbaptistchurch.org.au. The church's own page gives the same address.",
       "sourceId": "wcc-emergency-relief-calendar-2026",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -8816,6 +8837,9 @@ export const placeData: PlaceData = {
       "suburb": "Preston",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$2"
+      },
       "fit": [
         "meals"
       ],
@@ -9627,7 +9651,13 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Tuesdays 10:30am to 12 noon",
-      "note": "Cost not stated for the food (the page offers a complimentary morning tea and says everyone is welcome). RBCares' own page (last edited 18 April 2026) lists fresh produce, groceries, bread and cakes, pantry items, toiletries and cleaning materials, asks you to bring your own bags or boxes, and says it runs from the Wellington Care Centre in the grounds of Rowville Baptist Church. The City of Knox page (footer 2026) agrees on Tuesdays 10:30am to 12pm and says no appointment is needed. A site post from January 2026 about Christmas 2025 says the team looked forward to seeing clients again in February, so expect a Christmas break (2026 dates are not published). Check before you go.",
+      "notices": [
+        {
+          "text": "Expect a Christmas break (2026 dates are not published). For Christmas 2025 the team looked to February. Check before you go.",
+          "until": "2027-01-31"
+        }
+      ],
+      "note": "Cost not stated for the food (the page offers a complimentary morning tea and says everyone is welcome). RBCares' own page (last edited 18 April 2026) lists fresh produce, groceries, bread and cakes, pantry items, toiletries and cleaning materials, asks you to bring your own bags or boxes, and says it runs from the Wellington Care Centre in the grounds of Rowville Baptist Church. The City of Knox page (footer 2026) agrees on Tuesdays 10:30am to 12pm and says no appointment is needed.",
       "checked": "2026-11-21",
       "sourceId": "rbcares-the-well-rowville-operator",
       "verification": "primary"
@@ -9921,6 +9951,10 @@ export const placeData: PlaceData = {
       "suburb": "South Morang",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$5",
+        "donation": true
+      },
       "fit": [
         "fresh",
         "packaged"
@@ -21299,6 +21333,9 @@ export const placeData: PlaceData = {
       "suburb": "Hadfield",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$10"
+      },
       "fit": [
         "fresh",
         "packaged"
@@ -21320,6 +21357,9 @@ export const placeData: PlaceData = {
       "suburb": "Broadmeadows",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$20"
+      },
       "fit": [],
       "access": "referral",
       "hours": "No walk-in hours are given: apply through the Apply for Assistance form on its website. Closed 18 December 2026 to 10 January 2027 (per the CIS Merri-bek flyer)",
@@ -24776,6 +24816,10 @@ export const placeData: PlaceData = {
       "suburb": "Ringwood",
       "priceBand": "budget",
       "priceBasis": "stated",
+      "charge": {
+        "amount": "$2",
+        "donation": true
+      },
       "fit": [
         "fresh"
       ],

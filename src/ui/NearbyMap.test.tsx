@@ -63,6 +63,40 @@ const viewBox = () => screen.getByRole('img', { name: /places? near you/ }).getA
 
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); });
 
+describe('map credits and focus', () => {
+  it('shows the licence line of everything the map draws, under the key', async () => {
+    await open({ n: 2, bulk: 2, register: census(2) });
+    await toMap();
+    const credits = screen.getByRole('list', { name: 'Map data credits' });
+    expect(credits).toHaveTextContent('Vicmap Admin, State of Victoria, CC BY 4.0');
+    expect(credits).toHaveTextContent('Overture Maps Foundation, CDLA-Permissive-2.0');
+    expect(credits).toHaveTextContent('City of Melbourne CLUE census 2024, CC BY 4.0');
+  });
+
+  it('names only what is on the map', async () => {
+    await open({ n: 2 });
+    await toMap();
+    expect(within(screen.getByRole('list', { name: 'Map data credits' })).getAllByRole('listitem')).toHaveLength(1);
+  });
+
+  it('takes marks and bubbles outside the window out of the tab order', async () => {
+    await open({ n: 40 });
+    await toSingles();
+    const all = () => [...document.querySelectorAll<SVGGElement>('[data-dot="checked"], [data-dot="cluster"]')];
+    const check = () => {
+      const [x, y, w, h] = viewBox();
+      for (const el of all()) {
+        const [cx, cy] = [Number(el.dataset.x), Number(el.dataset.y)];
+        const inside = cx >= x && cx <= x + w && cy >= y && cy <= y + h;
+        expect(el.getAttribute('tabindex')).toBe(inside ? '0' : '-1');
+      }
+    };
+    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    check();
+    expect(all().some((el) => el.getAttribute('tabindex') === '-1')).toBe(true);
+  });
+});
+
 describe('List | Map switch', () => {
   it('opens on List with the list as the source of truth, and switches both ways', async () => {
     await open();

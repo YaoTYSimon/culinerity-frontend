@@ -20,7 +20,7 @@ import { originPhrase, useOrigin } from './useOrigin';
 import { usePlaces } from './usePlaces';
 
 const PAGE = 12;
-const NO_QUICK: QuickFilters = { openToday: false, idNeeded: false };
+const NO_QUICK: QuickFilters = { free: false, openToday: false, idNeeded: false };
 
 /** A round on/off pill; on adds a check and the accent fill, so colour is not the only sign. */
 function TogglePill({ on, onClick, children }: { on: boolean; onClick: () => void; children: string }) {
@@ -52,7 +52,7 @@ interface Props {
 }
 
 /**
- * Free food near you: every checked food support place. Grouped by suburb until the person gives a starting point,
+ * Free and low-cost food: every checked food support place. Grouped by suburb until the person gives a starting point,
  * nearest first after that. The location entry and the rows are Nearby's own; the entry is folded behind "Nearest
  * first" so the list starts high on a phone. Filters and position stay in memory.
  */
@@ -79,7 +79,7 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
 
   const sourceById = useMemo(() => new Map(sources.map((s) => [s.id, s])), [sources]);
   const myDiet = useMemo(() => dietTagsFromRules(foodRules ?? []), [foodRules]);
-  const nothing = (hasActiveFilters(filter) || quick.openToday || quick.idNeeded) && matching.length === 0;
+  const nothing = (hasActiveFilters(filter) || Object.values(quick).some(Boolean)) && matching.length === 0;
   const holidays = day.slice(5, 7) === '12' || day.slice(5, 7) === '01';
 
   const refilter = (next: PlaceFilters) => { setFilter(next); setShown(PAGE); };
@@ -101,8 +101,9 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
         </div>
       </PageHeader>
 
+      {/* One strong warning here: a "holiday hours not stated" line would repeat on most rows and bury the real notices. */}
       {holidays && (
-        <p className="flex items-center gap-3 text-base font-bold text-pretty">
+        <p className="flex items-center gap-3 text-lg leading-[inherit] font-bold text-pretty">
           <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-ink"><WarnGlyph /></span>
           {t('free.holidays')}
         </p>
@@ -113,6 +114,7 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
       {places && (
         <div className="grid gap-4">
           <div role="group" aria-label={t('free.quick')} className="flex flex-wrap gap-2">
+            <TogglePill on={quick.free} onClick={() => flip('free')}>{t('price.free')}</TogglePill>
             <TogglePill on={quick.openToday} onClick={() => flip('openToday')}>{t('free.openToday')}</TogglePill>
             <TogglePill on={quick.idNeeded} onClick={() => flip('idNeeded')}>{t('place.idNeeded')}</TogglePill>
             {/* Last in the row, so the entry it opens is next in reading and tab order. */}
@@ -174,6 +176,7 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
 
       <HelpDisclosure />
 
+      {/* The one Foodbank link on this screen: "Need a hand?" above leaves its own out. */}
       <ExternalLink href="https://findfood.foodbank.org.au/?state=vic">{t('nearby.foodbank')}</ExternalLink>
 
       <PlaceSources sources={sources.filter((s) => all.some((p) => p.sourceId === s.id))} />

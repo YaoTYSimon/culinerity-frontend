@@ -147,10 +147,18 @@ describe('listedOpenOn: doubt means not open (review of 2026-12-07)', () => {
     expect(real('cranbourne-food-truck', '2026-12-10')).toBe(true);
   });
 
-  it('a note that warns of a Christmas break means December and January are not shown as open', () => {
+  it('a Christmas break warning is a dated notice on the record, and means December and January are not shown as open', () => {
     expect(real('the-shak-mill-park', '2026-12-12')).toBe(false);
     expect(real('rbcares-the-well-rowville', '2026-12-08')).toBe(false);
     expect(real('rbcares-the-well-rowville', '2027-01-12')).toBe(false);
     expect(real('rbcares-the-well-rowville', '2027-02-09')).toBe(true);
+    // Next summer too, after the notice has ended.
+    expect(real('rbcares-the-well-rowville', '2027-12-14')).toBe(false);
+    for (const id of ['the-shak-mill-park', 'rbcares-the-well-rowville']) {
+      const p = placeData.places.find((x) => x.id === id)!;
+      expect(p.notices).toHaveLength(1);
+      expect(p.notices![0].text).toMatch(/Christmas/);
+      expect(p.note).not.toMatch(/Christmas/);
+    }
   });
 });

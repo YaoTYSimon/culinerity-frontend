@@ -22,7 +22,7 @@ const EVERY_DAY = /\b(24 hours|24\/7|7 days|seven days|every day|365 days)\b/;
 /** Hours that say the place does not stop for holidays: round the clock, every day of the year, or naming them. */
 const NEVER_STOPS = /\b(24 hours|24\/7|365 days|every day)\b|\b(including|weekends and) public holidays\b/;
 const HOLIDAYS_OFF = /\b(closed|except|not)( on| for)?( weekends and)? public holidays\b/;
-/** A note that warns of a summer break without dates the notices could carry. */
+/** A note or notice that warns of a summer break without this year's dates. It holds every summer, after the notice ends too. */
 const NOTED_BREAK = /expect a christmas break|closing in early december/;
 /** A day with only a cup of tea on offer is not a food day. */
 const CUPPA_ONLY = /[^;.]*\((?:coffee|tea|cuppa)(?![^)]*(?:lunch|meal|food))[^)]*\)|\bcuppa and chat \w+days[^,;.]*/g;
@@ -93,10 +93,11 @@ function shutBy(notice: PlaceNotice, today: string): boolean {
 }
 
 export function listedOpenOn(place: Pick<Place, 'hours' | 'notices' | 'endsOn' | 'note'>, today: string): boolean {
+  const remarks = [place.note, ...(place.notices ?? []).map((n) => n.text)].join(' ').toLowerCase();
   if (!place.hours || (place.endsOn && place.endsOn < today)) return false;
   const hours = place.hours.toLowerCase();
   if (NOT_LISTED.test(hours) || (place.notices ?? []).some((n) => shutBy(n, today))) return false;
-  if (['12', '01'].includes(today.slice(5, 7)) && NOTED_BREAK.test(place.note?.toLowerCase() ?? '')) return false;
+  if (['12', '01'].includes(today.slice(5, 7)) && NOTED_BREAK.test(remarks)) return false;
   const end = /\buntil (?!stock)/.exec(hours);
   if (end) {
     const last = datesIn(hours.slice(end.index), today).sort().at(-1);

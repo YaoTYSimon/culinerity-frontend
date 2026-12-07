@@ -274,7 +274,7 @@ describe('full flow: log, note, remove, undo, clear, support card', () => {
     fireEvent.click(within(status()).getByRole('button', { name: 'Undo' }));
     expect(stored().tradeoffs).toHaveLength(2);
     pick(TRADEOFF_LABELS['meal-skipped']);
-    fireEvent.click(screen.getAllByRole('button', { name: 'See food support places' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'See free and low-cost food' })[0]);
     checkSurfaces('after support places');
   }
 
@@ -355,7 +355,7 @@ describe('full flow: log, note, remove, undo, clear, support card', () => {
       const onOpenSupport = vi.fn();
       const onClose = vi.fn();
       render(<SupportCard category={category} onOpenSupport={onOpenSupport} onClose={onClose} />);
-      const place = screen.queryByRole('button', { name: 'See food support places' });
+      const place = screen.queryByRole('button', { name: 'See free and low-cost food' });
       if (place) fireEvent.click(place);
       fireEvent.click(screen.getByRole('button', { name: 'Close' }));
       expect(onClose).toHaveBeenCalledTimes(1);

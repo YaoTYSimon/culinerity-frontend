@@ -57,6 +57,8 @@ export interface Place {
   access: PlaceAccess;
   /** The source's own words; absent when the source states none. */
   hours?: string;
+  /** A set amount the source asks, as printed ("$4"); `donation` when it is asked as a donation or contribution. */
+  charge?: { amount: string; donation?: boolean };
   /** Printed menu prices from the venue's own page; with 2 or more, `priceBand` is derived from them (`bandFromPrices`). */
   prices?: PlacePrices;
   /** Plain, user-facing remark (eligibility, what to confirm). */

@@ -108,7 +108,7 @@ describe('Follow me', () => {
     s.emit(north(0));
     expect(screen.queryByText(/not loaded for here/)).toBeNull();
     s.emit(north(0.05));
-    expect(screen.getByText(/not loaded for here/)).toBeInTheDocument();
+    expect(screen.getByText(/not loaded for here/)).toHaveTextContent('The not-checked places and the liquor register are not loaded for here.');
     fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
     await act(async () => {});
     expect(s.cell.mock.calls.length).toBe(asked);

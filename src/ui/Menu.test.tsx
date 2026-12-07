@@ -8,7 +8,7 @@ const GROUPS: Record<string, string[]> = {
   Today: ['Home', 'Swaps', 'Check-in', 'My week'],
   Money: ['Budget', 'My prices', 'What if', 'Until payday', 'Trade-offs'],
   Food: ['Cook with what you have', 'Home dishes', 'My pantry', 'My food', 'Meals that felt like home', 'Food safety'],
-  'Find food': ['Nearby', 'Food support'],
+  'Find food': ['Nearby', 'Free and low-cost food'],
   About: ['Welcome', 'Data and policy'],
 };
 const ITEMS = Object.values(GROUPS).flat();
@@ -100,7 +100,7 @@ describe('Menu', () => {
     render(<Menu current="support" onNavigate={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
     expect(screen.getByRole('button', { name: 'Find food' })).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('button', { name: 'Food support' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('button', { name: 'Free and low-cost food' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('button', { name: 'Swaps' })).not.toHaveAttribute('aria-current');
   });
 
@@ -115,7 +115,7 @@ describe('Menu', () => {
     const onNavigate = vi.fn();
     render(<Menu current="swaps" onNavigate={onNavigate} open />);
     fireEvent.click(screen.getByRole('button', { name: 'Find food' }));
-    expect(within(screen.getByRole('list', { name: 'Find food' })).getByRole('button', { name: 'Food support' })).toBeInTheDocument();
+    expect(within(screen.getByRole('list', { name: 'Find food' })).getByRole('button', { name: 'Free and low-cost food' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Nearby' }));
     expect(onNavigate).toHaveBeenCalledWith('nearby');
   });

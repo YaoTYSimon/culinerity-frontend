@@ -234,6 +234,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
               frame={frame}
               onShowInList={showInList}
               registerNames={Object.fromEntries(tiers.map((tier) => [tier.id, registerText(t, tier).tier]))}
+              registerSources={Object.fromEntries(tiers.map((tier) => [tier.id, registerText(t, tier).source]))}
               follow={follow.supported ? { on: follow.active, held: follow.here !== null, toggle: follow.active ? follow.stop : follow.start } : undefined}
             />
           )}

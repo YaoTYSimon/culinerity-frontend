@@ -46,10 +46,10 @@ describe('support card on the view', () => {
     const open = vi.fn();
     render(<View onOpenSupport={open} />);
     log('meal-skipped');
-    const link = inCard().getByRole('link', { name: /Find free food near you/ });
+    const link = inCard().getByRole('link', { name: /Find food through Foodbank/ });
     expect(link.getAttribute('href')).toMatch(/^https:\/\//);
     expect(link.getAttribute('rel')).toContain('noopener');
-    fireEvent.click(inCard().getByRole('button', { name: 'See food support places' }));
+    fireEvent.click(inCard().getByRole('button', { name: 'See free and low-cost food' }));
     expect(open).toHaveBeenCalledTimes(1);
   });
 
@@ -61,7 +61,7 @@ describe('support card on the view', () => {
     expect(inCard().getByRole('link', { name: '13 11 14' })).toHaveAttribute('href', 'tel:131114');
     expect(inCard().getByRole('link', { name: '000' })).toHaveAttribute('href', 'tel:000');
     expect(inCard().queryByRole('link', { name: /Find free food/ })).toBeNull();
-    expect(inCard().queryByRole('button', { name: 'See food support places' })).toBeNull();
+    expect(inCard().queryByRole('button', { name: 'See free and low-cost food' })).toBeNull();
   });
 
   it('Kids Helpline line only for child-meal', () => {
@@ -115,8 +115,8 @@ describe('support card on the view', () => {
     const details = summary.closest('details')!;
     expect(details.open).toBe(false);
     const inside = within(details);
-    expect(inside.getByRole('link', { name: /Find free food near you/ })).toBeInTheDocument();
-    fireEvent.click(inside.getByRole('button', { name: 'See food support places' }));
+    expect(inside.getByRole('link', { name: /Find food through Foodbank/ })).toBeInTheDocument();
+    fireEvent.click(inside.getByRole('button', { name: 'See free and low-cost food' }));
     expect(open).toHaveBeenCalledTimes(1);
     expect(inside.getByRole('link', { name: '1800 007 007' })).toBeInTheDocument();
     expect(inside.getByRole('link', { name: '13 11 14' })).toBeInTheDocument();

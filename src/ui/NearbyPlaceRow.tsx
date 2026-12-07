@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { activeNotices, dietEvidence, latestNoteFor, priceGroupOf, withFreshPrices, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, type Place, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { activeNotices, dietEvidence, latestNoteFor, priceGroupOf, withFreshPrices, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, statedCost, type Place, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
 import { distanceText, shortDate } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { ExternalLink } from './ExternalLink';
@@ -51,7 +51,9 @@ export function CheckedMarks({ place: p, today, showDiet }: { place: Place; toda
   const t = useT();
   const price = priceGroupOf(withFreshPrices(p, today));
   const diet = dietEvidence(p);
-  const cost = price.group === 'support' && p.priceBasis === 'stated' ? (p.priceBand === 'free' ? 'free' : 'low') : undefined;
+  const says = statedCost(p, today);
+  const charged = p.charge ? (p.charge.donation ? t('price.donation', { amount: p.charge.amount }) : p.charge.amount) : t('price.lowCost');
+  const cost = price.group !== 'support' ? undefined : says === 'free' ? t('price.free') : says === 'charge' ? charged : t('price.notStated');
   return (
     <>
       <PriceLine info={price} cost={cost} />
