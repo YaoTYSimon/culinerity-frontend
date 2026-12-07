@@ -3,7 +3,7 @@ import type { Place, PlaceNotice } from './types';
 /*
  * "Open today" from the recorded hours and notices only. Hours are the source's own words, so this reads them
  * cautiously: a day counts only when a plain clause names it. Anything that depends on something we do not hold
- * (the week of the month, school terms, a break with no dates) is never assumed open. False means "not shown as
+ * (the week of the month, school terms, a break with no dates, a public holiday) is never assumed open. False means "not shown as
  * open today", not "closed": the screen says to call first.
  */
 
@@ -18,6 +18,14 @@ const CONDITIONAL = /\b(fortnightly|most|of the month|school terms?|term only|du
 /** Whole-text cases: no times at all, times taken from an old leaflet, or only certain dates. */
 const NOT_LISTED = /^\s*no (opening times|walk-in hours)\b|\bbrochure\b|\bon \d{1,2} \w+ and \d{1,2} \w+|\([^)]*school term/;
 const EVERY_DAY = /\b(24 hours|24\/7|7 days|seven days|every day|365 days)\b/;
+
+/** Hours that say the place does not stop for holidays: round the clock, every day of the year, or naming them. */
+const NEVER_STOPS = /\b(24 hours|24\/7|365 days|every day)\b|\b(including|weekends and) public holidays\b/;
+const HOLIDAYS_OFF = /\b(closed|except|not)( on| for)?( weekends and)? public holidays\b/;
+/** A note that warns of a summer break without dates the notices could carry. */
+const NOTED_BREAK = /expect a christmas break|closing in early december/;
+/** A day with only a cup of tea on offer is not a food day. */
+const CUPPA_ONLY = /[^;.]*\((?:coffee|tea|cuppa)(?![^)]*(?:lunch|meal|food))[^)]*\)|\bcuppa and chat \w+days[^,;.]*/g;
 
 const weekday = (iso: string) => (new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7;
 
@@ -49,9 +57,9 @@ function daysInList(list: string): number[] {
 function listedDays(hours: string): Set<number> {
   const days = new Set<number>();
   // Brackets hold side remarks (phone lines, what another page says), never the only statement of the service days.
-  const plain = hours.replace(/\([^()]*\)/g, ' ');
+  const plain = hours.replace(CUPPA_ONLY, ' ').replace(/\([^()]*\)/g, ' ');
   for (const clause of plain.split(/(?<!\d)[.;]|[.;](?!\d)/)) {
-    if (CONDITIONAL.test(clause) || /^\s*(phone line for|book|closed)\b/.test(clause)) continue;
+    if (CONDITIONAL.test(clause) || /^\s*(phone line for|phone\s+\d+|book|closed)\b/.test(clause)) continue;
     const service = clause
       .replace(new RegExp(`\\bon the ${DAY} before\\b`, 'g'), ' ')
       .replace(new RegExp(`\\bclosed(?: on)? ${DAY}(?:\\s*(?:,|and|to)\\s*${DAY})*`, 'g'), ' ');
@@ -64,8 +72,12 @@ function listedDays(hours: string): Set<number> {
 }
 
 const festiveSeason = (iso: string) => iso.slice(5) >= '12-24' || iso.slice(5) <= '01-02';
-/** Public holidays on a fixed date outside the festive season. Movable ones are left to "call first". */
-const fixedHoliday = (iso: string) => iso.slice(5) === '01-26' || iso.slice(5) === '04-25';
+/**
+ * Victorian public holidays outside the festive season: 26 January and 25 April each year, and the moving ones for
+ * 2027 (the Friday before the AFL Grand Final is the expected date). Add each new year's moving dates here.
+ */
+const MOVING_HOLIDAYS = new Set(['2027-03-08', '2027-03-26', '2027-03-27', '2027-03-28', '2027-03-29', '2027-06-14', '2027-09-24', '2027-11-02']);
+const publicHoliday = (iso: string) => iso.slice(5) === '01-26' || iso.slice(5) === '04-25' || MOVING_HOLIDAYS.has(iso);
 
 /** True when an active notice may mean the place is shut on `today`. */
 function shutBy(notice: PlaceNotice, today: string): boolean {
@@ -75,24 +87,23 @@ function shutBy(notice: PlaceNotice, today: string): boolean {
   if (/(no (exact )?dates|expect a break|close in early)/.test(text) && !/which include/.test(text)) return true;
   const closing = /\bclose[sd]?\b/.exec(text);
   if (!closing) return false;
-  if (/\bpublic holidays\b/.test(text.slice(closing.index, closing.index + 40))) return fixedHoliday(today);
+  if (/\bpublic holidays\b/.test(text.slice(closing.index, closing.index + 40))) return publicHoliday(today);
   const [from] = datesIn(text.slice(closing.index), today);
   return from === undefined || today >= from;
 }
 
-export function listedOpenOn(place: Pick<Place, 'hours' | 'notices' | 'endsOn'>, today: string): boolean {
+export function listedOpenOn(place: Pick<Place, 'hours' | 'notices' | 'endsOn' | 'note'>, today: string): boolean {
   if (!place.hours || (place.endsOn && place.endsOn < today)) return false;
   const hours = place.hours.toLowerCase();
   if (NOT_LISTED.test(hours) || (place.notices ?? []).some((n) => shutBy(n, today))) return false;
+  if (['12', '01'].includes(today.slice(5, 7)) && NOTED_BREAK.test(place.note?.toLowerCase() ?? '')) return false;
   const end = /\buntil (?!stock)/.exec(hours);
   if (end) {
     const last = datesIn(hours.slice(end.index), today).sort().at(-1);
     if (last && today > last) return false;
   }
   if (/summer school holidays/.test(hours) && (today.slice(5, 7) === '12' ? today.slice(8) > '18' : today.slice(5, 7) === '01')) return false;
+  if ((festiveSeason(today) || publicHoliday(today)) && (!NEVER_STOPS.test(hours) || HOLIDAYS_OFF.test(hours))) return false;
   const days = listedDays(hours);
-  const allDays = days.size === 7;
-  if (festiveSeason(today) && !allDays && !/including public holidays/.test(hours)) return false;
-  if (fixedHoliday(today) && !allDays && /(closed|except|not)( on)? public holidays/.test(hours)) return false;
   return days.has(weekday(today));
 }

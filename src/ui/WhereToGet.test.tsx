@@ -56,6 +56,7 @@ describe('WhereToGet council census group', () => {
     expect(screen.queryByText('Census Noodles')).toBeNull();
     // CC BY: the council is named wherever its places are shown.
     expect(screen.getByText('City of Melbourne, census 2024. Not checked by us.')).toBeInTheDocument();
+    expect(screen.getByText(/City of Melbourne CLUE census 2024, CC BY 4\.0/)).toBeInTheDocument();
     // The data year is shown next to the group, so a reader sees the true age whatever the read date.
     expect(h).toHaveTextContent('2024');
   });
