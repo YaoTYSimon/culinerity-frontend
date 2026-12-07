@@ -12,10 +12,10 @@ const CBD = { lat: -37.8136, lng: 144.9631 };
 const provider: LocationProvider = { locate: () => Promise.resolve({ ok: true, ...CBD }) };
 const RELEASE = '2026-10-21.0';
 
-const places = (n: number): PlaceSource => ({
+const places = (n: number, south = false): PlaceSource => ({
   sources: async () => [],
   list: async () => Array.from({ length: n }, (_, i): Place => ({
-    id: `p${i}`, name: `Place ${String(i).padStart(2, '0')}`, kind: 'market', lat: CBD.lat + 0.003 + i * 0.0006, lng: CBD.lng,
+    id: `p${i}`, name: `Place ${String(i).padStart(2, '0')}`, kind: 'market', lat: CBD.lat + (south ? -0.003 - i * 0.00005 : 0.003 + i * 0.0006), lng: CBD.lng,
     address: '1 Test Street', suburb: 'Testville', priceBand: 'mid', priceBasis: 'typical', fit: i % 2 ? ['meals'] : ['fresh'],
     access: 'open', sourceId: 'test', verification: 'primary', checked: '2026-01-01',
   })),
@@ -37,8 +37,8 @@ const census = (n: number, same = false): RegisterPlace[] => Array.from({ length
   address: `${i} Census St MELBOURNE`, postcode: '3000',
 }));
 
-async function open(opts: { n?: number; bulk?: number | null; typed?: string; empty?: boolean; noPosition?: boolean; register?: RegisterPlace[]; today?: string; relief?: number } = {}) {
-  const services = { ...createServices(), places: places(opts.empty ? 0 : (opts.n ?? 5)) };
+async function open(opts: { n?: number; bulk?: number | null; typed?: string; empty?: boolean; noPosition?: boolean; register?: RegisterPlace[]; today?: string; relief?: number; south?: boolean } = {}) {
+  const services = { ...createServices(), places: places(opts.empty ? 0 : (opts.n ?? 5), opts.south) };
   render(
     <ServicesProvider services={services}>
       <LocationProviderContext.Provider value={provider}>
@@ -228,6 +228,29 @@ describe('your position', () => {
     const svgs = [...map.ownerDocument.querySelectorAll('svg[viewBox]')].filter((s) => s.getAttribute('aria-label'));
     expect(svgs[svgs.length - 1].contains(you)).toBe(true);
     expect(you.querySelector('text')?.textContent).toBe('You');
+  });
+});
+
+describe('the You word', () => {
+  /** How far a bubble reaches into the word's box; the box is the one the map reserves for it. */
+  const covered = () => {
+    const text = document.querySelector('[data-testid="map-you-label"]')!;
+    const fs = Number(text.getAttribute('font-size'));
+    const [x, base] = [Number(text.getAttribute('x')), Number(text.getAttribute('y'))];
+    const [halfW, top, bottom] = [fs * 1.1, base - fs, base + fs * 0.2];
+    return [...document.querySelectorAll<SVGGElement>('[data-dot="cluster"]')].some((g) => {
+      const circle = g.querySelectorAll('circle')[2];
+      const [cx, cy, r] = ['cx', 'cy', 'r'].map((a) => Number(circle.getAttribute(a)));
+      return Math.hypot(cx - Math.max(x - halfW, Math.min(cx, x + halfW)), cy - Math.max(top, Math.min(cy, bottom))) < r;
+    });
+  };
+
+  it('moves off a bubble that sits just under you, so its number can be read', async () => {
+    await open({ n: 5, south: true });
+    await toMap();
+    expect(document.querySelector('[data-dot="cluster"]')).not.toBeNull();
+    expect(document.querySelector('[data-testid="map-you-label"]')).toHaveTextContent('You');
+    expect(covered()).toBe(false);
   });
 });
 

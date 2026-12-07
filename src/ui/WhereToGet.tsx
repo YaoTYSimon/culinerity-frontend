@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   NO_FILTERS, PRICE_GROUPS, dietTagsFromRules, eateryKindsFor, hasActiveFilters, placeData, priceAndDietMatch, registerEateries, whereToGet, withFreshPrices,
   type CheckedEatery, type DietRule, type PlaceFilters, type RankedBulk, type RankedRegister, type RegisterPlace,
@@ -84,7 +84,8 @@ export function WhereToGet({ cravingId, profileSuburb, today, register, foodRule
   const [open, setOpen] = useState(initialOpen);
   const section = useRef<HTMLElement>(null);
   // Opened from the stand-in pill (WhereToGetSlot), which this one replaces: the focus stays on the pill.
-  useEffect(() => { if (initialOpen) section.current?.querySelector('button')?.focus(); }, []);
+  // A layout effect, so the focus moves in the same turn as the swap and is never left on the page body.
+  useLayoutEffect(() => { if (initialOpen) section.current?.querySelector('button')?.focus(); }, []);
   const [details, setDetails] = useState(false);
   const [filter, setFilter] = useState<PlaceFilters>(NO_FILTERS);
   const [sort, setSort] = useState<NearbySort>('nearest');
