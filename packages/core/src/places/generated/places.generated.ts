@@ -200,18 +200,18 @@ export const placeData: PlaceData = {
     {
       "id": "shm-dining-hall",
       "publisher": "Sacred Heart Mission",
-      "title": "Dining Hall (87 Grey Street, St Kilda 3182; Free meals daily; opening times). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 87 GREY STREET ST KILDA 3182, read 2026-11-21; the page itself gives only a Google Maps search link with no coordinates",
+      "title": "Dining Hall (87 Grey Street, St Kilda 3182; Free meals daily; opening times). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 87 GREY STREET ST KILDA 3182, read 2026-11-21; the page itself gives only a Google Maps search link with no coordinates Re-read 2026-12-07: 'On Christmas Day, 25 December, join us for a free special lunch served from 10.45am to 1.30pm. Everyone is welcome.' 'A vegetarian option is available daily too.'",
       "url": "https://www.sacredheartmission.org/service/dining-hall/",
       "licence": "Operator page (Sacred Heart Mission Dining Hall page), rights not stated; facts only (name, address, days, hours, free meals). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "rsnh-community-lunch",
       "publisher": "Reynard Street Neighbourhood House",
-      "title": "Community Lunch (104a Reynard St, Coburg VIC 3058; $5 contributions welcome; 12:30pm to 1:30pm every Wednesday during the Term). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 104A REYNARD STREET COBURG 3058, read 2026-11-21; the page gives no map or coordinates",
+      "title": "Community Lunch (104a Reynard St, Coburg VIC 3058; $5 contributions welcome; 12:30pm to 1:30pm every Wednesday during the Term). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 104A REYNARD STREET COBURG 3058, read 2026-11-21; the page gives no map or coordinates Re-read 2026-12-07: 'meat and vegetarian options available'.",
       "url": "https://rsnh.org.au/whats-on/community-lunch/",
       "licence": "Operator page (Reynard Street Neighbourhood House community lunch page), rights not stated; facts only (name, address, day, hours, $5 contribution). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "matts-place-chelsea",
@@ -536,10 +536,10 @@ export const placeData: PlaceData = {
     {
       "id": "secl-springvale-emergency-relief",
       "publisher": "South East Community Links (SECL)",
-      "title": "Emergency Relief page and Contact page (emergency relief 'may include food, transport or chemist vouchers... food parcels or clothing'; 'operates mainly from our Springvale and Dandenong sites and appointments are preferred'; postcodes 3169, 3171, 3172, 3173, 3174, 3175; call 9546 5255; Springvale, 5 Osborne Avenue, Springvale 3171, Monday-Friday 9am-5pm, appointment only). Pages read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 5 OSBORNE AVENUE SPRINGVALE 3171, read 2026-11-21; the pages give no map",
+      "title": "Emergency Relief page and Contact page (emergency relief 'may include food, transport or chemist vouchers... food parcels or clothing'; 'operates mainly from our Springvale and Dandenong sites and appointments are preferred'; postcodes 3169, 3171, 3172, 3173, 3174, 3175; call 9546 5255; Springvale, 5 Osborne Avenue, Springvale 3171, Monday-Friday 9am-5pm, appointment only). Pages read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 5 OSBORNE AVENUE SPRINGVALE 3171, read 2026-11-21; the pages give no map Re-read 2026-12-07: 'We ask community members to bring a Centrelink Healthcare card or photo identification to confirm their identity and address.'",
       "url": "https://secl.org.au/wellbeing/emergency-relief/",
       "licence": "Operator page (SECL Emergency Relief page and Contact page, Springvale site), rights not stated; facts only (name, address, hours, eligibility area, what may be provided). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "we-care-community-services-pantry",
@@ -592,18 +592,18 @@ export const placeData: PlaceData = {
     {
       "id": "dvcs-greensborough",
       "publisher": "Diamond Valley Community Support Inc (DVCS)",
-      "title": "Home page and Services page ('DVCS services are Free and Confidential. No appointment needed'; Emergency Relief, 'depending on the circumstances and eligibility', may include 'Food Vouchers/Parcels'; walk-in service Monday to Friday 10am-4pm, closed on public holidays, Level 3 Shop 378A Greensborough Plaza, 25 Main St, Greensborough 3088; 'Some of our services require ID that shows you reside in our zone, or have a no fixed address'; phone (03) 9435 8282). Pages read 2026-11-21. Coordinates: the Google Maps place pin linked from the page (!3d-37.703145!4d145.1027136); it is 98 m from the Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address) exact match for 25 MAIN STREET GREENSBOROUGH 3088 (the plaza building; the office is on level 3), read 2026-11-21, so under the 100 m limit and kept",
+      "title": "Home page and Services page ('DVCS services are Free and Confidential. No appointment needed'; Emergency Relief, 'depending on the circumstances and eligibility', may include 'Food Vouchers/Parcels'; walk-in service Monday to Friday 10am-4pm, closed on public holidays, Level 3 Shop 378A Greensborough Plaza, 25 Main St, Greensborough 3088; 'Some of our services require ID that shows you reside in our zone, or have a no fixed address'; phone (03) 9435 8282). Pages read 2026-11-21. Coordinates: the Google Maps place pin linked from the page (!3d-37.703145!4d145.1027136); it is 98 m from the Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address) exact match for 25 MAIN STREET GREENSBOROUGH 3088 (the plaza building; the office is on level 3), read 2026-11-21, so under the 100 m limit and kept Re-read 2026-12-07: '(closed on public holidays)'.",
       "url": "https://www.dvsupport.org.au/services",
       "licence": "Operator page (Diamond Valley Community Support Services page and home page, Greensborough office), rights not stated; facts only (name, address, hours, what emergency relief may include, cost, area served). Coordinates: the operator's own Google Maps pin, cross-checked with Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "greenhills-nh-pantry",
       "publisher": "Greenhills Neighbourhood House Inc",
-      "title": "Support page, Contact page and home page ('Our Greenroom Food Relief Pantry service (est. 2020) is open weekly on Thursdays from 9.00 am - 12.30 pm at the Greenroom, Community Drive, Greensborough. Please bring identification with you the first time you collect a food hamper'; 'No one is turned away'; Greenhills: Building 2, Community Drive, Greensborough VIC 3088; house hours Mon-Fri 9am-3pm; phone 03 9435 9287). Pages read 2026-11-21. Coordinates: the latitude and longitude in the page's own location data (-37.6995029, 145.1139914); Vicmap Address (State of Victoria, CC BY 4.0) has no point for Community Drive, Greensborough, read 2026-11-21, so there was no cross-check",
+      "title": "Support page, Contact page and home page ('Our Greenroom Food Relief Pantry service (est. 2020) is open weekly on Thursdays from 9.00 am - 12.30 pm at the Greenroom, Community Drive, Greensborough. Please bring identification with you the first time you collect a food hamper'; 'No one is turned away'; Greenhills: Building 2, Community Drive, Greensborough VIC 3088; house hours Mon-Fri 9am-3pm; phone 03 9435 9287). Pages read 2026-11-21. Coordinates: the latitude and longitude in the page's own location data (-37.6995029, 145.1139914); Vicmap Address (State of Victoria, CC BY 4.0) has no point for Community Drive, Greensborough, read 2026-11-21, so there was no cross-check Re-read 2026-12-07: 'Please bring identification with you the first time you collect a food hamper.'",
       "url": "https://www.ghnh.org.au/support",
       "licence": "Operator page (Greenhills Neighbourhood House Support page, Contact page and home page, Food Relief Pantry), rights not stated; facts only (name, address, day, hours, identification). Coordinates: the page's own location data",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "life-kitchen-st-albans",
@@ -728,18 +728,18 @@ export const placeData: PlaceData = {
     {
       "id": "mcsc-food-groceries",
       "publisher": "Mornington Community Support Centre",
-      "title": "Food and groceries page ('Community Cafe: Open Monday to Thursday 10am-2pm. Free coffee, tea and food available'; 'Fresh Food at 320 Main St: Monday - Friday 9.30 - 4.00pm'; 'Fresh Food (St Marks): Thursday from 9.30am at St Marks Uniting Church on Barkley St, Mornington'; 'Closed Public Holidays'; phone 5975 1644). Page read 2026-11-21. The page's own map is a goo.gl directions link with no coordinates. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 320 MAIN STREET MORNINGTON 3931, read 2026-11-21",
+      "title": "Food and groceries page ('Community Cafe: Open Monday to Thursday 10am-2pm. Free coffee, tea and food available'; 'Fresh Food at 320 Main St: Monday - Friday 9.30 - 4.00pm'; 'Fresh Food (St Marks): Thursday from 9.30am at St Marks Uniting Church on Barkley St, Mornington'; 'Closed Public Holidays'; phone 5975 1644). Page read 2026-11-21. The page's own map is a goo.gl directions link with no coordinates. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 320 MAIN STREET MORNINGTON 3931, read 2026-11-21 Re-read 2026-12-07: 'Closed Public Holidays'.",
       "url": "https://www.mcsc.au/food-groceries",
       "licence": "Operator page (Mornington Community Support Centre), rights not stated; facts only (name, address, days, hours, what is offered). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "spcsic-immediate-support",
       "publisher": "Southern Peninsula Community Support",
-      "title": "Immediate support page ('Fresh Food: Every Monday from 11am, except public holidays' in the rear carpark of the Rosebud centre; 'No registration, no criteria, no need to identify yourself'; Emergency Relief: 'Drop in during emergency relief hours: 10am to 3pm, Monday to Friday', closed for lunch 12:30pm to 1pm; address 878 Point Nepean Road, Rosebud VIC 3939; phone 5986 1285). Page read 2026-11-21 (the older spcsic.org address redirects here). The page's map link is a Google Maps address search with no coordinates. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 878 POINT NEPEAN ROAD ROSEBUD 3939, read 2026-11-21",
+      "title": "Immediate support page ('Fresh Food: Every Monday from 11am, except public holidays' in the rear carpark of the Rosebud centre; 'No registration, no criteria, no need to identify yourself'; Emergency Relief: 'Drop in during emergency relief hours: 10am to 3pm, Monday to Friday', closed for lunch 12:30pm to 1pm; address 878 Point Nepean Road, Rosebud VIC 3939; phone 5986 1285). Page read 2026-11-21 (the older spcsic.org address redirects here). The page's map link is a Google Maps address search with no coordinates. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 878 POINT NEPEAN ROAD ROSEBUD 3939, read 2026-11-21 Re-read 2026-12-07: 'every Monday except public holidays'.",
       "url": "https://southernpeninsulacommunitysupport.org.au/immediate-support/",
       "licence": "Operator page (Southern Peninsula Community Support), rights not stated; facts only (address, days, hours, eligibility wording). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "mornpen-food-systems-vinnies",
@@ -784,10 +784,10 @@ export const placeData: PlaceData = {
     {
       "id": "fatherbobs-pantry",
       "publisher": "Father Bob's",
-      "title": "Father Bob's Pantry (204 Gladstone Street, South Melbourne, corner of Gladstone and Boundary Streets; 'Mondays, Tuesdays, Thursdays and Fridays from 10am – 2pm', closed on public holidays; 'a welcoming place for members of the community experiencing food insecurity and hardship'; phone 03 9699 7474; the Contact page repeats the address and hours; no cost or eligibility stated). Page read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 204 GLADSTONE STREET SOUTH MELBOURNE 3205 (the footer's 2/204 shares the same point), read 2026-11-21; the page gives no map or coordinates",
+      "title": "Father Bob's Pantry (204 Gladstone Street, South Melbourne, corner of Gladstone and Boundary Streets; 'Mondays, Tuesdays, Thursdays and Fridays from 10am – 2pm', closed on public holidays; 'a welcoming place for members of the community experiencing food insecurity and hardship'; phone 03 9699 7474; the Contact page repeats the address and hours; no cost or eligibility stated). Page read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 204 GLADSTONE STREET SOUTH MELBOURNE 3205 (the footer's 2/204 shares the same point), read 2026-11-21; the page gives no map or coordinates Re-read 2026-12-07: 'except for Public Holidays'.",
       "url": "https://fatherbobs.com/father-bobs-pantry",
       "licence": "Operator page (Father Bob's Pantry page), rights not stated; facts only (name, address, days, hours, stock). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "uniting-hartleys-meals",
@@ -848,10 +848,10 @@ export const placeData: PlaceData = {
     {
       "id": "outlets-coop-support-services",
       "publisher": "Outlets Co-op Neighbourhood House Ltd",
-      "title": "Support Services page ('Emergency Food Relief', 'Our drop-in service welcomes everyone without the need for bookings, and operates during school terms, however it's closed during school holidays', 'fresh produce, pantry items, selected personal hygiene products, and baby products, subject to availability', 'Wednesdays | 10:30 am-12:30 pm'; footer 43 Mason St, Newport VIC 3015, (03) 9391 8504; no cost stated, page undated). Page read 2026-11-21. The page's own map link (maps.app.goo.gl/CuUVJZWgzGbuWLHP6) was not resolved. Coordinates: exact address point 43 MASON STREET NEWPORT 3015 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21",
+      "title": "Support Services page ('Emergency Food Relief', 'Our drop-in service welcomes everyone without the need for bookings, and operates during school terms, however it's closed during school holidays', 'fresh produce, pantry items, selected personal hygiene products, and baby products, subject to availability', 'Wednesdays | 10:30 am-12:30 pm'; footer 43 Mason St, Newport VIC 3015, (03) 9391 8504; no cost stated, page undated). Page read 2026-11-21. The page's own map link (maps.app.goo.gl/CuUVJZWgzGbuWLHP6) was not resolved. Coordinates: exact address point 43 MASON STREET NEWPORT 3015 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 Re-read 2026-12-07: 'operates during school terms, however it’s closed during school holidays'.",
       "url": "https://outletsco-op.com.au/support-services/",
       "licence": "Operator page (Outlets Co-op Neighbourhood House Support Services), rights not stated; facts only (name, address, day, hours, drop-in). Coordinate from Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "careworks-sunranges-services",
@@ -1016,10 +1016,10 @@ export const placeData: PlaceData = {
     {
       "id": "stairway-thepantry-vermont",
       "publisher": "Stairway Church (Vermont)",
-      "title": "Urban page '@ThePantry' ('a place where people can come and select essential food and household needs for their home and family, while enjoying light refreshments and a chat', 'Operational Hours Tuesdays 2pm-4pm, Wednesdays 10am-12pm (Closed on public holidays and over Christmas and New Year. Please call 9837 2985 for exact dates)', 'Address: 171 Rooks Rd, Vermont 3133 VIC', 'Please bring your own bags'; no cost or eligibility stated; the page has no map; the site's page metadata gives updatedOn 2026-08-13). Page read 2026-11-21. Coordinates: the range point 159-171 ROOKS ROAD VERMONT 3133 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (Vicmap has no point for number 171 alone; this range point ends at 171 and the odd-numbered side's next point starts at 173, so 171 is within the range)",
+      "title": "Urban page '@ThePantry' ('a place where people can come and select essential food and household needs for their home and family, while enjoying light refreshments and a chat', 'Operational Hours Tuesdays 2pm-4pm, Wednesdays 10am-12pm (Closed on public holidays and over Christmas and New Year. Please call 9837 2985 for exact dates)', 'Address: 171 Rooks Rd, Vermont 3133 VIC', 'Please bring your own bags'; no cost or eligibility stated; the page has no map; the site's page metadata gives updatedOn 2026-08-13). Page read 2026-11-21. Coordinates: the range point 159-171 ROOKS ROAD VERMONT 3133 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (Vicmap has no point for number 171 alone; this range point ends at 171 and the odd-numbered side's next point starts at 173, so 171 is within the range) Re-read 2026-12-07: 'Closed on public holidays and over Christmas and New Year. Please call 9837 2985 for exact dates'.",
       "url": "https://www.stairway.org.au/urban",
       "licence": "Operator page (Stairway Church Urban), rights not stated; facts only (name, address, days, hours). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "encompass-care-bundoora",
@@ -1072,10 +1072,10 @@ export const placeData: PlaceData = {
     {
       "id": "wallan-gateway-church-foodbank",
       "publisher": "Wallan Gateway Church",
-      "title": "Foodbank page ('Our Foodbank operates out of the Wallan Gateway Church (7 Commercial Drive, Wallan) each Thursday from 10:30am to 1:00pm during the Victorian school term. (Note: the Foodbank is closed during school holidays).', 'This food is available at no cost to those in our local community who need assistance', 'you will need to hold a current Centrelink Healthcare Card or Pension Card', 'call/text 0491 075 404'; the page has no map; site metadata updatedOn 2026-10-27). Page read 2026-11-21. Coordinates: the range point 7-9 COMMERCIAL DRIVE WALLAN 3756 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (Vicmap has no point for 7 alone; the range 7-9 contains it)",
+      "title": "Foodbank page ('Our Foodbank operates out of the Wallan Gateway Church (7 Commercial Drive, Wallan) each Thursday from 10:30am to 1:00pm during the Victorian school term. (Note: the Foodbank is closed during school holidays).', 'This food is available at no cost to those in our local community who need assistance', 'you will need to hold a current Centrelink Healthcare Card or Pension Card', 'call/text 0491 075 404'; the page has no map; site metadata updatedOn 2026-10-27). Page read 2026-11-21. Coordinates: the range point 7-9 COMMERCIAL DRIVE WALLAN 3756 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (Vicmap has no point for 7 alone; the range 7-9 contains it) Re-read 2026-12-07: 'the Foodbank is closed during school holidays'.",
       "url": "https://www.wallangateway.org.au/foodbank",
       "licence": "Operator page (Wallan Gateway Church Foodbank), rights not stated; facts only (name, address, day, hours, cost, eligibility, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "empower-australia-food-relief-southbank",
@@ -1280,10 +1280,10 @@ export const placeData: PlaceData = {
     {
       "id": "helping-hand-croydon-uniting-food-pantry-operator",
       "publisher": "Croydon Uniting Church",
-      "title": "Croydon Uniting Church 'Helping Hand' page (croydon.unitingchurch.org.au/life-and-activities/helping-hand/, last modified 2026-01-11 per the site's public WordPress REST API: 'Helping Hand is an emergency relief service for people in need in our local community, providing food parcels and food vouchers', '5A Mount View Street, Croydon, Vic 3136 (A property of Uniting)', 'Opening hours: 9.30 am - 11.45 am Monday to Friday (Closed on public holidays)', 'Ph: 9725 1115'; the church's Contact page, last modified 2025-10-30, adds 'Clients are welcome to visit once per month. No referral necessary. Must be on a Centrelink pension or be in financial difficulties' and 'Fruit and vegetable distribution occurs on Wednesdays at 10:00 am'). Coordinates: the exact point for 5 MOUNT VIEW STREET CROYDON 3136 (the page says 5A) in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "Croydon Uniting Church 'Helping Hand' page (croydon.unitingchurch.org.au/life-and-activities/helping-hand/, last modified 2026-01-11 per the site's public WordPress REST API: 'Helping Hand is an emergency relief service for people in need in our local community, providing food parcels and food vouchers', '5A Mount View Street, Croydon, Vic 3136 (A property of Uniting)', 'Opening hours: 9.30 am - 11.45 am Monday to Friday (Closed on public holidays)', 'Ph: 9725 1115'; the church's Contact page, last modified 2025-10-30, adds 'Clients are welcome to visit once per month. No referral necessary. Must be on a Centrelink pension or be in financial difficulties' and 'Fruit and vegetable distribution occurs on Wednesdays at 10:00 am'). Coordinates: the exact point for 5 MOUNT VIEW STREET CROYDON 3136 (the page says 5A) in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Re-read 2026-12-07: '(Closed on public holidays)'.",
       "url": "https://croydon.unitingchurch.org.au/life-and-activities/helping-hand/",
       "licence": "Croydon Uniting Church web page (Helping Hand), rights not stated; facts only (address, days, hours, phone, eligibility). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "north-ringwood-care-food-relief-src",
@@ -1376,10 +1376,10 @@ export const placeData: PlaceData = {
     {
       "id": "repurpose-and-serve-south-morang-src",
       "publisher": "Repurpose and Serve Inc.",
-      "title": "Get Food Relief page (Weekly Wednesdays and Fridays 1:00-2:30pm except public holidays; free 'Tummy Full Boxes' with a $5 contribution requested, meat option $10 to $20 in total; no referrals, booking or criteria; collection point 46 Serenity Way, South Morang VIC 3752; phone 03 9432 4273; footer '© 2026 Repurpose and Serve Inc.'; page modified 2026-10-24 per the public WordPress REST field). The City of Whittlesea Emergency Relief Support Services list gives the same address. Coordinates: exact match for 46 SERENITY WAY SOUTH MORANG 3752 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page's map embed is an address query with no coordinates",
+      "title": "Get Food Relief page (Weekly Wednesdays and Fridays 1:00-2:30pm except public holidays; free 'Tummy Full Boxes' with a $5 contribution requested, meat option $10 to $20 in total; no referrals, booking or criteria; collection point 46 Serenity Way, South Morang VIC 3752; phone 03 9432 4273; footer '© 2026 Repurpose and Serve Inc.'; page modified 2026-10-24 per the public WordPress REST field). The City of Whittlesea Emergency Relief Support Services list gives the same address. Coordinates: exact match for 46 SERENITY WAY SOUTH MORANG 3752 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page's map embed is an address query with no coordinates Re-read 2026-12-07: '(except public holidays)'.",
       "url": "https://www.repurposeandserve.org/get-food-relief/",
       "licence": "Operator page, all rights reserved; facts only (name, address, days, hours, contribution, access, phone), no text or images copied. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-07"
     },
     {
       "id": "whitehorse-farmers-market-operator-src",
@@ -1744,10 +1744,10 @@ export const placeData: PlaceData = {
     {
       "id": "millgrove-baptist-linc-social-supermarket-src",
       "publisher": "LinC Yarra Valley Inc",
-      "title": "LinC Yarra Valley social supermarket page, Millgrove entry (Fridays 10:30am, Millgrove Baptist Church, 4 Cavanagh Road; 'no registration' needed for a first visit; page title 'free fresh food and groceries' but body text says paying a small amount helps preserve dignity; most sites close the Friday before Christmas and reopen in the new year; footer 'Copyright LinC Yarra Valley Inc.', no year or update date). Agreeing sources: Yarra Ranges Council food relief page (footer '© 2026 Yarra Ranges Council') lists Millgrove Baptist Church, 4 Cavanagh Road, Fridays 10.30 am to 11.30 am, food boxes (mostly fresh food), phone 03 5966 9482; the church's own activities page (footer '© 2021') says fresh vegetables, fruit and other food are given out every Friday at 10.30 am at the church. Coordinates: exact match for 4 CAVANAGH ROAD MILLGROVE 3799 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-25; the page gives no coordinates",
+      "title": "LinC Yarra Valley social supermarket page, Millgrove entry (Fridays 10:30am, Millgrove Baptist Church, 4 Cavanagh Road; 'no registration' needed for a first visit; page title 'free fresh food and groceries' but body text says paying a small amount helps preserve dignity; most sites close the Friday before Christmas and reopen in the new year; footer 'Copyright LinC Yarra Valley Inc.', no year or update date). Agreeing sources: Yarra Ranges Council food relief page (footer '© 2026 Yarra Ranges Council') lists Millgrove Baptist Church, 4 Cavanagh Road, Fridays 10.30 am to 11.30 am, food boxes (mostly fresh food), phone 03 5966 9482; the church's own activities page (footer '© 2021') says fresh vegetables, fruit and other food are given out every Friday at 10.30 am at the church. Coordinates: exact match for 4 CAVANAGH ROAD MILLGROVE 3799 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-25; the page gives no coordinates Re-read 2026-12-07: 'Most sites listed below will close in early December and re-open in the new year. The Yarra Junction Friday program will continue throughout December and January.' 'Paying a small amount is by donation only and is not a requirement.'",
       "url": "https://www.lincyarravalley.org.au/fresh-food-program/",
       "licence": "Operator page (LinC Yarra Valley), rights not stated; facts only (name, address, day, time, registration). Council page: facts only. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-25"
+      "accessed": "2026-12-07"
     },
     {
       "id": "eltham-lions-pantry-dvcs-src",
@@ -4360,26 +4360,26 @@ export const placeData: PlaceData = {
     {
       "id": "wers-emergency-relief-box-hill",
       "publisher": "Whitehorse Emergency Relief and Support Inc",
-      "title": "WERS Eligibility Criteria page (wers.org.au/eligibility-criteria: 'Our services are free of charge and you don't need an appointment', 'to receive food or financial assistance you must: Live in the City of Whitehorse, and Be in financial distress', 'Whitehorse Emergency Support & Relief Inc. 1/27 Bank Street Box Hill, VIC 3128, Hours Monday, Wednesday, Friday 11:00AM - 03:00PM (Closed on public holidays), Phone (03) 9191 5333') and Emergency Relief page (wers.org.au/emergency-relief: food parcels in two sizes, food vouchers, toiletries, prescription vouchers). Pages read 2026-12-05; the home page's WordPress modified field reads 2026-03-19. Coordinates: the point 27 BANK STREET BOX HILL 3128 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05 (the unit 1/27 shares that point); the pages give no map coordinate",
+      "title": "WERS Eligibility Criteria page (wers.org.au/eligibility-criteria: 'Our services are free of charge and you don't need an appointment', 'to receive food or financial assistance you must: Live in the City of Whitehorse, and Be in financial distress', 'Whitehorse Emergency Support & Relief Inc. 1/27 Bank Street Box Hill, VIC 3128, Hours Monday, Wednesday, Friday 11:00AM - 03:00PM (Closed on public holidays), Phone (03) 9191 5333') and Emergency Relief page (wers.org.au/emergency-relief: food parcels in two sizes, food vouchers, toiletries, prescription vouchers). Pages read 2026-12-05; the home page's WordPress modified field reads 2026-03-19. Coordinates: the point 27 BANK STREET BOX HILL 3128 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05 (the unit 1/27 shares that point); the pages give no map coordinate Re-read 2026-12-07: '(Closed on public holidays)'.",
       "url": "https://wers.org.au/eligibility-criteria/",
       "licence": "Operator pages (Whitehorse Emergency Relief and Support), rights not stated; facts only (name, address, days, hours, eligibility, services, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-07"
     },
     {
       "id": "wynlife-food-bank-manor-lakes",
       "publisher": "WynLife Church",
-      "title": "WynLife What's On page ('Food Bank - Manor Lakes ... We provide free food relief to those in need in the Manor Lakes area', 'When 2nd & 4th Wednesdays of the month (except school holidays)', 'Time 12:00 PM - 1:15 PM (Registration from 10:00 AM)', 'Location 86 Manor Lakes Blvd, Manor Lakes VIC 3024', 'Priority for concession cardholders. First come, first served. Bring your own shopping bag'; HTTP Last-Modified 18 October 2026), read 2026-12-05. The City of Wyndham events page (wyndham.vic.gov.au/whats-on/food-bank-manor-lakes-1) agrees on address and days and names Manor Lakes Community Learning Centre; it says 12pm to 1:30pm. Coordinates: the range point 86-100 MANOR LAKES BOULEVARD MANOR LAKES 3024 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05 (Vicmap has no point for 86 alone); the page gives no map",
+      "title": "WynLife What's On page ('Food Bank - Manor Lakes ... We provide free food relief to those in need in the Manor Lakes area', 'When 2nd & 4th Wednesdays of the month (except school holidays)', 'Time 12:00 PM - 1:15 PM (Registration from 10:00 AM)', 'Location 86 Manor Lakes Blvd, Manor Lakes VIC 3024', 'Priority for concession cardholders. First come, first served. Bring your own shopping bag'; HTTP Last-Modified 18 October 2026), read 2026-12-05. The City of Wyndham events page (wyndham.vic.gov.au/whats-on/food-bank-manor-lakes-1) agrees on address and days and names Manor Lakes Community Learning Centre; it says 12pm to 1:30pm. Coordinates: the range point 86-100 MANOR LAKES BOULEVARD MANOR LAKES 3024 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05 (Vicmap has no point for 86 alone); the page gives no map Re-read 2026-12-07: '(except school holidays)'.",
       "url": "https://www.wynlife.com.au/whats-on/",
       "licence": "Operator page (WynLife Church What's On), rights not stated; facts only (name, address, days, hours, cost, conditions). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-07"
     },
     {
       "id": "watsonia-neighbourhood-house-community-lunch",
       "publisher": "Watsonia Neighbourhood House",
-      "title": "Community Lunch page (watsonianh.org.au/whats-on/community-lunch: 'An informal shared lunch, free and open to everyone. Most meals are vegetarian.', 'When Tuesdays, 12:00pm-1:00pm', 'Cost Free', 'Where Watsonia Neighbourhood House 47 Lambourn Rd, Watsonia VIC 3087'); the Support page says 'Community lunch is free, every Tuesday'; Contact page: 47 Lambourn Road, Watsonia VIC 3087, 03 9434 6717, Monday to Thursday 9:30am to 3:00pm. News items on the home page are dated up to 9 September 2026 and the footer is current. Pages read 2026-12-05. Coordinates: the point 47 LAMBOURN ROAD WATSONIA 3087 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no map coordinate",
+      "title": "Community Lunch page (watsonianh.org.au/whats-on/community-lunch: 'An informal shared lunch, free and open to everyone. Most meals are vegetarian.', 'When Tuesdays, 12:00pm-1:00pm', 'Cost Free', 'Where Watsonia Neighbourhood House 47 Lambourn Rd, Watsonia VIC 3087'); the Support page says 'Community lunch is free, every Tuesday'; Contact page: 47 Lambourn Road, Watsonia VIC 3087, 03 9434 6717, Monday to Thursday 9:30am to 3:00pm. News items on the home page are dated up to 9 September 2026 and the footer is current. Pages read 2026-12-05. Coordinates: the point 47 LAMBOURN ROAD WATSONIA 3087 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no map coordinate Re-read 2026-12-07: 'free and open to everyone, with most meals being vegetarian'.",
       "url": "https://www.watsonianh.org.au/whats-on/community-lunch",
       "licence": "Operator page (Watsonia Neighbourhood House), rights not stated; facts only (name, address, day, hours, cost, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-07"
     },
     {
       "id": "jukjut-footscray-src",
@@ -4888,10 +4888,10 @@ export const placeData: PlaceData = {
     {
       "id": "andrews-centre-crisis-assistance-endeavour-hills",
       "publisher": "Endeavour Ministries Inc (The Andrews Centre)",
-      "title": "Crisis Assistance page ('crisis assistance for residents of Endeavour Hills, Lysterfield and Doveton with a Health Care or Pension Card up to a maximum of four times each year. This service is available between 10:00am and 4:00pm Monday to Friday. Appointments are necessary'; emergency relief includes food vouchers, food, financial assistance) and Free Meals page ('frozen take away meals as part of their emergency relief service ... Monday to Friday, between 10am - 4pm'; 'Monday meals happen every first Monday of the month at St. James Church, Langhorn Street (Dandenong)'); home page and Contact: 'The Andrews Centre Endeavour Ministries Inc. Phone: 03 9700 4944 ... 2-6 Hanna Drive, Endeavour Hills VIC 3802', opening hours 10.00am to 4.00pm Monday to Friday during school terms, 10.00am to 2.00pm Monday, Wednesday and Friday during school holidays, 'Closed Christmas Eve until 3rd Monday in January'; the home page lists news dated up to 14 September 2026. Pages read 2026-12-05. Coordinates: the point 8 HANNA DRIVE ENDEAVOUR HILLS 3802 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; Vicmap has no point for 2-6 (the nearest even-numbered point is used), and the pages give no map",
+      "title": "Crisis Assistance page ('crisis assistance for residents of Endeavour Hills, Lysterfield and Doveton with a Health Care or Pension Card up to a maximum of four times each year. This service is available between 10:00am and 4:00pm Monday to Friday. Appointments are necessary'; emergency relief includes food vouchers, food, financial assistance) and Free Meals page ('frozen take away meals as part of their emergency relief service ... Monday to Friday, between 10am - 4pm'; 'Monday meals happen every first Monday of the month at St. James Church, Langhorn Street (Dandenong)'); home page and Contact: 'The Andrews Centre Endeavour Ministries Inc. Phone: 03 9700 4944 ... 2-6 Hanna Drive, Endeavour Hills VIC 3802', opening hours 10.00am to 4.00pm Monday to Friday during school terms, 10.00am to 2.00pm Monday, Wednesday and Friday during school holidays, 'Closed Christmas Eve until 3rd Monday in January'; the home page lists news dated up to 14 September 2026. Pages read 2026-12-05. Coordinates: the point 8 HANNA DRIVE ENDEAVOUR HILLS 3802 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; Vicmap has no point for 2-6 (the nearest even-numbered point is used), and the pages give no map Re-read 2026-12-07: home page 'Closed Christmas Eve until 3rd Monday in January'.",
       "url": "https://andrewscentre.org.au/services/crisis-assistance/",
       "licence": "Operator pages (Endeavour Ministries, The Andrews Centre), rights not stated; facts only (name, address, days, hours, eligibility, services, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-07"
     },
     {
       "id": "chelsea-community-support-services-chelsea",
@@ -6076,6 +6076,54 @@ export const placeData: PlaceData = {
       "url": "https://www.tempogeelong.com.au/breakfast-menu",
       "licence": "Operator page, rights not stated; facts only (Tempo Kitchen and Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-05"
+    },
+    {
+      "id": "eastern-food-rescue-daily-market-ringwood-src",
+      "publisher": "Eastern Food Rescue",
+      "title": "Food Markets page ('WHERE TO ACCESS FREE FOOD', 'Daily Market', market hours by day, 'Thursday AM: 11.20 am (morning market pension/concession card holders only)', 'We request a $2 donation', '3a Civic Place, Ringwood'). Coordinates: the point 3A CIVIC PLACE RINGWOOD 3134 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-07",
+      "url": "https://www.easternfoodrescue.org/food-markets.html",
+      "licence": "Operator page, rights not stated; facts only (name, address, days and hours, cost, access). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "eastern-food-rescue-street-pantry-ringwood-src",
+      "publisher": "Eastern Food Rescue",
+      "title": "Food Markets page, Community Pantries ('2 outdoor free access pantries that have food available 24/7', '1. Salvation Army: 49 - 53 Wantirna Rd, Ringwood (Located on the church side of the white house)'). Coordinates: the point 49 WANTIRNA ROAD RINGWOOD 3134 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-07",
+      "url": "https://www.easternfoodrescue.org/food-markets.html#community-pantries",
+      "licence": "Operator page, rights not stated; facts only (name, address, days and hours, cost, access). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "eastern-food-rescue-street-pantry-mitcham-src",
+      "publisher": "Eastern Food Rescue",
+      "title": "Food Markets page, Community Pantries ('have food available 24/7', '2. Simla St, Mitcham. (Located in front of Mitcham Baptist Church)'). Street number 8-12 from the Whitehorse City Council news story 'Caring for the Community' (https://www.whitehorse.vic.gov.au/about-council/news/whitehorse-news/c4c-january-2023). Coordinates: the range point 8-12 SIMLA STREET MITCHAM 3132 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-07",
+      "url": "https://www.easternfoodrescue.org/food-markets.html#simla-street",
+      "licence": "Operator page, rights not stated; facts only (name, address, days and hours, cost, access). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "linc-st-margarets-community-pantry-eltham-src",
+      "publisher": "Diamond Valley Community Support",
+      "title": "Community Pantries page ('LINC @St Margarets Church, 79-81 Pitt Street, Eltham, Open 24/7', 'Give what you can, take what you need', 'Each Community Pantry is managed by local community groups'). Coordinates: the range point 79-81 PITT STREET ELTHAM 3095 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-07",
+      "url": "https://www.dvsupport.org.au/communitypantries#linc-st-margarets-community-pantry-eltham",
+      "licence": "Operator page, rights not stated; facts only (name, address, days and hours, cost, access). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "hurstbridge-hub-vines-community-pantry-src",
+      "publisher": "Diamond Valley Community Support",
+      "title": "Community Pantries page ('Hurstbridge Hub - Vines Baptist Church, 50 Graysharps Rd, Hurstbridge, Open 24/7', 'Give what you can, take what you need', 'Each Community Pantry is managed by local community groups'). Coordinates: the point 50 GRAYSHARPS ROAD HURSTBRIDGE 3099 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-07",
+      "url": "https://www.dvsupport.org.au/communitypantries#hurstbridge-hub-vines-community-pantry",
+      "licence": "Operator page, rights not stated; facts only (name, address, days and hours, cost, access). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
+    },
+    {
+      "id": "linc-social-supermarket-yarraburn-yarra-junction-src",
+      "publisher": "LinC Yarra Valley",
+      "title": "Social Supermarkets page ('free fresh food', 'Yarra Junction - Fridays 12:30pm, Yarraburn Centre, 1 Park Road', 'you don't need to register', \"Most sites listed below will close in early December and re-open in the new year. The Yarra Junction Friday program will continue throughout December and January.\" \"Paying a small amount is by donation only and is not a requirement.\"). Coordinates: the unit point 1/1-3 PARK ROAD YARRA JUNCTION 3797 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-07",
+      "url": "https://www.lincyarravalley.org.au/fresh-food-program/",
+      "licence": "Operator page, rights not stated; facts only (name, address, days and hours, cost, access). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     }
   ],
   "places": [
@@ -6709,10 +6757,23 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Monday to Friday 8:30am to 10:30am (breakfast) and 11:30am to 1:00pm (lunch); weekends and public holidays 9:00am to 10:30am (breakfast) and 11:30am to 1:00pm (lunch)",
-      "note": "Free meals daily; the page says everyone is welcome to drop in. Phone (03) 9537 1166 (from the operator home page).",
+      "note": "Free meals daily; the page says everyone is welcome to drop in. Phone (03) 9537 1166 (from the operator home page). A vegetarian option is available daily.",
       "sourceId": "shm-dining-hall",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Christmas Day, 25 December: a free special lunch from 10.45am to 1.30pm, everyone welcome (its page, read 7 December).",
+          "until": "2026-12-25"
+        }
+      ],
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "shm-dining-hall",
+        "checked": "2026-12-07"
+      }
     },
     {
       "id": "reynard-street-community-lunch",
@@ -6729,7 +6790,7 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Wednesdays 12:30pm to 1:30pm during school terms",
-      "note": "$5 contributions welcome; a pay-it-forward option lets you add a meal for someone in need. Stock depends on donations, so the page says availability is not guaranteed each week. Phone 03 9386 7128.",
+      "note": "$5 contributions welcome; a pay-it-forward option lets you add a meal for someone in need. Stock depends on donations, so the page says availability is not guaranteed each week. Phone 03 9386 7128. The page says meat and vegetarian options are available.",
       "sourceId": "rsnh-community-lunch",
       "verification": "primary",
       "checked": "2026-12-05",
@@ -6738,7 +6799,14 @@ export const placeData: PlaceData = {
           "text": "Closed from 18 December 2026 to 2 February 2027, per the CIS Merri-bek Community Meals flyer last updated 2 December 2026 (cismerri-bek.org.au/other-community-resources). Wednesday lunch is school term only, with a $5 donation.",
           "until": "2027-02-02"
         }
-      ]
+      ],
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "rsnh-community-lunch",
+        "checked": "2026-12-07"
+      }
     },
     {
       "id": "matts-place-chelsea",
@@ -7635,7 +7703,11 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page. This is an emergency relief service, not a pantry: the page says help may include food vouchers or parcels, and the type of help varies. Try to bring a Centrelink Healthcare card or photo ID showing your address. The City of Greater Dandenong 2026 support list links to this service.",
       "checked": "2026-11-21",
       "sourceId": "secl-springvale-emergency-relief",
-      "verification": "primary"
+      "verification": "primary",
+      "idNeeded": {
+        "sourceId": "secl-springvale-emergency-relief",
+        "checked": "2026-12-07"
+      }
     },
     {
       "id": "we-care-community-pantry-dandenong-north",
@@ -7771,7 +7843,13 @@ export const placeData: PlaceData = {
       "note": "The page says DVCS services are free and confidential and that no appointment is needed. Emergency relief depends on your circumstances and eligibility and may include food vouchers or parcels, so it is not an open pantry. Phone (03) 9435 8282 to check you are in the service area.",
       "sourceId": "dvcs-greensborough",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Closed on public holidays, which include Christmas Day and New Year's Day. Its page gives no other Christmas dates.",
+          "until": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "greenhills-nh-food-relief-pantry-greensborough",
@@ -7789,7 +7867,11 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page. It describes a food relief pantry service open weekly (established 2020) and a food hamper, and the home page says no one is turned away. The page does not say whether the pantry pauses over Christmas, so phone the house on 03 9435 9287 (open Monday to Friday 9am to 3pm). Its op shop in the same room (Fridays and Saturdays 9am to 1pm) supports the program.",
       "sourceId": "greenhills-nh-pantry",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "idNeeded": {
+        "sourceId": "greenhills-nh-pantry",
+        "checked": "2026-12-07"
+      }
     },
     {
       "id": "life-kitchen-st-albans-breakfast",
@@ -8134,7 +8216,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated for the pantry or fresh food; the page says the cafe's coffee, tea and food are free. The page states no eligibility condition. It also lists fresh food on Thursdays from 9:30am at St Marks Uniting Church, Barkley Street (a separate site, not shown on the map). Phone 5975 1644.",
       "sourceId": "mcsc-food-groceries",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Closed on public holidays, which include Christmas Day and New Year's Day. Its page gives no other Christmas dates.",
+          "until": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "spcsic-rosebud",
@@ -8154,7 +8242,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page. Fresh food is a walk-up queue in the centre's rear carpark with no registration or criteria. For emergency relief the page says some services are limited to people on a low income or with a Health Care Card but does not say which, so confirm before you go. Arrive before 2:30pm. Phone 5986 1285.",
       "sourceId": "spcsic-immediate-support",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "The Monday fresh food does not run on public holidays. Its page gives no other Christmas dates.",
+          "until": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "vinnies-kitchen-rosebud",
@@ -8275,7 +8369,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page; ask when you call. The page calls it a welcoming place for members of the community experiencing food insecurity and hardship and lists no eligibility rules. It lists dry pantry items, fruit and vegetables, frozen pre-cooked meals, toiletries and pet food, and says stock changes week to week. Corner of Gladstone and Boundary Streets. Phone 03 9699 7474.",
       "sourceId": "fatherbobs-pantry",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Closed on public holidays, which include Christmas Day and New Year's Day. Its page gives no other Christmas dates.",
+          "until": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "hartleys-community-meals-prahran",
@@ -8440,7 +8540,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page; ask when you call. The page says the drop-in service welcomes everyone without bookings and offers fresh produce, pantry items, some personal hygiene and baby products, subject to availability. Bring your own bags. Phone (03) 9391 8504.",
       "sourceId": "outlets-coop-support-services",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Does not run in the school holidays, so expect a break over December and January. Its page gives no dates: check before you go.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "careworks-sunranges-sunbury",
@@ -8889,7 +8995,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page; ask when you call. You select essential food and household needs and have light refreshments and a chat; bring your own bags. The page states no eligibility condition. The coordinate is a range point (159-171 Rooks Road) because Vicmap has no point for number 171 alone.",
       "sourceId": "stairway-thepantry-vermont",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Closed on public holidays and over Christmas and New Year. Its page gives no exact dates: call 03 9837 2985.",
+          "until": "2027-01-10"
+        }
+      ]
     },
     {
       "id": "encompass-care-food-crisis-centre-bundoora",
@@ -9025,7 +9137,13 @@ export const placeData: PlaceData = {
       "note": "The page says the food is available at no cost to people in the local community who need assistance, and lists fruit and vegetables, bread, milk, cereals, canned goods, some baby and hygiene goods. Email foodbank@wallangateway.org.au or call or text 0491 075 404 (monitored Wednesday and Thursday 11am to 1pm). The coordinate is a range point (7-9 Commercial Drive) because Vicmap has no point for 7 alone.",
       "sourceId": "wallan-gateway-church-foodbank",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Does not run in the school holidays, so expect a break over December and January. Its page gives no dates: check before you go.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "empower-australia-food-relief-southbank",
@@ -9572,7 +9690,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated. The church's own Helping Hand page (last edited 11 January 2026) gives the hours and says it provides food parcels and food vouchers; its Contact page (edited 30 October 2025) says clients can visit once a month, no referral is necessary, and clients must be on a Centrelink pension or in financial difficulty. Fresh fruit and vegetables are on Wednesdays, at 10am on the church's Contact page but 9:30am to 10:30am on the City of Maroondah page, which also says to bring your own bags. Phone 03 9725 1115. Check before you go, especially over Christmas.",
       "checked": "2026-11-21",
       "sourceId": "helping-hand-croydon-uniting-food-pantry-operator",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "Closed on public holidays, which include Christmas Day and New Year's Day. Its page gives no other Christmas dates.",
+          "until": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "north-ringwood-care-food-relief",
@@ -9813,7 +9937,13 @@ export const placeData: PlaceData = {
         "checked": "2026-11-21"
       },
       "sourceId": "repurpose-and-serve-south-morang-src",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "Closed on public holidays, which include Christmas Day and New Year's Day. Its page gives no other Christmas dates.",
+          "until": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "whitehorse-farmers-market-nunawading",
@@ -11054,16 +11184,22 @@ export const placeData: PlaceData = {
       "address": "Millgrove Baptist Church, 4 Cavanagh Road, Millgrove VIC 3799",
       "suburb": "Millgrove",
       "priceBand": "free",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [
         "fresh"
       ],
       "access": "open",
       "hours": "Fridays 10:30am to 11:30am, no registration needed for a first visit",
-      "note": "Cost not stated: LinC's page title says free fresh food, but its text says paying a small amount helps preserve dignity. LinC's page is undated; the Yarra Ranges Council page (copyright 2026) and the church's own page agree on the address and Friday 10:30am. LinC says most of its sites close the Friday before Christmas and reopen in the new year. Church office 03 5966 9482.",
+      "note": "LinC's page says free fresh food; paying a small amount is by donation only and is not a requirement. LinC's page is undated; the Yarra Ranges Council page (copyright 2026) and the church's own page agree on the address and Friday 10:30am. Church office 03 5966 9482.",
       "checked": "2026-11-25",
       "sourceId": "millgrove-baptist-linc-social-supermarket-src",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "LinC says most of its sites, other than Yarra Junction on Fridays, close in early December and reopen in the new year. No exact dates are given: check before you go.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "eltham-lions-club-community-pantry",
@@ -19423,7 +19559,13 @@ export const placeData: PlaceData = {
       "note": "The page says the services are free of charge and gives food parcels (single or family size), supermarket food vouchers, toiletries and prescription vouchers, with limits on how often help can be given. Bring bank statements, bills, a rental agreement or a Centrelink statement if you have them. Phone (03) 9191 5333. Run entirely by volunteers.",
       "checked": "2026-12-05",
       "sourceId": "wers-emergency-relief-box-hill",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "Closed on public holidays, which include Christmas Day and New Year's Day. Its page gives no other Christmas dates.",
+          "until": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "wynlife-food-bank-manor-lakes",
@@ -19441,7 +19583,13 @@ export const placeData: PlaceData = {
       "note": "WynLife Church's page says free food relief for people in need in the Manor Lakes area, with priority for concession cardholders, first come first served, and to bring your own shopping bag. The City of Wyndham events page lists the same address and days (at Manor Lakes Community Learning Centre, phone 03 8734 8934) but gives 12pm to 1:30pm, so check the time before you go.",
       "checked": "2026-12-05",
       "sourceId": "wynlife-food-bank-manor-lakes",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "Does not run in the school holidays, so expect a break over December and January. Its page gives no dates: check before you go.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "watsonia-neighbourhood-house-community-lunch",
@@ -19461,7 +19609,14 @@ export const placeData: PlaceData = {
       "note": "The house's own page says an informal shared lunch, free and open to everyone, with most meals vegetarian and support workers welcome. It cannot cater for all food allergies, so ring 03 9434 6717 to check (house phone hours Monday to Thursday 9:30am to 3pm). The page gives no Christmas or term dates, so check over the holidays.",
       "checked": "2026-12-05",
       "sourceId": "watsonia-neighbourhood-house-community-lunch",
-      "verification": "primary"
+      "verification": "primary",
+      "diet": {
+        "tags": [
+          "vegetarian"
+        ],
+        "sourceId": "watsonia-neighbourhood-house-community-lunch",
+        "checked": "2026-12-07"
+      }
     },
     {
       "id": "jukjut-footscray",
@@ -21005,7 +21160,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated. The centre's pages list food vouchers, food, financial assistance and frozen takeaway meals as part of emergency relief, with showers and heated meals as needed. The home page says the centre is closed from Christmas Eve until the third Monday in January. Its free Monday meals have moved to St James Church Hall, Dandenong, on the first Monday of each month (no street number on the page), so they are not listed here. The pin is the nearest Vicmap point because Vicmap has no point for 2-6.",
       "checked": "2026-12-05",
       "sourceId": "andrews-centre-crisis-assistance-endeavour-hills",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "Closed from Christmas Eve until the third Monday in January (18 January 2027), per its home page.",
+          "until": "2027-01-18"
+        }
+      ]
     },
     {
       "id": "chelsea-community-support-services-chelsea",
@@ -24604,6 +24765,125 @@ export const placeData: PlaceData = {
       "checked": "2026-12-05",
       "sourceId": "tempo-kitchen-and-bar-geelong-src",
       "verification": "primary"
+    },
+    {
+      "id": "eastern-food-rescue-daily-market-ringwood",
+      "name": "Eastern Food Rescue daily food market, Ringwood",
+      "kind": "food-relief",
+      "lat": -37.8148466,
+      "lng": 145.227686,
+      "address": "3a Civic Place, Ringwood VIC 3134",
+      "suburb": "Ringwood",
+      "priceBand": "budget",
+      "priceBasis": "stated",
+      "fit": [
+        "fresh"
+      ],
+      "access": "open",
+      "hours": "Monday to Friday 11:20am, Saturday and Sunday 11am; the market generally runs 30 to 45 minutes. The Thursday morning market is for pension or concession card holders only",
+      "note": "A $2 donation is requested. In the laneway next to the Eastland shops and car park. Bring two shopping bags, and do not arrive more than 30 minutes before opening. The page gives no holiday dates.",
+      "checked": "2026-12-07",
+      "sourceId": "eastern-food-rescue-daily-market-ringwood-src",
+      "verification": "primary"
+    },
+    {
+      "id": "eastern-food-rescue-street-pantry-ringwood",
+      "name": "Eastern Food Rescue street pantry, Salvation Army Ringwood",
+      "kind": "food-relief",
+      "lat": -37.8212312,
+      "lng": 145.2275133,
+      "address": "49-53 Wantirna Road, Ringwood VIC 3134",
+      "suburb": "Ringwood",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "hours": "Open 24 hours, 7 days (outdoor cupboard)",
+      "note": "Free access outdoor wooden cupboard on the church side of the white house. Quantity and variety change daily, so it may not hold much when you arrive.",
+      "checked": "2026-12-07",
+      "sourceId": "eastern-food-rescue-street-pantry-ringwood-src",
+      "verification": "primary"
+    },
+    {
+      "id": "eastern-food-rescue-street-pantry-mitcham",
+      "name": "Eastern Food Rescue street pantry, Mitcham Baptist Church",
+      "kind": "food-relief",
+      "lat": -37.8191523,
+      "lng": 145.1911125,
+      "address": "8-12 Simla Street, Mitcham VIC 3132",
+      "suburb": "Mitcham",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [],
+      "access": "open",
+      "hours": "Open 24 hours, 7 days (outdoor cupboard)",
+      "note": "Free access outdoor wooden cupboard in front of Mitcham Baptist Church. Quantity and variety change daily. The operator names the street and church; the street number is from a Whitehorse Council news story of January 2023.",
+      "checked": "2026-12-07",
+      "sourceId": "eastern-food-rescue-street-pantry-mitcham-src",
+      "verification": "primary"
+    },
+    {
+      "id": "linc-st-margarets-community-pantry-eltham",
+      "name": "LINC community pantry at St Margaret's Church, Eltham",
+      "kind": "food-relief",
+      "lat": -37.7208558,
+      "lng": 145.1472453,
+      "address": "79-81 Pitt Street, Eltham VIC 3095",
+      "suburb": "Eltham",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "hours": "Open 24/7 (stated by Diamond Valley Community Support only)",
+      "note": "Cost not stated. Diamond Valley Community Support's pantry network list says pantries run on a give what you can, take what you need basis with mostly non-perishable food and toiletries. The page is undated: check the pantry before you go.",
+      "checked": "2026-12-07",
+      "sourceId": "linc-st-margarets-community-pantry-eltham-src",
+      "verification": "secondary"
+    },
+    {
+      "id": "hurstbridge-hub-vines-community-pantry",
+      "name": "Hurstbridge Hub community pantry, Vines Baptist Church",
+      "kind": "food-relief",
+      "lat": -37.6408004,
+      "lng": 145.1896181,
+      "address": "50 Graysharps Road, Hurstbridge VIC 3099",
+      "suburb": "Hurstbridge",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "open",
+      "hours": "Open 24/7 (stated by Diamond Valley Community Support only)",
+      "note": "Cost not stated. Diamond Valley Community Support's pantry network list says pantries run on a give what you can, take what you need basis with mostly non-perishable food and toiletries. The page is undated: check the pantry before you go.",
+      "checked": "2026-12-07",
+      "sourceId": "hurstbridge-hub-vines-community-pantry-src",
+      "verification": "secondary"
+    },
+    {
+      "id": "linc-social-supermarket-yarraburn-yarra-junction",
+      "name": "LinC social supermarket, Yarraburn Centre, Yarra Junction",
+      "kind": "food-relief",
+      "lat": -37.7806913,
+      "lng": 145.6137511,
+      "address": "Yarraburn Centre, 1 Park Road, Yarra Junction VIC 3797",
+      "suburb": "Yarra Junction",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "fresh",
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Fridays 12:30pm, continuing through December and January",
+      "notices": [
+        {
+          "text": "The Friday program continues through December and January, while most other LinC sites close.",
+          "until": "2027-01-31"
+        }
+      ],
+      "note": "Free fresh food and groceries that you choose yourself; paying a small amount is by donation only and is not a requirement. No registration needed for a first visit. Enquiries 0472 644 476.",
+      "checked": "2026-12-07",
+      "sourceId": "linc-social-supermarket-yarraburn-yarra-junction-src",
+      "verification": "primary"
     }
   ],
   "notFound": [
@@ -24729,6 +25009,7 @@ export const placeData: PlaceData = {
     "Anatolian Grill (Shop 6/180 Gaffney St, Coburg North VIC 3058): left out, no Vicmap Address point within 50 m of the candidate position (nearest 67 m), read 2026-12-05.",
     "Thailicious (T17/280 Berwick-Cranbourne Rd, Clyde North VIC 3978), Sushi Pier (Shop 108/793 Burke Rd, Camberwell), Sankalp Hoppers Crossing (3/57 Forsyth Rd), Roast'd Chinese BBQ & Duck (6/248 Clyde Rd, Berwick; nearest point 60 m), Busy Boy (133 Mentone Pde), PASTORE (1341 Dandenong Rd, Chadstone), Kesari Woodlea (T19, 2 Lim Way, Aintree), Eileen's Charcoal Grill (2 Noble St, Geelong), Queen Margherita Pizza Bentleigh East, Paper Cup and Co (Geelong), Bekka (22 Hall St, Moonee Ponds), Daydreamers Cafe (Beaconsfield), Ruby Riviera (South Wharf), The Breslin Bar & Grill (Southbank), Waterfront Southgate, BangPop (South Wharf), Butcher's Prime (Docklands; nearest 56 m), Times Cranbourne Cafe, Renzo's Bar (Docklands), Panda Hot Pot Carnegie: own page printed the dishes and street address but there is no Vicmap Address point within 50 m of the candidate position (read 2026-12-05).",
     "Pass 57 (read 2026-12-05), own-site restaurants from the Overture website-list candidates not yet tried, in Southbank, South Wharf, Docklands, Port Melbourne, Malvern, Geelong, the Mornington Peninsula and the outer ring: left out Tek Kebab Greenvale and Pizza Bar Diggers Rest (white-label ordering platforms), Mr Tam Asian Fusion (page carries another venue's menu), Moonfishh and Saravanaa Bhavan Wantirna (catering and set-menu pages), Mascalzone Port Melbourne (chain), Almina, Cafe Chat and Chill (catering platters), Riserva and Burgerlab prices (no dollar sign), pages that were blog posts or print no dish names (Zircon, Tikka Twist Cobblebank, Fathima's, Nepa Bliss, Missi Roti, Sushi Uokin, L'Olivo, Y14, Paradai Thai, Moonchild, Chapelli's, Universal), and dishes with 'Starts at', one-decimal, 'From' or range prices (Smashbite, FT Local Kitchen exact prices only, Island Burger Bar, Sliced Pizza, Daydreamers, Times Cranbourne, Tinker, Tonic and Grace), which are recorded as dish names only.",
-    "Pass 58 (read 2026-12-05), own-site restaurants and relief pages: left out Emerald Hill Mission Open House (own hours page prints rear of 377 Dorcas Street, South Melbourne, Mon to Thu 9.30am to 12pm hot meals and food parcels, Fri hot lunch 11am to 2pm, Food Van Wed and Fri nights at Cleve Gardens St Kilda West, but Vicmap Address holds no point for 377 Dorcas Street, only 375 and 379 neighbours' ranges), Hope City Mission Croydon (Vicmap holds only unit points in the 37-51 Lusher Road range, spread over about 200 m), Salvation Army Carrum Downs and Frankston North corps (the own location pages redirect to the locations hub or return no text, and the addresses reported by search disagree, so no hours were taken), Uniting St Kilda Engagement Hub (referral only, already listed as left out), Jetty Road Kiosk Barwon Heads (own page prints 1A Jetty Road with a priced menu, but no Vicmap point within 50 m), Kantan Fitzroy (Vicmap point 77 m away), Amalfi Pizza and Pasta Pakenham (no Vicmap point), and sites that sit behind white-label ordering platforms or third-party listings (yumbojumbo, nextorder, kposordering, halaladvisor, opentable), chains and multi-venue pages, and pages with no dish names."
+    "Pass 58 (read 2026-12-05), own-site restaurants and relief pages: left out Emerald Hill Mission Open House (own hours page prints rear of 377 Dorcas Street, South Melbourne, Mon to Thu 9.30am to 12pm hot meals and food parcels, Fri hot lunch 11am to 2pm, Food Van Wed and Fri nights at Cleve Gardens St Kilda West, but Vicmap Address holds no point for 377 Dorcas Street, only 375 and 379 neighbours' ranges), Hope City Mission Croydon (Vicmap holds only unit points in the 37-51 Lusher Road range, spread over about 200 m), Salvation Army Carrum Downs and Frankston North corps (the own location pages redirect to the locations hub or return no text, and the addresses reported by search disagree, so no hours were taken), Uniting St Kilda Engagement Hub (referral only, already listed as left out), Jetty Road Kiosk Barwon Heads (own page prints 1A Jetty Road with a priced menu, but no Vicmap point within 50 m), Kantan Fitzroy (Vicmap point 77 m away), Amalfi Pizza and Pasta Pakenham (no Vicmap point), and sites that sit behind white-label ordering platforms or third-party listings (yumbojumbo, nextorder, kposordering, halaladvisor, opentable), chains and multi-venue pages, and pages with no dish names.",
+    "Pass 59 (read 2026-12-07), food support, community fridges and street pantries: left out for want of a Vicmap Address point: Project Fresh Start community fridges in Frankston (Bloom Cafe, 7A Station Street, Thursday 10am to 3pm; Orwil Street Community House, 16 Orwil Street, weekdays 9am to 3pm; school terms only, vegan meals), CAN Community Support at 180 Palmerston Street Carlton (free Wednesday halal lunch February to December, free Thursday fruit and vegetable market 9am, food parcels by appointment with a Health Care Card), Albert Street Community Cupboard (331 Albert Street Brunswick, 24 hour access per Milparinka), West Melbourne Baptist little pantry (4 Miller Street, for the North and West Melbourne community), Rosanna Fire Station Neighbourhood House pantry (232 Lower Plenty Road, 24/7 per Diamond Valley Community Support), LinC sites at 401 Warburton Highway Wandin North, 1363 Healesville-Koo Wee Rup Road Woori Yallock, 2438 Warburton Highway Yarra Junction and 15 High Street Healesville. No current operator page: McCracken Street food share pantry at Kensington Neighbourhood House (old post returns 404), Thornbury Church of Christ Smith Street pantry (own page returns HTTP 500), Gordon Street Little Pantry Footscray (social media only)."
   ]
 };
