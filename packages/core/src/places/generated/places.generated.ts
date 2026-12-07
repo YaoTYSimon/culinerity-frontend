@@ -1414,6 +1414,14 @@ export const placeData: PlaceData = {
       "accessed": "2026-11-23"
     },
     {
+      "id": "gills-fish-and-chips-preston-menu-src",
+      "publisher": "Gills Fish & Chips",
+      "title": "Operator menu or ordering page (the venue's own site or white-label ordering page, not a delivery marketplace); dish names and prices as printed on the page. Read 2026-12-07; page undated",
+      "url": "https://gillsfishandchips.yumbojumbo.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Gills Fish & Chips: dish names and printed prices from its menu page)",
+      "accessed": "2026-12-07"
+    },
+    {
       "id": "carlisle-seafood-balaclava-src",
       "publisher": "Carlisle Seafood",
       "title": "Operator page (the venue's own white-label ordering page, not a delivery marketplace) (286 Carlisle St, Balaclava Vic 3183; dishes named on the page: fish, hot chips and chicken nuggets; prices as printed on the page). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 286 CARLISLE STREET BALACLAVA 3183, read 2026-11-23; the page itself gives no coordinates",
@@ -1440,10 +1448,10 @@ export const placeData: PlaceData = {
     {
       "id": "poons-restaurant-sunshine-src",
       "publisher": "Poons Restaurant",
-      "title": "Operator page (201-203 Hampshire Rd, Sunshine, VIC; dishes named on the page: dim sims, fried rice and noodles). Read once on 2026-11-23, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 201 and 203 HAMPSHIRE ROAD SUNSHINE 3020 (the range is pinned at the midpoint of the two address points, 7 m apart), read 2026-11-23; the page itself gives no coordinates",
+      "title": "Operator page (201-203 Hampshire Rd, Sunshine, VIC; dishes named on the page: dim sims, fried rice and noodles). Read once on 2026-11-23, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 201 and 203 HAMPSHIRE ROAD SUNSHINE 3020 (the range is pinned at the midpoint of the two address points, 7 m apart), read 2026-11-23; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://poonsrestaurant.bitebusiness.com/",
-      "licence": "Operator page, rights not stated; facts only (Poons Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-23"
+      "licence": "Operator page, rights not stated; facts only (Poons Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "d-and-s-fish-and-chips-reservoir-src",
@@ -1462,12 +1470,20 @@ export const placeData: PlaceData = {
       "accessed": "2026-11-23"
     },
     {
+      "id": "yarra-avenue-seafood-and-grill-reservoir-menu-src",
+      "publisher": "Yarra Avenue Seafood and Grill",
+      "title": "Operator menu or ordering page (the venue's own site or white-label ordering page, not a delivery marketplace); dish names and prices as printed on the page. Read 2026-12-07; page undated",
+      "url": "https://yarraavenueseafoodandgrill.yumbojumbo.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Yarra Avenue Seafood and Grill: dish names and printed prices from its menu page)",
+      "accessed": "2026-12-07"
+    },
+    {
       "id": "steffeys-pizza-and-kebab-reservoir-src",
       "publisher": "Steffey's Pizza & Kebab",
-      "title": "Operator page (Shop 3, Summerhill Shopping Center, 850 Plenty Rd., Reservoir VIC, 3073; dishes named on the page: pizza and kebab wraps). Read once on 2026-11-23, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 850 PLENTY ROAD RESERVOIR 3073, read 2026-11-23; the page itself gives no coordinates",
+      "title": "Operator page (Shop 3, Summerhill Shopping Center, 850 Plenty Rd., Reservoir VIC, 3073; dishes named on the page: pizza and kebab wraps). Read once on 2026-11-23, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 850 PLENTY ROAD RESERVOIR 3073, read 2026-11-23; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://steffeys.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Steffey's Pizza & Kebab: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-23"
+      "licence": "Operator page, rights not stated; facts only (Steffey's Pizza & Kebab: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "stadium-fish-and-chippery-mulgrave-src",
@@ -1576,10 +1592,10 @@ export const placeData: PlaceData = {
     {
       "id": "classic-korean-chicken-noble-park-north-src",
       "publisher": "Classic Korean Chicken",
-      "title": "Operator page (the venue's own website) (1 Elonera Rd, Noble Park North VIC 3174; dishes named on the page: whole fried chicken, half fried chicken, crispy wingettes and drumettes, a chicken and chips box, Korean dogs (Cheeky Cheesy Dog, Cheeky Sausage and Mozzarella Dog) and a kimchi burger). Read once on 2026-11-25, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 ELONERA ROAD NOBLE PARK NORTH 3174, read 2026-11-25; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (1 Elonera Rd, Noble Park North VIC 3174; dishes named on the page: whole fried chicken, half fried chicken, crispy wingettes and drumettes, a chicken and chips box, Korean dogs (Cheeky Cheesy Dog, Cheeky Sausage and Mozzarella Dog) and a kimchi burger). Read once on 2026-11-25, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 ELONERA ROAD NOBLE PARK NORTH 3174, read 2026-11-25; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://classickoreanchicken.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Classic Korean Chicken: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-25"
+      "licence": "Operator page, rights not stated; facts only (Classic Korean Chicken: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "pings-dumpling-kitchen-clayton-src",
@@ -1656,10 +1672,10 @@ export const placeData: PlaceData = {
     {
       "id": "papa-joes-pizza-and-pasta-springvale-src",
       "publisher": "Papa Joes Pizza and Pasta",
-      "title": "Operator page (the venue's own website) (2/819-829 Princes Hwy, Springvale VIC 3171; dishes named on the page: carbonara, capricciosa and large garlic bread roll). Read once on 2026-11-25, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 819-829 PRINCES HIGHWAY SPRINGVALE 3171, read 2026-11-25; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (2/819-829 Princes Hwy, Springvale VIC 3171; dishes named on the page: carbonara, capricciosa and large garlic bread roll). Read once on 2026-11-25, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 819-829 PRINCES HIGHWAY SPRINGVALE 3171, read 2026-11-25; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://papajoespizzaandpasta.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Papa Joes Pizza and Pasta: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-25"
+      "licence": "Operator page, rights not stated; facts only (Papa Joes Pizza and Pasta: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "mr-tucker-north-melbourne-src",
@@ -1744,10 +1760,10 @@ export const placeData: PlaceData = {
     {
       "id": "food-is-free-ringwood-east-src",
       "publisher": "Maroondah City Council",
-      "title": "Community directory entry 'Food is Free Ringwood East' (27 Rosedale Crescent, Ringwood East VIC 3135; volunteer-run free food cupboard, 'Give what you can. Take what you can use.'; open 24 hours a day, 7 days a week; footer '© 2026 Maroondah City Council', no update date; the page links a Facebook page, not opened). Coordinates: exact match for 27 ROSEDALE CRESCENT RINGWOOD EAST 3135 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-25; the page gives no coordinates",
+      "title": "Community directory entry 'Food is Free Ringwood East' (27 Rosedale Crescent, Ringwood East VIC 3135; volunteer-run free food cupboard, 'Give what you can. Take what you can use.'; open 24 hours a day, 7 days a week; footer '© 2026 Maroondah City Council', no update date; the page links a Facebook page, not opened). Coordinates: exact match for 27 ROSEDALE CRESCENT RINGWOOD EAST 3135 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-25; the page gives no coordinates. Re-read 2026-12-07: 'It provides a free food cupboard where people can donate surplus food or take what they need'",
       "url": "https://www.maroondah.vic.gov.au/Community-support-business/Community-Directory/Food-is-Free-Ringwood-East-1",
       "licence": "Maroondah City Council community directory entry (council page), rights not stated; facts only (name, address, hours). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-25"
+      "accessed": "2026-12-07"
     },
     {
       "id": "mas-thai-restaurant-sunbury-src",
@@ -2548,6 +2564,14 @@ export const placeData: PlaceData = {
       "url": "https://www.crispystation.com.au/",
       "licence": "Operator page, rights not stated; facts only (Crispy Station: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-02"
+    },
+    {
+      "id": "crispy-station-thomastown-menu-src",
+      "publisher": "Crispy Station",
+      "title": "Operator menu or ordering page (the venue's own site or white-label ordering page, not a delivery marketplace); dish names and prices as printed on the page. Read 2026-12-07; page undated",
+      "url": "https://www.crispystation.com.au/shop/",
+      "licence": "Operator page, rights not stated; facts only (Crispy Station: dish names and printed prices from its menu page)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "harvest-pizza-and-pasta-epping-src",
@@ -3704,10 +3728,10 @@ export const placeData: PlaceData = {
     {
       "id": "classic-curry-melbourne-src",
       "publisher": "Classic Curry",
-      "title": "Operator page (the venue's own website) (597 Elizabeth St, Melbourne VIC 3000; dishes named on the page: Paneer Pakora, Lamb Biryani, Mixed Vegetables). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 597 ELIZABETH STREET MELBOURNE 3000, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (597 Elizabeth St, Melbourne VIC 3000; dishes named on the page: Paneer Pakora, Lamb Biryani, Mixed Vegetables). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 597 ELIZABETH STREET MELBOURNE 3000, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://classiccurry.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Classic Curry: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Classic Curry: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "khaosan-lane-melbourne-src",
@@ -3736,10 +3760,10 @@ export const placeData: PlaceData = {
     {
       "id": "delhi-rocks-melbourne-src",
       "publisher": "Delhi Rocks",
-      "title": "Operator page (the venue's own website) (205 King St, Melbourne VIC 3000; dishes named on the page: Bread Pakora, Black Channa Masala, Afghani Chicken Curry). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 205 KING STREET MELBOURNE 3000, 22 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (205 King St, Melbourne VIC 3000; dishes named on the page: Bread Pakora, Black Channa Masala, Afghani Chicken Curry). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 205 KING STREET MELBOURNE 3000, 22 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.delhirocks.com.au/menu/",
-      "licence": "Operator page, rights not stated; facts only (Delhi Rocks: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Delhi Rocks: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "robomao-melbourne-src",
@@ -3800,26 +3824,26 @@ export const placeData: PlaceData = {
     {
       "id": "lunar-by-hikari-brunswick-src",
       "publisher": "Lunar by Hikari",
-      "title": "Operator page (the venue's own website) (458 Sydney Rd, Brunswick VIC 3056; dishes named on the page: chicken katsu sando, tofu salad, chicken katsu caesar salad). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3/458 SYDNEY ROAD BRUNSWICK 3056, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (458 Sydney Rd, Brunswick VIC 3056; dishes named on the page: chicken katsu sando, tofu salad, chicken katsu caesar salad). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3/458 SYDNEY ROAD BRUNSWICK 3056, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.lunarbyhikari.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Lunar by Hikari: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Lunar by Hikari: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "le-bon-ton-collingwood-src",
       "publisher": "Le Bon Ton",
-      "title": "Operator page (the venue's own website) (51 Gipps St, Collingwood VIC 3066; dishes named on the page: Cheesy Mac & Jalapeño Bites, Burnt Ends, Chicken Parma). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 47-51 GIPPS STREET COLLINGWOOD 3066, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (51 Gipps St, Collingwood VIC 3066; dishes named on the page: Cheesy Mac & Jalapeño Bites, Burnt Ends, Chicken Parma). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 47-51 GIPPS STREET COLLINGWOOD 3066, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.lebonton.com.au/eat-drink",
-      "licence": "Operator page, rights not stated; facts only (Le Bon Ton: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Le Bon Ton: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "mister-coppin-richmond-src",
       "publisher": "Mister Coppin",
-      "title": "Operator page (the venue's own website) (Unit 10/53 Coppin St, Richmond VIC 3121; dishes named on the page: Smoked Salmon Rosti Benedict, Steak Sandwich, Super Green). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 12/53 COPPIN STREET RICHMOND 3121, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (Unit 10/53 Coppin St, Richmond VIC 3121; dishes named on the page: Smoked Salmon Rosti Benedict, Steak Sandwich, Super Green). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 12/53 COPPIN STREET RICHMOND 3121, 14 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://mistercoppin.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Mister Coppin: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Mister Coppin: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "longrain-melbourne-melbourne-src",
@@ -3944,10 +3968,10 @@ export const placeData: PlaceData = {
     {
       "id": "tonda-italian-preston-src",
       "publisher": "Tonda Italian",
-      "title": "Operator page (the venue's own website) (445 Plenty Rd, Preston VIC 3072; dishes named on the page: Baby Calamari, Stuffed Gnocchi, Traditional Chicken Parmigiana). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 445 PLENTY ROAD PRESTON 3072, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (445 Plenty Rd, Preston VIC 3072; dishes named on the page: Baby Calamari, Stuffed Gnocchi, Traditional Chicken Parmigiana). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 445 PLENTY ROAD PRESTON 3072, 10 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://tondaitalian.com/dine-in-takeaway/",
-      "licence": "Operator page, rights not stated; facts only (Tonda Italian: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Tonda Italian: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "the-resistance-bar-and-burgers-hawthorn-src",
@@ -3976,18 +4000,18 @@ export const placeData: PlaceData = {
     {
       "id": "stables-provedore-cafe-doncaster-src",
       "publisher": "Stables Provedore Cafe",
-      "title": "Operator page (the venue's own website) (71 Stables Cct, Doncaster VIC 3108; dishes named on the page: Benedict Derby, Paddock Smash). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 71 STABLES CIRCUIT DONCASTER 3108, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (71 Stables Cct, Doncaster VIC 3108; dishes named on the page: Benedict Derby, Paddock Smash). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 71 STABLES CIRCUIT DONCASTER 3108, 4 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://stablesprovedorecafe.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Stables Provedore Cafe: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Stables Provedore Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "secret-grounds-cafe-doncaster-src",
       "publisher": "Secret Grounds Cafe",
-      "title": "Operator page (the venue's own website) (87 High St, Doncaster VIC 3108; dishes named on the page: Miso Mushrooms, Mediterranean Brekkie, Beef Burger). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 87 HIGH STREET DONCASTER 3108, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (87 High St, Doncaster VIC 3108; dishes named on the page: Miso Mushrooms, Mediterranean Brekkie, Beef Burger). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 87 HIGH STREET DONCASTER 3108, 13 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.secretgrounds.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Secret Grounds Cafe: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Secret Grounds Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "capitano-carlton-carlton-src",
@@ -4000,10 +4024,10 @@ export const placeData: PlaceData = {
     {
       "id": "the-pizza-maker-werribee-werribee-src",
       "publisher": "The Pizza Maker Werribee",
-      "title": "Operator page (the venue's own website with its ordering menu) (2/54 Synnot St, Werribee VIC 3030; dishes named on the page: Cheesy Garlic Bread, Herb & Garlic Pizza, Olive & Feta Pizza). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/54 SYNNOT STREET WERRIBEE 3030, 21 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website with its ordering menu) (2/54 Synnot St, Werribee VIC 3030; dishes named on the page: Cheesy Garlic Bread, Herb & Garlic Pizza, Olive & Feta Pizza). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/54 SYNNOT STREET WERRIBEE 3030, 21 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://orderonline.thepizzamaker.com.au/werribee/",
-      "licence": "Operator page, rights not stated; facts only (The Pizza Maker Werribee: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (The Pizza Maker Werribee: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "sri-dwaraka-camberwell-src",
@@ -4070,6 +4094,14 @@ export const placeData: PlaceData = {
       "accessed": "2026-12-02"
     },
     {
+      "id": "gipis-pizza-house-preston-menu-src",
+      "publisher": "Gipi's Pizza House",
+      "title": "Operator menu or ordering page (the venue's own site or white-label ordering page, not a delivery marketplace); dish names and prices as printed on the page. Read 2026-12-07; page undated",
+      "url": "https://www.gipispizza.com.au/menu",
+      "licence": "Operator page, rights not stated; facts only (Gipi's Pizza House: dish names and printed prices from its menu page)",
+      "accessed": "2026-12-07"
+    },
+    {
       "id": "kampot-kitchen-preston-src",
       "publisher": "Kampot Kitchen",
       "title": "Operator page (the venue's own website) (11 High St, Preston VIC 3072; dishes named on the page: Koh Ko Beef Stew, Tuk Tuk Wings, Lemon grass skewers). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 11 HIGH STREET PRESTON 3072, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
@@ -4080,10 +4112,10 @@ export const placeData: PlaceData = {
     {
       "id": "sylvesters-pizza-preston-src",
       "publisher": "Sylvester's Pizza",
-      "title": "Operator page (the venue's own website) (339 High St, Preston VIC 3072; dishes named on the page: Capricciosa, Americana, Hot Pizza). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 339 HIGH STREET PRESTON 3072, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (339 High St, Preston VIC 3072; dishes named on the page: Capricciosa, Americana, Hot Pizza). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 339 HIGH STREET PRESTON 3072, 8 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://sylvesterspizza.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Sylvester's Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Sylvester's Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "jackson-dodds-preston-src",
@@ -4104,10 +4136,10 @@ export const placeData: PlaceData = {
     {
       "id": "pizza-1b-craigieburn-src",
       "publisher": "Pizza 1b",
-      "title": "Operator page (the venue's own website) (1b/Shop 38 Craigieburn Rd, Craigieburn VIC 3064; dishes named on the page: Uncle Tony, Supreme, Seafood). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 38 CRAIGIEBURN ROAD CRAIGIEBURN 3064, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (1b/Shop 38 Craigieburn Rd, Craigieburn VIC 3064; dishes named on the page: Uncle Tony, Supreme, Seafood). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 38 CRAIGIEBURN ROAD CRAIGIEBURN 3064, 6 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://pizza1b.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Pizza 1b: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Pizza 1b: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "mama-wongs-kitchen-coburg-src",
@@ -4224,18 +4256,18 @@ export const placeData: PlaceData = {
     {
       "id": "harpley-pizza-werribee-src",
       "publisher": "Harpley Pizza",
-      "title": "Operator page (the venue's own website) (2 Bradfield St, Werribee VIC 3030; dishes named on the page: Pepperoni, Aussie, Margherita). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 9A/2 BRADFIELD STREET WERRIBEE 3030, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (2 Bradfield St, Werribee VIC 3030; dishes named on the page: Pepperoni, Aussie, Margherita). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 9A/2 BRADFIELD STREET WERRIBEE 3030, 2 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://harpleypizza.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Harpley Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Harpley Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "sottiles-pizza-werribee-src",
       "publisher": "Sottile's Pizza",
-      "title": "Operator page (the venue's own website) (12 Quarbing St, Werribee VIC 3030; dishes named on the page: Marinara, Mexicana). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 12 QUARBING STREET WERRIBEE 3030, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (12 Quarbing St, Werribee VIC 3030; dishes named on the page: Marinara, Mexicana). Read once on 2026-12-02, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 12 QUARBING STREET WERRIBEE 3030, 11 m from the candidate position, read 2026-12-02; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://sottilespizza.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Sottile's Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-02"
+      "licence": "Operator page, rights not stated; facts only (Sottile's Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "stuzzichino-restaurant-and-bar-carlton-src",
@@ -4352,18 +4384,18 @@ export const placeData: PlaceData = {
     {
       "id": "jukjut-footscray-src",
       "publisher": "JukJut",
-      "title": "Operator page (the venue's own website) (4 Droop St, Footscray VIC 3011; dishes named on the page: Chicken Ribs (5 pcs), Pad Thai, Caramelised Salmon Cubes). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 4 DROOP STREET FOOTSCRAY 3011, 3 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (4 Droop St, Footscray VIC 3011; dishes named on the page: Chicken Ribs (5 pcs), Pad Thai, Caramelised Salmon Cubes). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 4 DROOP STREET FOOTSCRAY 3011, 3 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://jukjut.com/menu",
-      "licence": "Operator page, rights not stated; facts only (JukJut: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (JukJut: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "amatrice-rooftop-restaurant-cremorne-src",
       "publisher": "Amatrice Rooftop Restaurant",
-      "title": "Operator page (the venue's own website) (Level 10/16 Stephenson St, Cremorne VIC 3121; dishes named on the page: Beef Tartare, Spaghettoni, Pork Cotoletta). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 301/16 STEPHENSON STREET CREMORNE 3121, 1 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (Level 10/16 Stephenson St, Cremorne VIC 3121; dishes named on the page: Beef Tartare, Spaghettoni, Pork Cotoletta). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 301/16 STEPHENSON STREET CREMORNE 3121, 1 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://amatrice.com.au/rooftop-menu",
-      "licence": "Operator page, rights not stated; facts only (Amatrice Rooftop Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Amatrice Rooftop Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "ms-parker-richmond-src",
@@ -4440,10 +4472,10 @@ export const placeData: PlaceData = {
     {
       "id": "pizza-queen-sunbury-sunbury-src",
       "publisher": "Pizza Queen Sunbury",
-      "title": "Operator page (the venue's own website) (12 Melba Ave, Sunbury VIC 3429; dishes named on the page: Margherita, Hawaiian, Pepperoni). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 12A MELBA AVENUE SUNBURY 3429, 14 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (12 Melba Ave, Sunbury VIC 3429; dishes named on the page: Margherita, Hawaiian, Pepperoni). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 12A MELBA AVENUE SUNBURY 3429, 14 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://pizzaqueen.com.au/sunbury/",
-      "licence": "Operator page, rights not stated; facts only (Pizza Queen Sunbury: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Pizza Queen Sunbury: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "future-future-richmond-src",
@@ -4464,18 +4496,18 @@ export const placeData: PlaceData = {
     {
       "id": "mishras-kitchen-yarraville-src",
       "publisher": "Mishra's Kitchen",
-      "title": "Operator page (the venue's own website) (18 Wembley Ave, Yarraville VIC 3013; dishes named on the page: Chicken Tikka Masala, Lamb Shank Curry, Chicken Biryani). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 18 WEMBLEY AVENUE YARRAVILLE 3013, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (18 Wembley Ave, Yarraville VIC 3013; dishes named on the page: Chicken Tikka Masala, Lamb Shank Curry, Chicken Biryani). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 18 WEMBLEY AVENUE YARRAVILLE 3013, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.mishraskitchen.com/menu",
-      "licence": "Operator page, rights not stated; facts only (Mishra's Kitchen: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Mishra's Kitchen: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "cirelli-and-co-brunswick-west-src",
       "publisher": "Cirelli & Co",
-      "title": "Operator page (the venue's own website) (454 Albion St, Brunswick West VIC 3055; dishes named on the page: La Ramata, Contadina). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 452-454 ALBION STREET BRUNSWICK WEST 3055, 5 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (454 Albion St, Brunswick West VIC 3055; dishes named on the page: La Ramata, Contadina). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 452-454 ALBION STREET BRUNSWICK WEST 3055, 5 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page (items marked 'starts at' are printed that way)",
       "url": "https://cirellico.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Cirelli & Co: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Cirelli & Co: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "cornershop-yarraville-yarraville-src",
@@ -4512,10 +4544,10 @@ export const placeData: PlaceData = {
     {
       "id": "smokin-joe-pizza-and-grill-patterson-lakes-patterson-lakes-src",
       "publisher": "Smokin Joe pizza and grill Patterson lakes",
-      "title": "Operator page (the venue's own website) (Harbour Plaza, 21 Thompson Rd, Patterson Lakes VIC 3197; dishes named on the page: New Yorker, Garden Salad). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 9/21 THOMPSON ROAD PATTERSON LAKES 3197, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (Harbour Plaza, 21 Thompson Rd, Patterson Lakes VIC 3197; dishes named on the page: New Yorker, Garden Salad). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 9/21 THOMPSON ROAD PATTERSON LAKES 3197, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://smokinjoespizza.com.au/pattersonlakes/",
-      "licence": "Operator page, rights not stated; facts only (Smokin Joe pizza and grill Patterson lakes: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Smokin Joe pizza and grill Patterson lakes: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "il-padrinos-pizza-and-pasta-st-albans-src",
@@ -4528,34 +4560,34 @@ export const placeData: PlaceData = {
     {
       "id": "smokin-joes-pizza-bundoora-src",
       "publisher": "Smokin Joe's Pizza",
-      "title": "Operator page (the venue's own website) (25-31 Plenty Rd, Bundoora VIC 3083; dishes named on the page: Pork Ribs Full Rack, New Yorker). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3/25-31 PLENTY ROAD BUNDOORA 3083, 37 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (25-31 Plenty Rd, Bundoora VIC 3083; dishes named on the page: Pork Ribs Full Rack, New Yorker). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3/25-31 PLENTY ROAD BUNDOORA 3083, 37 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://smokinjoespizza.com.au/bundoora/",
-      "licence": "Operator page, rights not stated; facts only (Smokin Joe's Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Smokin Joe's Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "smokin-joes-pizza-and-grill-st-helena-st-helena-src",
       "publisher": "Smokin' Joe's Pizza and Grill St Helena",
-      "title": "Operator page (the venue's own website) (1/214 Aqueduct Rd, St Helena VIC 3088; dishes named on the page: Napolitana). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 214A AQUEDUCT ROAD ST HELENA 3088, 40 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (1/214 Aqueduct Rd, St Helena VIC 3088; dishes named on the page: Napolitana). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 214A AQUEDUCT ROAD ST HELENA 3088, 40 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://smokinjoespizza.com.au/sthelena/",
-      "licence": "Operator page, rights not stated; facts only (Smokin' Joe's Pizza and Grill St Helena: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Smokin' Joe's Pizza and Grill St Helena: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "smokin-joes-pizza-and-grill-mernda-src",
       "publisher": "Smokin Joes Pizza and Grill",
-      "title": "Operator page (the venue's own website) (40 Breadalbane Ave, Mernda VIC 3754; dishes named on the page: New Yorker, Beef Meat Balls). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/40 BREADALBANE AVENUE MERNDA 3754, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (40 Breadalbane Ave, Mernda VIC 3754; dishes named on the page: New Yorker, Beef Meat Balls). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/40 BREADALBANE AVENUE MERNDA 3754, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://smokinjoespizza.com.au/mernda/",
-      "licence": "Operator page, rights not stated; facts only (Smokin Joes Pizza and Grill: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Smokin Joes Pizza and Grill: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "beaconsfield-pizza-and-pasta-beaconsfield-src",
       "publisher": "Beaconsfield Pizza and Pasta",
-      "title": "Operator page (the venue's own website) (4 Old Princes Hwy, Beaconsfield VIC 3807; dishes named on the page: Souvlaki Lamb, BBQ Chicken Wings, Margherita). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2/4 OLD PRINCES HIGHWAY BEACONSFIELD 3807, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (4 Old Princes Hwy, Beaconsfield VIC 3807; dishes named on the page: Souvlaki Lamb, BBQ Chicken Wings, Margherita). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2/4 OLD PRINCES HIGHWAY BEACONSFIELD 3807, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://beaconsfieldpizza.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Beaconsfield Pizza and Pasta: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Beaconsfield Pizza and Pasta: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "passchendaele-cafe-mount-evelyn-src",
@@ -4624,18 +4656,18 @@ export const placeData: PlaceData = {
     {
       "id": "pho-st-port-melbourne-src",
       "publisher": "Pho St",
-      "title": "Operator page (the venue's own website) (251 Bay St, Port Melbourne VIC 3207; dishes named on the page: Vietnamese Coleslaw, Stir-Fried Sizzling Seafood with Satay Sauce, Crispy Chicken with Red tomato rice). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 251 BAY STREET PORT MELBOURNE 3207, 10 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (251 Bay St, Port Melbourne VIC 3207; dishes named on the page: Vietnamese Coleslaw, Stir-Fried Sizzling Seafood with Satay Sauce, Crispy Chicken with Red tomato rice). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 251 BAY STREET PORT MELBOURNE 3207, 10 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page (the page writes A$)",
       "url": "https://order.ressto.co/pho-st",
-      "licence": "Operator page, rights not stated; facts only (Pho St: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Pho St: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "khalsa-sweets-and-snacks-epping-src",
       "publisher": "Khalsa Sweets And Snacks",
-      "title": "Operator page (the venue's own website) (3 Annalise Ave, Epping VIC 3076; dishes named on the page: Shahi Paneer, Daal Makhani, Channa Masala). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3 ANNALISE AVENUE EPPING 3076, 2 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (3 Annalise Ave, Epping VIC 3076; dishes named on the page: Shahi Paneer, Daal Makhani, Channa Masala). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 3 ANNALISE AVENUE EPPING 3076, 2 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://khalsarestaurant.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Khalsa Sweets And Snacks: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Khalsa Sweets And Snacks: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "fruscolino-pizzeria-richmond-src",
@@ -4656,10 +4688,10 @@ export const placeData: PlaceData = {
     {
       "id": "ermou-gyros-richmond-src",
       "publisher": "Ermou Gyros",
-      "title": "Operator page (the venue's own website) (77 Swan St, Richmond VIC 3121; dishes named on the page: Lamb Gyros). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 77 SWAN STREET RICHMOND 3121, 5 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (77 Swan St, Richmond VIC 3121; dishes named on the page: Lamb Gyros). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 77 SWAN STREET RICHMOND 3121, 5 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.ermougyros.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Ermou Gyros: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Ermou Gyros: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "sunbury-neighbourhood-house-community-lunch",
@@ -4680,10 +4712,10 @@ export const placeData: PlaceData = {
     {
       "id": "souvlaki-station-ringwood-src",
       "publisher": "Souvlaki Station",
-      "title": "Operator page (the venue's own website) (11 Heatherdale Rd, Ringwood VIC 3134; dishes named on the page: Kransky sausage, Quarter Chicken, Potato Cake). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 11 HEATHERDALE ROAD RINGWOOD 3134, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (11 Heatherdale Rd, Ringwood VIC 3134; dishes named on the page: Kransky sausage, Quarter Chicken, Potato Cake). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 11 HEATHERDALE ROAD RINGWOOD 3134, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://souvlakistation.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Souvlaki Station: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Souvlaki Station: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "elephant-corridor-glen-waverley-src",
@@ -4696,10 +4728,10 @@ export const placeData: PlaceData = {
     {
       "id": "mocha-jos-glen-waverley-src",
       "publisher": "Mocha Jo's",
-      "title": "Operator page (the venue's own website) (87 Kingsway, Glen Waverley VIC 3150; dishes named on the page: French Toast). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 87 KINGSWAY GLEN WAVERLEY 3150, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (87 Kingsway, Glen Waverley VIC 3150; dishes named on the page: French Toast). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 87 KINGSWAY GLEN WAVERLEY 3150, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.mochajos.com.au/food-1",
-      "licence": "Operator page, rights not stated; facts only (Mocha Jo's: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Mocha Jo's: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "royal-punjab-indian-restaurant-ringwood-src",
@@ -4734,6 +4766,14 @@ export const placeData: PlaceData = {
       "accessed": "2026-12-05"
     },
     {
+      "id": "reddy-roasts-carvery-pakenham-pakenham-menu-src",
+      "publisher": "Reddy Roasts Carvery Pakenham",
+      "title": "Operator menu or ordering page (the venue's own site or white-label ordering page, not a delivery marketplace); dish names and prices as printed on the page. Read 2026-12-07; page undated",
+      "url": "https://reddyroasts.com.au/menu/",
+      "licence": "Operator page, rights not stated; facts only (Reddy Roasts Carvery Pakenham: dish names and printed prices from its menu page)",
+      "accessed": "2026-12-07"
+    },
+    {
       "id": "endless-eggless-pakenham-src",
       "publisher": "Endless Eggless",
       "title": "Operator page (the venue's own website) (Shop 2/106 Henry Rd, Pakenham VIC 3810; dishes named on the page: Aloo Puri 2pc, Alfredo Pasta). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 5/106 HENRY ROAD PAKENHAM 3810, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
@@ -4744,42 +4784,42 @@ export const placeData: PlaceData = {
     {
       "id": "towerhill-thai-restaurant-and-cafe-frankston-src",
       "publisher": "Towerhill Thai Restaurant and Cafe",
-      "title": "Operator page (the venue's own website) (Unit 3, 5/7 Golf Links Rd, Frankston VIC 3199; dishes named on the page: Pork Wonton, Pla Neung Manao, Pad Pong Karee (Hot Plate)). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/5-7 GOLF LINKS ROAD FRANKSTON 3199, 20 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (Unit 3, 5/7 Golf Links Rd, Frankston VIC 3199; dishes named on the page: Pork Wonton, Pla Neung Manao, Pad Pong Karee (Hot Plate)). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/5-7 GOLF LINKS ROAD FRANKSTON 3199, 20 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://towerhillthai.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Towerhill Thai Restaurant and Cafe: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Towerhill Thai Restaurant and Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "ajays-pizzeria-melton-src",
       "publisher": "Ajays Pizzeria",
-      "title": "Operator page (the venue's own website) (66 Bakery Square, Melton VIC 3337; dishes named on the page: Capricciosa Pizza, Chicken Calzone). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 66 BAKERY SQUARE MELTON 3337, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (66 Bakery Square, Melton VIC 3337; dishes named on the page: Capricciosa Pizza, Chicken Calzone). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 66 BAKERY SQUARE MELTON 3337, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.ajayspizzeria.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Ajays Pizzeria: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Ajays Pizzeria: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "batman-pizza-sunbury-src",
       "publisher": "Batman Pizza",
-      "title": "Operator page (the venue's own website) (24 Batman Ave, Sunbury VIC 3429; dishes named on the page: Chorizo Pasta, Cannelloni, Capricciosa Pizza). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 24 BATMAN AVENUE SUNBURY 3429, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (24 Batman Ave, Sunbury VIC 3429; dishes named on the page: Chorizo Pasta, Cannelloni, Capricciosa Pizza). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 24 BATMAN AVENUE SUNBURY 3429, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://batmanpizza.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Batman Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Batman Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "cornerstone-cafeteria-pakenham-src",
       "publisher": "Cornerstone Cafeteria",
-      "title": "Operator page (the venue's own website) (2-4 Station St, Pakenham VIC 3810; dishes named on the page: Philly Cheese Steak, Pesto Chicken Primavera). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2-4 STATION STREET PAKENHAM 3810, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (2-4 Station St, Pakenham VIC 3810; dishes named on the page: Philly Cheese Steak, Pesto Chicken Primavera). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2-4 STATION STREET PAKENHAM 3810, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://cornerstonecafeteria.com.au/order-now",
-      "licence": "Operator page, rights not stated; facts only (Cornerstone Cafeteria: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Cornerstone Cafeteria: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "10hoff-southbank-src",
       "publisher": "10hoff",
-      "title": "Operator page (the venue's own website) (10 Hoff Blvd, Southbank VIC 3006; dishes named on the page: Ham Cheese Croissant, Egg/Bacon Ciabatta). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/10 HOFF BOULEVARD SOUTHBANK 3006, 39 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (10 Hoff Blvd, Southbank VIC 3006; dishes named on the page: Ham Cheese Croissant, Egg/Bacon Ciabatta). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/10 HOFF BOULEVARD SOUTHBANK 3006, 39 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.10hoffcafe.com.au/menus",
-      "licence": "Operator page, rights not stated; facts only (10hoff: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (10hoff: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "amiconi-restaurant-west-melbourne-src",
@@ -4800,10 +4840,10 @@ export const placeData: PlaceData = {
     {
       "id": "groovy-mama-fusion-cafe-docklands-src",
       "publisher": "Groovy Mama Fusion Cafe",
-      "title": "Operator page (the venue's own website) (869 Collins St, Docklands VIC 3008; dishes named on the page: Southern fried chicken burger, Cheese burger and chips, Lemon Pepper Calamari). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 869-883 COLLINS STREET DOCKLANDS 3008, 27 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (869 Collins St, Docklands VIC 3008; dishes named on the page: Southern fried chicken burger, Cheese burger and chips, Lemon Pepper Calamari). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 869-883 COLLINS STREET DOCKLANDS 3008, 27 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.groovymama.com.au/menu.php",
-      "licence": "Operator page, rights not stated; facts only (Groovy Mama Fusion Cafe: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Groovy Mama Fusion Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "tap831-docklands-src",
@@ -4832,18 +4872,18 @@ export const placeData: PlaceData = {
     {
       "id": "carosello-moonee-ponds-src",
       "publisher": "Carosello",
-      "title": "Operator page (the venue's own website) (22 Margaret St, Moonee Ponds VIC 3039; dishes named on the page: Calamari Fritti, Eye Fillet Steak). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 22 MARGARET STREET MOONEE PONDS 3039, 6 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (22 Margaret St, Moonee Ponds VIC 3039; dishes named on the page: Calamari Fritti, Eye Fillet Steak). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 22 MARGARET STREET MOONEE PONDS 3039, 6 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.carosello.com.au/menu/",
-      "licence": "Operator page, rights not stated; facts only (Carosello: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Carosello: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "corniche-restaurant-docklands-src",
       "publisher": "Corniche Restaurant",
-      "title": "Operator page (the venue's own website) (96 River Esplanade, Docklands VIC 3008; dishes named on the page: Grilled halloumi cheese). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 96 RIVER ESPLANADE DOCKLANDS 3008, 34 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (96 River Esplanade, Docklands VIC 3008; dishes named on the page: Grilled halloumi cheese). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 96 RIVER ESPLANADE DOCKLANDS 3008, 34 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://cornicherestaurant.com/food",
-      "licence": "Operator page, rights not stated; facts only (Corniche Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Corniche Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "andrews-centre-crisis-assistance-endeavour-hills",
@@ -4920,10 +4960,10 @@ export const placeData: PlaceData = {
     {
       "id": "rooster-bar-fairfield-src",
       "publisher": "Rooster Bar",
-      "title": "Operator page (the venue's own website) (128 Station St, Fairfield VIC 3078; dishes named on the page: Quarter Chicken, Breast Fillet + Chips + Salad). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 128 STATION STREET FAIRFIELD 3078, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (128 Station St, Fairfield VIC 3078; dishes named on the page: Quarter Chicken, Breast Fillet + Chips + Salad). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 128 STATION STREET FAIRFIELD 3078, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.roosterbar.com.au/menu-2-1",
-      "licence": "Operator page, rights not stated; facts only (Rooster Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Rooster Bar: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "kolachi-inn-glenroy-src",
@@ -4952,26 +4992,26 @@ export const placeData: PlaceData = {
     {
       "id": "fairfield-pizza-fairfield-src",
       "publisher": "Fairfield Pizza",
-      "title": "Operator page (the venue's own website) (218 Station St, Fairfield VIC 3078; dishes named on the page: Peri Peri Chicken Pizza, Vegetarian Pizza, Garlic Bread). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 218 STATION STREET FAIRFIELD 3078, 3 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (218 Station St, Fairfield VIC 3078; dishes named on the page: Peri Peri Chicken Pizza, Vegetarian Pizza, Garlic Bread). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 218 STATION STREET FAIRFIELD 3078, 3 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.fairfieldpizza.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Fairfield Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Fairfield Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "chicci-kew-src",
       "publisher": "Chicci",
-      "title": "Operator page (the venue's own website) (321 High St, Kew VIC 3101; dishes named on the page: Marinara Pizza, Ortolana Pizza, Penne Amatriciana). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/321 HIGH STREET KEW 3101, 3 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (321 High St, Kew VIC 3101; dishes named on the page: Marinara Pizza, Ortolana Pizza, Penne Amatriciana). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/321 HIGH STREET KEW 3101, 3 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://chicci.com.au/menu/",
-      "licence": "Operator page, rights not stated; facts only (Chicci: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Chicci: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "sushi-galore-heidelberg-src",
       "publisher": "Sushi Galore",
-      "title": "Operator page (the venue's own website) (178 Burgundy St, Heidelberg VIC 3084; dishes named on the page: Katsu Ramen, Yasai Udon, Beef Bento). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 178 BURGUNDY STREET HEIDELBERG 3084, 10 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (178 Burgundy St, Heidelberg VIC 3084; dishes named on the page: Katsu Ramen, Yasai Udon, Beef Bento). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 178 BURGUNDY STREET HEIDELBERG 3084, 10 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.sushigalore.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Sushi Galore: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Sushi Galore: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "sanni18-forest-hill-src",
@@ -4992,10 +5032,10 @@ export const placeData: PlaceData = {
     {
       "id": "chefs-hand-heidelberg-heights-src",
       "publisher": "CHEFS HAND",
-      "title": "Operator page (the venue's own website) (1 Francis St, Heidelberg Heights VIC 3081; dishes named on the page: Brekky Wrap, Chicken Avo Toastie, Chai Latte). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 FRANCIS STREET HEIDELBERG HEIGHTS 3081, 2 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (1 Francis St, Heidelberg Heights VIC 3081; dishes named on the page: Brekky Wrap, Chicken Avo Toastie, Chai Latte). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 FRANCIS STREET HEIDELBERG HEIGHTS 3081, 2 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://chefshand.com.au/menu/",
-      "licence": "Operator page, rights not stated; facts only (CHEFS HAND: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (CHEFS HAND: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "amor-mexico-blackburn-src",
@@ -5016,18 +5056,18 @@ export const placeData: PlaceData = {
     {
       "id": "kolonaki-athenian-street-food-malvern-src",
       "publisher": "Kolonaki Athenian Street Food",
-      "title": "Operator page (the venue's own website) (141 Wattletree Rd, Malvern VIC 3144; dishes named on the page: Chicken Gyros, Garlic Lamb, Chicken Kalamaki). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 141 WATTLETREE ROAD MALVERN 3144, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (141 Wattletree Rd, Malvern VIC 3144; dishes named on the page: Chicken Gyros, Garlic Lamb, Chicken Kalamaki). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 141 WATTLETREE ROAD MALVERN 3144, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.kolonaki.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Kolonaki Athenian Street Food: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Kolonaki Athenian Street Food: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "aashiana-indian-restaurant-balwyn-src",
       "publisher": "Aashiana Indian Restaurant",
-      "title": "Operator page (the venue's own website) (346 Belmore Rd, Balwyn VIC 3103; dishes named on the page: Onion Bhaji, Daal Tadka, Almond Chicken). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 8B/346 BELMORE ROAD BALWYN 3103, 9 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (346 Belmore Rd, Balwyn VIC 3103; dishes named on the page: Onion Bhaji, Daal Tadka, Almond Chicken). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 8B/346 BELMORE ROAD BALWYN 3103, 9 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://aashianaindian.com/menu",
-      "licence": "Operator page, rights not stated; facts only (Aashiana Indian Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Aashiana Indian Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "gallery-pizza-bar-and-shisha-lounge-south-yarra-src",
@@ -5040,26 +5080,26 @@ export const placeData: PlaceData = {
     {
       "id": "kambo-chinese-restaurant-forest-hill-src",
       "publisher": "Kambo Chinese Restaurant",
-      "title": "Operator page (the venue's own website) (1 Mahoneys Rd, Forest Hill VIC 3131; dishes named on the page: Sesame Prawn (2 Pcs), Diced Fillet Steak in Port Wine Sauce). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 MAHONEYS ROAD FOREST HILL 3131, 5 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (1 Mahoneys Rd, Forest Hill VIC 3131; dishes named on the page: Sesame Prawn (2 Pcs), Diced Fillet Steak in Port Wine Sauce). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 MAHONEYS ROAD FOREST HILL 3131, 5 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.kambochinese.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Kambo Chinese Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Kambo Chinese Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "pho-55-malvern-src",
       "publisher": "Pho 55",
-      "title": "Operator page (the venue's own website) (55 Glenferrie Rd, Malvern VIC 3144; dishes named on the page: Rice Noodle Soup with Chicken, Chicken Satay Skewer (2 skewers), Seafood Egg Noodles). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 55 GLENFERRIE ROAD MALVERN 3144, 12 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (55 Glenferrie Rd, Malvern VIC 3144; dishes named on the page: Rice Noodle Soup with Chicken, Chicken Satay Skewer (2 skewers), Seafood Egg Noodles). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 55 GLENFERRIE ROAD MALVERN 3144, 12 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.pho55.com.au/takeaway-menu",
-      "licence": "Operator page, rights not stated; facts only (Pho 55: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Pho 55: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "augellos-balwyn-ristorante-and-pizzeria-balwyn-src",
       "publisher": "Augello's Balwyn Ristorante and Pizzeria",
-      "title": "Operator page (the venue's own website) (200 Whitehorse Rd, Balwyn VIC 3103; dishes named on the page: Augellos Style Bruschetta, Duck Risotto). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/200 WHITEHORSE ROAD BALWYN 3103, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (200 Whitehorse Rd, Balwyn VIC 3103; dishes named on the page: Augellos Style Bruschetta, Duck Risotto). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/200 WHITEHORSE ROAD BALWYN 3103, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.augellosbalwyn.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Augello's Balwyn Ristorante and Pizzeria: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Augello's Balwyn Ristorante and Pizzeria: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "nicosia-turkish-restaurant-malvern-src",
@@ -5112,10 +5152,10 @@ export const placeData: PlaceData = {
     {
       "id": "pjs-mexican-kitchen-mitcham-mitcham-src",
       "publisher": "PJ's Mexican Kitchen Mitcham",
-      "title": "Operator page (the venue's own website) (697 Whitehorse Rd, Mitcham VIC 3132; dishes named on the page: Tres Tacos, Quesadilla Suprema, Beef Supremo). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 695-697 WHITEHORSE ROAD MITCHAM 3132, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (697 Whitehorse Rd, Mitcham VIC 3132; dishes named on the page: Tres Tacos, Quesadilla Suprema, Beef Supremo). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 695-697 WHITEHORSE ROAD MITCHAM 3132, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://pjsmexican.com.au/main-menu/",
-      "licence": "Operator page, rights not stated; facts only (PJ's Mexican Kitchen Mitcham: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (PJ's Mexican Kitchen Mitcham: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "via-fratelli-woodfired-pizza-restaurant-malvern-east-src",
@@ -5136,26 +5176,26 @@ export const placeData: PlaceData = {
     {
       "id": "falafel-omisi-caulfield-src",
       "publisher": "Falafel Omisi",
-      "title": "Operator page (the venue's own website) (359 Hawthorn Rd, Caulfield VIC 3162; dishes named on the page: Falafel & Chips, Falafel Plate, Malawach wrap). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 359 HAWTHORN ROAD CAULFIELD 3162, 10 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (359 Hawthorn Rd, Caulfield VIC 3162; dishes named on the page: Falafel & Chips, Falafel Plate, Malawach wrap). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 359 HAWTHORN ROAD CAULFIELD 3162, 10 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.falafelomisi.com.au/menus",
-      "licence": "Operator page, rights not stated; facts only (Falafel Omisi: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Falafel Omisi: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "orianna-sushi-cafe-murrumbeena-src",
       "publisher": "Orianna Sushi Cafe",
-      "title": "Operator page (the venue's own website) (115 Poath Rd, Murrumbeena VIC 3163; dishes named on the page: Pink Salt Edamame). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 115 POATH ROAD MURRUMBEENA 3163, 24 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (115 Poath Rd, Murrumbeena VIC 3163; dishes named on the page: Pink Salt Edamame). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 115 POATH ROAD MURRUMBEENA 3163, 24 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://oriannasushi.com/pages/menu",
-      "licence": "Operator page, rights not stated; facts only (Orianna Sushi Cafe: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Orianna Sushi Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "siam-village-thai-restaurant-mount-waverley-src",
       "publisher": "Siam Village Thai Restaurant",
-      "title": "Operator page (the venue's own website) (63 Centreway, Mount Waverley VIC 3149; dishes named on the page: Fish Cakes, Pad Lemon Grass). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 63 CENTREWAY MOUNT WAVERLEY 3149, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (63 Centreway, Mount Waverley VIC 3149; dishes named on the page: Fish Cakes, Pad Lemon Grass). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 63 CENTREWAY MOUNT WAVERLEY 3149, 8 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.siamvillage.com.au/menus-1",
-      "licence": "Operator page, rights not stated; facts only (Siam Village Thai Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Siam Village Thai Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "european-flavour-caulfield-src",
@@ -5168,10 +5208,10 @@ export const placeData: PlaceData = {
     {
       "id": "tamani-pizza-caulfield-south-src",
       "publisher": "Tamani Pizza",
-      "title": "Operator page (the venue's own website) (692 Glen Huntly Rd, Caulfield South VIC 3162; dishes named on the page: BBQ Meat Lovers, Tandoori Chicken). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 692 GLEN HUNTLY ROAD CAULFIELD SOUTH 3162, 1 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (692 Glen Huntly Rd, Caulfield South VIC 3162; dishes named on the page: BBQ Meat Lovers, Tandoori Chicken). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 692 GLEN HUNTLY ROAD CAULFIELD SOUTH 3162, 1 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://tamanipizza.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Tamani Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Tamani Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "8-monkeys-vietnamese-restaurant-carnegie-src",
@@ -5200,10 +5240,10 @@ export const placeData: PlaceData = {
     {
       "id": "hosaku-windsor-windsor-src",
       "publisher": "Hosaku Windsor",
-      "title": "Operator page (the venue's own website) (242 High St, Windsor VIC 3181; dishes named on the page: Wagyu Gyoza (6pcs), Crispy Salmon Roll (8pcs)). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 242-246 HIGH STREET WINDSOR 3181, 10 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (242 High St, Windsor VIC 3181; dishes named on the page: Wagyu Gyoza (6pcs), Crispy Salmon Roll (8pcs)). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 242-246 HIGH STREET WINDSOR 3181, 10 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.hosakuwindsor.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Hosaku Windsor: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Hosaku Windsor: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "steakaway-prahran-src",
@@ -5272,10 +5312,10 @@ export const placeData: PlaceData = {
     {
       "id": "redwood-gardens-chinese-restaurant-dingley-village-src",
       "publisher": "Redwood Gardens Chinese Restaurant",
-      "title": "Operator page (the venue's own website) (16 Garden Blvd, Dingley Village VIC 3172; dishes named on the page: Sambal Chicken, Beef black bean, Pork Omelette). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/12-16 GARDEN BOULEVARD DINGLEY VILLAGE 3172, 32 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (16 Garden Blvd, Dingley Village VIC 3172; dishes named on the page: Sambal Chicken, Beef black bean, Pork Omelette). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1/12-16 GARDEN BOULEVARD DINGLEY VILLAGE 3172, 32 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://redwoodgardens.com.au/takeaway-menu/",
-      "licence": "Operator page, rights not stated; facts only (Redwood Gardens Chinese Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Redwood Gardens Chinese Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "everest-eats-clayton-south-src",
@@ -5288,26 +5328,26 @@ export const placeData: PlaceData = {
     {
       "id": "pizza-jones-clayton-south-src",
       "publisher": "Pizza Jones",
-      "title": "Operator page (the venue's own website) (1 First St, Clayton South VIC 3169; dishes named on the page: Garlic and Cheese Pizza, Seafood Pizza). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 FIRST STREET CLAYTON SOUTH 3169, 23 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (1 First St, Clayton South VIC 3169; dishes named on the page: Garlic and Cheese Pizza, Seafood Pizza). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 FIRST STREET CLAYTON SOUTH 3169, 23 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://pizzajones.com.au/menu/",
-      "licence": "Operator page, rights not stated; facts only (Pizza Jones: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Pizza Jones: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "the-little-hungarian-restaurant-caulfield-south-src",
       "publisher": "The Little Hungarian Restaurant",
-      "title": "Operator page (the venue's own website) (708 Glen Huntly Rd, Caulfield South VIC 3162; dishes named on the page: Crumbed Mushrooms). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 704-708 GLEN HUNTLY ROAD CAULFIELD SOUTH 3162, 15 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (708 Glen Huntly Rd, Caulfield South VIC 3162; dishes named on the page: Crumbed Mushrooms). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 704-708 GLEN HUNTLY ROAD CAULFIELD SOUTH 3162, 15 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://littlehungarian.com.au/our-menu/",
-      "licence": "Operator page, rights not stated; facts only (The Little Hungarian Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (The Little Hungarian Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "hughesdale-pizza-and-pasta-hughesdale-src",
       "publisher": "Hughesdale Pizza & Pasta",
-      "title": "Operator page (the venue's own website) (70 Poath Rd, Hughesdale VIC 3166; dishes named on the page: Tortellini, Matriciana). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 70 POATH ROAD HUGHESDALE 3166, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (70 Poath Rd, Hughesdale VIC 3166; dishes named on the page: Tortellini, Matriciana). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 70 POATH ROAD HUGHESDALE 3166, 11 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://hughesdalepizza.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Hughesdale Pizza & Pasta: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Hughesdale Pizza & Pasta: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "roti-boti-hampton-src",
@@ -5320,18 +5360,18 @@ export const placeData: PlaceData = {
     {
       "id": "vivace-brighton-src",
       "publisher": "Vivace",
-      "title": "Operator page (the venue's own website) (317 Bay St, Brighton VIC 3186; dishes named on the page: Culurgiones, Shoestring fries). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 317 BAY STREET BRIGHTON 3186, 15 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (317 Bay St, Brighton VIC 3186; dishes named on the page: Culurgiones, Shoestring fries). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 317 BAY STREET BRIGHTON 3186, 15 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.vivace.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Vivace: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Vivace: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "drip-cafe-cheltenham-src",
       "publisher": "Drip Cafe",
-      "title": "Operator page (the venue's own website) (88 Chesterville Rd, Cheltenham VIC 3192; dishes named on the page: Baked Eggs). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 88 CHESTERVILLE ROAD CHELTENHAM 3192, 6 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (88 Chesterville Rd, Cheltenham VIC 3192; dishes named on the page: Baked Eggs). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 88 CHESTERVILLE ROAD CHELTENHAM 3192, 6 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.dripcafe.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Drip Cafe: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Drip Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "sun-wah-mordialloc-src",
@@ -5352,18 +5392,18 @@ export const placeData: PlaceData = {
     {
       "id": "marmaris-hampton-hampton-src",
       "publisher": "Marmaris Hampton",
-      "title": "Operator page (the venue's own website) (537 Hampton St, Hampton VIC 3188; dishes named on the page: HSP Chicken, Kebab Wraps). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 537 HAMPTON STREET HAMPTON 3188, 1 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (537 Hampton St, Hampton VIC 3188; dishes named on the page: HSP Chicken, Kebab Wraps). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 537 HAMPTON STREET HAMPTON 3188, 1 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://marmarishampton.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Marmaris Hampton: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Marmaris Hampton: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "peckish-cafe-cheltenham-cheltenham-src",
       "publisher": "Peckish Cafe Cheltenham",
-      "title": "Operator page (the venue's own website) (14 Station Rd, Cheltenham VIC 3192; dishes named on the page: Smashed Avocado, Corn Fritter Stack). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 14 STATION ROAD CHELTENHAM 3192, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (14 Station Rd, Cheltenham VIC 3192; dishes named on the page: Smashed Avocado, Corn Fritter Stack). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 14 STATION ROAD CHELTENHAM 3192, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.peckishcheltenham.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Peckish Cafe Cheltenham: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Peckish Cafe Cheltenham: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "bocconcinos-woodfired-pizzeria-parkdale-src",
@@ -5608,10 +5648,10 @@ export const placeData: PlaceData = {
     {
       "id": "island-burger-bar-cape-woolamai-src",
       "publisher": "Island Burger Bar",
-      "title": "Operator page (the venue's own website) (9 Vista Pl, Cape Woolamai VIC 3925; dishes named on the page: Classic, Island, American, Cajun, Surf, Woolamai, Kangaroo). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 9 VISTA PLACE CAPE WOOLAMAI 3925, 9 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (9 Vista Pl, Cape Woolamai VIC 3925; dishes named on the page: Classic, Island, American, Cajun, Surf, Woolamai, Kangaroo). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 9 VISTA PLACE CAPE WOOLAMAI 3925, 9 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.islandburgerbar.com/eat",
-      "licence": "Operator page, rights not stated; facts only (Island Burger Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Island Burger Bar: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "banksia-restaurant-caulfield-north-src",
@@ -5680,18 +5720,18 @@ export const placeData: PlaceData = {
     {
       "id": "luka-pizza-bar-leopold-src",
       "publisher": "Luka Pizza Bar",
-      "title": "Operator page (the venue's own website) (670 Bellarine Hwy, Leopold VIC 3224; dishes named on the page: Marinara, Peri Peri Chicken, Magnaspin, Satay Chicken, Lamb Souvlaki). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 670 BELLARINE HIGHWAY LEOPOLD 3224, 21 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (670 Bellarine Hwy, Leopold VIC 3224; dishes named on the page: Marinara, Peri Peri Chicken, Magnaspin, Satay Chicken, Lamb Souvlaki). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 670 BELLARINE HIGHWAY LEOPOLD 3224, 21 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://lukapizzabar.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Luka Pizza Bar: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Luka Pizza Bar: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "sassy-italian-restaurant-west-melbourne-src",
       "publisher": "Sassy Italian Restaurant",
-      "title": "Operator page (the venue's own website) (1 Dryburgh St, West Melbourne VIC 3003; dishes named on the page: Bircher Muesli, Banana Oat Porridge, Vanilla & Buttermilk Pancakes, Smashed Avocado On Toast, Mushrooms On Toast, Baked Eggs In The Hot Pan, Chilli Scrambled Eggs). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 DRYBURGH STREET WEST MELBOURNE 3003, 6 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (1 Dryburgh St, West Melbourne VIC 3003; dishes named on the page: Bircher Muesli, Banana Oat Porridge, Vanilla & Buttermilk Pancakes, Smashed Avocado On Toast, Mushrooms On Toast, Baked Eggs In The Hot Pan, Chilli Scrambled Eggs). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 1 DRYBURGH STREET WEST MELBOURNE 3003, 6 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://sassyitalianrestaurant.com.au/breakfast-menu/",
-      "licence": "Operator page, rights not stated; facts only (Sassy Italian Restaurant: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Sassy Italian Restaurant: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "spice-art-authentic-indian-restaurant-albert-park-src",
@@ -5720,10 +5760,10 @@ export const placeData: PlaceData = {
     {
       "id": "sliced-pizza-beaconsfield-src",
       "publisher": "Sliced Pizza",
-      "title": "Operator page (the venue's own website) (Shop 6/2 Beaconsfield-Emerald Rd, Beaconsfield VIC 3807; dishes named on the page: BBQ Pulled Pork, Lamb & Tzatziki, Truffle Sausage, The Boss's Slice, BBQ Beef Brisket, Peri Peri, Butter Chicken Pizza, Garlic Prawn). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2/2 BEACONSFIELD-EMERALD ROAD BEACONSFIELD 3807, 16 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (Shop 6/2 Beaconsfield-Emerald Rd, Beaconsfield VIC 3807; dishes named on the page: BBQ Pulled Pork, Lamb & Tzatziki, Truffle Sausage, The Boss's Slice, BBQ Beef Brisket, Peri Peri, Butter Chicken Pizza, Garlic Prawn). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 2/2 BEACONSFIELD-EMERALD ROAD BEACONSFIELD 3807, 16 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.slicedpizzeria.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Sliced Pizza: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Sliced Pizza: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "enoteca-boccaccio-balwyn-src",
@@ -5808,10 +5848,10 @@ export const placeData: PlaceData = {
     {
       "id": "smashbite-burger-house-flemington-src",
       "publisher": "Smashbite Burger House",
-      "title": "Operator page (the venue's own website) (336 Racecourse Rd, Flemington VIC 3031; dishes named on the page: Classic Cheeseburger, Delux Lot Double Burger, The Smokey with Bacon, The Spicy Lover, The Mac & Cheese, Swiss Shroom). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 336 RACECOURSE ROAD FLEMINGTON 3031, 2 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (336 Racecourse Rd, Flemington VIC 3031; dishes named on the page: Classic Cheeseburger, Delux Lot Double Burger, The Smokey with Bacon, The Spicy Lover, The Mac & Cheese, Swiss Shroom). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 336 RACECOURSE ROAD FLEMINGTON 3031, 2 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page (items marked 'starts at' are printed that way)",
       "url": "https://smashbite.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Smashbite Burger House: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Smashbite Burger House: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "ft-local-kitchen-and-bar-ferntree-gully-src",
@@ -5872,10 +5912,10 @@ export const placeData: PlaceData = {
     {
       "id": "tinker-northcote-northcote-src",
       "publisher": "Tinker Northcote",
-      "title": "Operator page (the venue's own website) (235 High St, Northcote VIC 3070; dishes named on the page: Eggs Your Way, Acai, Loaded Honeycomb Waffles, Salmon Bagel, Farmers Toast, Nduja Chilli Scramble). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 235 HIGH STREET NORTHCOTE 3070, 6 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (235 High St, Northcote VIC 3070; dishes named on the page: Eggs Your Way, Acai, Loaded Honeycomb Waffles, Salmon Bagel, Farmers Toast, Nduja Chilli Scramble). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 235 HIGH STREET NORTHCOTE 3070, 6 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://www.tinkernorthcote.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Tinker Northcote: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Tinker Northcote: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "gilberts-bentleigh-bentleigh-src",
@@ -5904,10 +5944,10 @@ export const placeData: PlaceData = {
     {
       "id": "tonic-and-grace-cafe-malvern-src",
       "publisher": "Tonic and Grace Cafe",
-      "title": "Operator page (the venue's own website) (63 Glenferrie Rd, Malvern VIC 3144; dishes named on the page: Love Your Gut Granola, The Reloaded Tradesman, Nyctophilia, Smash-A-Cado, Captain Gillenstalk, Tonic Burger, Harajuku Lover). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 63 GLENFERRIE ROAD MALVERN 3144, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (63 Glenferrie Rd, Malvern VIC 3144; dishes named on the page: Love Your Gut Granola, The Reloaded Tradesman, Nyctophilia, Smash-A-Cado, Captain Gillenstalk, Tonic Burger, Harajuku Lover). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 63 GLENFERRIE ROAD MALVERN 3144, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page (items marked 'starts at' are printed that way)",
       "url": "https://tonicandgrace.com.au/menu",
-      "licence": "Operator page, rights not stated; facts only (Tonic and Grace Cafe: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Tonic and Grace Cafe: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "cinnamon-club-cheltenham-src",
@@ -6024,10 +6064,10 @@ export const placeData: PlaceData = {
     {
       "id": "ormond-road-fish-and-chips-shop-east-geelong-src",
       "publisher": "Ormond Road Fish and Chips Shop",
-      "title": "Operator page (the venue's own website) (29 Ormond Rd, East Geelong VIC 3219; dishes named on the page: Grilled Chicken on Salad, Chicken Schnitzel, Butter Fish, King Prawns, Calamari Rings, Dim Sims). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 29 ORMOND ROAD EAST GEELONG 3219, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates",
+      "title": "Operator page (the venue's own website) (29 Ormond Rd, East Geelong VIC 3219; dishes named on the page: Grilled Chicken on Salad, Chicken Schnitzel, Butter Fish, King Prawns, Calamari Rings, Dim Sims). Read once on 2026-12-05, no aggregator, map, review or delivery-marketplace content; page undated (footer copyright year only, if any). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), match for 29 ORMOND ROAD EAST GEELONG 3219, 7 m from the candidate position, read 2026-12-05; the page itself gives no coordinates. Re-read 2026-12-07 for prices as printed on the page",
       "url": "https://ormondfishchips.com.au/",
-      "licence": "Operator page, rights not stated; facts only (Ormond Road Fish and Chips Shop: name, address, dish names). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "licence": "Operator page, rights not stated; facts only (Ormond Road Fish and Chips Shop: name, address, dish names, printed prices). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-07"
     },
     {
       "id": "tempo-kitchen-and-bar-geelong-src",
@@ -9834,12 +9874,30 @@ export const placeData: PlaceData = {
       "lng": 144.98785979243138,
       "address": "13 Gilbert Rd, Preston VIC 3072",
       "suburb": "Preston",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names fish, potato cakes and dim sims. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-23",
+      "note": "Sources undated: operator page only. Menu names fish, potato cakes and dim sims. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Flake",
+            "price": "$11.20"
+          },
+          {
+            "name": "Fish Burger",
+            "price": "$13.40"
+          },
+          {
+            "name": "Hamburger with the Lot",
+            "price": "$15.15"
+          }
+        ],
+        "sourceId": "gills-fish-and-chips-preston-menu-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "gills-fish-and-chips-preston-src",
       "verification": "primary"
     },
@@ -9957,11 +10015,29 @@ export const placeData: PlaceData = {
       "address": "201-203 Hampshire Rd, Sunshine, VIC",
       "suburb": "Sunshine",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names dim sims, fried rice and noodles. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-23",
+      "note": "Sources undated: operator page only. Menu names dim sims, fried rice and noodles. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Curried Chicken",
+            "price": "$19.00"
+          },
+          {
+            "name": "Lemon Chicken",
+            "price": "$22.00"
+          },
+          {
+            "name": "Mongolian Steak",
+            "price": "$22.00"
+          }
+        ],
+        "sourceId": "poons-restaurant-sunshine-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "poons-restaurant-sunshine-src",
       "verification": "primary"
     },
@@ -10005,11 +10081,29 @@ export const placeData: PlaceData = {
       "address": "24 Yarra Ave RESERVOIR VIC 3073",
       "suburb": "Reservoir",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names hot chips. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-23",
+      "note": "Sources undated: operator page only. Menu names hot chips. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Flake",
+            "price": "$11.40"
+          },
+          {
+            "name": "Chicken Fillet Burger",
+            "price": "$15.95"
+          },
+          {
+            "name": "Aussie Burger",
+            "price": "$15.95"
+          }
+        ],
+        "sourceId": "yarra-avenue-seafood-and-grill-reservoir-menu-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "yarra-avenue-seafood-and-grill-reservoir-src",
       "verification": "primary"
     },
@@ -10021,12 +10115,30 @@ export const placeData: PlaceData = {
       "lng": 145.02841261986367,
       "address": "Shop 3, Summerhill Shopping Center, 850 Plenty Rd., Reservoir VIC, 3073",
       "suburb": "Reservoir",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names pizza and kebab wraps. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-23",
+      "note": "Sources undated: operator page only. Menu names pizza and kebab wraps. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Classic Italian",
+            "price": "$11.49"
+          },
+          {
+            "name": "Pepperoni",
+            "price": "$11.49"
+          },
+          {
+            "name": "Chicken Kebab Wrap",
+            "price": "$11"
+          }
+        ],
+        "sourceId": "steffeys-pizza-and-kebab-reservoir-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "steffeys-pizza-and-kebab-reservoir-src",
       "verification": "primary"
     },
@@ -10428,11 +10540,29 @@ export const placeData: PlaceData = {
       "address": "1 Elonera Rd, Noble Park North VIC 3174",
       "suburb": "Noble Park North",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names whole fried chicken, half fried chicken, crispy wingettes and drumettes, a chicken and chips box, Korean dogs (Cheeky Cheesy Dog, Cheeky Sausage and Mozzarella Dog) and a kimchi burger. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-25",
+      "note": "Sources undated: operator page only. Menu names whole fried chicken, half fried chicken, crispy wingettes and drumettes, a chicken and chips box, Korean dogs (Cheeky Cheesy Dog, Cheeky Sausage and Mozzarella Dog) and a kimchi burger. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken and Chips Box",
+            "price": "$13.90"
+          },
+          {
+            "name": "Half Fried Chicken",
+            "price": "$23.90"
+          },
+          {
+            "name": "Korean Chicken Deal 1",
+            "price": "$21.00"
+          }
+        ],
+        "sourceId": "classic-korean-chicken-noble-park-north-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "classic-korean-chicken-noble-park-north-src",
       "verification": "primary"
     },
@@ -10751,12 +10881,26 @@ export const placeData: PlaceData = {
       "lng": 145.15723195237968,
       "address": "2/819-829 Princes Hwy, Springvale VIC 3171",
       "suburb": "Springvale",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names carbonara, capricciosa and large garlic bread roll. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-11-25",
+      "note": "Sources undated: operator page only. Menu names carbonara, capricciosa and large garlic bread roll. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Carbonara",
+            "price": "$15.50"
+          },
+          {
+            "name": "Capricciosa",
+            "price": "$13.00"
+          }
+        ],
+        "sourceId": "papa-joes-pizza-and-pasta-springvale-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "papa-joes-pizza-and-pasta-springvale-src",
       "verification": "primary"
     },
@@ -10948,12 +11092,12 @@ export const placeData: PlaceData = {
       "address": "27 Rosedale Crescent, Ringwood East VIC 3135",
       "suburb": "Ringwood East",
       "priceBand": "free",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
       "hours": "Open 24 hours a day, 7 days a week",
-      "note": "Cost not stated. The council's directory entry (copyright 2026, no update date) describes a volunteer-run free food cupboard where you can leave surplus food or take what you can use. No operator page was found, so check before you go.",
-      "checked": "2026-11-25",
+      "note": "The council's directory entry (copyright 2026, no update date) says it provides a free food cupboard where people can donate surplus food or take what they need. No operator page was found, so check before you go.",
+      "checked": "2026-12-07",
       "sourceId": "food-is-free-ringwood-east-src",
       "verification": "secondary"
     },
@@ -13340,12 +13484,30 @@ export const placeData: PlaceData = {
       "lng": 145.01357263911797,
       "address": "195 High St, Thomastown VIC 3074",
       "suburb": "Thomastown",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Seafood Pack, Magic Crispy, The Lot Burger, whole crispy fried chicken meal, Philly cheese steak. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Seafood Pack, Magic Crispy, The Lot Burger, whole crispy fried chicken meal, Philly cheese steak. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Flake (Gummy)",
+            "price": "$10.00"
+          },
+          {
+            "name": "Blue Grenadier",
+            "price": "$9.50"
+          },
+          {
+            "name": "Barramundi",
+            "price": "$10.00"
+          }
+        ],
+        "sourceId": "crispy-station-thomastown-menu-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "crispy-station-thomastown-src",
       "verification": "primary"
     },
@@ -17532,11 +17694,29 @@ export const placeData: PlaceData = {
       "address": "597 Elizabeth St, Melbourne VIC 3000",
       "suburb": "Melbourne",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Paneer Pakora, Lamb Biryani, Mixed Vegetables. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Paneer Pakora, Lamb Biryani, Mixed Vegetables. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Butter Chicken (280 mL)",
+            "price": "$9.99"
+          },
+          {
+            "name": "Chicken Hakka Noodles",
+            "price": "$16.00"
+          },
+          {
+            "name": "Lamb Biryani Large",
+            "price": "$18.00"
+          }
+        ],
+        "sourceId": "classic-curry-melbourne-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "classic-curry-melbourne-src",
       "verification": "primary"
     },
@@ -17600,11 +17780,29 @@ export const placeData: PlaceData = {
       "address": "205 King St, Melbourne VIC 3000",
       "suburb": "Melbourne",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Bread Pakora, Black Channa Masala, Afghani Chicken Curry. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Bread Pakora, Black Channa Masala, Afghani Chicken Curry. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Butter Chicken",
+            "price": "$20"
+          },
+          {
+            "name": "Goat Biryani",
+            "price": "$20"
+          },
+          {
+            "name": "Veg Biryani",
+            "price": "$15"
+          }
+        ],
+        "sourceId": "delhi-rocks-melbourne-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "delhi-rocks-melbourne-src",
       "verification": "primary"
     },
@@ -17736,11 +17934,29 @@ export const placeData: PlaceData = {
       "address": "458 Sydney Rd, Brunswick VIC 3056",
       "suburb": "Brunswick",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names chicken katsu sando, tofu salad, chicken katsu caesar salad. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names chicken katsu sando, tofu salad, chicken katsu caesar salad. Opening hours are not recorded here: check the venue before you go. Prices are printed to one decimal place on the page and written here to two.",
+      "prices": {
+        "items": [
+          {
+            "name": "chicken katsu sando",
+            "price": "$20.00"
+          },
+          {
+            "name": "pork chashu don",
+            "price": "$26.00"
+          },
+          {
+            "name": "chicken katsu curry",
+            "price": "$26.00"
+          }
+        ],
+        "sourceId": "lunar-by-hikari-brunswick-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "lunar-by-hikari-brunswick-src",
       "verification": "primary"
     },
@@ -17753,11 +17969,29 @@ export const placeData: PlaceData = {
       "address": "51 Gipps St, Collingwood VIC 3066",
       "suburb": "Collingwood",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Cheesy Mac & Jalapeño Bites, Burnt Ends, Chicken Parma. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Cheesy Mac & Jalapeño Bites, Burnt Ends, Chicken Parma. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Smoked Half Chicken",
+            "price": "$29"
+          },
+          {
+            "name": "Chicken Schnitzel",
+            "price": "$29"
+          },
+          {
+            "name": "Smoked Brisket",
+            "price": "$34"
+          }
+        ],
+        "sourceId": "le-bon-ton-collingwood-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "le-bon-ton-collingwood-src",
       "verification": "primary"
     },
@@ -17770,11 +18004,29 @@ export const placeData: PlaceData = {
       "address": "Unit 10/53 Coppin St, Richmond VIC 3121",
       "suburb": "Richmond",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Smoked Salmon Rosti Benedict, Steak Sandwich, Super Green. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Smoked Salmon Rosti Benedict, Steak Sandwich, Super Green. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Parma",
+            "price": "$25.00"
+          },
+          {
+            "name": "Chicken Schnitzel",
+            "price": "$23.00"
+          },
+          {
+            "name": "Lamb Rogan Josh",
+            "price": "$26.00"
+          }
+        ],
+        "sourceId": "mister-coppin-richmond-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "mister-coppin-richmond-src",
       "verification": "primary"
     },
@@ -18168,11 +18420,29 @@ export const placeData: PlaceData = {
       "address": "445 Plenty Rd, Preston VIC 3072",
       "suburb": "Preston",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Baby Calamari, Stuffed Gnocchi, Traditional Chicken Parmigiana. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Baby Calamari, Stuffed Gnocchi, Traditional Chicken Parmigiana. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita",
+            "price": "$24.00"
+          },
+          {
+            "name": "Pappardelle Carbonara",
+            "price": "$32.00"
+          },
+          {
+            "name": "Spaghettini Bolognese",
+            "price": "$32.00"
+          }
+        ],
+        "sourceId": "tonda-italian-preston-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "tonda-italian-preston-src",
       "verification": "primary"
     },
@@ -18236,11 +18506,29 @@ export const placeData: PlaceData = {
       "address": "71 Stables Cct, Doncaster VIC 3108",
       "suburb": "Doncaster",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Benedict Derby, Paddock Smash. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Benedict Derby, Paddock Smash. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Stablehand 汉堡",
+            "price": "$29.00"
+          },
+          {
+            "name": "海鲜意面",
+            "price": "$29.50"
+          },
+          {
+            "name": "肉酱意面",
+            "price": "$26.00"
+          }
+        ],
+        "sourceId": "stables-provedore-cafe-doncaster-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "stables-provedore-cafe-doncaster-src",
       "verification": "primary"
     },
@@ -18253,11 +18541,29 @@ export const placeData: PlaceData = {
       "address": "87 High St, Doncaster VIC 3108",
       "suburb": "Doncaster",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Miso Mushrooms, Mediterranean Brekkie, Beef Burger. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Miso Mushrooms, Mediterranean Brekkie, Beef Burger. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Beef Burger",
+            "price": "$28"
+          },
+          {
+            "name": "Barramundi",
+            "price": "$34"
+          },
+          {
+            "name": "Corn Fritter",
+            "price": "$27"
+          }
+        ],
+        "sourceId": "secret-grounds-cafe-doncaster-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "secret-grounds-cafe-doncaster-src",
       "verification": "primary"
     },
@@ -18287,11 +18593,29 @@ export const placeData: PlaceData = {
       "address": "2/54 Synnot St, Werribee VIC 3030",
       "suburb": "Werribee",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Cheesy Garlic Bread, Herb & Garlic Pizza, Olive & Feta Pizza. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Cheesy Garlic Bread, Herb & Garlic Pizza, Olive & Feta Pizza. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (Large)",
+            "price": "$16.90"
+          },
+          {
+            "name": "Americana (Large)",
+            "price": "$16.90"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$16.90"
+          }
+        ],
+        "sourceId": "the-pizza-maker-werribee-werribee-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "the-pizza-maker-werribee-werribee-src",
       "verification": "primary"
     },
@@ -18422,12 +18746,30 @@ export const placeData: PlaceData = {
       "lng": 145.00398880260923,
       "address": "511 High St, Preston VIC 3072",
       "suburb": "Preston",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Margarita Pizza, Capriciosa Pizza, Arancini. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Margarita Pizza, Capriciosa Pizza, Arancini. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margarita Pizza",
+            "price": "$12.10"
+          },
+          {
+            "name": "Capriciosa Pizza",
+            "price": "$14.15"
+          },
+          {
+            "name": "Hawaiian Pizza",
+            "price": "$14.15"
+          }
+        ],
+        "sourceId": "gipis-pizza-house-preston-menu-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "gipis-pizza-house-preston-src",
       "verification": "primary"
     },
@@ -18457,11 +18799,29 @@ export const placeData: PlaceData = {
       "address": "339 High St, Preston VIC 3072",
       "suburb": "Preston",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Capricciosa, Americana, Hot Pizza. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Capricciosa, Americana, Hot Pizza. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Americana (Large)",
+            "price": "$20"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$20"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$20"
+          }
+        ],
+        "sourceId": "sylvesters-pizza-preston-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "sylvesters-pizza-preston-src",
       "verification": "primary"
     },
@@ -18526,11 +18886,29 @@ export const placeData: PlaceData = {
       "address": "1b/Shop 38 Craigieburn Rd, Craigieburn VIC 3064",
       "suburb": "Craigieburn",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Uncle Tony, Supreme, Seafood. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Uncle Tony, Supreme, Seafood. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (Large)",
+            "price": "$19.50"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$19.50"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$19.50"
+          }
+        ],
+        "sourceId": "pizza-1b-craigieburn-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "pizza-1b-craigieburn-src",
       "verification": "primary"
     },
@@ -18781,11 +19159,29 @@ export const placeData: PlaceData = {
       "address": "2 Bradfield St, Werribee VIC 3030",
       "suburb": "Werribee",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Pepperoni, Aussie, Margherita. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Pepperoni, Aussie, Margherita. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (Large)",
+            "price": "$20"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$20"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$20"
+          }
+        ],
+        "sourceId": "harpley-pizza-werribee-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "harpley-pizza-werribee-src",
       "verification": "primary"
     },
@@ -18798,11 +19194,29 @@ export const placeData: PlaceData = {
       "address": "12 Quarbing St, Werribee VIC 3030",
       "suburb": "Werribee",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Marinara, Mexicana. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-02",
+      "note": "Sources undated: operator page only. Menu names Marinara, Mexicana. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (Large)",
+            "price": "$18.00"
+          },
+          {
+            "name": "Marinara (Large)",
+            "price": "$18.50"
+          },
+          {
+            "name": "Sottile's Special (Large)",
+            "price": "$18.90"
+          }
+        ],
+        "sourceId": "sottiles-pizza-werribee-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "sottiles-pizza-werribee-src",
       "verification": "primary"
     },
@@ -19058,11 +19472,29 @@ export const placeData: PlaceData = {
       "address": "4 Droop St, Footscray VIC 3011",
       "suburb": "Footscray",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Chicken Ribs (5 pcs), Pad Thai, Caramelised Salmon Cubes. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Chicken Ribs (5 pcs), Pad Thai, Caramelised Salmon Cubes. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Fried Rice",
+            "price": "$28"
+          },
+          {
+            "name": "Pad Thai",
+            "price": "$29"
+          },
+          {
+            "name": "Green Chicken Curry",
+            "price": "$29"
+          }
+        ],
+        "sourceId": "jukjut-footscray-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "jukjut-footscray-src",
       "verification": "primary"
     },
@@ -19075,11 +19507,29 @@ export const placeData: PlaceData = {
       "address": "Level 10/16 Stephenson St, Cremorne VIC 3121",
       "suburb": "Cremorne",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Beef Tartare, Spaghettoni, Pork Cotoletta. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Beef Tartare, Spaghettoni, Pork Cotoletta. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Cacio e Pepe",
+            "price": "$29"
+          },
+          {
+            "name": "Carbonara",
+            "price": "$33"
+          },
+          {
+            "name": "Zucchini Parmigiana",
+            "price": "$39"
+          }
+        ],
+        "sourceId": "amatrice-rooftop-restaurant-cremorne-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "amatrice-rooftop-restaurant-cremorne-src",
       "verification": "primary"
     },
@@ -19275,11 +19725,29 @@ export const placeData: PlaceData = {
       "address": "12 Melba Ave, Sunbury VIC 3429",
       "suburb": "Sunbury",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Margherita, Hawaiian, Pepperoni. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Margherita, Hawaiian, Pepperoni. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (Large)",
+            "price": "$17.50"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$17.50"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$17.50"
+          }
+        ],
+        "sourceId": "pizza-queen-sunbury-sunbury-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "pizza-queen-sunbury-sunbury-src",
       "verification": "primary"
     },
@@ -19326,11 +19794,29 @@ export const placeData: PlaceData = {
       "address": "18 Wembley Ave, Yarraville VIC 3013",
       "suburb": "Yarraville",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Chicken Tikka Masala, Lamb Shank Curry, Chicken Biryani. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Chicken Tikka Masala, Lamb Shank Curry, Chicken Biryani. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Butter Chicken",
+            "price": "$19.90"
+          },
+          {
+            "name": "Goan Fish",
+            "price": "$22.90"
+          },
+          {
+            "name": "Alu Gobi",
+            "price": "$17.50"
+          }
+        ],
+        "sourceId": "mishras-kitchen-yarraville-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "mishras-kitchen-yarraville-src",
       "verification": "primary"
     },
@@ -19343,11 +19829,29 @@ export const placeData: PlaceData = {
       "address": "454 Albion St, Brunswick West VIC 3055",
       "suburb": "Brunswick West",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names La Ramata, Contadina. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names La Ramata, Contadina. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (starts at)",
+            "price": "$25.00"
+          },
+          {
+            "name": "Spaghetti Carbonara (starts at)",
+            "price": "$25.00"
+          },
+          {
+            "name": "Capricciosa (starts at)",
+            "price": "$30.00"
+          }
+        ],
+        "sourceId": "cirelli-and-co-brunswick-west-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "cirelli-and-co-brunswick-west-src",
       "verification": "primary"
     },
@@ -19428,11 +19932,29 @@ export const placeData: PlaceData = {
       "address": "Harbour Plaza, 21 Thompson Rd, Patterson Lakes VIC 3197",
       "suburb": "Patterson Lakes",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names New Yorker, Garden Salad. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names New Yorker, Garden Salad. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Napolitana (Large)",
+            "price": "$17.90"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$17.90"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$17.90"
+          }
+        ],
+        "sourceId": "smokin-joe-pizza-and-grill-patterson-lakes-patterson-lakes-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "smokin-joe-pizza-and-grill-patterson-lakes-patterson-lakes-src",
       "verification": "primary"
     },
@@ -19462,11 +19984,29 @@ export const placeData: PlaceData = {
       "address": "25-31 Plenty Rd, Bundoora VIC 3083",
       "suburb": "Bundoora",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Pork Ribs Full Rack, New Yorker. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Pork Ribs Full Rack, New Yorker. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (Large)",
+            "price": "$16.90"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$16.90"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$16.90"
+          }
+        ],
+        "sourceId": "smokin-joes-pizza-bundoora-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "smokin-joes-pizza-bundoora-src",
       "verification": "primary"
     },
@@ -19479,11 +20019,29 @@ export const placeData: PlaceData = {
       "address": "1/214 Aqueduct Rd, St Helena VIC 3088",
       "suburb": "St Helena",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Napolitana. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Napolitana. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margarita (Large)",
+            "price": "$16.90"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$16.90"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$16.90"
+          }
+        ],
+        "sourceId": "smokin-joes-pizza-and-grill-st-helena-st-helena-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "smokin-joes-pizza-and-grill-st-helena-st-helena-src",
       "verification": "primary"
     },
@@ -19496,11 +20054,29 @@ export const placeData: PlaceData = {
       "address": "40 Breadalbane Ave, Mernda VIC 3754",
       "suburb": "Mernda",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names New Yorker, Beef Meat Balls. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names New Yorker, Beef Meat Balls. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Napolitana (Large)",
+            "price": "$17.90"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$17.90"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$17.90"
+          }
+        ],
+        "sourceId": "smokin-joes-pizza-and-grill-mernda-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "smokin-joes-pizza-and-grill-mernda-src",
       "verification": "primary"
     },
@@ -19513,11 +20089,29 @@ export const placeData: PlaceData = {
       "address": "4 Old Princes Hwy, Beaconsfield VIC 3807",
       "suburb": "Beaconsfield",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Souvlaki Lamb, BBQ Chicken Wings, Margherita. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Souvlaki Lamb, BBQ Chicken Wings, Margherita. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (Large)",
+            "price": "$18"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$18"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$18"
+          }
+        ],
+        "sourceId": "beaconsfield-pizza-and-pasta-beaconsfield-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "beaconsfield-pizza-and-pasta-beaconsfield-src",
       "verification": "primary"
     },
@@ -19666,11 +20260,29 @@ export const placeData: PlaceData = {
       "address": "251 Bay St, Port Melbourne VIC 3207",
       "suburb": "Port Melbourne",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Vietnamese Coleslaw, Stir-Fried Sizzling Seafood with Satay Sauce, Crispy Chicken with Red tomato rice. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Vietnamese Coleslaw, Stir-Fried Sizzling Seafood with Satay Sauce, Crispy Chicken with Red tomato rice. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Sliced Beef Pho",
+            "price": "$17.00"
+          },
+          {
+            "name": "CHICKEN PHO",
+            "price": "$17.00"
+          },
+          {
+            "name": "Brisket & Sliced Beef",
+            "price": "$18.00"
+          }
+        ],
+        "sourceId": "pho-st-port-melbourne-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "pho-st-port-melbourne-src",
       "verification": "primary"
     },
@@ -19683,11 +20295,29 @@ export const placeData: PlaceData = {
       "address": "3 Annalise Ave, Epping VIC 3076",
       "suburb": "Epping",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Shahi Paneer, Daal Makhani, Channa Masala. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Shahi Paneer, Daal Makhani, Channa Masala. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Shahi Paneer",
+            "price": "$17.00"
+          },
+          {
+            "name": "Palak Paneer",
+            "price": "$17.00"
+          },
+          {
+            "name": "Daal Makhani",
+            "price": "$16.00"
+          }
+        ],
+        "sourceId": "khalsa-sweets-and-snacks-epping-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "khalsa-sweets-and-snacks-epping-src",
       "verification": "primary"
     },
@@ -19734,11 +20364,29 @@ export const placeData: PlaceData = {
       "address": "77 Swan St, Richmond VIC 3121",
       "suburb": "Richmond",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Lamb Gyros. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Lamb Gyros. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Pork Gyros",
+            "price": "$18"
+          },
+          {
+            "name": "Chicken Gyros",
+            "price": "$18"
+          },
+          {
+            "name": "Lamb Gyros",
+            "price": "$19"
+          }
+        ],
+        "sourceId": "ermou-gyros-richmond-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "ermou-gyros-richmond-src",
       "verification": "primary"
     },
@@ -19795,11 +20443,29 @@ export const placeData: PlaceData = {
       "address": "11 Heatherdale Rd, Ringwood VIC 3134",
       "suburb": "Ringwood",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Kransky sausage, Quarter Chicken, Potato Cake. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Kransky sausage, Quarter Chicken, Potato Cake. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Traditional",
+            "price": "$18.00"
+          },
+          {
+            "name": "Island Hopper",
+            "price": "$18.00"
+          },
+          {
+            "name": "Falafel",
+            "price": "$15.00"
+          }
+        ],
+        "sourceId": "souvlaki-station-ringwood-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "souvlaki-station-ringwood-src",
       "verification": "primary"
     },
@@ -19829,11 +20495,29 @@ export const placeData: PlaceData = {
       "address": "87 Kingsway, Glen Waverley VIC 3150",
       "suburb": "Glen Waverley",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names French Toast. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names French Toast. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Eggs Beggs",
+            "price": "$26"
+          },
+          {
+            "name": "Pulled Lamb Benedict",
+            "price": "$28"
+          },
+          {
+            "name": "The MJ's Works",
+            "price": "$29"
+          }
+        ],
+        "sourceId": "mocha-jos-glen-waverley-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "mocha-jos-glen-waverley-src",
       "verification": "primary"
     },
@@ -19897,11 +20581,29 @@ export const placeData: PlaceData = {
       "address": "Shop 3/1280 Koo Wee Rup Rd, Pakenham VIC 3810",
       "suburb": "Pakenham",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Meat & Gravy Rolls. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Meat & Gravy Rolls. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Reddy Rolls",
+            "price": "$12.90"
+          },
+          {
+            "name": "Roast Meat ‘n’ Chips (Medium)",
+            "price": "$17.00"
+          },
+          {
+            "name": "Roast Dinner Pack (Medium)",
+            "price": "$21.90"
+          }
+        ],
+        "sourceId": "reddy-roasts-carvery-pakenham-pakenham-menu-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "reddy-roasts-carvery-pakenham-pakenham-src",
       "verification": "primary"
     },
@@ -19931,11 +20633,29 @@ export const placeData: PlaceData = {
       "address": "Unit 3, 5/7 Golf Links Rd, Frankston VIC 3199",
       "suburb": "Frankston",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Pork Wonton, Pla Neung Manao, Pad Pong Karee (Hot Plate). Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Pork Wonton, Pla Neung Manao, Pad Pong Karee (Hot Plate). Opening hours are not recorded here: check the venue before you go. Prices are printed to one decimal place on the page and written here to two.",
+      "prices": {
+        "items": [
+          {
+            "name": "Fish Fillet Pepper & Garlic",
+            "price": "$24.90"
+          },
+          {
+            "name": "Massaman Slow-Cooked",
+            "price": "$26.90"
+          },
+          {
+            "name": "Red Duck",
+            "price": "$25.90"
+          }
+        ],
+        "sourceId": "towerhill-thai-restaurant-and-cafe-frankston-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "towerhill-thai-restaurant-and-cafe-frankston-src",
       "verification": "primary"
     },
@@ -19948,11 +20668,29 @@ export const placeData: PlaceData = {
       "address": "66 Bakery Square, Melton VIC 3337",
       "suburb": "Melton",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Capricciosa Pizza, Chicken Calzone. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Capricciosa Pizza, Chicken Calzone. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita Pizza",
+            "price": "$17.30"
+          },
+          {
+            "name": "Hawaiian Pizza",
+            "price": "$17.30"
+          },
+          {
+            "name": "Meatlovers Pizza",
+            "price": "$17.30"
+          }
+        ],
+        "sourceId": "ajays-pizzeria-melton-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "ajays-pizzeria-melton-src",
       "verification": "primary"
     },
@@ -19964,12 +20702,30 @@ export const placeData: PlaceData = {
       "lng": 144.71449388244426,
       "address": "24 Batman Ave, Sunbury VIC 3429",
       "suburb": "Sunbury",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Chorizo Pasta, Cannelloni, Capricciosa Pizza. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Chorizo Pasta, Cannelloni, Capricciosa Pizza. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita Pizza",
+            "price": "$13.20"
+          },
+          {
+            "name": "Hawaiian Pizza",
+            "price": "$13.20"
+          },
+          {
+            "name": "Meat Lovers Pizza",
+            "price": "$13.20"
+          }
+        ],
+        "sourceId": "batman-pizza-sunbury-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "batman-pizza-sunbury-src",
       "verification": "primary"
     },
@@ -19982,11 +20738,29 @@ export const placeData: PlaceData = {
       "address": "2-4 Station St, Pakenham VIC 3810",
       "suburb": "Pakenham",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Philly Cheese Steak, Pesto Chicken Primavera. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Philly Cheese Steak, Pesto Chicken Primavera. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Golden Schnitzel Burger",
+            "price": "$25.90"
+          },
+          {
+            "name": "Cheese Burger Royale",
+            "price": "$26.90"
+          },
+          {
+            "name": "Spicy Prawn Fettuccini",
+            "price": "$31.90"
+          }
+        ],
+        "sourceId": "cornerstone-cafeteria-pakenham-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "cornerstone-cafeteria-pakenham-src",
       "verification": "primary"
     },
@@ -19998,12 +20772,30 @@ export const placeData: PlaceData = {
       "lng": 144.96383830633806,
       "address": "10 Hoff Blvd, Southbank VIC 3006",
       "suburb": "Southbank",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Ham Cheese Croissant, Egg/Bacon Ciabatta. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Ham Cheese Croissant, Egg/Bacon Ciabatta. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Egg/Bacon Burger roll",
+            "price": "$13"
+          },
+          {
+            "name": "Pulled Pork Burger Brioche",
+            "price": "$14"
+          },
+          {
+            "name": "10 Hoff Big Breakkie",
+            "price": "$18"
+          }
+        ],
+        "sourceId": "10hoff-southbank-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "10hoff-southbank-src",
       "verification": "primary"
     },
@@ -20050,11 +20842,29 @@ export const placeData: PlaceData = {
       "address": "869 Collins St, Docklands VIC 3008",
       "suburb": "Docklands",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Southern fried chicken burger, Cheese burger and chips, Lemon Pepper Calamari. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Southern fried chicken burger, Cheese burger and chips, Lemon Pepper Calamari. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "B.L.A.T",
+            "price": "$18"
+          },
+          {
+            "name": "Smashed AVO",
+            "price": "$21"
+          },
+          {
+            "name": "Big Breaky",
+            "price": "$23"
+          }
+        ],
+        "sourceId": "groovy-mama-fusion-cafe-docklands-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "groovy-mama-fusion-cafe-docklands-src",
       "verification": "primary"
     },
@@ -20118,11 +20928,29 @@ export const placeData: PlaceData = {
       "address": "22 Margaret St, Moonee Ponds VIC 3039",
       "suburb": "Moonee Ponds",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Calamari Fritti, Eye Fillet Steak. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Calamari Fritti, Eye Fillet Steak. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Pappardelle Lamb Ragu",
+            "price": "$36.00"
+          },
+          {
+            "name": "Rigatoni Carbonara",
+            "price": "$34.00"
+          },
+          {
+            "name": "100 Layer Lasagna",
+            "price": "$34.00"
+          }
+        ],
+        "sourceId": "carosello-moonee-ponds-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "carosello-moonee-ponds-src",
       "verification": "primary"
     },
@@ -20135,11 +20963,29 @@ export const placeData: PlaceData = {
       "address": "96 River Esplanade, Docklands VIC 3008",
       "suburb": "Docklands",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Grilled halloumi cheese. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Grilled halloumi cheese. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Shawarma",
+            "price": "$34"
+          },
+          {
+            "name": "Kafta Meshwi",
+            "price": "$34"
+          },
+          {
+            "name": "Shish Tawook",
+            "price": "$37"
+          }
+        ],
+        "sourceId": "corniche-restaurant-docklands-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "corniche-restaurant-docklands-src",
       "verification": "primary"
     },
@@ -20336,11 +21182,29 @@ export const placeData: PlaceData = {
       "address": "128 Station St, Fairfield VIC 3078",
       "suburb": "Fairfield",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Quarter Chicken, Breast Fillet + Chips + Salad. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Quarter Chicken, Breast Fillet + Chips + Salad. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken & Chips (Qtr)",
+            "price": "$12.50"
+          },
+          {
+            "name": "Chicken & Chips (Half)",
+            "price": "$15.90"
+          },
+          {
+            "name": "Chicken, Chips & Salad (Qtr)",
+            "price": "$15.50"
+          }
+        ],
+        "sourceId": "rooster-bar-fairfield-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "rooster-bar-fairfield-src",
       "verification": "primary"
     },
@@ -20403,12 +21267,30 @@ export const placeData: PlaceData = {
       "lng": 145.01914929506182,
       "address": "218 Station St, Fairfield VIC 3078",
       "suburb": "Fairfield",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Peri Peri Chicken Pizza, Vegetarian Pizza, Garlic Bread. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Peri Peri Chicken Pizza, Vegetarian Pizza, Garlic Bread. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita Pizza",
+            "price": "$13.95"
+          },
+          {
+            "name": "Capricciosa Pizza",
+            "price": "$13.95"
+          },
+          {
+            "name": "Hawiian Pizza",
+            "price": "$13.95"
+          }
+        ],
+        "sourceId": "fairfield-pizza-fairfield-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "fairfield-pizza-fairfield-src",
       "verification": "primary"
     },
@@ -20421,11 +21303,29 @@ export const placeData: PlaceData = {
       "address": "321 High St, Kew VIC 3101",
       "suburb": "Kew",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Marinara Pizza, Ortolana Pizza, Penne Amatriciana. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Marinara Pizza, Ortolana Pizza, Penne Amatriciana. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Pappardelle Bolognese",
+            "price": "$28.00"
+          },
+          {
+            "name": "Home-Made Lasagna",
+            "price": "$30.00"
+          },
+          {
+            "name": "Pappardelle Carbonara",
+            "price": "$32.00"
+          }
+        ],
+        "sourceId": "chicci-kew-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "chicci-kew-src",
       "verification": "primary"
     },
@@ -20438,11 +21338,29 @@ export const placeData: PlaceData = {
       "address": "178 Burgundy St, Heidelberg VIC 3084",
       "suburb": "Heidelberg",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Katsu Ramen, Yasai Udon, Beef Bento. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Katsu Ramen, Yasai Udon, Beef Bento. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Teriyaki Chicken/Beef Don",
+            "price": "$21.05"
+          },
+          {
+            "name": "Curry Katsu Don",
+            "price": "$21.05"
+          },
+          {
+            "name": "Chicken Bento",
+            "price": "$27.75"
+          }
+        ],
+        "sourceId": "sushi-galore-heidelberg-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "sushi-galore-heidelberg-src",
       "verification": "primary"
     },
@@ -20489,11 +21407,29 @@ export const placeData: PlaceData = {
       "address": "1 Francis St, Heidelberg Heights VIC 3081",
       "suburb": "Heidelberg Heights",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Brekky Wrap, Chicken Avo Toastie, Chai Latte. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Brekky Wrap, Chicken Avo Toastie, Chai Latte. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Big Brekky",
+            "price": "$25.00"
+          },
+          {
+            "name": "Omelette",
+            "price": "$21.50"
+          },
+          {
+            "name": "Smashed Avo",
+            "price": "$21.50"
+          }
+        ],
+        "sourceId": "chefs-hand-heidelberg-heights-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "chefs-hand-heidelberg-heights-src",
       "verification": "primary"
     },
@@ -20550,11 +21486,29 @@ export const placeData: PlaceData = {
       "address": "141 Wattletree Rd, Malvern VIC 3144",
       "suburb": "Malvern",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Chicken Gyros, Garlic Lamb, Chicken Kalamaki. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Chicken Gyros, Garlic Lamb, Chicken Kalamaki. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Gyros",
+            "price": "$17.50"
+          },
+          {
+            "name": "Lamb / Mixed Gyros",
+            "price": "$18"
+          },
+          {
+            "name": "Pork Kalamaki",
+            "price": "$18.50"
+          }
+        ],
+        "sourceId": "kolonaki-athenian-street-food-malvern-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "kolonaki-athenian-street-food-malvern-src",
       "verification": "primary"
     },
@@ -20567,11 +21521,25 @@ export const placeData: PlaceData = {
       "address": "346 Belmore Rd, Balwyn VIC 3103",
       "suburb": "Balwyn",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Onion Bhaji, Daal Tadka, Almond Chicken. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Onion Bhaji, Daal Tadka, Almond Chicken. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Biryani",
+            "price": "$21.99"
+          },
+          {
+            "name": "Lamb Biryani",
+            "price": "$23.99"
+          }
+        ],
+        "sourceId": "aashiana-indian-restaurant-balwyn-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "aashiana-indian-restaurant-balwyn-src",
       "verification": "primary"
     },
@@ -20601,11 +21569,29 @@ export const placeData: PlaceData = {
       "address": "1 Mahoneys Rd, Forest Hill VIC 3131",
       "suburb": "Forest Hill",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Sesame Prawn (2 Pcs), Diced Fillet Steak in Port Wine Sauce. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Sesame Prawn (2 Pcs), Diced Fillet Steak in Port Wine Sauce. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Special Fried Rice",
+            "price": "$14.05"
+          },
+          {
+            "name": "Lemon Chicken",
+            "price": "$23.15"
+          },
+          {
+            "name": "Sweet and Sour Pork",
+            "price": "$25.20"
+          }
+        ],
+        "sourceId": "kambo-chinese-restaurant-forest-hill-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "kambo-chinese-restaurant-forest-hill-src",
       "verification": "primary"
     },
@@ -20618,11 +21604,29 @@ export const placeData: PlaceData = {
       "address": "55 Glenferrie Rd, Malvern VIC 3144",
       "suburb": "Malvern",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Rice Noodle Soup with Chicken, Chicken Satay Skewer (2 skewers), Seafood Egg Noodles. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Rice Noodle Soup with Chicken, Chicken Satay Skewer (2 skewers), Seafood Egg Noodles. Opening hours are not recorded here: check the venue before you go. Prices are printed to one decimal place on the page and written here to two.",
+      "prices": {
+        "items": [
+          {
+            "name": "Sliced Beef",
+            "price": "$20.00"
+          },
+          {
+            "name": "Sliced Beef & Beef Tendon",
+            "price": "$20.50"
+          },
+          {
+            "name": "Sliced Beef & Beef Brisket",
+            "price": "$20.50"
+          }
+        ],
+        "sourceId": "pho-55-malvern-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "pho-55-malvern-src",
       "verification": "primary"
     },
@@ -20635,11 +21639,29 @@ export const placeData: PlaceData = {
       "address": "200 Whitehorse Rd, Balwyn VIC 3103",
       "suburb": "Balwyn",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Augellos Style Bruschetta, Duck Risotto. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Augellos Style Bruschetta, Duck Risotto. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Carbonara",
+            "price": "$28"
+          },
+          {
+            "name": "Bolognese",
+            "price": "$28"
+          },
+          {
+            "name": "Lasagne",
+            "price": "$29"
+          }
+        ],
+        "sourceId": "augellos-balwyn-ristorante-and-pizzeria-balwyn-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "augellos-balwyn-ristorante-and-pizzeria-balwyn-src",
       "verification": "primary"
     },
@@ -20754,11 +21776,25 @@ export const placeData: PlaceData = {
       "address": "697 Whitehorse Rd, Mitcham VIC 3132",
       "suburb": "Mitcham",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Tres Tacos, Quesadilla Suprema, Beef Supremo. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Tres Tacos, Quesadilla Suprema, Beef Supremo. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Fajitas (Beef or Chicken)",
+            "price": "$35.00"
+          },
+          {
+            "name": "Fajita Salad (Chicken)",
+            "price": "$32.00"
+          }
+        ],
+        "sourceId": "pjs-mexican-kitchen-mitcham-mitcham-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "pjs-mexican-kitchen-mitcham-mitcham-src",
       "verification": "primary"
     },
@@ -20805,11 +21841,29 @@ export const placeData: PlaceData = {
       "address": "359 Hawthorn Rd, Caulfield VIC 3162",
       "suburb": "Caulfield",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Falafel & Chips, Falafel Plate, Malawach wrap. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Falafel & Chips, Falafel Plate, Malawach wrap. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Falafel Pocket",
+            "price": "$15"
+          },
+          {
+            "name": "Falafel & Chips",
+            "price": "$20"
+          },
+          {
+            "name": "Falafel, Chips & drink",
+            "price": "$22"
+          }
+        ],
+        "sourceId": "falafel-omisi-caulfield-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "falafel-omisi-caulfield-src",
       "verification": "primary"
     },
@@ -20822,11 +21876,25 @@ export const placeData: PlaceData = {
       "address": "115 Poath Rd, Murrumbeena VIC 3163",
       "suburb": "Murrumbeena",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Pink Salt Edamame. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Pink Salt Edamame. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "The Original Gyudon",
+            "price": "$23"
+          },
+          {
+            "name": "Tori Teriyaki Don",
+            "price": "$23"
+          }
+        ],
+        "sourceId": "orianna-sushi-cafe-murrumbeena-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "orianna-sushi-cafe-murrumbeena-src",
       "verification": "primary"
     },
@@ -20839,11 +21907,25 @@ export const placeData: PlaceData = {
       "address": "63 Centreway, Mount Waverley VIC 3149",
       "suburb": "Mount Waverley",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Fish Cakes, Pad Lemon Grass. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Fish Cakes, Pad Lemon Grass. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Panang Curry (Chicken)",
+            "price": "$17.50"
+          },
+          {
+            "name": "Red Duck Curry",
+            "price": "$21"
+          }
+        ],
+        "sourceId": "siam-village-thai-restaurant-mount-waverley-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "siam-village-thai-restaurant-mount-waverley-src",
       "verification": "primary"
     },
@@ -20873,11 +21955,29 @@ export const placeData: PlaceData = {
       "address": "692 Glen Huntly Rd, Caulfield South VIC 3162",
       "suburb": "Caulfield South",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names BBQ Meat Lovers, Tandoori Chicken. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names BBQ Meat Lovers, Tandoori Chicken. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita Pizza (Large)",
+            "price": "$20.50"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$20.50"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$20.50"
+          }
+        ],
+        "sourceId": "tamani-pizza-caulfield-south-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "tamani-pizza-caulfield-south-src",
       "verification": "primary"
     },
@@ -20940,12 +22040,30 @@ export const placeData: PlaceData = {
       "lng": 144.99595461655946,
       "address": "242 High St, Windsor VIC 3181",
       "suburb": "Windsor",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "pricier",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Wagyu Gyoza (6pcs), Crispy Salmon Roll (8pcs). Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Wagyu Gyoza (6pcs), Crispy Salmon Roll (8pcs). Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Striploin Wagyu Steak (180g)",
+            "price": "$48"
+          },
+          {
+            "name": "Yuzu black cod (120g)",
+            "price": "$46"
+          },
+          {
+            "name": "Truffle fried rice",
+            "price": "$32"
+          }
+        ],
+        "sourceId": "hosaku-windsor-windsor-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "hosaku-windsor-windsor-src",
       "verification": "primary"
     },
@@ -21094,11 +22212,29 @@ export const placeData: PlaceData = {
       "address": "16 Garden Blvd, Dingley Village VIC 3172",
       "suburb": "Dingley Village",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Sambal Chicken, Beef black bean, Pork Omelette. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Sambal Chicken, Beef black bean, Pork Omelette. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Lemon Chicken",
+            "price": "$22.00"
+          },
+          {
+            "name": "Honey Chicken",
+            "price": "$22.00"
+          },
+          {
+            "name": "Pork Omelette",
+            "price": "$22.00"
+          }
+        ],
+        "sourceId": "redwood-gardens-chinese-restaurant-dingley-village-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "redwood-gardens-chinese-restaurant-dingley-village-src",
       "verification": "primary"
     },
@@ -21127,12 +22263,30 @@ export const placeData: PlaceData = {
       "lng": 145.13542089680712,
       "address": "1 First St, Clayton South VIC 3169",
       "suburb": "Clayton South",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Garlic and Cheese Pizza, Seafood Pizza. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Garlic and Cheese Pizza, Seafood Pizza. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margherita (Large)",
+            "price": "$15.00"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$15.00"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$15.00"
+          }
+        ],
+        "sourceId": "pizza-jones-clayton-south-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "pizza-jones-clayton-south-src",
       "verification": "primary"
     },
@@ -21145,11 +22299,29 @@ export const placeData: PlaceData = {
       "address": "708 Glen Huntly Rd, Caulfield South VIC 3162",
       "suburb": "Caulfield South",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Crumbed Mushrooms. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Crumbed Mushrooms. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Chicken Schnitzel",
+            "price": "$32"
+          },
+          {
+            "name": "Chicken Paprikash",
+            "price": "$32"
+          },
+          {
+            "name": "Hungarian Goulash",
+            "price": "$36"
+          }
+        ],
+        "sourceId": "the-little-hungarian-restaurant-caulfield-south-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "the-little-hungarian-restaurant-caulfield-south-src",
       "verification": "primary"
     },
@@ -21162,11 +22334,29 @@ export const placeData: PlaceData = {
       "address": "70 Poath Rd, Hughesdale VIC 3166",
       "suburb": "Hughesdale",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Tortellini, Matriciana. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Tortellini, Matriciana. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Americana (Large)",
+            "price": "$25"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$25"
+          },
+          {
+            "name": "Capricciosa (Large)",
+            "price": "$25"
+          }
+        ],
+        "sourceId": "hughesdale-pizza-and-pasta-hughesdale-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "hughesdale-pizza-and-pasta-hughesdale-src",
       "verification": "primary"
     },
@@ -21195,12 +22385,30 @@ export const placeData: PlaceData = {
       "lng": 145.00302809304037,
       "address": "317 Bay St, Brighton VIC 3186",
       "suburb": "Brighton",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "pricier",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Culurgiones, Shoestring fries. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Culurgiones, Shoestring fries. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Culurgiones",
+            "price": "$39"
+          },
+          {
+            "name": "Tagliatelle",
+            "price": "$43"
+          },
+          {
+            "name": "Lamb shoulder",
+            "price": "$52"
+          }
+        ],
+        "sourceId": "vivace-brighton-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "vivace-brighton-src",
       "verification": "primary"
     },
@@ -21213,11 +22421,29 @@ export const placeData: PlaceData = {
       "address": "88 Chesterville Rd, Cheltenham VIC 3192",
       "suburb": "Cheltenham",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Baked Eggs. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Baked Eggs. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Brekkie Burger",
+            "price": "$14.00"
+          },
+          {
+            "name": "Crispy Chicken Burger",
+            "price": "$23.50"
+          },
+          {
+            "name": "Beef Burger",
+            "price": "$24.20"
+          }
+        ],
+        "sourceId": "drip-cafe-cheltenham-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "drip-cafe-cheltenham-src",
       "verification": "primary"
     },
@@ -21264,11 +22490,29 @@ export const placeData: PlaceData = {
       "address": "537 Hampton St, Hampton VIC 3188",
       "suburb": "Hampton",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names HSP Chicken, Kebab Wraps. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names HSP Chicken, Kebab Wraps. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Lamb Doner Wrap",
+            "price": "$18"
+          },
+          {
+            "name": "Chicken Doner Wrap",
+            "price": "$18"
+          },
+          {
+            "name": "Falafel Wrap",
+            "price": "$18"
+          }
+        ],
+        "sourceId": "marmaris-hampton-hampton-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "marmaris-hampton-hampton-src",
       "verification": "primary"
     },
@@ -21281,11 +22525,29 @@ export const placeData: PlaceData = {
       "address": "14 Station Rd, Cheltenham VIC 3192",
       "suburb": "Cheltenham",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Smashed Avocado, Corn Fritter Stack. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Smashed Avocado, Corn Fritter Stack. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Smashed Avocado",
+            "price": "$23"
+          },
+          {
+            "name": "Brekky Burger",
+            "price": "$23"
+          },
+          {
+            "name": "Halloumi Potato Hash",
+            "price": "$24"
+          }
+        ],
+        "sourceId": "peckish-cafe-cheltenham-cheltenham-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "peckish-cafe-cheltenham-cheltenham-src",
       "verification": "primary"
     },
@@ -22005,12 +23267,30 @@ export const placeData: PlaceData = {
       "lng": 145.3349550120075,
       "address": "9 Vista Pl, Cape Woolamai VIC 3925",
       "suburb": "Cape Woolamai",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Classic, Island, American, Cajun, Surf, Woolamai, Kangaroo. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Classic, Island, American, Cajun, Surf, Woolamai, Kangaroo. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "American",
+            "price": "$12"
+          },
+          {
+            "name": "Cajun",
+            "price": "$11"
+          },
+          {
+            "name": "Chicken Schnitzel",
+            "price": "$10"
+          }
+        ],
+        "sourceId": "island-burger-bar-cape-woolamai-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "island-burger-bar-cape-woolamai-src",
       "verification": "primary"
     },
@@ -22213,11 +23493,29 @@ export const placeData: PlaceData = {
       "address": "670 Bellarine Hwy, Leopold VIC 3224",
       "suburb": "Leopold",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Marinara, Peri Peri Chicken, Magnaspin, Satay Chicken, Lamb Souvlaki. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Marinara, Peri Peri Chicken, Magnaspin, Satay Chicken, Lamb Souvlaki. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Margarita (Large)",
+            "price": "$22"
+          },
+          {
+            "name": "Hawaiian (Large)",
+            "price": "$24"
+          },
+          {
+            "name": "Aussie (Large)",
+            "price": "$24"
+          }
+        ],
+        "sourceId": "luka-pizza-bar-leopold-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "luka-pizza-bar-leopold-src",
       "verification": "primary"
     },
@@ -22230,11 +23528,29 @@ export const placeData: PlaceData = {
       "address": "1 Dryburgh St, West Melbourne VIC 3003",
       "suburb": "West Melbourne",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Bircher Muesli, Banana Oat Porridge, Vanilla & Buttermilk Pancakes, Smashed Avocado On Toast, Mushrooms On Toast, Baked Eggs In The Hot Pan, Chilli Scrambled Eggs. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Bircher Muesli, Banana Oat Porridge, Vanilla & Buttermilk Pancakes, Smashed Avocado On Toast, Mushrooms On Toast, Baked Eggs In The Hot Pan, Chilli Scrambled Eggs. Opening hours are not recorded here: check the venue before you go. Prices are printed to one decimal place on the page and written here to two.",
+      "prices": {
+        "items": [
+          {
+            "name": "Smashed Avocado On Toast",
+            "price": "$26.90"
+          },
+          {
+            "name": "Mushrooms On Toast",
+            "price": "$24.90"
+          },
+          {
+            "name": "Healthy Breakfast Bowl",
+            "price": "$24.90"
+          }
+        ],
+        "sourceId": "sassy-italian-restaurant-west-melbourne-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "sassy-italian-restaurant-west-melbourne-src",
       "verification": "primary"
     },
@@ -22298,11 +23614,29 @@ export const placeData: PlaceData = {
       "address": "Shop 6/2 Beaconsfield-Emerald Rd, Beaconsfield VIC 3807",
       "suburb": "Beaconsfield",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names BBQ Pulled Pork, Lamb & Tzatziki, Truffle Sausage, The Boss's Slice, BBQ Beef Brisket, Peri Peri, Butter Chicken Pizza, Garlic Prawn. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names BBQ Pulled Pork, Lamb & Tzatziki, Truffle Sausage, The Boss's Slice, BBQ Beef Brisket, Peri Peri, Butter Chicken Pizza, Garlic Prawn. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "CHEESE STEAK",
+            "price": "$29"
+          },
+          {
+            "name": "CHIMICHURRI PORK",
+            "price": "$29"
+          },
+          {
+            "name": "HOT HONEY PEPPERONI",
+            "price": "$29"
+          }
+        ],
+        "sourceId": "sliced-pizza-beaconsfield-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "sliced-pizza-beaconsfield-src",
       "verification": "primary"
     },
@@ -22538,12 +23872,30 @@ export const placeData: PlaceData = {
       "lng": 144.9295922603597,
       "address": "336 Racecourse Rd, Flemington VIC 3031",
       "suburb": "Flemington",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Classic Cheeseburger, Delux Lot Double Burger, The Smokey with Bacon, The Spicy Lover, The Mac & Cheese, Swiss Shroom. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Classic Cheeseburger, Delux Lot Double Burger, The Smokey with Bacon, The Spicy Lover, The Mac & Cheese, Swiss Shroom. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Classic Cheeseburger (starts at)",
+            "price": "$11.99"
+          },
+          {
+            "name": "The Smokey with Bacon (starts at)",
+            "price": "$14.99"
+          },
+          {
+            "name": "The Spicy Lover (starts at)",
+            "price": "$14.99"
+          }
+        ],
+        "sourceId": "smashbite-burger-house-flemington-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "smashbite-burger-house-flemington-src",
       "verification": "primary"
     },
@@ -22747,11 +24099,29 @@ export const placeData: PlaceData = {
       "address": "235 High St, Northcote VIC 3070",
       "suburb": "Northcote",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Eggs Your Way, Acai, Loaded Honeycomb Waffles, Salmon Bagel, Farmers Toast, Nduja Chilli Scramble. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Eggs Your Way, Acai, Loaded Honeycomb Waffles, Salmon Bagel, Farmers Toast, Nduja Chilli Scramble. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "SEASONAL YOGHURT BOWL",
+            "price": "$18"
+          },
+          {
+            "name": "ACAI",
+            "price": "$23"
+          },
+          {
+            "name": "NDUJA CHILLI SCRAMBLE",
+            "price": "$28"
+          }
+        ],
+        "sourceId": "tinker-northcote-northcote-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "tinker-northcote-northcote-src",
       "verification": "primary"
     },
@@ -22833,11 +24203,29 @@ export const placeData: PlaceData = {
       "address": "63 Glenferrie Rd, Malvern VIC 3144",
       "suburb": "Malvern",
       "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Love Your Gut Granola, The Reloaded Tradesman, Nyctophilia, Smash-A-Cado, Captain Gillenstalk, Tonic Burger, Harajuku Lover. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Love Your Gut Granola, The Reloaded Tradesman, Nyctophilia, Smash-A-Cado, Captain Gillenstalk, Tonic Burger, Harajuku Lover. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "MOROCCAN FABLE PASTA (starts at)",
+            "price": "$25.00"
+          },
+          {
+            "name": "EGGS BENEFIT (starts at)",
+            "price": "$24.00"
+          },
+          {
+            "name": "PROTEIN PLATE (starts at)",
+            "price": "$28.00"
+          }
+        ],
+        "sourceId": "tonic-and-grace-cafe-malvern-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "tonic-and-grace-cafe-malvern-src",
       "verification": "primary"
     },
@@ -23173,12 +24561,30 @@ export const placeData: PlaceData = {
       "lng": 144.37325519792188,
       "address": "29 Ormond Rd, East Geelong VIC 3219",
       "suburb": "East Geelong",
-      "priceBand": "mid",
-      "priceBasis": "typical",
+      "priceBand": "budget",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
-      "note": "Sources undated: operator page only. Menu names Grilled Chicken on Salad, Chicken Schnitzel, Butter Fish, King Prawns, Calamari Rings, Dim Sims. Prices and opening hours are not recorded here: check the venue before you go.",
-      "checked": "2026-12-05",
+      "note": "Sources undated: operator page only. Menu names Grilled Chicken on Salad, Chicken Schnitzel, Butter Fish, King Prawns, Calamari Rings, Dim Sims. Opening hours are not recorded here: check the venue before you go.",
+      "prices": {
+        "items": [
+          {
+            "name": "Whiting",
+            "price": "$10.00"
+          },
+          {
+            "name": "Barramundi",
+            "price": "$12.00"
+          },
+          {
+            "name": "Grilled Chicken on Salad",
+            "price": "$20.00"
+          }
+        ],
+        "sourceId": "ormond-road-fish-and-chips-shop-east-geelong-src",
+        "checked": "2026-12-07"
+      },
+      "checked": "2026-12-07",
       "sourceId": "ormond-road-fish-and-chips-shop-east-geelong-src",
       "verification": "primary"
     },
