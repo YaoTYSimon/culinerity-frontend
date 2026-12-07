@@ -361,7 +361,7 @@ describe('WhatIfView: lose shifts and the help list', () => {
     expect(within(help).getByRole('link', { name: /Foodbank Find Food/ })).toHaveAttribute('href', 'https://findfood.foodbank.org.au/');
     fireEvent.click(within(help).getByRole('button', { name: 'Cheaper swaps' }));
     fireEvent.click(within(help).getByRole('button', { name: 'Budget' }));
-    fireEvent.click(within(help).getByRole('button', { name: 'Food support' }));
+    fireEvent.click(within(help).getByRole('button', { name: 'Free and low-cost food' }));
     fireEvent.click(within(help).getByRole('button', { name: 'Nearby' }));
     expect(spies.onSeeSwaps).toHaveBeenCalledTimes(1);
     expect(spies.onOpenBudget).toHaveBeenCalledTimes(1);

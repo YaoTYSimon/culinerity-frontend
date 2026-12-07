@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bySuburb, freeFoodPlaces, nearestFirst, quickMatch } from './freeFood';
+import { bySuburb, freeFoodPlaces, nearestFirst, quickMatch, statedCost } from './freeFood';
 import { placeData } from './source';
 import type { Place } from './types';
 
@@ -36,19 +36,28 @@ describe('nearestFirst', () => {
   });
 });
 
-describe('quickMatch: the two quick pills', () => {
+describe('quickMatch: the quick pills', () => {
   const open = p({ name: 'Open', hours: 'Mondays 10am', idNeeded: { sourceId: 's', checked: '2026-12-01' } });
   const quiet = p({ name: 'Quiet' });
-  it('limits nothing when both are off', () => {
-    expect(quickMatch(quiet, { openToday: false, idNeeded: false }, '2026-12-07')).toBe(true);
+  it('limits nothing when all are off', () => {
+    expect(quickMatch(quiet, { free: false, openToday: false, idNeeded: false }, '2026-12-07')).toBe(true);
   });
   it('"ID needed" matches only places that record it; not stated never counts', () => {
-    expect(quickMatch(open, { openToday: false, idNeeded: true }, '2026-12-07')).toBe(true);
-    expect(quickMatch(quiet, { openToday: false, idNeeded: true }, '2026-12-07')).toBe(false);
+    expect(quickMatch(open, { free: false, openToday: false, idNeeded: true }, '2026-12-07')).toBe(true);
+    expect(quickMatch(quiet, { free: false, openToday: false, idNeeded: true }, '2026-12-07')).toBe(false);
   });
   it('"Open today" matches only places whose recorded hours name today', () => {
-    expect(quickMatch(open, { openToday: true, idNeeded: false }, '2026-12-07')).toBe(true);
-    expect(quickMatch(open, { openToday: true, idNeeded: false }, '2026-12-08')).toBe(false);
-    expect(quickMatch(quiet, { openToday: true, idNeeded: false }, '2026-12-07')).toBe(false);
+    expect(quickMatch(open, { free: false, openToday: true, idNeeded: false }, '2026-12-07')).toBe(true);
+    expect(quickMatch(open, { free: false, openToday: true, idNeeded: false }, '2026-12-08')).toBe(false);
+    expect(quickMatch(quiet, { free: false, openToday: true, idNeeded: false }, '2026-12-07')).toBe(false);
+  });
+});
+
+describe('statedCost', () => {
+  it('says free or a charge only where the source states the price', () => {
+    expect(statedCost(p({}), '2026-12-07')).toBe('free');
+    expect(statedCost(p({ priceBand: 'budget' }), '2026-12-07')).toBe('charge');
+    expect(statedCost(p({ priceBasis: 'typical' }), '2026-12-07')).toBe('unstated');
+    expect(quickMatch(p({ priceBasis: 'typical' }), { free: true, openToday: false, idNeeded: false }, '2026-12-07')).toBe(false);
   });
 });

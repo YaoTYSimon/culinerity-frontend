@@ -47,13 +47,13 @@ describe('NumberScreen', () => {
 
   it('shows the support link only below 40', () => {
     const { onOpenSupport } = setup({ score: 39 });
-    fireEvent.click(screen.getByRole('button', { name: /free food near you/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^free and low-cost food$/i }));
     expect(onOpenSupport).toHaveBeenCalled();
   });
 
   it.each([40, 80])('hides the support link at %i', (score) => {
     setup({ score });
-    expect(screen.queryByRole('button', { name: /free food near you/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^free and low-cost food$/i })).not.toBeInTheDocument();
   });
 
   it.each([

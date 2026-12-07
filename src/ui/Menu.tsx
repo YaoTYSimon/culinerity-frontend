@@ -61,7 +61,7 @@ export const GROUPS: { id: string; heading: string; items: { to: MenuTarget; lab
     heading: 'Find food',
     items: [
       { to: 'nearby', label: 'Nearby' },
-      { to: 'support', label: 'Food support' },
+      { to: 'support', label: 'Free and low-cost food' },
     ],
   },
   {

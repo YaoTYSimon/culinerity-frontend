@@ -45,11 +45,11 @@ export function PriceMarkIcon({ group, tier = 'checked', plain }: { group: Price
 }
 
 /**
- * "[mark] Mid-range  Typical, not checked". A food support place with a stated price also says free or low cost. A
- * checked one says no more than that: it is support because of what the place is, so there is no price to call
+ * "[mark] Mid-range  Typical, not checked". A checked food support place also says what its source states about cost
+ * (`cost`, already worded). It says no more than that: it is support because of what the place is, so there is no price to call
  * typical. A not-checked one keeps the phrase, which on the map is its only worded caveat.
  */
-export function PriceLine({ info, tier = 'checked', cost }: { info: PriceInfo; tier?: MarkTier; cost?: 'free' | 'low' }) {
+export function PriceLine({ info, tier = 'checked', cost }: { info: PriceInfo; tier?: MarkTier; cost?: string }) {
   const t = useT();
   const how = info.evidence !== 'none' && !(info.group === 'support' && tier === 'checked');
   return (
@@ -58,7 +58,7 @@ export function PriceLine({ info, tier = 'checked', cost }: { info: PriceInfo; t
         <PriceMarkIcon group={info.group} tier={tier} />
         <span>{t(keyOf('price.group', info.group))}</span>
       </span>
-      {cost && <span className="font-semibold">{t(cost === 'free' ? 'price.free' : 'price.lowCost')}</span>}
+      {cost && <span className="font-semibold">{cost}</span>}
       {how && <span className="text-muted">{t(keyOf('price.from', info.evidence))}</span>}
     </p>
   );

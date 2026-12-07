@@ -52,14 +52,14 @@ const EVERYTHING: Support = {
 
 /**
  * Always on the view, so help is reachable without logging anything. Without `onOpenSupport` (on the food support
- * screen itself) there is no button to that screen.
+ * screen itself) there is no button to that screen, and no Foodbank link: the screen has its own.
  */
 export function HelpDisclosure({ onOpenSupport }: { onOpenSupport?: () => void }) {
   const t = useT();
   return (
     <Disclosure summary={t('tradeoff.help')}>
       <div className="grid justify-items-start gap-2 pt-2">
-        <HelpLines support={EVERYTHING} onOpenSupport={onOpenSupport} parent />
+        <HelpLines support={onOpenSupport ? EVERYTHING : { ...EVERYTHING, findFood: false }} onOpenSupport={onOpenSupport} parent />
       </div>
     </Disclosure>
   );

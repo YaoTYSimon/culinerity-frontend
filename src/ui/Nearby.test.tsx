@@ -480,11 +480,11 @@ describe('Nearby', () => {
   it('links to Food support only when it can navigate there', async () => {
     const onNavigate = vi.fn();
     renderNearby(fake(OK), { onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'Free food and meals' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Free and low-cost food' }));
     expect(onNavigate).toHaveBeenCalledWith('support');
     cleanup();
     renderNearby(fake(OK));
-    expect(screen.queryByRole('button', { name: 'Free food and meals' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Free and low-cost food' })).not.toBeInTheDocument();
   });
 
   it('a failed place list offers Try again', async () => {

@@ -314,3 +314,11 @@ describe('PolicyView', () => {
     expect(asked).not.toContain('whatif');
   });
 });
+
+describe('places data credits', () => {
+  it('credit the Vicmap map outline as well as the lists', () => {
+    show();
+    const credits = screen.getByRole('list', { name: 'Places data credits', hidden: true });
+    expect(credits).toHaveTextContent(/Map outline\. Vicmap Admin.*CC BY 4\.0/);
+  });
+});

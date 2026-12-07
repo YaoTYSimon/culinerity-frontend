@@ -19,8 +19,8 @@ export const statusAdded = (label: string, dayText: string): string => `Added: $
 export const SUPPORT_HEADING = 'If it would help';
 export const SUPPORT_BODY = 'Plenty of people go without to get by, and help exists. None of this is reported to anyone.';
 export const SUPPORT_CLOSE = 'Close';
-export const FIND_FOOD_LINK = 'Find free food near you';
-export const FOOD_SUPPORT_BUTTON = 'See food support places';
+export const FIND_FOOD_LINK = 'Find food through Foodbank';
+export const FOOD_SUPPORT_BUTTON = 'See free and low-cost food';
 export const DEBT_LEAD = 'National Debt Helpline, free financial counselling:';
 export const DEBT_HOURS = '(weekdays)';
 export const LIFELINE_LEAD = 'If things feel heavy: Lifeline';

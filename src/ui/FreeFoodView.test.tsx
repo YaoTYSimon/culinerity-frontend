@@ -41,7 +41,8 @@ async function show(props: Partial<Parameters<typeof FreeFoodView>[0]> = {}, pla
   await act(async () => {});
   return view;
 }
-const names = () => [...screen.getByRole('region', { name: 'Free food places' }).querySelectorAll('li h2, li h3')].map((h) => h.textContent);
+const HOLIDAYS = 'Many places close or change hours over Christmas and January. Call before you go. We only mark closures we know of.';
+const names = () => [...screen.getByRole('region', { name: 'Food places' }).querySelectorAll('li h2, li h3')].map((h) => h.textContent);
 const row = (name: string) => within(screen.getByRole('heading', { name }).closest('li')!);
 const openFilters = () => {
   const b = screen.getByRole('button', { name: /^Filters/ });
@@ -50,11 +51,11 @@ const openFilters = () => {
 const toggle = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 const openStart = () => toggle('Nearest first');
 
-describe('Free food near you', () => {
+describe('Free and low-cost food', () => {
   it('has one h1, says to call first, shows no sample data and no budget shop', async () => {
     const { container } = await show();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('heading', { level: 1, name: 'Free food near you.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Free and low-cost food.' })).toBeInTheDocument();
     expect(screen.getByText('Call ahead to check times.')).toBeInTheDocument();
     expect(screen.queryByText('Sample data')).toBeNull();
     expect(screen.queryByText('Plain Grocer')).toBeNull();
@@ -95,7 +96,7 @@ describe('Free food near you', () => {
     const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
     expect(panel).not.toBeVisible();
     expect(screen.queryByRole('button', { name: 'Use my location' })).toBeNull();
-    const warning = screen.getByText('Holiday closures we know of are marked. Others may close too.');
+    const warning = screen.getByText(HOLIDAYS);
     expect(warning).toBeVisible();
     expect(warning.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     openStart();
@@ -113,34 +114,55 @@ describe('Free food near you', () => {
     expect(names()[0]).toBe('Tuesday Meal');
   });
 
-  it('says "Free" or "Low cost" only where the source states it, and never "Typical, not checked"', async () => {
+  it('says on every row what the source states about cost: free, the charge, low cost, or not stated', async () => {
     const { container } = await show({}, source([
       place('Stated Free'),
       place('Unstated', { priceBasis: 'typical' }),
       place('Stated Cheap', { priceBand: 'budget' }),
+      place('Stated Charge', { priceBand: 'budget', charge: { amount: '$4' } }),
+      place('Asked Donation', { priceBand: 'budget', charge: { amount: '$2', donation: true } }),
     ]));
-    for (const name of ['Stated Free', 'Unstated', 'Stated Cheap']) {
+    for (const name of ['Stated Free', 'Unstated', 'Stated Cheap', 'Stated Charge', 'Asked Donation']) {
       expect(row(name).getByText('Food support')).toBeVisible();
       expect(screen.getByRole('heading', { name }).closest('li')!.querySelector('svg[data-price="support"]')).not.toBeNull();
     }
-    expect(row('Stated Free').getByText('Free')).toBeVisible();
-    expect(row('Unstated').queryByText('Free')).toBeNull();
-    expect(row('Unstated').queryByText('Low cost')).toBeNull();
-    expect(row('Stated Cheap').getByText('Low cost')).toBeVisible();
-    expect(row('Stated Cheap').queryByText('Free')).toBeNull();
+    const words = { 'Stated Free': 'Free', Unstated: 'Cost not stated', 'Stated Cheap': 'Low cost', 'Stated Charge': '$4', 'Asked Donation': '$2 donation' };
+    for (const [name, word] of Object.entries(words)) {
+      expect(row(name).getByText(word)).toBeVisible();
+      for (const other of Object.values(words).filter((w) => w !== word)) expect(row(name).queryByText(other)).toBeNull();
+    }
     expect(container.textContent).not.toMatch(/Typical, not checked|From their/);
   });
 
-  it('has the same "Need a hand?" help as Trade-offs, without a button back to this screen', async () => {
+  it('the "Free" pill keeps only places that state they are free', async () => {
+    await show({}, source([place('Stated Free'), place('Unstated', { priceBasis: 'typical' }), place('Stated Cheap', { priceBand: 'budget' })]));
+    toggle('Free');
+    expect(screen.getByRole('button', { name: 'Free' })).toHaveAttribute('aria-pressed', 'true');
+    expect(names()).toEqual(['Stated Free']);
+    toggle('Free');
+    expect(names()).toHaveLength(3);
+  });
+
+  it('on the real list the "Free" pill leaves the places that state it, fewer than half', async () => {
+    await show({}, new StaticPlaceSource());
+    const all = freeFoodPlaces(placeData.places, TODAY);
+    const free = all.filter((p) => p.priceBasis === 'stated' && p.priceBand === 'free').length;
+    expect(free).toBeLessThan(all.length / 2);
+    toggle('Free');
+    expect(screen.getByTestId('place-count')).toHaveTextContent(`${free} of ${all.length}`);
+  });
+
+  it('has the "Need a hand?" help, with one Foodbank link on the screen and no button back here', async () => {
     await show();
     const details = screen.getByText('Need a hand?').closest('details')!;
     expect(details.open).toBe(false);
     const inside = within(details);
-    expect(inside.getByRole('link', { name: /Find free food near you/ })).toBeInTheDocument();
+    expect(inside.queryByRole('link', { name: /Foodbank/ })).toBeNull();
+    expect(screen.getAllByRole('link', { name: /Foodbank/ })).toHaveLength(1);
     for (const number of ['1800 007 007', '13 11 14', '1800 55 1800', '1800 015 188']) {
       expect(inside.getByRole('link', { name: number })).toBeInTheDocument();
     }
-    expect(inside.queryByRole('button', { name: 'See food support places' })).toBeNull();
+    expect(inside.queryByRole('button', { name: 'See free and low-cost food' })).toBeNull();
   });
 
   it('"Open today" keeps only places whose recorded hours name today, never unknown hours', async () => {
@@ -155,12 +177,12 @@ describe('Free food near you', () => {
   it('shows a closure notice in full on the row, without opening Details', async () => {
     await show();
     expect(screen.getByText('Closed from 1 December 2026 to 20 January 2027.')).toBeVisible();
-    expect(screen.getByText('Holiday closures we know of are marked. Others may close too.')).toBeInTheDocument();
+    expect(screen.getByText(HOLIDAYS)).toBeInTheDocument();
   });
 
   it('does not speak of holidays outside December and January', async () => {
     await show({ today: '2027-03-08' });
-    expect(screen.queryByText(/Holiday closures/)).toBeNull();
+    expect(screen.queryByText(HOLIDAYS)).toBeNull();
   });
 
   it('filters by the real kinds only', async () => {

@@ -118,6 +118,12 @@ export function validatePlaces(d, today = melbourneToday()) {
       if (!Array.isArray(p.notices)) errs.push(`place ${p.id} notices must be a list`);
       else if (p.notices.some((n) => !n || !nonEmpty(n.text) || !isIsoDate(n.until))) errs.push(`place ${p.id} has a bad notice (needs text and an until date YYYY-MM-DD)`);
     }
+    if (p.charge !== undefined) {
+      const amount = p.charge?.amount;
+      // The amount must be in the record's own words, so a charge is never a new fact.
+      if (!/^\$\d{1,3}$/.test(amount ?? '') || !new RegExp(`\\${amount}(?!\\d)`).test(`${p.hours ?? ''} ${p.note ?? ''}`)) errs.push(`place ${p.id} charge needs an amount like "$4" that its hours or note states`);
+      if (p.priceBasis !== 'stated' || p.priceBand === 'free') errs.push(`place ${p.id} charge needs a stated price band that is not free`);
+    }
     if (p.prices !== undefined) {
       const pr = p.prices;
       if (!Array.isArray(pr.items) || pr.items.length < 1 || pr.items.length > 3 || pr.items.some((i) => !nonEmpty(i?.name) || Number.isNaN(dollars(i?.price)))) errs.push(`place ${p.id} prices needs 1 to 3 items, each with a name and a dollar price like "$16.50"`);

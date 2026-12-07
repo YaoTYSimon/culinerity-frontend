@@ -63,7 +63,7 @@ describe('PaydayView', () => {
     expect(await screen.findByRole('heading', { name: 'A tight stretch' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Swaps' })).toBeNull();
     expect(screen.getByText(/That is not your fault/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Nearby free food' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Free and low-cost food' }));
     expect(onSupport).toHaveBeenCalled();
     expect(document.body.textContent).not.toMatch(/should|must|streak|target/i);
   });

@@ -44,7 +44,7 @@ export const en = {
   'dest.homedishes': 'Home dishes',
   'dest.foodsafety': 'Food safety',
   'dest.nearby': 'Nearby',
-  'dest.support': 'Food support',
+  'dest.support': 'Free and low-cost food',
   'dest.welcome': 'Welcome',
   'dest.policy': 'Data and policy',
 
@@ -90,8 +90,8 @@ export const en = {
   'number.healthiest.reason': 'Because you have room to pick what sits well',
   'number.healthiest.button': 'See healthier swaps',
   'number.again': 'Check in again',
-  'number.supportLine': 'If money is tight this week, there is free food close by.',
-  'number.supportButton': 'Free food near you',
+  'number.supportLine': 'If money is tight this week, there is free and low-cost food close by.',
+  'number.supportButton': 'Free and low-cost food',
   'number.spending': "See this week's spending",
   'band.Critical': 'Food is taking up almost all your headspace.',
   'band.Struggling': 'Food is taking up a lot of room.',
@@ -182,7 +182,7 @@ export const en = {
   'nearby.more': 'Show more',
   'nearby.straight': 'Straight-line distances. Check hours before you go.',
   'nearby.foodbank': 'More help from Foodbank',
-  'nearby.freeFood': 'Free food and meals',
+  'nearby.freeFood': 'Free and low-cost food',
   'nearby.list': 'List',
   'nearby.map': 'Map',
   'nearby.showAs': 'Show results as',
@@ -497,16 +497,16 @@ export const en = {
   'week.copyText': 'Text to copy',
 
   // Food support
-  'support.title': 'Free food near you.',
+  'support.title': 'Free and low-cost food.',
   'support.callAhead': 'Call ahead to check times.',
-  'free.holidays': 'Holiday closures we know of are marked. Others may close too.',
+  'free.holidays': 'Many places close or change hours over Christmas and January. Call before you go. We only mark closures we know of.',
   'free.openToday': 'Open today',
   'free.openNote': 'From listed hours only. Call first.',
   'free.idNote': 'Only places that say so. Others may ask too.',
   'free.bySuburb': 'By suburb. Add a start point to see the nearest first.',
   'free.nearest': 'Nearest first, in a straight line',
   'free.nearestFirst': 'Nearest first',
-  'free.listLabel': 'Free food places',
+  'free.listLabel': 'Food places',
   'free.quick': 'Quick filters',
 
   // Nearby, the rest
@@ -773,8 +773,8 @@ export const en = {
   'tradeoff.help': 'Need a hand?',
   'tradeoff.supportHeading': 'If it would help',
   'tradeoff.supportBody': 'Plenty of people go without to get by, and help exists. None of this is reported to anyone.',
-  'tradeoff.findFood': 'Find free food near you',
-  'tradeoff.foodSupportBtn': 'See food support places',
+  'tradeoff.findFood': 'Find food through Foodbank',
+  'tradeoff.foodSupportBtn': 'See free and low-cost food',
   'tradeoff.helplinesEnglish': 'Phone numbers and names below are in English.',
 
 
@@ -1156,8 +1156,8 @@ export const en = {
   'payday.each': '{price} a serve',
   'payday.upTo': 'Up to {n} a day',
   'payday.shortTitle': 'A tight stretch',
-  'payday.short': 'Our cheapest sample serve costs more than {amount} a day. That is not your fault. Free food can help.',
-  'payday.shortLink': 'Nearby free food',
+  'payday.short': 'Our cheapest sample serve costs more than {amount} a day. That is not your fault. Free and low-cost food can help.',
+  'payday.shortLink': 'Free and low-cost food',
   'payday.empty': 'No sample prices to compare right now.',
   'payday.how': 'How we worked this out',
   'payday.howBody': '{total} shared over {days} days is {amount} a day, rounded down to the cent. A swap or meal is listed when its sample price is at or under that. Your food rules are kept.',
@@ -1178,6 +1178,8 @@ export const en = {
   'price.from.page': 'From their page',
   'price.from.typical': 'Typical, not checked',
   'price.lowCost': 'Low cost',
+  'price.donation': '{amount} donation',
+  'price.notStated': 'Cost not stated',
   'filter.price': 'Price',
   'sort.label': 'Sort',
   'sort.nearest': 'Nearest',
@@ -1216,7 +1218,10 @@ export const en = {
   'follow.on': 'Following you.',
   'follow.denied': 'Location is off for this site, so we can\'t follow you. Your list still works.',
   'follow.unavailable': 'We lost your position. Your list still works.',
-  'follow.far': 'The not-checked places are not loaded for here. Press Use my location to load them.',
+  'follow.far': 'The not-checked places and the liquor register are not loaded for here. Press Use my location to load them.',
+  'map.credits': 'Map data credits',
+  'map.creditOutline': 'Map outline: Vicmap Admin, State of Victoria, CC BY 4.0, redrawn.',
+  'map.creditBulk': 'Not checked places: Overture Maps Foundation, CDLA-Permissive-2.0.',
 } as const satisfies Record<string, string>;
 
 export type MessageKey = keyof typeof en;

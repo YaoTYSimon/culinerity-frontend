@@ -9,7 +9,7 @@ import { AuthContext, type AuthState } from './auth/useAuth';
 import { LocalProfileStore } from './storage/localProfileStore';
 import { pickMenuItem } from './test/menu';
 
-const SUPPORT = { name: 'Free food near you.' };
+const SUPPORT = { name: 'Free and low-cost food.' };
 const SEEN = { welcomeSeen: true };
 const WELCOME_H1 = 'How much is food on your mind?';
 
@@ -102,8 +102,8 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: FIES_QUESTIONS[0] })).toBeInTheDocument();
     openMenu('My week');
     expect(screen.getByRole('heading', { level: 1, name: /nothing in your week yet/i })).toBeInTheDocument();
-    openMenu('Food support');
-    expect(await screen.findByRole('heading', { level: 1, name: /free food/i })).toBeInTheDocument();
+    openMenu('Free and low-cost food');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Free and low-cost food.' })).toBeInTheDocument();
     openMenu('Home');
     expect(screen.getByRole('search')).toBeInTheDocument();
   });
@@ -128,8 +128,8 @@ describe('App', () => {
     expect(typeof last.scoreTakenAt).toBe('string');
     expect(last.scoreHistory).toHaveLength(1);
     expect(screen.getByRole('img', { name: /score 0 out of 100, Critical; 100 is secure, 0 is critical/i })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /free food near you/i }));
-    expect(await screen.findByRole('region', { name: 'Free food places' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^free and low-cost food$/i }));
+    expect(await screen.findByRole('region', { name: 'Food places' })).toBeInTheDocument();
     expect(screen.getByRole('region', SUPPORT)).toBeInTheDocument();
     expect(screen.getAllByText(/not medical advice/i)).toHaveLength(1);
     expect(screen.getByRole('contentinfo')).toHaveTextContent(/not medical advice/i);
@@ -137,13 +137,13 @@ describe('App', () => {
 
   it(`shows support on the number view only below ${SUPPORT_BELOW}, but keeps it in the menu`, async () => {
     const low = renderApp(new InMemoryProfileStore({ ...SEEN, score: SUPPORT_BELOW - 1 }));
-    expect(screen.getByRole('button', { name: /free food near you/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^free and low-cost food$/i })).toBeInTheDocument();
     low.unmount();
     renderApp(new InMemoryProfileStore({ ...SEEN, score: 80 }));
     expect(screen.getByRole('img', { name: /score 80 out of 100, Secure/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /free food near you/i })).not.toBeInTheDocument();
-    openMenu('Food support');
-    expect(await screen.findByRole('region', { name: 'Free food places' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^free and low-cost food$/i })).not.toBeInTheDocument();
+    openMenu('Free and low-cost food');
+    expect(await screen.findByRole('region', { name: 'Food places' })).toBeInTheDocument();
     expect(screen.getByRole('region', SUPPORT)).toBeInTheDocument();
     expect(screen.getAllByText(/not medical advice/i)).toHaveLength(1);
     expect(screen.getByRole('contentinfo')).toHaveTextContent(/not medical advice/i);
@@ -271,7 +271,7 @@ describe('my week', () => {
 
   it('focuses the heading after navigating via the Menu', async () => {
     renderApp(new InMemoryProfileStore(SEEN));
-    openMenu('Food support'); // lazy view: the heading takes focus once it loads
+    openMenu('Free and low-cost food'); // lazy view: the heading takes focus once it loads
     const heading = await screen.findByRole('heading', { level: 1, name: SUPPORT.name });
     await waitFor(() => expect(heading).toHaveFocus());
     openMenu('Swaps');
@@ -386,7 +386,7 @@ describe('my week', () => {
         fireEvent.click(within(screen.getByRole('main')).getByRole('button', { name: 'Budget' }));
         expect(await screen.findByRole('heading', { level: 1, name: "This week's food." })).toBeInTheDocument();
         await run();
-        fireEvent.click(screen.getByRole('button', { name: 'Food support' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Free and low-cost food' }));
         expect(screen.getByRole('region', SUPPORT)).toBeInTheDocument();
       });
 
@@ -532,7 +532,7 @@ describe('my week', () => {
       expect(screen.getByText('Sam')).toBeInTheDocument();
       expect(container.querySelector('main')?.textContent).toContain('Welcome, Sam');
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-      openMenu('Food support');
+      openMenu('Free and low-cost food');
       openMenu('Home');
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
       expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
