@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import {
   NO_FILTERS, bySuburb, dietTagsFromRules, freeFoodPlaces, hasActiveFilters, nearestFirst, placeMatches, quickMatch,
   type DietRule, type Place, type PlaceFilters, type PlaceNote, type QuickFilters,
@@ -13,8 +13,9 @@ import { PillButton } from './PillButton';
 import { PlaceCount } from './PlaceCount';
 import { PlaceSources } from './PlaceSources';
 import { PlacesStatus } from './PlacesStatus';
-import { WarnGlyph } from './placeIcons';
+import { Chevron, WarnGlyph } from './placeIcons';
 import { SpeakButton } from './SpeakButton';
+import { HelpDisclosure } from './SupportCard';
 import { originPhrase, useOrigin } from './useOrigin';
 import { usePlaces } from './usePlaces';
 
@@ -52,7 +53,8 @@ interface Props {
 
 /**
  * Free food near you: every checked food support place. Grouped by suburb until the person gives a starting point,
- * nearest first after that. The location entry and the rows are Nearby's own; filters and position stay in memory.
+ * nearest first after that. The location entry and the rows are Nearby's own; the entry is folded behind "Nearest
+ * first" so the list starts high on a phone. Filters and position stay in memory.
  */
 export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, foodRules }: Props) {
   const t = useT();
@@ -62,6 +64,8 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
   const [filter, setFilter] = useState<PlaceFilters>(NO_FILTERS);
   const [quick, setQuick] = useState<QuickFilters>(NO_QUICK);
   const [shown, setShown] = useState(PAGE);
+  const [startOpen, setStartOpen] = useState(false);
+  const startId = useId();
 
   const all = useMemo(() => (places ? freeFoodPlaces(places, day) : []), [places, day]);
   const matching = useMemo(() => all.filter((p) => placeMatches(p, filter) && quickMatch(p, quick, day)), [all, filter, quick, day]);
@@ -89,10 +93,12 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
 
   return (
     <section aria-labelledby="support-h" className="grid gap-5">
-      <PageHeader photo="welcome-pancakes">
+      <PageHeader photo="welcome-pancakes" size={80}>
         <h1 id="support-h" tabIndex={-1} className="font-display text-[30px] leading-tight font-bold text-balance outline-none">{t('support.title')}</h1>
-        <p className="text-base text-pretty text-muted">{t('support.callAhead')}</p>
-        <div><SpeakButton text={`${t('support.title')} ${t('support.callAhead')}`} /></div>
+        <div className="flex items-center gap-2">
+          <p className="min-w-0 text-base text-pretty text-muted">{t('support.callAhead')}</p>
+          <SpeakButton text={`${t('support.title')} ${t('support.callAhead')}`} />
+        </div>
       </PageHeader>
 
       {holidays && (
@@ -102,8 +108,6 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
         </p>
       )}
 
-      <OriginControls state={o} idPrefix="free" profileSuburb={profileSuburb} />
-
       <PlacesStatus loading={places === null} failed={failed} onRetry={retry} />
 
       {places && (
@@ -111,6 +115,24 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
           <div role="group" aria-label={t('free.quick')} className="flex flex-wrap gap-2">
             <TogglePill on={quick.openToday} onClick={() => flip('openToday')}>{t('free.openToday')}</TogglePill>
             <TogglePill on={quick.idNeeded} onClick={() => flip('idNeeded')}>{t('place.idNeeded')}</TogglePill>
+            {/* Last in the row, so the entry it opens is next in reading and tab order. */}
+            <button
+              type="button"
+              aria-expanded={startOpen}
+              aria-controls={startId}
+              onClick={() => setStartOpen((v) => !v)}
+              className="focus-ring motion-colors inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-base font-semibold text-ink"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              {t('free.nearestFirst')}
+              <Chevron open={startOpen} />
+            </button>
+          </div>
+          <div id={startId} hidden={!startOpen}>
+            <div className="grid gap-4"><OriginControls state={o} idPrefix="free" profileSuburb={profileSuburb} /></div>
           </div>
           {quick.openToday && <p className="text-sm font-semibold">{t('free.openNote')}</p>}
           {quick.idNeeded && <p className="text-sm font-semibold">{t('free.idNote')}</p>}
@@ -149,6 +171,8 @@ export function FreeFoodView({ profileSuburb, today, placeNotes, onNotesChange, 
           )}
         </div>
       )}
+
+      <HelpDisclosure />
 
       <ExternalLink href="https://findfood.foodbank.org.au/?state=vic">{t('nearby.foodbank')}</ExternalLink>
 

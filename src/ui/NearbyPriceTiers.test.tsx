@@ -67,7 +67,6 @@ describe('price groups on the list', () => {
       ['Corner Eatery', 'mid', 'Mid-range', 'Typical, not checked'],
       ['KFC Testville', 'chain', 'Chain', 'Typical, not checked'],
       ['Chip Counter', 'budget', 'Budget', 'Typical, not checked'],
-      ['Open Pantry', 'support', 'Food support', 'From their page'],
       ['Subway', 'chain', 'Chain', 'Typical, not checked'],
       ['Shakahari Vegetarian Restaurant', 'mid', 'Mid-range', 'Typical, not checked'],
     ];
@@ -77,7 +76,11 @@ describe('price groups on the list', () => {
       expect(within(li).getByText(word), name).toBeVisible();
       expect(within(li).getByText(how), name).toBeVisible();
     }
+    // A checked food support row has no price to qualify: the mark, the group and "Free" only where stated.
+    expect(row('Open Pantry').querySelector('svg[data-price="support"]')).not.toBeNull();
+    expect(within(row('Open Pantry')).getByText('Food support')).toBeVisible();
     expect(within(row('Open Pantry')).getByText('Free')).toBeVisible();
+    expect(row('Open Pantry').textContent).not.toMatch(/Typical, not checked|From their/);
     expect(within(row('Western Halal Meats')).getByText('Price not known')).toBeVisible();
   });
 

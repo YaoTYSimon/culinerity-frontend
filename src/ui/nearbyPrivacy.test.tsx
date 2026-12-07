@@ -231,6 +231,7 @@ describe('Free food keeps the position and the filters on the device', () => {
       </ServicesProvider>,
     );
     await act(async () => {});
+    fireEvent.click(screen.getByRole('button', { name: 'Nearest first' }));
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
     fireEvent.click(screen.getByRole('button', { name: 'Open today' }));
     openFilters();

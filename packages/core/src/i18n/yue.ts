@@ -499,6 +499,7 @@ export const yue: Language['messages'] = {
   'free.idNote': '只列出有講明嘅地方。其他地方都可能要求。',
   'free.bySuburb': '按地區排列。加入出發點就可以先睇最近嘅。',
   'free.nearest': '由近至遠，直線距離',
+  'free.nearestFirst': '由近至遠',
   'free.listLabel': '免費食物地點',
   'free.quick': '快速篩選',
   'nearby.noneIn10': '10 公里內，我哋嘅清單冇嘢。',

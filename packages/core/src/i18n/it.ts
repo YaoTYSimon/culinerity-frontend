@@ -503,6 +503,7 @@ export const it: Language['messages'] = {
   'free.idNote': 'Solo i posti che lo dicono. Anche altri potrebbero chiederlo.',
   'free.bySuburb': 'Per quartiere. Aggiungi un punto di partenza per vedere prima i più vicini.',
   'free.nearest': 'Prima i più vicini, in linea d’aria',
+  'free.nearestFirst': 'Prima i più vicini',
   'free.listLabel': 'Posti con cibo gratis',
   'free.quick': 'Filtri rapidi',
 

@@ -514,7 +514,9 @@ describe('NearbyPlaceRow', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Row Test Pantry' })).toBeInTheDocument();
     expect(screen.getByText(/^Rowville · /)).toBeInTheDocument();
     expect(screen.getByText('Food support')).toBeVisible();
-    expect(screen.getByText('Typical, not checked')).toBeVisible();
+    // Checked food support has no price to call typical, and "free" is not claimed unless stated.
+    expect(screen.queryByText('Typical, not checked')).toBeNull();
+    expect(screen.queryByText('Free')).toBeNull();
     expect(screen.getByText('Packaged')).toBeVisible();
     expect(screen.getByText('Meals')).toBeVisible();
     expect(screen.getByText('Referral')).toBeVisible();

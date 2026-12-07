@@ -503,6 +503,7 @@ export const ur: Language['messages'] = {
   'free.idNote': 'صرف وہ جگہیں جو ایسا کہتی ہیں۔ دوسری بھی مانگ سکتی ہیں۔',
   'free.bySuburb': 'مضافات کے لحاظ سے۔ قریب ترین پہلے دیکھنے کے لیے نقطۂ آغاز دیں۔',
   'free.nearest': 'قریب ترین پہلے، سیدھی لکیر میں',
+  'free.nearestFirst': 'قریب ترین پہلے',
   'free.listLabel': 'مفت کھانے کی جگہیں',
   'free.quick': 'فوری فلٹر',
 

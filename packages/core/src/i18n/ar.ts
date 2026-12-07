@@ -502,6 +502,7 @@ export const ar: Language['messages'] = {
   'free.idNote': 'فقط الأماكن التي تذكر ذلك. قد تطلبها أماكن أخرى أيضًا.',
   'free.bySuburb': 'حسب الضاحية. أضف نقطة بداية لرؤية الأقرب أولاً.',
   'free.nearest': 'الأقرب أولاً، بخط مستقيم',
+  'free.nearestFirst': 'الأقرب أولاً',
   'free.listLabel': 'أماكن الطعام المجاني',
   'free.quick': 'تصفية سريعة',
 

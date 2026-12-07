@@ -499,6 +499,7 @@ export const zhHans: Language['messages'] = {
   'free.idNote': '仅限注明要求的地点。其他地点也可能要求。',
   'free.bySuburb': '按地区排列。添加出发点即可先看最近的。',
   'free.nearest': '由近到远，直线距离',
+  'free.nearestFirst': '由近到远',
   'free.listLabel': '免费食物地点',
   'free.quick': '快速筛选',
 
