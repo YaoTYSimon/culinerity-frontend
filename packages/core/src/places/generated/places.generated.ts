@@ -6532,6 +6532,54 @@ export const placeData: PlaceData = {
       "url": "https://www.glicks.com.au/glicks_stores/",
       "licence": "Operator page, all rights reserved; facts only (name, address, kosher statement). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-08"
+    },
+    {
+      "id": "casey-emergency-food-relief-groups",
+      "publisher": "City of Casey",
+      "title": "Emergency Food Relief Groups open dataset (25 rows; data modified 3 September 2026). Used to find groups, then each organisation's own page was read.",
+      "url": "https://data.casey.vic.gov.au/explore/dataset/emergency-food-relief-groups/information/",
+      "licence": "City of Casey, Emergency Food Relief Groups (https://data.casey.vic.gov.au/explore/dataset/emergency-food-relief-groups/information/): the Casey portal's own metadata gives the licence as \"CC BY 3\" (no licence link there; CC BY 3.0: https://creativecommons.org/licenses/by/3.0/); DataVic and data.gov.au label it \"other-open\". Checked 8 December 2026.",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "berwick-church-food-pantry",
+      "publisher": "Berwick Church of Christ",
+      "title": "Food Pantry (Tuesdays by referral, Casey residents; address 432-446 Centre Road in the page footer). Coordinates: exact Vicmap Address point for 432-446 Centre Road, Berwick (CC BY 4.0).",
+      "url": "https://berwickchurch.org.au/food-pantry/",
+      "licence": "Operator page, rights not stated; facts only (name, address, schedule, conditions). The extra public holiday remark is from City of Casey, Emergency Food Relief Groups (https://data.casey.vic.gov.au/explore/dataset/emergency-food-relief-groups/information/): the Casey portal's own metadata gives the licence as \"CC BY 3\" (no licence link there; CC BY 3.0: https://creativecommons.org/licenses/by/3.0/); DataVic and data.gov.au label it \"other-open\". Checked 8 December 2026. Position: Vicmap Address, State of Victoria, CC BY 4.0.",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "olhc-shepherds-table",
+      "publisher": "Our Lady Help of Christians Parish",
+      "title": "Shepherd's Table (meals first and third Saturday; food parcels; address 496 Princes Highway). Coordinates: City of Casey dataset point (Vicmap has no point for 496).",
+      "url": "https://olhc.org.au/shepherds-table/",
+      "licence": "Operator page, rights not stated; facts only (name, address, schedule, conditions). Position, time of day and the phone-ahead remark: City of Casey, Emergency Food Relief Groups (https://data.casey.vic.gov.au/explore/dataset/emergency-food-relief-groups/information/): the Casey portal's own metadata gives the licence as \"CC BY 3\" (no licence link there; CC BY 3.0: https://creativecommons.org/licenses/by/3.0/); DataVic and data.gov.au label it \"other-open\". Checked 8 December 2026.",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "turning-point-support-hub-locations",
+      "publisher": "turning point Support Hub",
+      "title": "Our locations: Cranbourne (Fridays 10am to 1pm, closed public holidays, 1785 South Gippsland Hwy); home page for the pantry and monthly lunch. Footer copyright 2020. Coordinates: City of Casey dataset point (Vicmap has no point for 1785).",
+      "url": "https://www.turningpointsupportcentre.com/locations",
+      "licence": "Operator page, rights not stated; facts only (name, address, schedule, conditions). Position and the registration remark: City of Casey, Emergency Food Relief Groups (https://data.casey.vic.gov.au/explore/dataset/emergency-food-relief-groups/information/): the Casey portal's own metadata gives the licence as \"CC BY 3\" (no licence link there; CC BY 3.0: https://creativecommons.org/licenses/by/3.0/); DataVic and data.gov.au label it \"other-open\". Checked 8 December 2026.",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "sikh-volunteers-tiffin-pickup",
+      "publisher": "Sikh Volunteers Australia",
+      "title": "Free Tiffin (Meal) Pickup (Wed, Thu, Sat, Sun 5pm to 6pm, 1565a Dandenong-Hastings Road, Langwarrin). Coordinates: City of Casey dataset point (Vicmap has no point for 1565).",
+      "url": "https://sikhvolunteersaustralia.org/pickup-tiffin-meal-service/",
+      "licence": "Operator page, rights not stated; facts only (name, address, schedule, conditions). Position: City of Casey, Emergency Food Relief Groups (https://data.casey.vic.gov.au/explore/dataset/emergency-food-relief-groups/information/): the Casey portal's own metadata gives the licence as \"CC BY 3\" (no licence link there; CC BY 3.0: https://creativecommons.org/licenses/by/3.0/); DataVic and data.gov.au label it \"other-open\". Checked 8 December 2026.",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "cross-purpose-jireh-provide",
+      "publisher": "Cross Purpose Church",
+      "title": "Jireh Provide (every Thursday with Helping Hands, 12-14 Arundel Street; the page's event listing gives 12:30pm to 2:30pm on 10 December 2026). Coordinates: exact Vicmap Address point for 12-14 Arundel Street, Cranbourne (CC BY 4.0).",
+      "url": "https://www.crosspurpose.church/community-services/jireh-provide",
+      "licence": "Operator page, rights not stated; facts only (name, address, schedule, conditions). Found through the City of Casey list, whose park locations for this group differ and were not used. Position: Vicmap Address, State of Victoria, CC BY 4.0.",
+      "accessed": "2026-12-08"
     }
   ],
   "places": [
@@ -26806,12 +26854,112 @@ export const placeData: PlaceData = {
       "checked": "2026-12-08",
       "sourceId": "glicks-malvern-src",
       "verification": "primary"
+    },
+    {
+      "id": "berwick-church-of-christ-food-pantry",
+      "name": "Berwick Church of Christ Food Pantry",
+      "kind": "food-relief",
+      "lat": -38.050111,
+      "lng": 145.336156,
+      "address": "432-446 Centre Road, Berwick VIC 3806",
+      "suburb": "Berwick",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "referral",
+      "hours": "Tuesdays 10:30am to 2pm, by referral, for Casey residents",
+      "note": "Cost not stated. Food and essential hygiene items; what is available varies. The church says referrals usually come through local support services such as Wayss and Casey North CISS. City of Casey's list adds that the pantry does not open after a public holiday. Phone 9702 1011 (number from City of Casey's list).",
+      "sourceId": "berwick-church-food-pantry",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "shepherds-table-narre-warren",
+      "name": "Shepherd's Table meals, Our Lady Help of Christians Parish",
+      "kind": "community-meal",
+      "lat": -38.026699,
+      "lng": 145.313813,
+      "address": "496 Princes Highway, Narre Warren VIC 3805",
+      "suburb": "Narre Warren",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "meals",
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Meals on the first and third Saturday of each month",
+      "note": "Cost not stated. The parish page gives no time of day; City of Casey's list says 11:30am (food served at 12pm) to between 1:30pm and 2pm, and asks you to confirm by phone first on 0488 227 535. The parish also says it gives food and grocery parcels to people who cannot afford them.",
+      "sourceId": "olhc-shepherds-table",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "turning-point-support-hub-cranbourne",
+      "name": "turning point Support Hub food parcels, Cranbourne East",
+      "kind": "food-relief",
+      "lat": -38.140154,
+      "lng": 145.307361,
+      "address": "1785 South Gippsland Highway, Cranbourne East VIC 3977",
+      "suburb": "Cranbourne East",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "packaged"
+      ],
+      "access": "open",
+      "hours": "Fridays 10am to 1pm; closed on public holidays",
+      "note": "Cost not stated. City of Casey's list gives Friday 1pm to 3pm and says you must register basic details, so phone (03) 5996 4408 first. The hub's page is old (footer 2020). It says clients can use the pantry once a fortnight, up to 26 visits, and that there is a lunch open to anyone on the first Friday of each month.",
+      "sourceId": "turning-point-support-hub-locations",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "sikh-volunteers-tiffin-langwarrin",
+      "name": "Sikh Volunteers Australia free meal pickup, Langwarrin",
+      "kind": "community-meal",
+      "lat": -38.173714,
+      "lng": 145.220072,
+      "address": "1565a Dandenong-Hastings Road, Langwarrin VIC 3910",
+      "suburb": "Langwarrin",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "meals"
+      ],
+      "access": "open",
+      "hours": "Wednesdays, Thursdays, Saturdays and Sundays, pickup between 5pm and 6pm",
+      "note": "Free. Park in the food pickup area and phone 0452 601 734 when you arrive. The group also says it delivers food on Sundays to people in hardship, including in Casey: text 0452 401 734 the day before.",
+      "sourceId": "sikh-volunteers-tiffin-pickup",
+      "verification": "primary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "cross-purpose-jireh-provide-cranbourne",
+      "name": "Jireh Provide free meal, Cross Purpose Church",
+      "kind": "community-meal",
+      "lat": -38.103758,
+      "lng": 145.284453,
+      "address": "12-14 Arundel Street, Cranbourne VIC 3977",
+      "suburb": "Cranbourne",
+      "priceBand": "free",
+      "priceBasis": "stated",
+      "fit": [
+        "meals",
+        "fresh"
+      ],
+      "access": "open",
+      "hours": "Thursdays 12:30pm to 2:30pm",
+      "note": "Free. The church lists homemade meals, hot showers and raw food supplies; its event listing also mentions clothes and pet food. Phone 03 5995 5581.",
+      "sourceId": "cross-purpose-jireh-provide",
+      "verification": "primary",
+      "checked": "2026-12-08"
     }
   ],
   "notFound": [
     "Boroondara Farmers Market (Patterson Reserve, 484 Auburn Road, Hawthorn; 3rd and 5th Saturday, read on the council page 2026-10-27): left out because no openly licensed coordinate was found. The council page gives no coordinates and no opening hours.",
     "Footscray Market (corner of Hopkins and Leeds Streets; Tuesday and Wednesday 7am to 4pm, Thursday and Friday 7am to 5pm, Saturday 7am to 5pm, read on the market's page): left out because no openly licensed coordinate was found.",
-    "City of Casey emergency food relief and community meal providers: not imported. The licence is ambiguous (CC BY 3 on the state portal with no licence text, none and 'All rights reserved' on the publisher's page), so neither its rows nor its coordinates were used.",
+    "City of Casey Emergency Food Relief Groups (25 rows, read 2026-12-08), left out: already listed (Doveton Neighbourhood Learning Centre, Transit Soup Kitchen, both Hampton Park Uniting services in one row, Casey North CISS, CIS Cranbourne, The Andrews Centre, Cranbourne Food Truck at Lesdon Avenue); Manna 4 Life at 34 Oak Avenue Doveton (its own page now gives only The Manna House, Hallam, already listed); Cranbourne Food Truck at 27 Childers Street (the church's own page puts every night at 41 Lesdon Avenue); Cross Purpose at Greg Clydesdale Square and Timbarra Park (the church's own page now gives Arundel Street, which is listed instead); three St Vincent de Paul van stops (no street address, a 2023 timetable and conflicting days); COOK4CALD (delivery only, no site to visit); and, not confirmed on the organisation's own site so not shown as checked: Find A Penny, 47 Cairns Road Hampton Park (Facebook only); AFM Vic Care, 49 Valepark Crescent Cranbourne (its domain does not resolve); Theodora's Cheerful Givers, 1/12 Govan Street Seaford (its site does not resolve); Turning Point at Marriott Waters, 25 Boland Drive Lyndhurst (the church and support hub pages list no food service there); St Vincent de Paul Doveton Conference, 100 Power Road (no own page, only 'Monday to Friday'); Gethsemane, 1/8 Smethurst Street Cranbourne (its own page confirms the address and free food but was last modified in 2020 and gives no hours).",
     "CAN Community Support, Carlton (pantry at the rear of 180 Palmerston Street, Tuesday 11am to 2pm, Wednesday 10am to 12pm with a shared lunch, Thursday 10:30am to 1:30pm; Health Care Card and appointment): left out because its page gives no coordinates.",
     "Cheaper Buy Miles, Footscray (20 Paisley St; added in the fifth pass, see below) and Flemington (325-327 Racecourse Rd): discount grocer selling close to and past best-before-date food, addresses and hours read on its own page; left out because the page gives no coordinates.",
     "Reservoir Neighbourhood House (2B Cuthbert Road; Thursday Shared Table Community Lunch 11:30am to 1pm) and Urban Life, Ringwood (143 Maroondah Hwy): left out because their pages give no coordinates and do not state that the meal is free.",

@@ -60,6 +60,15 @@ describe('data licences', () => {
     expect(l?.text).toMatch(/not checked by us/i);
     expect(l?.url).toBe('https://discover.data.vic.gov.au/dataset/victorian-liquor-licences-by-location');
   });
+  it('credits City of Casey for the food relief list with both licence labels, the link and a checked date', () => {
+    const c = DATA_LICENCES.find((l) => l.id === 'casey-food-relief');
+    expect(c?.text).toContain('City of Casey');
+    expect(c?.text).toContain('"CC BY 3"');
+    expect(c?.text).toContain('"other-open"');
+    expect(c?.text).toContain('creativecommons.org/licenses/by/3.0/');
+    expect(c?.text).toContain('8 December 2026');
+    expect(c?.url).toBe('https://data.casey.vic.gov.au/explore/dataset/emergency-food-relief-groups/information/');
+  });
   it('has no Foursquare, OpenStreetMap or ODbL entry', () => {
     const all = JSON.stringify(DATA_LICENCES);
     expect(all).not.toMatch(/foursquare|openstreetmap|odbl/i);

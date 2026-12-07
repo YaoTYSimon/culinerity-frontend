@@ -60,5 +60,11 @@ export function buildDataLicences(overtureRelease: string | null): DataLicence[]
       text: 'Liquor Control Victoria, "Victorian liquor licences by location" (DataVic), all active licences as of 30 September 2026, licence "Creative Commons Attribution 4.0 International" (https://creativecommons.org/licenses/by/4.0/), as shown on the dataset page. We changed it: only restaurant and cafe licences in Greater Melbourne, Geelong and the Mornington Peninsula; names and addresses recased and points rounded; rows with no trading name, or with a map point that does not fit the postcode, left out; places already in our other lists left out. Licensee names are not kept. A licence is not checked by us: a place may have closed or moved, and the register has no prices or opening hours we show. Checked 7 December 2026.',
       url: 'https://discover.data.vic.gov.au/dataset/victorian-liquor-licences-by-location',
     },
+    {
+      id: 'casey-food-relief',
+      label: 'Casey food relief list',
+      text: 'City of Casey, "Emergency Food Relief Groups". The Casey portal\'s own metadata gives the licence as "CC BY 3" (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/); DataVic and data.gov.au label it "other-open". We used the list to find groups, read each organisation\'s own page, and took some positions and remarks from the list. Groups we could not confirm are not shown. Checked 8 December 2026.',
+      url: 'https://data.casey.vic.gov.au/explore/dataset/emergency-food-relief-groups/information/',
+    },
   ];
 }
