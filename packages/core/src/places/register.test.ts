@@ -14,7 +14,7 @@ describe('bundled register', () => {
       expect(p.id).toMatch(/^clue-\d+-\d+$/);
       expect(p.name.trim()).not.toBe('');
       expect(p.postcode).toMatch(/^3\d{3}$/);
-      expect(['cafe-restaurant', 'takeaway']).toContain(p.kind);
+      expect(['cafe-restaurant', 'takeaway', 'supermarket', 'greengrocer', 'bakery']).toContain(p.kind);
       expect(Object.keys(p).sort()).toEqual(['address', 'id', 'kind', 'lat', 'lng', 'name', 'postcode']);
     }
   });
@@ -38,6 +38,23 @@ describe('rankRegister', () => {
     expect(rankRegister([near], CBD, { ...NO_FILTERS, checkedOnly: true })).toEqual([]);
     expect(registerMatches({ ...NO_FILTERS, type: ['market'] })).toBe(false);
     expect(registerMatches({ ...NO_FILTERS, type: ['eatery'] })).toBe(true);
+  });
+});
+
+describe('register food shops', () => {
+  const market: RegisterPlace = { ...mk('clue-6-1', 'Corner Grocer', -37.814), kind: 'supermarket' };
+  const fruit: RegisterPlace = { ...mk('clue-7-1', 'Fruit Stop', -37.815), kind: 'greengrocer' };
+  const cafe = mk('clue-8-1', 'Cafe', -37.8145);
+  const names = (f: Partial<typeof NO_FILTERS>) => rankRegister([market, fruit, cafe], CBD, { ...NO_FILTERS, ...f }).map((r) => r.place.name);
+  it('go by kind under Type and Fresh produce, and have no price', () => {
+    expect(names({})).toEqual(['Corner Grocer', 'Cafe', 'Fruit Stop']);
+    expect(names({ type: ['grocer'] })).toEqual(['Corner Grocer', 'Fruit Stop']);
+    expect(names({ type: ['eatery'] })).toEqual(['Cafe']);
+    expect(names({ food: ['fresh'] })).toEqual(['Fruit Stop']);
+    expect(names({ price: ['unknown'] })).toEqual(['Corner Grocer', 'Fruit Stop']);
+  });
+  it('are in the bundled census, with grocers near the CBD', () => {
+    expect(rankRegister(registerPlaces(), CBD, { ...NO_FILTERS, type: ['grocer'] }).length).toBeGreaterThan(20);
   });
 });
 

@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
   MAP_COUNCILS, MAP_VIEWBOX, MIN_ZOOM_WIDTH, clusterDots, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox, youLabelSpot,
-  type DotCluster, type MapDot, type PlacedDot, type PlaceKind, type PriceGroup, type RegisterId, type ViewBox,
+  type DotCluster, type MapDot, type PlacedDot, type PlaceKind, type PriceGroup, type RegisterId, type ViewBox, type BulkKind,
 } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { PillButton } from './PillButton';
+import { BulkKindGlyph } from './placeIcons';
 import { PriceLine, priceShape, type MarkTier } from './priceMarks';
 
 interface Props {
@@ -370,7 +371,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
         {picked && (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <p className="flex min-w-0 items-center gap-2 text-base font-semibold">
-              {picked.kind ? <KindIcon kind={picked.kind} /> : <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-ink" />}
+              {picked.kind ? (picked.kind in KIND_PATH ? <KindIcon kind={picked.kind as PlaceKind} /> : <BulkKindGlyph kind={picked.kind as BulkKind} />) : <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-ink" />}
               <span className="break-words">{picked.name}</span>
               {picked.tier === 'register'
                 ? <span className="sr-only">{registerNames[picked.register ?? 'census']}</span>

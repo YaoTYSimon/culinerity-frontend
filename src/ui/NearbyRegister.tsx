@@ -1,14 +1,14 @@
 import { createElement, useEffect, useId, useState } from 'react';
 import { dietNamedIn, priceGroupOf, type RankedRegister } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
-import { keyOf, useT } from '../i18n/I18nProvider';
+import { useT } from '../i18n/I18nProvider';
 import { REPORT_PROBLEM_CONTACT, reportProblemHref } from '../content/reportProblem';
 import { GroupNote } from './NearbyBulk';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { DietNamed, PriceLine } from './priceMarks';
 import { BulkKindGlyph, Chevron } from './placeIcons';
 import { ShowMore } from './ShowMore';
-import { registerText, type RegisterTier } from './registerTiers';
+import { registerKindText, registerText, type RegisterTier } from './registerTiers';
 
 const PAGE = 12;
 
@@ -28,7 +28,7 @@ export function RegisterRow({ item, credit, reportContact = REPORT_PROBLEM_CONTA
           {createElement(`h${level}`, { className: 'line-clamp-2 text-base font-semibold text-pretty break-words' }, p.name)}
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <BulkKindGlyph kind={p.kind} />
-            <span className="sr-only">{t(keyOf('place.kind', p.kind))}. </span>
+            <span className="sr-only">{registerKindText(t, p.kind)}. </span>
             <span>{[p.postcode, distanceText(t, distanceM).replace(/ /g, ' ')].join(' · ')}</span>
           </p>
         </div>

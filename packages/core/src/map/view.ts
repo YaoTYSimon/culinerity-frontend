@@ -3,7 +3,7 @@ import { priceGroupOf, type PriceInfo } from '../places/priceGroup';
 import type { PlaceKind } from '../places/types';
 import type { RankedBulk } from '../places/bulk';
 import type { RankedPlace } from '../places/rank';
-import type { RankedRegister, RegisterId } from '../places/register';
+import type { RankedRegister, RegisterId, RegisterKind } from '../places/register';
 import { MAP_BOUNDS, MAP_VIEWBOX, isInsideMap, projectPoint, viewBoxAround, type ViewBox } from './project';
 
 export interface MapDot {
@@ -20,7 +20,7 @@ export interface MapDot {
   lng: number;
   metres: number;
   /** Checked and register places have a kind; not-checked places do not. */
-  kind?: PlaceKind;
+  kind?: PlaceKind | RegisterKind;
   /** Colour and shape of the mark; the tier decides whether it is filled, outlined or outlined with a centre dot. */
   price: PriceInfo;
 }

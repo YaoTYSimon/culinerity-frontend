@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import {
-  REGISTER_CENSUS_YEAR, loadLiquorFor, registerPlaces, registerStaleness,
-  type LatLng, type LiquorRow, type RegisterId, type RegisterPlace,
+  REGISTER_CENSUS_YEAR, bulkKindLabel, loadLiquorFor, registerPlaces, registerStaleness,
+  type LatLng, type LiquorRow, type RegisterId, type RegisterKind, type RegisterPlace,
 } from '@culinerity/core';
 import { shortDate } from '../i18n/format';
-import type { TFunction } from '../i18n/I18nProvider';
+import { keyOf, type TFunction } from '../i18n/I18nProvider';
 import type { BulkSource } from '../location/cellFetcher';
 import { counted } from './PlaceCount';
 import { useCellPlaces } from './useBulkPlaces';
@@ -23,6 +23,10 @@ const TEXT = {
   census: { tier: 'register.tier', credit: 'register.credit', source: 'register.source', count: 'nearby.register' },
   liquor: { tier: 'liquor.tier', credit: 'liquor.credit', source: 'liquor.source', count: 'nearby.liquor' },
 } as const;
+
+/** A register place's kind in words. Food shops are named as on not-checked rows (those labels are not translated yet). */
+export const registerKindText = (t: TFunction, kind: RegisterKind): string =>
+  kind === 'takeaway' || kind === 'cafe-restaurant' ? t(keyOf('place.kind', kind)) : bulkKindLabel(kind);
 
 /** The words for one register: heading, per-place credit, source line and the count in the live line. */
 export function registerText(t: TFunction, { id, dated }: Pick<RegisterTier, 'id' | 'dated'>) {

@@ -125,8 +125,10 @@ export function whereToGet(
  * page labels each register as one that may be out of date. Empty for shop-bought cravings.
  */
 export function registerEateries(register: readonly RegisterPlace[], origin: LatLng, cravingId: string, count = EATERY_COUNT): RankedRegister[] {
-  if (eateryKindsFor(cravingId).length === 0) return [];
-  return rankRegister(register, origin, NO_FILTERS)
+  const kinds: readonly string[] = eateryKindsFor(cravingId);
+  if (kinds.length === 0) return [];
+  // A register's grocers and fruit shops are not somewhere to get a ready-made dish, whatever their name says.
+  return rankRegister(register.filter((p) => kinds.includes(p.kind)), origin, NO_FILTERS)
     .filter((r) => servesCraving(cravingId, r.place.name))
     .slice(0, count);
 }
