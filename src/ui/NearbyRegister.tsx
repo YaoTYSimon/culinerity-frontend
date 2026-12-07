@@ -1,5 +1,5 @@
 import { createElement, useEffect, useId, useState } from 'react';
-import { REGISTER_CENSUS_YEAR, dietNamedIn, priceGroupOf, type RankedRegister } from '@culinerity/core';
+import { dietNamedIn, priceGroupOf, type RankedRegister } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { REPORT_PROBLEM_CONTACT, reportProblemHref } from '../content/reportProblem';
@@ -8,10 +8,11 @@ import { NearbyMapsLink } from './NearbyMapsLink';
 import { DietNamed, PriceLine } from './priceMarks';
 import { BulkKindGlyph, Chevron } from './placeIcons';
 import { PillButton } from './PillButton';
+import { registerText, type RegisterTier } from './registerTiers';
 
 const PAGE = 12;
 
-function RegisterRow({ item, reportContact }: { item: RankedRegister; reportContact: string }) {
+function RegisterRow({ item, credit, reportContact }: { item: RankedRegister; credit: string; reportContact: string }) {
   const t = useT();
   const { place: p, distanceM } = item;
   const [open, setOpen] = useState(false);
@@ -46,7 +47,7 @@ function RegisterRow({ item, reportContact }: { item: RankedRegister; reportCont
       <div id={detailsId} hidden={!open}>
         <div className="grid justify-items-start gap-1 pb-2 text-sm text-pretty">
           <p>{p.address} · {p.postcode}</p>
-          <p className="text-muted">{t('register.credit', { year: REGISTER_CENSUS_YEAR })}</p>
+          <p className="text-muted">{credit}</p>
           {report && (
             <a href={report} className="focus-ring motion-colors inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4">
               {t('bulk.report')}
@@ -59,27 +60,31 @@ function RegisterRow({ item, reportContact }: { item: RankedRegister; reportCont
 }
 
 /**
- * The council census tier, drawn after the checked and not-checked lists. It is bundled, so it needs no request.
- * Its name says it is a yearly census and may be out of date; it is never called checked.
+ * One official register tier, drawn after the checked and not-checked lists: the council census, then the liquor licence
+ * register. Its heading names the register and its date and says it may have closed; it is never called checked.
  */
-export function NearbyRegister({ rows, old, reportContact = REPORT_PROBLEM_CONTACT }: { rows: RankedRegister[]; old: boolean; reportContact?: string }) {
+export function NearbyRegister({ tier, rows, reportContact = REPORT_PROBLEM_CONTACT }: { tier: RegisterTier; rows: RankedRegister[]; reportContact?: string }) {
   const t = useT();
   const [shown, setShown] = useState(PAGE);
   // A new position or filter is a new list: start again at the first page.
   useEffect(() => { setShown(PAGE); }, [rows]);
-  if (rows.length === 0) return null;
+  if (rows.length === 0 && !tier.failed) return null;
+  const text = registerText(t, tier);
+  const prefix = tier.id === 'census' ? 'register' : tier.id;
+  const heading = `nearby-${prefix}-h`;
   return (
-    <section aria-labelledby="nearby-register-h" data-testid="register-tier" className="mt-8 grid gap-4">
-      <h2 id="nearby-register-h" className="font-display text-2xl leading-tight font-bold text-balance">{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</h2>
-      {old && <p className="text-base font-semibold text-pretty">{t('bulk.old')}</p>}
+    <section aria-labelledby={heading} data-testid={`${prefix}-tier`} className="mt-8 grid gap-4">
+      <h2 id={heading} className="font-display text-2xl leading-tight font-bold text-balance">{text.tier}</h2>
+      {tier.old && <p className="text-base font-semibold text-pretty">{t('bulk.old')}</p>}
+      {tier.failed && <p role="status" className="text-base font-semibold text-pretty">{t('bulk.failed')}</p>}
       <GroupNote text={t('bulk.groupText')} />
-      <ul aria-labelledby="nearby-register-h" className="grid gap-6">
-        {rows.slice(0, shown).map((r) => <RegisterRow key={r.place.id} item={r} reportContact={reportContact} />)}
+      <ul aria-labelledby={heading} className="grid gap-6">
+        {rows.slice(0, shown).map((r) => <RegisterRow key={r.place.id} item={r} credit={text.credit} reportContact={reportContact} />)}
       </ul>
       {shown < rows.length && (
         <PillButton variant="surface" onClick={() => setShown((n) => n + PAGE)} className="justify-self-start">{t('nearby.more')}</PillButton>
       )}
-      <p className="text-sm text-muted">{t('register.source', { year: REGISTER_CENSUS_YEAR })}</p>
+      <p className="text-sm text-muted">{text.source}</p>
     </section>
   );
 }

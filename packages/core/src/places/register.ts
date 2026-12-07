@@ -4,24 +4,27 @@ import { priceAndDietMatch, type PlaceFilters } from './filters';
 import { REGISTER_FETCHED, REGISTER_ROWS } from './generated/register.generated';
 
 /*
- * The official register tier: City of Melbourne CLUE (Census of Land Use and Employment) cafe and restaurant register, 2024
- * census. It is bundled with the app, so reading it makes no request and sends nothing. A place here is an entry in a
- * council's yearly census, not something we checked: it may have closed, moved or been renamed since. There is no price
- * and no hours field in the register, so none is shown. Platform-free and pure.
+ * The official register tiers share this code. The one bundled here is the City of Melbourne CLUE (Census of Land Use and
+ * Employment) cafe and restaurant register, 2024 census: reading it makes no request and sends nothing. The liquor licence
+ * register (liquor.ts) loads by cell. A place in either is an entry in an official list, not something we checked: it may
+ * have closed, moved or been renamed since. Neither has a price or an hours field, so none is shown. Platform-free and pure.
  */
 
 export type RegisterKind = 'cafe-restaurant' | 'takeaway';
+export type RegisterId = 'census' | 'liquor';
 
 export interface RegisterPlace {
-  /** `clue-<property id>-<n>`. */
+  /** `clue-<property id>-<n>` (council census) or `lcv-<licence number>` (liquor register). */
   id: string;
   name: string;
   kind: RegisterKind;
   lat: number;
   lng: number;
-  /** Street address with suburb, as the council records it. */
+  /** Street address with suburb, as the register records it. */
   address: string;
   postcode: string;
+  /** Absent for the council census. A liquor licence place has no typical price band (see priceGroup). */
+  register?: RegisterId;
 }
 
 export interface RankedRegister {
@@ -29,7 +32,7 @@ export interface RankedRegister {
   distanceM: number;
 }
 
-/** The register only covers the City of Melbourne, so a place further than this is not near. */
+/** A register place further than this is not near. */
 export const REGISTER_RADIUS_M = 3000;
 
 const KINDS: readonly RegisterKind[] = ['cafe-restaurant', 'takeaway'];
@@ -65,5 +68,8 @@ export function rankRegister(places: readonly RegisterPlace[], pos: LatLng, filt
     .sort((a, b) => a.distanceM - b.distanceM || a.place.name.localeCompare(b.place.name, 'en-AU') || (a.place.id < b.place.id ? -1 : a.place.id > b.place.id ? 1 : 0));
 }
 
-/** Same rule as the Overture tier: old after 6 months from the day it was read, hidden after 12. */
-export const registerStaleness = (today: string) => bulkStaleness(REGISTER_READ_ON, today);
+/**
+ * Same rule as the Overture tier: old after 6 months from the register's date, hidden after 12. The date is the day the
+ * census was read unless another register's date is given.
+ */
+export const registerStaleness = (today: string, dated: string = REGISTER_READ_ON) => bulkStaleness(dated, today);

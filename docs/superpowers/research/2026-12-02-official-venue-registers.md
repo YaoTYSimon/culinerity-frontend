@@ -34,3 +34,11 @@ Checked 2026-12-02. Nothing here is ingested into the app; this note only evalua
 ## Update 2026-12-06: recommendation 1 ingested
 
 The user approved ingesting the City of Melbourne register. The licence was re-read on the City of Melbourne dataset page (the page's own metadata, same wording as the API): licence "CC BY", link https://creativecommons.org/licenses/by/4.0/legalcode, so reuse with attribution is allowed (the data.vic.gov.au "other-open" label is the mirror's). Source used: the cafes and restaurants dataset only, census year 2024 (3,249 rows; the business-establishments companion was not needed). Kept cafe/restaurant and takeaway venues only (1,994 distinct), then dropped 58 already checked and 782 already in Overture, leaving 1,154 shipped as the "Council census 2024, may have closed" tier (27.8 KB gzip, bundled). Not cross-checked against Vicmap. Recommendation 2 (the 3.95 MB liquor licence by-location file) is still a later step, to be done once on Wi-Fi. See docs/FEATURES.md for the full description.
+
+## Update 2026-12-07: recommendation 2 ingested
+
+Licence re-read on the DataVic dataset page: "License: Creative Commons Attribution 4.0 International" (`https://creativecommons.org/licenses/by/4.0/`). Used the by-location file "30 September 2026" only (3,951,691 bytes, one download). Its columns are Licence Number, Licensee, Trading As, Licence Category, Trading Hours, Patron Capacity, Street Address, Suburb, Postcode, Council, Region, Metro/Regional, Latitude, Longitude and postal address.
+
+Correction to section (b): the file's latitude and longitude cannot be trusted row by row. Many points are far from their address and some are shared by unrelated suburbs. The build keeps a row only if an Overture place with the same postcode is within 1 km of the register's point (823 of 5,140 usable rows fail). Before each refresh, check whether Liquor Control Victoria has fixed the geocode.
+
+Result: 23,169 licences read, 1,857 restaurant and cafe places shipped as the "Liquor licence register, may have closed" tier. See docs/FEATURES.md.

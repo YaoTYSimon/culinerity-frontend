@@ -121,8 +121,8 @@ export function whereToGet(
 }
 
 /**
- * Council census places whose name fits a ready-made craving, nearest first within the register's own 3 km. They are
- * never called checked: the page labels them as a yearly census that may be out of date. Empty for shop-bought cravings.
+ * Register places whose name fits a ready-made craving, nearest first within 3 km. They are never called checked: the
+ * page labels each register as one that may be out of date. Empty for shop-bought cravings.
  */
 export function registerEateries(register: readonly RegisterPlace[], origin: LatLng, cravingId: string, count = EATERY_COUNT): RankedRegister[] {
   if (eateryKindsFor(cravingId).length === 0) return [];

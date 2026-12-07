@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import {
-  MAP_COUNCILS, MAP_VIEWBOX, REGISTER_CENSUS_YEAR, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomViewBox,
-  type MapDot, type PlaceKind, type PriceGroup, type ViewBox,
+  MAP_COUNCILS, MAP_VIEWBOX, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomViewBox,
+  type MapDot, type PlaceKind, type PriceGroup, type RegisterId, type ViewBox,
 } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
@@ -10,6 +10,8 @@ import { PillButton } from './PillButton';
 import { PriceKey, PriceLine, priceShape, type MarkTier } from './priceMarks';
 
 interface Props {
+  /** The tier name of each register on the page, for the key and a tapped dot. */
+  registerNames: Partial<Record<RegisterId, string>>;
   dots: MapDot[];
   /** The person's position, held by the page for this view only. The map keeps nothing. */
   origin: { lat: number; lng: number; label?: string };
@@ -82,13 +84,14 @@ function MapButton({ label, onClick, children }: { label: string; onClick: () =>
 }
 
 /** Greater Melbourne drawn on the device from a bundled outline: no tiles, no request to any host. */
-export function NearbyMap({ dots, origin, onShowInList }: Props) {
+export function NearbyMap({ dots, origin, onShowInList, registerNames }: Props) {
   const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
   const checkedDots = useMemo(() => dots.filter((d) => d.checked), [dots]);
   const uncheckedDots = useMemo(() => dots.filter((d) => d.tier === 'unchecked'), [dots]);
   const registerDots = useMemo(() => dots.filter((d) => d.tier === 'register'), [dots]);
-  // Tenancies in one building share a council point: fan each such group out (in dot radii), nearest first, so none hides another.
+  const registerIds = (['census', 'liquor'] as const).filter((id) => registerDots.some((d) => d.register === id));
+  // Tenancies in one building share a register point: fan each such group out (in dot radii), nearest first, so none hides another.
   const registerFan = useMemo(() => {
     const groups = new Map<string, MapDot[]>();
     for (const d of registerDots) groups.set(`${d.lat},${d.lng}`, [...(groups.get(`${d.lat},${d.lng}`) ?? []), d]);
@@ -247,7 +250,7 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
       <ul aria-label={t('map.legend')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
         {checkedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="checked" />{t('map.places')}</li>}
         {uncheckedDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="unchecked" />{t('map.notChecked')}</li>}
-        {registerDots.length > 0 && <li className="flex items-center gap-1.5"><Swatch tier="register" />{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</li>}
+        {registerIds.map((id) => <li key={id} className="flex items-center gap-1.5"><Swatch tier="register" />{registerNames[id]}</li>)}
       </ul>
 
       <PriceKey compact />
@@ -259,7 +262,7 @@ export function NearbyMap({ dots, origin, onShowInList }: Props) {
               {picked.kind ? <KindIcon kind={picked.kind} /> : <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-ink" />}
               <span className="break-words">{picked.name}</span>
               {picked.tier === 'register'
-                ? <span className="sr-only">{t('register.tier', { year: REGISTER_CENSUS_YEAR })}</span>
+                ? <span className="sr-only">{registerNames[picked.register ?? 'census']}</span>
                 : <span className="sr-only">{picked.kind ? t(keyOf('place.kind', picked.kind)) : t('map.notChecked')}</span>}
               <span className="shrink-0 font-normal text-muted">{distanceText(t, picked.metres)}</span>
             </p>
