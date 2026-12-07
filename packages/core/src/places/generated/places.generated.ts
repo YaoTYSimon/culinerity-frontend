@@ -3,31 +3,31 @@
 import type { PlaceData } from '../types';
 
 export const placeData: PlaceData = {
-  "generatedAt": "2026-11-21",
+  "generatedAt": "2026-12-08",
   "sources": [
     {
       "id": "qvm-visit",
       "publisher": "Queen Victoria Market",
-      "title": "Visit (trading hours; getting here). Address words from the Getting here page: bounded by Peel, Franklin, Victoria and Elizabeth Streets. Coordinates: Wikidata Q860621 (-37.807, 144.957, precision 0.001), https://www.wikidata.org/wiki/Q860621",
+      "title": "Visit (trading hours; getting here). Address words from the Getting here page: bounded by Peel, Franklin, Victoria and Elizabeth Streets. Coordinates: Wikidata Q860621 (-37.807, 144.957, precision 0.001), https://www.wikidata.org/wiki/Q860621. Re-read 2026-12-08: usual hours unchanged; https://qvm.com.au/christmas/christmas-trading-hours/ still prints December 2025 dates.",
       "url": "https://qvm.com.au/visit/",
       "licence": "Operator page, all rights reserved; facts only (name, address words, days and hours), no text or images copied. Coordinates: Wikidata, CC0 1.0",
-      "accessed": "2026-10-27"
+      "accessed": "2026-12-08"
     },
     {
       "id": "dandenong-market-visit",
       "publisher": "Dandenong Market",
-      "title": "Visit: Getting Here and Opening Hours (corner of Clow Street and Cleeland Street, Dandenong VIC 3175). Notices re-read 2026-11-21: Tuesday 7am to 4pm now listed with Friday, Saturday and Sunday; Bazaar due to reopen as Market Hall on Friday 27 November (notice also on the home page https://dandenongmarket.com.au/); Christmas Day, Boxing Day and New Year's Day closed; festive trading hours from https://dandenongmarket.com.au/event/festive-season-trading-hours-2026/ (that page writes 'Thursday 31 January', read as 31 December because it is the Thursday in the list). Earlier: closed Melbourne Cup Day, Tuesday 3 November. Coordinates: Wikidata Q28183931 (-37.98384, 145.21583), https://www.wikidata.org/wiki/Q28183931",
+      "title": "Visit: Getting Here and Opening Hours (corner of Clow Street and Cleeland Street, Dandenong VIC 3175). Notices re-read 2026-11-21: Tuesday 7am to 4pm now listed with Friday, Saturday and Sunday; Bazaar due to reopen as Market Hall on Friday 27 November (notice also on the home page https://dandenongmarket.com.au/); Christmas Day, Boxing Day and New Year's Day closed; festive trading hours from https://dandenongmarket.com.au/event/festive-season-trading-hours-2026/ (that page writes 'Thursday 31 January', read as 31 December because it is the Thursday in the list). Earlier: closed Melbourne Cup Day, Tuesday 3 November. Coordinates: Wikidata Q28183931 (-37.98384, 145.21583), https://www.wikidata.org/wiki/Q28183931. Re-read 2026-12-08: opening days unchanged; the festive trading hours page (https://dandenongmarket.com.au/event/festive-season-trading-hours-2026/) matches the notice; the events page (https://dandenongmarket.com.au/events/) lists the Market Hall opening of 4 to 6 December as past, so the Bazaar notice was removed.",
       "url": "https://dandenongmarket.com.au/visit/",
       "licence": "Operator page, rights not stated; facts only (name, address words, days and hours). Coordinates: Wikidata, CC0 1.0",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "prahran-market-contact",
       "publisher": "Prahran Market",
-      "title": "Contact us (Suite A, Level 1, 163 Commercial Road, South Yarra VIC 3141; this is the market's contact address, no separate public street address found). Hours from https://www.prahranmarket.com.au/market-trading-hours/ : the week calendar (41 dated entries, all consistent) and the contact-section line 'Open Tuesday, Thursday, Friday, Saturday from 7am and Sunday from 8am' agree. Coordinates: Wikidata Q7237731 (-37.8464, 144.992); cross-checked against Wikidata Q112825004, the Prahran Market/Commercial Rd tram stop (-37.846706, 144.992425), which is about 50 m away, so the point is within the market site. The market publishes no map link.",
+      "title": "Contact us (Suite A, Level 1, 163 Commercial Road, South Yarra VIC 3141; this is the market's contact address, no separate public street address found). Hours from https://www.prahranmarket.com.au/market-trading-hours/ : the week calendar (41 dated entries, all consistent) and the contact-section line 'Open Tuesday, Thursday, Friday, Saturday from 7am and Sunday from 8am' agree. Coordinates: Wikidata Q7237731 (-37.8464, 144.992); cross-checked against Wikidata Q112825004, the Prahran Market/Commercial Rd tram stop (-37.846706, 144.992425), which is about 50 m away, so the point is within the market site. The market publishes no map link. Re-read 2026-12-08: the home page https://www.prahranmarket.com.au/ publishes day-by-day hours from late November to mid January.",
       "url": "https://www.prahranmarket.com.au/contact/",
       "licence": "Operator page, rights not stated; facts only (name, address). Coordinates: Wikidata, CC0 1.0",
-      "accessed": "2026-10-27"
+      "accessed": "2026-12-08"
     },
     {
       "id": "preston-market-getting-here",
@@ -104,10 +104,10 @@ export const placeData: PlaceData = {
     {
       "id": "foothills-community-meal",
       "publisher": "Foothills Community Care",
-      "title": "Ferntree Gully Community Meal (free meals Wednesday nights, Ferntree Gully Girl Guides Hall, 156 Underwood Road, Ferntree Gully; finishing for 2026 on December 2nd). Coordinates from the operator's own embedded map on that page (Ferntree Gully Girl Guide Hall, !2d145.2932282!3d-37.8808019). The Upwey meal was left out: its embedded map shows an older venue.",
+      "title": "Ferntree Gully Community Meal (free meals Wednesday nights, Ferntree Gully Girl Guides Hall, 156 Underwood Road, Ferntree Gully; finishing for 2026 on December 2nd). Coordinates from the operator's own embedded map on that page (Ferntree Gully Girl Guide Hall, !2d145.2932282!3d-37.8808019). The Upwey meal was left out: its embedded map shows an older venue. Re-read 2026-12-08: 'Finishing for 2026 on December 2nd' unchanged; the City of Knox 'Christmas / Summer 2026' relief provider flyer (linked from https://www.knox.vic.gov.au/relief-providers) prints 'Wednesday: Ferntree Gully Community Meal, 5:00pm - 6:00pm Doors open at 4pm' and 'Closing 02/12/2026 Re-opening 03/02/2027'.",
       "url": "https://foothillscare.org.au/",
       "licence": "Operator page of Foothills Community Care, rights not stated; facts only (name, address, schedule) and the coordinates in the operator's own map embed",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "living-learning-pantry",
@@ -280,10 +280,10 @@ export const placeData: PlaceData = {
     {
       "id": "bansic-foodhub",
       "publisher": "Banyule Support and Information Centre (BANSIC)",
-      "title": "Foodhub page (Monday, Tuesday, Wednesday and Friday 12pm-3pm, Thursday 10:30am-1:30pm; supports postcodes 3079, 3081, 3084 and 3085). Address from the Contact page https://www.bansic.org.au/contact (Shop 48, The Harmony Centre, The Mall, Heidelberg West 3081, corner Bell Street and Oriel Road); the FAQ page https://www.bansic.org.au/faqs says food may be available at the Foodhub regardless of where you live. Coordinates: the Contact page's own embedded map block marker titled BANSIC (-37.7486496, 145.0430795), read 2026-11-21. Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): the nearest point, 45 THE MALL HEIDELBERG WEST 3081, is about 60 m away (the Harmony Centre has no single address point for a shop), so the operator's marker was kept",
+      "title": "Foodhub page (Monday, Tuesday, Wednesday and Friday 12pm-3pm, Thursday 10:30am-1:30pm; supports postcodes 3079, 3081, 3084 and 3085). Address from the Contact page https://www.bansic.org.au/contact (Shop 48, The Harmony Centre, The Mall, Heidelberg West 3081, corner Bell Street and Oriel Road); the FAQ page https://www.bansic.org.au/faqs says food may be available at the Foodhub regardless of where you live. Coordinates: the Contact page's own embedded map block marker titled BANSIC (-37.7486496, 145.0430795), read 2026-11-21. Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): the nearest point, 45 THE MALL HEIDELBERG WEST 3081, is about 60 m away (the Harmony Centre has no single address point for a shop), so the operator's marker was kept. Re-read 2026-12-08: Foodhub hours unchanged; the home page https://www.bansic.org.au/ says 'BANSIC will be closed on Tuesday 22nd December and will reopen on Monday 11th January'.",
       "url": "https://www.bansic.org.au/gethelp/foodhub",
       "licence": "Operator page (BANSIC Foodhub page, with its Contact and FAQ pages), rights not stated; facts only (name, address, hours, postcodes, what is stocked) and the coordinate the operator publishes in its own map block",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "dixon-house-emergency-relief",
@@ -368,10 +368,10 @@ export const placeData: PlaceData = {
     {
       "id": "mocsis-emergency-relief",
       "publisher": "Monash-Oakleigh Community Support and Information Service (MOCSIS)",
-      "title": "Emergency Relief page (food vouchers and other assistance may be provided for people living in postcode 3166 and parts of 3167, 3168, 3169 and 3148; bring evidence of where you live). Address and hours from the home page https://www.mocsis.org.au/ (25 Downing St Oakleigh VIC 3166; operating hours 10.00 am till 2.00 pm Monday to Friday; not open on public holidays; phone (03) 9568 4533). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 25 DOWNING STREET OAKLEIGH 3166, read 2026-11-21; the pages give no map",
+      "title": "Emergency Relief page (food vouchers and other assistance may be provided for people living in postcode 3166 and parts of 3167, 3168, 3169 and 3148; bring evidence of where you live). Address and hours from the home page https://www.mocsis.org.au/ (25 Downing St Oakleigh VIC 3166; operating hours 10.00 am till 2.00 pm Monday to Friday; not open on public holidays; phone (03) 9568 4533). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 25 DOWNING STREET OAKLEIGH 3166, read 2026-11-21; the pages give no map. Re-read 2026-12-08: the home page https://mocsis.org.au/ now says 'Our last day for 2026 is Friday the 18th of December, reopening on Monday the 18th of January 2027'.",
       "url": "https://mocsis.org.au/advice-and-help/emergency-relief/",
       "licence": "Operator page (MOCSIS emergency relief page and home page), rights not stated; facts only (name, address, hours, eligibility area, vouchers). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "life-kitchen-truganina",
@@ -392,10 +392,10 @@ export const placeData: PlaceData = {
     {
       "id": "life-kitchen-tarneit-breakfast",
       "publisher": "LIFE Melbourne (LIFE Community Kitchen)",
-      "title": "Community Kitchen page (Tarneit sit-down and takeaway breakfast, school term only, every Wednesday from 8am until 2 December and Friday from 8am until 11 December, Dianella Community Centre, 6 Congo Drive, Tarneit; 'The meals are free'; no Health Care Card, Low income Card or Pension Card required; vegetarian and halal options). Page read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 6 CONGO DRIVE TARNEIT 3029, read 2026-11-21; the page gives no map",
+      "title": "Community Kitchen page (Tarneit sit-down and takeaway breakfast, school term only, every Wednesday from 8am until 2 December and Friday from 8am until 11 December, Dianella Community Centre, 6 Congo Drive, Tarneit; 'The meals are free'; no Health Care Card, Low income Card or Pension Card required; vegetarian and halal options). Page read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 6 CONGO DRIVE TARNEIT 3029, read 2026-11-21; the page gives no map. Re-read 2026-12-08: end dates unchanged and no later dates published.",
       "url": "https://lifeau.org/communitykitchen/",
       "licence": "Operator page (LIFE Melbourne Community Kitchen page, Tarneit breakfast entry), rights not stated; facts only (name, address, day, time, end date, cost). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "life-kitchen-roxburgh-park",
@@ -440,10 +440,10 @@ export const placeData: PlaceData = {
     {
       "id": "helping-hands-dining-room",
       "publisher": "Helping Hands Mission",
-      "title": "Community Dining Room page (Airport West Op Shop, 14 McIntosh Street, Airport West, Monday to Friday 12pm-2pm hot meals, Saturdays 12pm-2pm toasties; tea and coffee all day for a $2 donation; everyone is welcome; head office 1300 892 010). Page read 2026-11-21. Coordinates: the Airport West pin in the operator's own embedded Google My Maps map on the site (-37.721411, 144.8900384; the map's KML lists Preston, Sunshine and Airport West op shops), read 2026-11-21. Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): there is no point for number 14, and 15 MCINTOSH STREET AIRPORT WEST 3042 is at -37.7216661, 144.8900073, about 29 m away",
+      "title": "Community Dining Room page (Airport West Op Shop, 14 McIntosh Street, Airport West, Monday to Friday 12pm-2pm hot meals, Saturdays 12pm-2pm toasties; tea and coffee all day for a $2 donation; everyone is welcome; head office 1300 892 010). Page read 2026-11-21. Coordinates: the Airport West pin in the operator's own embedded Google My Maps map on the site (-37.721411, 144.8900384; the map's KML lists Preston, Sunshine and Airport West op shops), read 2026-11-21. Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): there is no point for number 14, and 15 MCINTOSH STREET AIRPORT WEST 3042 is at -37.7216661, 144.8900073, about 29 m away. Re-read 2026-12-08: dining room hours unchanged; the home page https://www.helpinghandsmission.org.au/ lists 'Last Day of Trade for 2026: Tuesday 22nd December' and 'Op Shops Reopen: Monday 4th January 2027'.",
       "url": "https://www.helpinghandsmission.org.au/community-dining-room",
       "licence": "Operator page (Helping Hands Mission Community Dining Room page), rights not stated; facts only (name, address, days, hours, tea donation) and the coordinate the operator publishes in its own map embed",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "kingston-pantry-5000",
@@ -512,18 +512,18 @@ export const placeData: PlaceData = {
     {
       "id": "point-cook-food-bank",
       "publisher": "CrossCulture Church of Christ Point Cook",
-      "title": "Point Cook Foodbank page (pickup every Sunday 1pm-2pm, 'grab some frozen food for their family'; CrossCulture Point Cook, 7 Adelphi Boulevard, Point Cook VIC 3030; the City of Wyndham directory entry for the Point Cook Food Bank, https://www.wyndham.vic.gov.au/directory/point-cook-food-bank, gives the same address and time and adds 'during school term'). Page read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 7 ADELPHI BOULEVARD POINT COOK 3030, read 2026-11-21; the page gives no map",
+      "title": "Point Cook Foodbank page (pickup every Sunday 1pm-2pm, 'grab some frozen food for their family'; CrossCulture Point Cook, 7 Adelphi Boulevard, Point Cook VIC 3030; the City of Wyndham directory entry for the Point Cook Food Bank, https://www.wyndham.vic.gov.au/directory/point-cook-food-bank, gives the same address and time and adds 'during school term'). Page read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 7 ADELPHI BOULEVARD POINT COOK 3030, read 2026-11-21; the page gives no map. Re-read 2026-12-08: the church page still says every Sunday 1pm to 2pm and gives no holiday dates.",
       "url": "https://www.crossculturepointcook.au/foodbank",
       "licence": "Operator page (CrossCulture Church of Christ Point Cook, Point Cook Foodbank page), rights not stated; facts only (name, address, day, time). The Wyndham directory entry was used only to corroborate. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "glen-park-community-pantry",
       "publisher": "Glen Park Community Centre",
-      "title": "Free Community Pantry page (pantry stocked with personal hygiene items and perishable and non-perishable food 'such as fresh fruit, veggies, bread, meat, eggs'; 'operates on a fortnightly basis in 2026'; 'Membership eligibility applies, please contact the office for eligibility, dates and times'; 'Waitlists may operate'; 30 Glen Park Road, Bayswater North VIC 3153; (03) 9720 5097). Page read 2026-11-21; the City of Knox relief providers page lists Tuesdays 10am-12pm for the pantry. Coordinates: the page's own 'View on Google Maps' link (maps.app.goo.gl/pkV3DXhvVrK1asiu7), resolved to -37.8342819, 145.272987; Vicmap Address has no point for number 30 (nearest road-labelled GLEN PARK ROAD BAYSWATER NORTH points are 53 to 55 m from the pin, read 2026-11-21)",
+      "title": "Free Community Pantry page (pantry stocked with personal hygiene items and perishable and non-perishable food 'such as fresh fruit, veggies, bread, meat, eggs'; 'operates on a fortnightly basis in 2026'; 'Membership eligibility applies, please contact the office for eligibility, dates and times'; 'Waitlists may operate'; 30 Glen Park Road, Bayswater North VIC 3153; (03) 9720 5097). Page read 2026-11-21; the City of Knox relief providers page lists Tuesdays 10am-12pm for the pantry. Coordinates: the page's own 'View on Google Maps' link (maps.app.goo.gl/pkV3DXhvVrK1asiu7), resolved to -37.8342819, 145.272987; Vicmap Address has no point for number 30 (nearest road-labelled GLEN PARK ROAD BAYSWATER NORTH points are 53 to 55 m from the pin, read 2026-11-21). Re-read 2026-12-08: https://glenparkcc.com.au/2026-2027-closure/ says the centre is closed from 12pm Friday 18 December 2026.",
       "url": "https://glenparkcc.com.au/free-community-pantry/",
       "licence": "Operator page (Glen Park Community Centre, Free Community Pantry page), rights not stated; facts only (name, address, schedule, eligibility wording, contents) and the coordinate in the page's own map link",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "secl-springvale-emergency-relief",
@@ -584,10 +584,10 @@ export const placeData: PlaceData = {
     {
       "id": "dvcs-greensborough",
       "publisher": "Diamond Valley Community Support Inc (DVCS)",
-      "title": "Home page and Services page ('DVCS services are Free and Confidential. No appointment needed'; Emergency Relief, 'depending on the circumstances and eligibility', may include 'Food Vouchers/Parcels'; walk-in service Monday to Friday 10am-4pm, closed on public holidays, Level 3 Shop 378A Greensborough Plaza, 25 Main St, Greensborough 3088; 'Some of our services require ID that shows you reside in our zone, or have a no fixed address'; phone (03) 9435 8282). Pages read 2026-11-21. Coordinates: the Google Maps place pin linked from the page (!3d-37.703145!4d145.1027136); it is 98 m from the Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address) exact match for 25 MAIN STREET GREENSBOROUGH 3088 (the plaza building; the office is on level 3), read 2026-11-21, so under the 100 m limit and kept Re-read 2026-12-07: '(closed on public holidays)'.",
+      "title": "Home page and Services page ('DVCS services are Free and Confidential. No appointment needed'; Emergency Relief, 'depending on the circumstances and eligibility', may include 'Food Vouchers/Parcels'; walk-in service Monday to Friday 10am-4pm, closed on public holidays, Level 3 Shop 378A Greensborough Plaza, 25 Main St, Greensborough 3088; 'Some of our services require ID that shows you reside in our zone, or have a no fixed address'; phone (03) 9435 8282). Pages read 2026-11-21. Coordinates: the Google Maps place pin linked from the page (!3d-37.703145!4d145.1027136); it is 98 m from the Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address) exact match for 25 MAIN STREET GREENSBOROUGH 3088 (the plaza building; the office is on level 3), read 2026-11-21, so under the 100 m limit and kept Re-read 2026-12-07: '(closed on public holidays)'. Re-read 2026-12-08: the home page https://www.dvsupport.org.au/ says 'DVCS office: Last day Tuesday 22 December Reopening: Monday 4 January'.",
       "url": "https://www.dvsupport.org.au/services",
       "licence": "Operator page (Diamond Valley Community Support Services page and home page, Greensborough office), rights not stated; facts only (name, address, hours, what emergency relief may include, cost, area served). Coordinates: the operator's own Google Maps pin, cross-checked with Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-07"
+      "accessed": "2026-12-08"
     },
     {
       "id": "greenhills-nh-pantry",
@@ -616,18 +616,18 @@ export const placeData: PlaceData = {
     {
       "id": "wcec-joan-kirner-house",
       "publisher": "Williamstown Community and Education Centre Inc (WCEC)",
-      "title": "Semester Two 2026 brochure (PDF linked from the centre's home page; 'Food Relief, Joan Kirner House and Altona North Community House, call 03 9397 6168'; Additional Services: 'Food Relief Joan Kirner House, Mondays and Fridays'; facilities 'Food relief including fresh bakery items delivered each morning'; Joan Kirner House, 14 Thompson Street, Williamstown), and the Semester One 2026 brochure ('FREE Initiatives. Food Relief: Food relief available at Joan Kirner House Monday and Friday 10am to 1pm'; the Semester Two weekly timetable lists an 'Emergency Relief' block 10.00-1.00 whose days could not be read reliably from the PDF, so it was not used). Read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 14 THOMPSON STREET WILLIAMSTOWN 3016, read 2026-11-21; the home page's map links are address searches without coordinates",
+      "title": "Semester Two 2026 brochure (PDF linked from the centre's home page; 'Food Relief, Joan Kirner House and Altona North Community House, call 03 9397 6168'; Additional Services: 'Food Relief Joan Kirner House, Mondays and Fridays'; facilities 'Food relief including fresh bakery items delivered each morning'; Joan Kirner House, 14 Thompson Street, Williamstown), and the Semester One 2026 brochure ('FREE Initiatives. Food Relief: Food relief available at Joan Kirner House Monday and Friday 10am to 1pm'; the Semester Two weekly timetable lists an 'Emergency Relief' block 10.00-1.00 whose days could not be read reliably from the PDF, so it was not used). Read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 14 THOMPSON STREET WILLIAMSTOWN 3016, read 2026-11-21; the home page's map links are address searches without coordinates. Re-read 2026-12-08: the brochure's 'Food Relief and Support' page says 'BY APPOINTMENT ONLY. Monday and Friday, 10am to 1pm at Joan Kirner House Thursday, 10am to 11am at Altona North Community House. Food relief assistance available to individuals and families located in Hobsons Bay. To book an appointment, please call 03 9397 6168'. This replaces the earlier reading that Semester Two gave no time. Term Four ends 11 December.",
       "url": "https://williamstown-spotswoodcc.org.au/wp-content/uploads/Semester-Two-Brochure.pdf",
       "licence": "Operator documents (WCEC Semester Two 2026 brochure and Semester One 2026 brochure, Joan Kirner House food relief entry), rights not stated; facts only (name, address, days, hours, what is offered). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "wcec-altona-north",
       "publisher": "Williamstown Community and Education Centre Inc (WCEC)",
-      "title": "Semester Two 2026 brochure (PDF linked from the centre's home page; 'Food Relief, Joan Kirner House and Altona North Community House, call 03 9397 6168'; Additional Services: 'Food Relief Altona North Community House, Thursdays'; Altona North Community House, 7 Plover Drive, Altona North) and the Semester One 2026 brochure ('FREE Initiatives. Food Relief: ... and Altona North Community House, Thursdays from 10am'). Read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 7 PLOVER DRIVE ALTONA NORTH 3025, read 2026-11-21; the home page's map links are address searches without coordinates",
+      "title": "Semester Two 2026 brochure (PDF linked from the centre's home page; 'Food Relief, Joan Kirner House and Altona North Community House, call 03 9397 6168'; Additional Services: 'Food Relief Altona North Community House, Thursdays'; Altona North Community House, 7 Plover Drive, Altona North) and the Semester One 2026 brochure ('FREE Initiatives. Food Relief: ... and Altona North Community House, Thursdays from 10am'). Read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 7 PLOVER DRIVE ALTONA NORTH 3025, read 2026-11-21; the home page's map links are address searches without coordinates. Re-read 2026-12-08: the brochure's 'Food Relief and Support' page says 'BY APPOINTMENT ONLY. Monday and Friday, 10am to 1pm at Joan Kirner House Thursday, 10am to 11am at Altona North Community House. Food relief assistance available to individuals and families located in Hobsons Bay. To book an appointment, please call 03 9397 6168'. This replaces the earlier reading that Semester Two gave no time. Term Four ends 11 December.",
       "url": "https://williamstown-spotswoodcc.org.au/wp-content/uploads/Semester-Two-Brochure.pdf",
       "licence": "Operator documents (WCEC Semester Two 2026 brochure and Semester One 2026 brochure, Altona North Community House food relief entry), rights not stated; facts only (name, address, day, time, what is offered). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "bco-kew",
@@ -648,18 +648,18 @@ export const placeData: PlaceData = {
     {
       "id": "crossway-lifecare-pantry",
       "publisher": "Crossway LifeCare",
-      "title": "Community Connections page ('LifeCare has a well stocked pantry thanks to OzHarvest, Aldi and the Crossway community. We're ready to support any households struggling to afford enough food. Three times a week there is an opportunity to come down and pick up a food hamper for your household. (One hamper a fortnight per household is our general guideline)'; 'When: Monday 3pm - 5pm, Wednesday 10 - 12pm, Thursdays 10am - 12pm; Where: Crossway LifeCare at 709 Highbury Rd, Burwood East'; phone 03 9886 3899), the Contact page (709 Highbury Road, Burwood East VIC 3151) and the Community Meal event page ('Free community meal under cover at the community pantry', 26 Nov and 10 Dec 2026, 12:30pm). Pages read 2026-11-21. The page gives no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 709 HIGHBURY ROAD BURWOOD EAST 3151, read 2026-11-21",
+      "title": "Community Connections page ('LifeCare has a well stocked pantry thanks to OzHarvest, Aldi and the Crossway community. We're ready to support any households struggling to afford enough food. Three times a week there is an opportunity to come down and pick up a food hamper for your household. (One hamper a fortnight per household is our general guideline)'; 'When: Monday 3pm - 5pm, Wednesday 10 - 12pm, Thursdays 10am - 12pm; Where: Crossway LifeCare at 709 Highbury Rd, Burwood East'; phone 03 9886 3899), the Contact page (709 Highbury Road, Burwood East VIC 3151) and the Community Meal event page ('Free community meal under cover at the community pantry', 26 Nov and 10 Dec 2026, 12:30pm). Pages read 2026-11-21. The page gives no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 709 HIGHBURY ROAD BURWOOD EAST 3151, read 2026-11-21. Re-read 2026-12-08: pantry hours unchanged; https://www.crosswaylifecare.org.au/event/crossway-lifecare-christmas-bbq-celebration/ gives the 10 December BBQ.",
       "url": "https://www.crosswaylifecare.org.au/our-services/community-connections/",
       "licence": "Operator pages (Crossway LifeCare Community Connections page, Contact page and Community Meal event page, Burwood East), rights not stated; facts only (name, address, days, hours, what is offered). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "adra-wantirna",
       "publisher": "ADRA Australia (Adventist Development and Relief Agency)",
-      "title": "ADRA Community Care Centre - Wantirna project page ('The Wantirna ADRA Community Care Centre is run by volunteers from the local Adventist church and the community. We work in partnership with the council's emergency relief network to provide timely food provisions for families and individuals in crisis'; 'Locations and Times: Thursdays 1-4pm - 119 Mountain Highway, Wantirna'; ADRA phone 1800 242 372 shown in the page footer). Page read 2026-11-21. The page gives no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 119 MOUNTAIN HIGHWAY WANTIRNA 3152, read 2026-11-21. The City of Knox help list (read 2026-11-21) shows the same address with Tuesday to Thursday 10am to 6pm and bookings required, which the ADRA page does not say Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): ADRACARE 119 Mountain Hwy, 'Closing 16/12/2026 Re-opening 01/02/2027'.",
+      "title": "ADRA Community Care Centre - Wantirna project page ('The Wantirna ADRA Community Care Centre is run by volunteers from the local Adventist church and the community. We work in partnership with the council's emergency relief network to provide timely food provisions for families and individuals in crisis'; 'Locations and Times: Thursdays 1-4pm - 119 Mountain Highway, Wantirna'; ADRA phone 1800 242 372 shown in the page footer). Page read 2026-11-21. The page gives no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 119 MOUNTAIN HIGHWAY WANTIRNA 3152, read 2026-11-21. The City of Knox help list (read 2026-11-21) shows the same address with Tuesday to Thursday 10am to 6pm and bookings required, which the ADRA page does not say Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): ADRACARE 119 Mountain Hwy, 'Closing 16/12/2026 Re-opening 01/02/2027'. Re-read 2026-12-08: the City of Knox 'Christmas / Summer 2026' relief provider flyer (linked from https://www.knox.vic.gov.au/relief-providers) says 'Thursday: For booked pick-ups only (2:45 - 4:00pm)' and 'Booking / Appointments required'.",
       "url": "https://adra.org.au/project/adra-community-pantry-wantirna/",
       "licence": "Operator page (ADRA Australia, ADRA Community Care Centre Wantirna project page), rights not stated; facts only (name, address, day, hours, what is offered). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "restore-cc-rowville",
@@ -672,10 +672,10 @@ export const placeData: PlaceData = {
     {
       "id": "livingstone-ivanhoe",
       "publisher": "Livingstone Community Centre (an outreach of Ivanhoe Baptist Church)",
-      "title": "Food Bank page ('We offer a Food Support service to residents of the Banyule community who are experiencing food insecurity and who possess a valid Centrelink Pension or Health Care Card. Please bring your card with you to your appointment'; 'Items vary depending on availability and generally include a selection of non-perishable food items, fresh fruit, vegetables and bakery items'; 'Bookings are essential, with appointments being offered between 12-2pm every Tuesday during school terms'; booking P: 03 9497 2014, E: community@livingstone.org.au) and home page (1 Livingstone Street, Ivanhoe, VIC 3079). Pages read 2026-11-21. The page gives no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 1 LIVINGSTONE STREET IVANHOE 3079, read 2026-11-21",
+      "title": "Food Bank page ('We offer a Food Support service to residents of the Banyule community who are experiencing food insecurity and who possess a valid Centrelink Pension or Health Care Card. Please bring your card with you to your appointment'; 'Items vary depending on availability and generally include a selection of non-perishable food items, fresh fruit, vegetables and bakery items'; 'Bookings are essential, with appointments being offered between 12-2pm every Tuesday during school terms'; booking P: 03 9497 2014, E: community@livingstone.org.au) and home page (1 Livingstone Street, Ivanhoe, VIC 3079). Pages read 2026-11-21. The page gives no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 1 LIVINGSTONE STREET IVANHOE 3079, read 2026-11-21. Re-read 2026-12-08: unchanged, 'every Tuesday during school terms'.",
       "url": "https://livingstone.org.au/food-bank/",
       "licence": "Operator page (Livingstone Community Centre Food Bank page and home page, Ivanhoe), rights not stated; facts only (name, address, day, hours, eligibility, booking rule, what is offered). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "klc-keysborough",
@@ -752,10 +752,10 @@ export const placeData: PlaceData = {
     {
       "id": "mornpen-dromana-hutch",
       "publisher": "Dromana Community House",
-      "title": "Food Rescue and Share page ('The Hutch... Replenished Monday to Friday from 10 am to 1 pm at 15 Gibson Street'; 'Pop Up Cart - Bread and Vegetables'; 'Take what you need, share what you can! Donations welcome'; 'Tuesday Takeaway: Tuesdays 11.30 to 1pm, fresh and frozen pre-prepared meals for those in need, Register please'; 'people in the greater Dromana area who may be experiencing hardship'; phone 0499 213 924). Page read 2026-11-21. The page shows no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 15 GIBSON STREET DROMANA 3936, read 2026-11-21",
+      "title": "Food Rescue and Share page ('The Hutch... Replenished Monday to Friday from 10 am to 1 pm at 15 Gibson Street'; 'Pop Up Cart - Bread and Vegetables'; 'Take what you need, share what you can! Donations welcome'; 'Tuesday Takeaway: Tuesdays 11.30 to 1pm, fresh and frozen pre-prepared meals for those in need, Register please'; 'people in the greater Dromana area who may be experiencing hardship'; phone 0499 213 924). Page read 2026-11-21. The page shows no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 15 GIBSON STREET DROMANA 3936, read 2026-11-21. Re-read 2026-12-08: the home page https://www.dromanacommunityhouse.com/ says 'Closed from Thursday 17th December, 2026 Reopen for enrolments and Food Share from Thursday 14th January, 2027'.",
       "url": "https://www.dromanacommunityhouse.com/foodrecueandshare",
       "licence": "Operator page (Dromana Community House), rights not stated; facts only (name, address, days, hours, wording on cost and registration). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "mornpen-rye-community-house",
@@ -1024,18 +1024,18 @@ export const placeData: PlaceData = {
     {
       "id": "reservoir-nh-drop-in-services",
       "publisher": "Reservoir Neighbourhood House",
-      "title": "Drop-in Services page ('Tuesday ... 9:30am to 3:30pm - Food Relief Parcels', 'Wednesday ... 9:30am to 3:30pm - Food Relief Parcels', 'House closed for drop-in on Mondays for Term 4'; no cost stated; WordPress modified 2026-09-08; footer 2026) and Contact page ('2B Cuthbert Road, Reservoir 3073', 'Phone: 8488 6655', 'We are closed during school holidays'). The City of Darebin 'Free and low-cost meals in Darebin 2026' leaflet (footer 5/26) lists 'Food Parcels on Tuesday and Wednesday, 9.30am-3pm for Reservoir residents' at '2 Cuthbert Road'. Pages read 2026-11-21. The house's pages give no map. Coordinates: the shared point for 2A and 2C CUTHBERT ROAD RESERVOIR 3073 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (Vicmap has no point for 2B; 2B sits between 2A and 2C, and Manna4Life's page also places the house at 2C; the point for number 2 is 190 m west)",
+      "title": "Drop-in Services page ('Tuesday ... 9:30am to 3:30pm - Food Relief Parcels', 'Wednesday ... 9:30am to 3:30pm - Food Relief Parcels', 'House closed for drop-in on Mondays for Term 4'; no cost stated; WordPress modified 2026-09-08; footer 2026) and Contact page ('2B Cuthbert Road, Reservoir 3073', 'Phone: 8488 6655', 'We are closed during school holidays'). The City of Darebin 'Free and low-cost meals in Darebin 2026' leaflet (footer 5/26) lists 'Food Parcels on Tuesday and Wednesday, 9.30am-3pm for Reservoir residents' at '2 Cuthbert Road'. Pages read 2026-11-21. The house's pages give no map. Coordinates: the shared point for 2A and 2C CUTHBERT ROAD RESERVOIR 3073 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (Vicmap has no point for 2B; 2B sits between 2A and 2C, and Manna4Life's page also places the house at 2C; the point for number 2 is 190 m west). Re-read 2026-12-08: unchanged; the Contact page https://reservoirnh.org.au/contact/ says 'We are closed during school holidays'.",
       "url": "https://reservoirnh.org.au/drop-in-services/",
       "licence": "Operator page (Reservoir Neighbourhood House Drop-in Services and Contact), rights not stated; facts only (name, address, days, hours, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "reservoir-nh-programs",
       "publisher": "Reservoir Neighbourhood House",
-      "title": "Programs page ('Thursday 11:30am to 1pm - Shared Table Community Lunch', '6:30pm - Community Dinner'; WordPress modified 2026-10-28; footer 2026) and Contact page ('2B Cuthbert Road, Reservoir 3073', 'Phone: 8488 6655', 'We are closed during school holidays'). The page does not state a cost; the City of Darebin 'Free and low-cost meals in Darebin 2026' leaflet (footer 5/26) lists the house at '2 Cuthbert Road' with 'Community lunch on Thursdays, 12pm - 40 meals available, pick up your ticket from 11.30am' and 'Community Dinner on Thurs, 6.30-7.30pm and once a month on Sat, 6-7pm', 'During school terms', 'Cost: Free'. Pages read 2026-11-21. Coordinates: the shared point for 2A and 2C CUTHBERT ROAD RESERVOIR 3073 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (no point for 2B; see the parcels entry)",
+      "title": "Programs page ('Thursday 11:30am to 1pm - Shared Table Community Lunch', '6:30pm - Community Dinner'; WordPress modified 2026-10-28; footer 2026) and Contact page ('2B Cuthbert Road, Reservoir 3073', 'Phone: 8488 6655', 'We are closed during school holidays'). The page does not state a cost; the City of Darebin 'Free and low-cost meals in Darebin 2026' leaflet (footer 5/26) lists the house at '2 Cuthbert Road' with 'Community lunch on Thursdays, 12pm - 40 meals available, pick up your ticket from 11.30am' and 'Community Dinner on Thurs, 6.30-7.30pm and once a month on Sat, 6-7pm', 'During school terms', 'Cost: Free'. Pages read 2026-11-21. Coordinates: the shared point for 2A and 2C CUTHBERT ROAD RESERVOIR 3073 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (no point for 2B; see the parcels entry). Re-read 2026-12-08: unchanged; the Contact page https://reservoirnh.org.au/contact/ says 'We are closed during school holidays'.",
       "url": "https://reservoirnh.org.au/programs/",
       "licence": "Operator page (Reservoir Neighbourhood House Programs and Contact) and City of Darebin leaflet (council document), rights not stated; facts only (name, address, days, hours, cost, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "empower-australia-food-relief-centre",
@@ -1088,10 +1088,10 @@ export const placeData: PlaceData = {
     {
       "id": "slowfood-spotswood",
       "publisher": "Slow Food Melbourne",
-      "title": "Spotswood market page (Spotswood Primary School, 600 Melbourne Rd; fourth Saturday 9am to 1pm; listed dates 28 November 2026, 23 January, 27 February and 27 March 2027; gold coin donation at the gate; fresh produce, artisan bread, cheese, honey, meat; no copyright notice, the site lists dated 2026-27 market days). Coordinates: the Hobsons Bay City Council event listing 'Slow Food Spotswood Farmers Market' (-37.8306104, 144.8820827, council footer 2026, lists 28 November 2026). Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0): no point for 600 Melbourne Road, the opposite-side point 599 MELBOURNE ROAD SPOTSWOOD 3015 is about 63 m away",
+      "title": "Spotswood market page (Spotswood Primary School, 600 Melbourne Rd; fourth Saturday 9am to 1pm; listed dates 28 November 2026, 23 January, 27 February and 27 March 2027; gold coin donation at the gate; fresh produce, artisan bread, cheese, honey, meat; no copyright notice, the site lists dated 2026-27 market days). Coordinates: the Hobsons Bay City Council event listing 'Slow Food Spotswood Farmers Market' (-37.8306104, 144.8820827, council footer 2026, lists 28 November 2026). Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0): no point for 600 Melbourne Road, the opposite-side point 599 MELBOURNE ROAD SPOTSWOOD 3015 is about 63 m away. Re-read 2026-12-08: dates listed are 23 January, 27 February, 27 March and 24 April.",
       "url": "https://www.slowfoodmelbourne.com.au/markets/spotswood/",
       "licence": "Operator page (Slow Food Spotswood market page), no copyright notice; facts only (name, address, schedule, dates, entry). Coordinates: the council's own event listing for the same market",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "slowfood-wefo",
@@ -1104,26 +1104,26 @@ export const placeData: PlaceData = {
     {
       "id": "slowfood-edgewater",
       "publisher": "Slow Food Melbourne",
-      "title": "Edgewater market page (Maribyrnong Family Park, 337 Gordon St; first Saturday 9am to 1pm; listed dates 5 December 2026, 6 February, 6 March and 3 April 2027; gold coin donation supporting food security programs; fresh produce, artisan bread, eggs, honey; stallholder list from 7 November 2026; the page intro also names the Footscray Park Bowling Club, which conflicts with the venue name, so the address and the council listing are used). Coordinates: the City of Maribyrnong event listing 'Slow Food Edgewater Farmers' Market' (-37.7829639, 144.8918617, lists 5 December 2026). Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0): 337 GORDON STREET MARIBYRNONG 3032 is at -37.78303640910613, 144.89127717133434, about 53 m away",
+      "title": "Edgewater market page (Maribyrnong Family Park, 337 Gordon St; first Saturday 9am to 1pm; listed dates 5 December 2026, 6 February, 6 March and 3 April 2027; gold coin donation supporting food security programs; fresh produce, artisan bread, eggs, honey; stallholder list from 7 November 2026; the page intro also names the Footscray Park Bowling Club, which conflicts with the venue name, so the address and the council listing are used). Coordinates: the City of Maribyrnong event listing 'Slow Food Edgewater Farmers' Market' (-37.7829639, 144.8918617, lists 5 December 2026). Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0): 337 GORDON STREET MARIBYRNONG 3032 is at -37.78303640910613, 144.89127717133434, about 53 m away. Re-read 2026-12-08: dates listed are 6 February, 6 March, 3 April and 1 May.",
       "url": "https://www.slowfoodmelbourne.com.au/markets/edgewater/",
       "licence": "Operator page (Slow Food Edgewater market page), no copyright notice; facts only (name, address, schedule, dates, entry). Coordinates: the council's own event listing for the same market",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "yarraville-farmers-market",
       "publisher": "Yarraville Farmers Market (Common Ground Markets Pty Ltd)",
-      "title": "Home page (Bassett Reserve, 420 Geelong Road, West Footscray VIC 3012; fourth Sunday 8am to 1pm; dates 22 November 2026, 20 December 2026 'A Long Afternoon' 3pm to 8pm, 24 January and 28 February 2027; 'There is no market on 27 December'; free entry; seasonal fresh produce, bread, meats, dairy and eggs sold by the people who grew or made them; no prices stated; copyright 2026). Coordinates: the page's own Google Maps link (query -37.8099, 144.8705). Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0): 416-420 GEELONG ROAD WEST FOOTSCRAY 3012 is at -37.80998526, 144.87106488, about 53 m away. The City of Maribyrnong listing for the same market still shows Sunday 27 December, which the operator page contradicts, so the operator's dates are used",
+      "title": "Home page (Bassett Reserve, 420 Geelong Road, West Footscray VIC 3012; fourth Sunday 8am to 1pm; dates 22 November 2026, 20 December 2026 'A Long Afternoon' 3pm to 8pm, 24 January and 28 February 2027; 'There is no market on 27 December'; free entry; seasonal fresh produce, bread, meats, dairy and eggs sold by the people who grew or made them; no prices stated; copyright 2026). Coordinates: the page's own Google Maps link (query -37.8099, 144.8705). Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0): 416-420 GEELONG ROAD WEST FOOTSCRAY 3012 is at -37.80998526, 144.87106488, about 53 m away. The City of Maribyrnong listing for the same market still shows Sunday 27 December, which the operator page contradicts, so the operator's dates are used. Re-read 2026-12-08: 20 December special edition 3pm to 8pm, no market 27 December, then 24 January and 28 February 2027.",
       "url": "https://yarravillemarket.com.au/",
       "licence": "Operator page (Yarraville Farmers Market home page), rights not stated; facts only (name, address, days, times, entry) and the coordinates the operator or its council publishes",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "hill-ridge-market",
       "publisher": "Red Hill Agricultural and Horticultural Society",
-      "title": "Hill & Ridge Community Market home page (Red Hill Recreation Reserve and Showgrounds, 184 Arthurs Seat Road, Red Hill 3937; listed 2026-27 dates 5 September, 3 October, 7 November, 5 December, 2 January, 6 February, 27 March (Twilight, Easter Saturday), 3 April and 1 May, 9am to 2pm; local produce, artisan crafts, gourmet food; entry cost not on the page; copyright 2026). Coordinates: the Mornington Peninsula Shire event listing for the market (-38.3699189, 145.0121842, lists dates to 2027 and says free entry, parking $5 supporting the local Lions Club). Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0): 184 ARTHURS SEAT ROAD RED HILL 3937 is at -38.36989947, 145.01218484, about 2 m away",
+      "title": "Hill & Ridge Community Market home page (Red Hill Recreation Reserve and Showgrounds, 184 Arthurs Seat Road, Red Hill 3937; listed 2026-27 dates 5 September, 3 October, 7 November, 5 December, 2 January, 6 February, 27 March (Twilight, Easter Saturday), 3 April and 1 May, 9am to 2pm; local produce, artisan crafts, gourmet food; entry cost not on the page; copyright 2026). Coordinates: the Mornington Peninsula Shire event listing for the market (-38.3699189, 145.0121842, lists dates to 2027 and says free entry, parking $5 supporting the local Lions Club). Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0): 184 ARTHURS SEAT ROAD RED HILL 3937 is at -38.36989947, 145.01218484, about 2 m away. Re-read 2026-12-08: 5 December has passed; the listed dates are otherwise unchanged.",
       "url": "https://www.hillandridgemarket.com.au/",
       "licence": "Operator page (Hill & Ridge Community Market home page), rights not stated; facts only (name, address, days, times, entry) and the coordinates the operator or its council publishes",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "eltham-farmers-market",
@@ -1336,10 +1336,10 @@ export const placeData: PlaceData = {
     {
       "id": "cccm-soul-food-melton-south-src",
       "publisher": "Combined Churches Caring Melton Inc",
-      "title": "Combined Churches Caring Melton 'Soul Food' page (cccmelton.org.au/soul-food, HTTP Last-Modified 15 April 2026: 'Join us every Wednesday during the school term at St Mark's Lutheran Church for Soul Food ... From 12pm to 1pm, we offer a nice warm bowl of soup, some fresh bread, and a short Bible reading', 'Free Soup and Bread', 'Anyone and everyone are welcome', 'St Mark's Lutheran Church - 100 Coburns Rd, Melton South VIC 3338 (in the same complex as the CCCM Foodbank and Op Shop)'). Coordinates: the range point 98-100 COBURNS ROAD MELTON SOUTH 3338 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "Combined Churches Caring Melton 'Soul Food' page (cccmelton.org.au/soul-food, HTTP Last-Modified 15 April 2026: 'Join us every Wednesday during the school term at St Mark's Lutheran Church for Soul Food ... From 12pm to 1pm, we offer a nice warm bowl of soup, some fresh bread, and a short Bible reading', 'Free Soup and Bread', 'Anyone and everyone are welcome', 'St Mark's Lutheran Church - 100 Coburns Rd, Melton South VIC 3338 (in the same complex as the CCCM Foodbank and Op Shop)'). Coordinates: the range point 98-100 COBURNS ROAD MELTON SOUTH 3338 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map. Re-read 2026-12-08: unchanged, 'every Wednesday ... during the school term'.",
       "url": "https://cccmelton.org.au/soul-food",
       "licence": "Combined Churches Caring Melton web page (Soul Food), rights not stated; facts only (address, day, hours, cost). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "loaves-and-fishes-st-albans-holy-eucharist-src",
@@ -5272,7 +5272,7 @@ export const placeData: PlaceData = {
     {
       "id": "cis-merri-bek-emergency-relief-coburg",
       "publisher": "Community Information and Support (CIS) Merri-bek",
-      "title": "Contact Us page ('Where to find us 512 Sydney Rd (corner Urquhart Street) Coburg VIC 3058', 'Opening Hours Monday - Thursday 10:00 am - 2:30 pm', 'P: 03 9350 3737'; WordPress modified field 2026-07-30) and Get Help page ('free and confidential information and support services to the people who live in Merri-bek', 'Emergency Relief: We can help you with food, food vouchers, personal care items, medical costs, travel, practical items, and financial assistance'; modified 2024-06-26). Pages read 2026-12-05. Coordinates: the point 512A SYDNEY ROAD COBURG 3058 (Vicmap has no point for 512 itself) in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no map Closure dates from https://cismerri-bek.org.au/wp-content/uploads/2026/12/02122026-Merri-bek-Food-Material-Aid-Relief-Services.pdf, read 2026-12-08.",
+      "title": "Contact Us page ('Where to find us 512 Sydney Rd (corner Urquhart Street) Coburg VIC 3058', 'Opening Hours Monday - Thursday 10:00 am - 2:30 pm', 'P: 03 9350 3737'; WordPress modified field 2026-07-30) and Get Help page ('free and confidential information and support services to the people who live in Merri-bek', 'Emergency Relief: We can help you with food, food vouchers, personal care items, medical costs, travel, practical items, and financial assistance'; modified 2024-06-26). Pages read 2026-12-05. Coordinates: the point 512A SYDNEY ROAD COBURG 3058 (Vicmap has no point for 512 itself) in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no map Closure dates from https://cismerri-bek.org.au/wp-content/uploads/2026/12/02122026-Merri-bek-Food-Material-Aid-Relief-Services.pdf, read 2026-12-08. Re-read 2026-12-08: the CIS Merri-bek relief flyers last updated 2 December 2026 (linked from https://cismerri-bek.org.au/other-community-resources/) say 'Appointment required'.",
       "url": "https://cismerri-bek.org.au/contact-us/",
       "licence": "Operator pages (CIS Merri-bek Contact Us and Get Help pages), rights not stated; facts only (name, address, hours, eligibility, services, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-08"
@@ -6716,6 +6716,22 @@ export const placeData: PlaceData = {
       "url": "https://cismerri-bek.org.au/wp-content/uploads/2026/12/02122026-Merri-bek-Food-Material-Aid-Relief-Services.pdf",
       "licence": "CIS Merri-bek flyer of 2 December 2026, cis-relief-dec-catalyst entry, rights not stated; facts only. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-12-08"
+    },
+    {
+      "id": "vittle-feast-thomastown",
+      "publisher": "Whittlesea Community Connections",
+      "title": "Emergency Relief Support Services calendar with 'Christmas Closures - 2026' page, Vittle Feast entry (food hampers subject to availability, appointments required, Mon-Fri 9am-5pm; 2nd and 4th Sunday of each month at the Spring Street community hall; 1 Spring Street, Thomastown; closing 21 December 2026, reopening 18 January 2027). Pages read 2026-12-08. Coordinates: the exact point 1 SPRING STREET THOMASTOWN 3074 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-08",
+      "url": "https://www.whittleseacommunityconnections.org.au/wp-content/uploads/2026/12/ER-Calendar-Christmas-closure-2026.pdf#vittle-feast-thomastown",
+      "licence": "Whittlesea Community Connections 2026 calendar, vittle-feast-thomastown entry, rights not stated; facts only, no text or images copied. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "tin-shed-st-albans-parcels",
+      "publisher": "Brimbank City Council",
+      "title": "Crisis support services page (last updated 7 September 2026), Tin Shed Neighbourhood House entry, in partnership with Uniting and Brimbank City Council (309A Main Road East, St Albans; Tuesdays 10am to 12 noon; food parcels by appointment only, call on Monday; Brimbank residents; 03 9366 4302). The house's own contact page https://www.tinshed.org.au/contact gives the same address and phone; its food relief page has no text. Read 2026-12-08. Coordinates: the exact point 309A MAIN ROAD E ST ALBANS 3021 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-08",
+      "url": "https://www.brimbank.vic.gov.au/living-here/our-wellbeing-and-safety/crisis-support-services#tin-shed-st-albans-parcels",
+      "licence": "Brimbank City Council crisis support page, tin-shed-st-albans-parcels entry, rights not stated; facts only. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
+      "accessed": "2026-12-08"
     }
   ],
   "places": [
@@ -6735,9 +6751,15 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Tuesday, Thursday and Friday 6am to 3pm; Saturday 6am to 4pm; Sunday 9am to 4pm",
+      "notices": [
+        {
+          "text": "No 2026-27 holiday trading hours found: on 8 December the market's Christmas trading hours page still showed 2025 dates. Check before you go.",
+          "until": "2027-01-02"
+        }
+      ],
       "sourceId": "qvm-visit",
       "verification": "primary",
-      "checked": "2026-10-27"
+      "checked": "2026-12-08"
     },
     {
       "id": "dandenong-market",
@@ -6757,17 +6779,13 @@ export const placeData: PlaceData = {
       "hours": "Tuesday, Friday and Saturday 7am to 4pm; Sunday 9am to 4pm",
       "notices": [
         {
-          "text": "The Bazaar precinct is temporarily unavailable and is due to reopen as Market Hall on Friday 27 November. The rest of the market stays open.",
-          "until": "2026-11-26"
-        },
-        {
           "text": "Christmas and New Year: closed Friday 25 and Saturday 26 December and Friday 1 January. Open Tuesday 22 December 7am to 4pm; Wednesday 23 December 7am to 4pm; Thursday 24 December 6am to 4pm; Sunday 27 December 9am to 4pm; Tuesday 29 December 7am to 4pm; Thursday 31 December 7am to 4pm; closed Monday 28 and Wednesday 30 December.",
           "until": "2027-01-01"
         }
       ],
       "sourceId": "dandenong-market-visit",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "prahran-market",
@@ -6786,13 +6804,13 @@ export const placeData: PlaceData = {
       "hours": "Tuesday and Thursday 7am to 4pm; Friday and Saturday 7am to 5pm; Sunday 8am to 4pm",
       "notices": [
         {
-          "text": "Closed on Melbourne Cup Day, Tuesday 3 November.",
-          "until": "2026-11-03"
+          "text": "Christmas and New Year (market home page, read 8 December): open Monday 21 December 7am to 4pm and Wednesday 23 and Thursday 24 December 5am to 4pm; closed Friday 25 December, Saturday 26 December and Friday 1 January. Open Sunday 27 December 8am to 4pm, Tuesday 29 and Thursday 31 December 7am to 4pm and Saturday 2 January 7am to 5pm.",
+          "until": "2027-01-02"
         }
       ],
       "sourceId": "prahran-market-contact",
       "verification": "primary",
-      "checked": "2026-10-27"
+      "checked": "2026-12-08"
     },
     {
       "id": "preston-market",
@@ -7090,17 +7108,16 @@ export const placeData: PlaceData = {
         "meals"
       ],
       "access": "open",
-      "hours": "Wednesday nights until 2 December 2026: doors open 4pm, meals from 5pm",
+      "hours": "Wednesday nights: doors open 4pm, meals 5pm to 6pm",
       "notices": [
         {
-          "text": "Finishing for 2026 on 2 December.",
-          "until": "2026-12-02"
+          "text": "Closed from 3 December 2026; re-opens Wednesday 3 February 2027, per the City of Knox holiday flyer read 8 December. The Foothills page says only that it finishes for 2026 on 2 December.",
+          "until": "2027-02-02"
         }
       ],
-      "endsOn": "2026-12-02",
       "sourceId": "foothills-community-meal",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "pakenham-community-pantry",
@@ -7612,9 +7629,15 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Monday, Tuesday, Wednesday and Friday 12pm to 3pm; Thursday 10:30am to 1:30pm",
       "note": "Cost not stated on the page. The page says the Foodhub supports people from postcodes 3079, 3081, 3084 and 3085, and its FAQ says you may be able to get food there wherever you live. Depending on availability it lists fresh fruit and vegetables, meat, eggs, dairy, pantry staples, bread, frozen foods, pet food and frozen meals. In The Harmony Centre, corner of Bell Street and Oriel Road. Phone 9459 5959.",
+      "notices": [
+        {
+          "text": "Closed from Tuesday 22 December 2026; re-opens Monday 11 January 2027, per BANSIC's home page (read 8 December; it prints no year).",
+          "until": "2027-01-10"
+        }
+      ],
       "sourceId": "bansic-foodhub",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "dixon-house-emergency-relief-clayton",
@@ -7848,10 +7871,16 @@ export const placeData: PlaceData = {
       "fit": [],
       "access": "referral",
       "hours": "Monday to Friday 10am to 2pm, closed public holidays. For people experiencing hardship who live in postcode 3166 or parts of 3167, 3168, 3169 and 3148 (bring evidence of where you live)",
-      "note": "Cost not stated on the page. Food vouchers and other assistance may be provided; this is a voucher service, not a pantry. The home page still carries a note about a last day of 17 December 2025 and a reopening on 19 January 2026, which is out of date, so phone (03) 9568 4533 to confirm hours.",
+      "note": "Cost not stated on the page. Food vouchers and other assistance may be provided; this is a voucher service, not a pantry. Phone (03) 9568 4533.",
+      "notices": [
+        {
+          "text": "Closed from 19 December 2026; re-opens Monday 18 January 2027. The last day of 2026 is Friday 18 December (MOCSIS home page, read 8 December).",
+          "until": "2027-01-17"
+        }
+      ],
       "sourceId": "mocsis-emergency-relief",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "life-kitchen-truganina-dinner",
@@ -7869,12 +7898,6 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Mondays at 6pm until 30 November 2026 (the operator page gives no later date). The City of Wyndham listing says no bookings are needed",
       "note": "The page says the meals are free and no Health Care Card or Pension Card is needed. It lists vegetarian and halal options. The City of Wyndham event listing for the same dinner still shows Mondays up to 21 December, so email communitykitchen@lifeau.org or phone 1300 722 333 to confirm whether it continues.",
-      "notices": [
-        {
-          "text": "The LIFE page lists this dinner only until Monday 30 November. The City of Wyndham event listing shows Mondays up to 21 December. Check with LIFE before you go.",
-          "until": "2026-11-30"
-        }
-      ],
       "endsOn": "2026-11-30",
       "diet": {
         "tags": [
@@ -7904,12 +7927,6 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Tuesdays at 6pm until 1 December 2026 (the operator page gives no later date)",
       "note": "The page says the meals are free and no Health Care Card or Pension Card is needed. It lists vegetarian and halal options. The City of Wyndham event listing shows Tuesdays up to 15 December and then 2 February 2027, so email communitykitchen@lifeau.org or phone 1300 722 333 to confirm.",
-      "notices": [
-        {
-          "text": "The LIFE page lists this dinner only until Tuesday 1 December. The City of Wyndham event listing shows Tuesdays up to 15 December, then 2 February 2027. Check with LIFE before you go.",
-          "until": "2026-12-01"
-        }
-      ],
       "endsOn": "2026-12-01",
       "diet": {
         "tags": [
@@ -7937,11 +7954,11 @@ export const placeData: PlaceData = {
         "meals"
       ],
       "access": "open",
-      "hours": "School term only: Wednesdays from 8am until 2 December 2026 and Fridays from 8am until 11 December 2026. Sit down or takeaway",
+      "hours": "School term only: Fridays from 8am until 11 December 2026 (the Wednesday breakfast finished on 2 December). Sit down or takeaway",
       "note": "The page says the meals are free. The City of Wyndham listing for this breakfast says children must stay with a parent, guardian or responsible adult, and children on their own can collect food to take away. The Wyndham listing shows Wednesdays and Fridays up to 9 December, which differs from LIFE's end dates. Email communitykitchen@lifeau.org or phone 1300 722 333 to confirm.",
       "notices": [
         {
-          "text": "The LIFE page lists the Wednesday breakfast until 2 December and the Friday breakfast until 11 December, school term only.",
+          "text": "The LIFE page lists the Friday breakfast until 11 December, school term only. The Wednesday breakfast finished on 2 December.",
           "until": "2026-12-11"
         }
       ],
@@ -7956,7 +7973,7 @@ export const placeData: PlaceData = {
       },
       "sourceId": "life-kitchen-tarneit-breakfast",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "life-kitchen-roxburgh-park-dinner",
@@ -7974,12 +7991,6 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Mondays at 6pm until 7 December 2026 (the operator page gives no later date)",
       "note": "The page says the meals are free and no Health Care Card or Pension Card is needed. It lists vegetarian and halal options. Email communitykitchen@lifeau.org or phone 1300 722 333 to confirm whether it continues after 7 December.",
-      "notices": [
-        {
-          "text": "The LIFE page lists this dinner only until Monday 7 December.",
-          "until": "2026-12-07"
-        }
-      ],
       "endsOn": "2026-12-07",
       "diet": {
         "tags": [
@@ -8117,9 +8128,15 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Monday to Friday 12pm to 2pm (hot meals); Saturday 12pm to 2pm (toasties)",
       "note": "Cost not stated for the meals on the page. It says tea and coffee are available all day for a $2 donation and that everyone is welcome. Meals are made mostly from rescued food and change daily. The page also points to Helping Hands' separate Emergency Aid programs for people in hardship; those are not listed here, so see the page or phone 1300 892 010.",
+      "notices": [
+        {
+          "text": "May be closed from 23 December 2026 to 3 January 2027: the Helping Hands home page (read 8 December) gives Tuesday 22 December as the last day of trade and says its op shops re-open Monday 4 January. It does not mention the dining room, so phone 1300 892 010.",
+          "until": "2027-01-03"
+        }
+      ],
       "sourceId": "helping-hands-dining-room",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "pantry-5000-carrum",
@@ -8314,7 +8331,13 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Sundays 1pm to 2pm (the City of Wyndham directory adds: during school term)",
       "note": "Cost not stated on the page. It describes a pickup of frozen food for local families, run by the church; it asks for donations to the pantry rather than payment, and says to check its Facebook page (Point Cook Food Bank) for updates. The Wyndham directory entry also lists dry goods and fresh groceries.",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
+      "notices": [
+        {
+          "text": "The City of Wyndham directory says it runs in school term, so expect a break over December and January. No dates are given: check its Facebook page before you go.",
+          "until": "2027-01-31"
+        }
+      ],
       "sourceId": "point-cook-food-bank",
       "verification": "primary"
     },
@@ -8335,7 +8358,13 @@ export const placeData: PlaceData = {
       "access": "membership",
       "hours": "Fortnightly in 2026. The page gives no days or times: contact the office for dates and times (the City of Knox page lists Tuesdays 10am to 12pm)",
       "note": "The page calls it a Free Community Pantry. Membership eligibility applies and waitlists may operate; the page does not say whether membership costs anything, so phone (03) 9720 5097 or email office@glenparkcc.com.au before you go. It stocks hygiene items and fresh and non-perishable food.",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
+      "notices": [
+        {
+          "text": "Closed from 12pm Friday 18 December 2026 (Glen Park Community Centre closure page, read 8 December). The page leaves the day out of its re-opening date ('Tuesday January 2027') and gives reduced centre hours from Tuesday 19 January, so phone (03) 9720 5097 for pantry dates.",
+          "until": "2027-01-18"
+        }
+      ],
       "sourceId": "glen-park-community-pantry",
       "verification": "primary"
     },
@@ -8376,6 +8405,12 @@ export const placeData: PlaceData = {
       "hours": "Community Pantry Fridays 10am to 1pm",
       "note": "Cost not stated for the pantry itself; the page says the charity supplies essential items such as food, clothing and toiletries without charge through its Helping Hand Centre and Helping Hand Days. The page does not say whether you need to register or what stock is on offer.",
       "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "May be closed from 5 December 2026: no 2026-27 dates were found. Last summer (2025-26) it was shut from 5 December to 30 January, per the City of Greater Dandenong list read 8 December. Phone (03) 8791 5255 (number from the council list) first.",
+          "until": "2027-01-29"
+        }
+      ],
       "sourceId": "we-care-community-services-pantry",
       "verification": "primary"
     },
@@ -8501,11 +8536,11 @@ export const placeData: PlaceData = {
       "note": "The page says DVCS services are free and confidential and that no appointment is needed. Emergency relief depends on your circumstances and eligibility and may include food vouchers or parcels, so it is not an open pantry. Phone (03) 9435 8282 to check you are in the service area.",
       "sourceId": "dvcs-greensborough",
       "verification": "primary",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "notices": [
         {
-          "text": "Closed on public holidays, which include Christmas Day and New Year's Day. Its page gives no other Christmas dates.",
-          "until": "2027-01-01"
+          "text": "Closed from 23 December 2026; re-opens Monday 4 January 2027 (last day Tuesday 22 December), per the DVCS home page read 8 December. Also closed on other public holidays.",
+          "until": "2027-01-03"
         }
       ]
     },
@@ -8547,12 +8582,6 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "School term only: Thursdays from 8am until 3 December 2026 (the page gives no later date). Sit down or takeaway",
       "note": "The page says the meals are free and anyone in need is welcome. It lists vegetarian and halal options. The map point is the nearest address point (number 309), so look for the reserve at 309A Main Road East. Email communitykitchen@lifeau.org or phone 1300 722 333 to confirm whether it continues after 3 December.",
-      "notices": [
-        {
-          "text": "The LIFE page lists this breakfast only until Thursday 3 December, school term only.",
-          "until": "2026-12-03"
-        }
-      ],
       "endsOn": "2026-12-03",
       "diet": {
         "tags": [
@@ -8615,12 +8644,18 @@ export const placeData: PlaceData = {
         "fresh",
         "packaged"
       ],
-      "access": "open",
-      "hours": "Mondays and Fridays (the Semester One 2026 brochure said 10am to 1pm; the Semester Two brochure gives no time). Phone 03 9397 6168 (office Monday to Friday 9am to 4pm)",
-      "note": "Cost not stated in the Semester Two 2026 brochure; the Semester One 2026 brochure listed food relief under its free initiatives. The brochure also lists a pantry swap, a fresh produce exchange and fresh bakery items delivered each morning at the house. The brochures do not say whether the service pauses over the Christmas break, so phone before you go.",
+      "access": "referral",
+      "hours": "By appointment only: Mondays and Fridays 10am to 1pm. For individuals and families in Hobsons Bay; call 03 9397 6168 to book",
+      "note": "Cost not stated in the Semester Two 2026 brochure; the Semester One 2026 brochure listed food relief under its free initiatives. The brochure also lists a pantry swap and fresh bakery items delivered each morning at the house.",
+      "notices": [
+        {
+          "text": "May be closed from 12 December 2026: the Semester Two brochure's Term Four ends Friday 11 December and it gives no summer dates for food relief. Phone 03 9397 6168.",
+          "until": "2027-01-31"
+        }
+      ],
       "sourceId": "wcec-joan-kirner-house",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "wcec-food-relief-altona-north-community-house",
@@ -8633,12 +8668,18 @@ export const placeData: PlaceData = {
       "priceBand": "free",
       "priceBasis": "typical",
       "fit": [],
-      "access": "open",
-      "hours": "Thursdays (the Semester One 2026 brochure said from 10am; the Semester Two brochure gives no time). Phone 03 9397 6168",
-      "note": "Cost not stated in the Semester Two 2026 brochure; the Semester One 2026 brochure listed food relief under its free initiatives. The Semester Two brochure gives no time for this site, so phone before you go, and ask whether it pauses over the Christmas break.",
+      "access": "referral",
+      "hours": "By appointment only: Thursdays 10am to 11am. For individuals and families in Hobsons Bay; call 03 9397 6168 to book",
+      "note": "Cost not stated in the Semester Two 2026 brochure; the Semester One 2026 brochure listed food relief under its free initiatives.",
+      "notices": [
+        {
+          "text": "May be closed from 12 December 2026: the Semester Two brochure's Term Four ends Friday 11 December and it gives no summer dates for food relief. Phone 03 9397 6168.",
+          "until": "2027-01-31"
+        }
+      ],
       "sourceId": "wcec-altona-north",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "bco-emergency-relief-kew",
@@ -8694,13 +8735,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page. It describes a food hamper for households struggling to afford enough food, from a pantry stocked by OzHarvest, Aldi and the Crossway community; you can stay for a drink and a chat while it is prepared. Phone 03 9886 3899 to confirm the Christmas period.",
       "notices": [
         {
-          "text": "The LifeCare event page lists a free community meal at the pantry on 26 November and 10 December 2026, 12:30pm to 1:30pm.",
+          "text": "The LifeCare event page lists a Christmas BBQ at the pantry on Thursday 10 December 2026, 12:30pm to 2:30pm; registration is essential. No holiday dates for the pantry were found.",
           "until": "2026-12-10"
         }
       ],
       "sourceId": "crossway-lifecare-pantry",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "adra-community-care-centre-wantirna",
@@ -8713,12 +8754,12 @@ export const placeData: PlaceData = {
       "priceBand": "free",
       "priceBasis": "typical",
       "fit": [],
-      "access": "open",
-      "hours": "Thursdays 1pm to 4pm",
-      "note": "Cost not stated on the page. It describes a food parcel and/or meal for families and individuals in crisis, run by volunteers from the local Adventist church, with food intolerances and cultural preferences catered for. The City of Knox help list shows Tuesday to Thursday with bookings required, so phone ADRA on 1800 242 372 before you go.",
+      "access": "referral",
+      "hours": "Thursdays: booked pick-ups only, 2:45pm to 4pm (ADRA's own page says 1pm to 4pm). Book first on 0468 824 834",
+      "note": "Cost not stated on the page. It describes a food parcel and/or meal for families and individuals in crisis, run by volunteers from the local Adventist church, with food intolerances and cultural preferences catered for. The City of Knox holiday flyer (read 8 December) says bookings are required, with appointments Tuesday 10am to 5pm and Wednesday 10am to 3pm and deliveries available, for the greater Knox area. ADRA also gives 1800 242 372.",
       "sourceId": "adra-wantirna",
       "verification": "primary",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "notices": [
         {
           "text": "Christmas break: closes 16 December 2026 and re-opens 1 February 2027, per the City of Knox holiday flyer read 8 December.",
@@ -8767,9 +8808,15 @@ export const placeData: PlaceData = {
       "access": "referral",
       "hours": "Tuesdays 12pm to 2pm during school terms, by booking only. For residents of Banyule with a current Pension Card or Health Care Card",
       "note": "Cost not stated on the page. Items supplement your weekly shop and vary with supply: non-perishable food, fresh fruit, vegetables and bakery items. Bring your card and your own reusable bags. Book on 03 9497 2014 or community@livingstone.org.au; school term only, so ask when it restarts in 2027.",
+      "notices": [
+        {
+          "text": "Does not run in the school holidays, so expect a break over December and January. Its page gives no dates: check before you go.",
+          "until": "2027-01-31"
+        }
+      ],
       "sourceId": "livingstone-ivanhoe",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "klc-open-door-emergency-food-relief-keysborough",
@@ -8785,6 +8832,12 @@ export const placeData: PlaceData = {
       "access": "referral",
       "hours": "Mondays 10:30am to 2:30pm and Wednesdays 10:30am to 12:30pm, walk-in. One parcel per calendar month. For people in need in the City of Greater Dandenong with a valid Health Care Card, or asylum seekers or refugees",
       "note": "Cost not stated on the page. A parcel is packed by volunteers from the food available at the time, at the portable labelled Open Door; some bread is available on those days. Phone (03) 9798 7005 or email community@klckeys.com.au. The map pin is approximate for the whole site, so the portable may be a short walk from it.",
+      "notices": [
+        {
+          "text": "May be closed from 3 December 2026: no 2026-27 dates were found. Last summer (2025-26) it was shut from 3 December to 28 January, per the City of Greater Dandenong list read 8 December. Phone (03) 9798 7005 first.",
+          "until": "2027-01-27"
+        }
+      ],
       "sourceId": "klc-keysborough",
       "verification": "primary",
       "checked": "2026-11-21"
@@ -8974,9 +9027,15 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "The Hutch restocked Monday to Friday 10am to 1pm, Tuesday Takeaway meals 11:30am to 1pm (registration asked)",
       "note": "Cost not stated: the page says 'Take what you need, share what you can' and donations are welcome. The Hutch has a pop-up cart of bread and vegetables. Tuesday Takeaway is fresh and frozen meals for those in need and the page says to register. Food relief is described for people in the greater Dromana area who may be experiencing hardship. Phone 0499 213 924.",
+      "notices": [
+        {
+          "text": "Closed from Thursday 17 December 2026; food share re-opens Thursday 14 January 2027, per the house's home page read 8 December.",
+          "until": "2027-01-13"
+        }
+      ],
       "sourceId": "mornpen-dromana-hutch",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "rye-community-house-food",
@@ -9597,6 +9656,12 @@ export const placeData: PlaceData = {
       "hours": "Thursdays 11am to 1pm, free soup kitchen, groceries, fruit and veg",
       "note": "Listed on the City of Merri-bek Community Meals flyer (last updated 12 May 2026). The parish's own page was not read, so check before you go, especially over Christmas. The pin is the Vicmap point for 49A Nicholson Street.",
       "verification": "secondary",
+      "notices": [
+        {
+          "text": "May be closed: it is not on the CIS Merri-bek community meals flyer last updated 2 December 2026 (cismerri-bek.org.au/other-community-resources), though it was on the May 2026 one. Ring CIS Merri-bek on 9350 3737 to check.",
+          "until": "2027-01-31"
+        }
+      ],
       "sourceId": "merri-bek-our-lady-help-soup-kitchen",
       "checked": "2026-11-21"
     },
@@ -9662,6 +9727,12 @@ export const placeData: PlaceData = {
       "hours": "Monday to Friday 1pm to 3pm, once referred by Diamond Valley Community Support",
       "note": "Cost not stated. The Banyule guide (updated May 2026) says to contact Diamond Valley Community Support for a referral, then drop in. It does not say what is on offer. Phone 0452 143 136; Diamond Valley Community Support is on 03 9435 8282. The operator's own page was not found, so check before you go.",
       "verification": "secondary",
+      "notices": [
+        {
+          "text": "You need a referral from Diamond Valley Community Support, whose office is closed from 23 December 2026 to 3 January 2027 (dvsupport.org.au, read 8 December). Foodshare's own holiday dates were not found: phone 0452 143 136.",
+          "until": "2027-01-03"
+        }
+      ],
       "sourceId": "banyule-dv-foodshare-greensborough",
       "checked": "2026-11-21"
     },
@@ -9768,9 +9839,15 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Tuesdays and Wednesdays 9:30am to 3:30pm, closed during school holidays",
       "note": "Cost not stated on the page. The house lists food relief parcels on its Drop-in Services page; the City of Darebin 2026 leaflet adds that they are for Reservoir residents (and gives 9:30am to 3pm), so check before you go. Phone 8488 6655. The coordinate is the point shared by 2A and 2C Cuthbert Road, because Vicmap has no point for 2B (2B sits between them); the point for number 2 is 190 m west, so the pin may be that far out.",
+      "notices": [
+        {
+          "text": "Does not run in the school holidays, so expect a break over December and January. Its page gives no dates: check before you go.",
+          "until": "2027-01-31"
+        }
+      ],
       "sourceId": "reservoir-nh-drop-in-services",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "reservoir-nh-thursday-community-meals",
@@ -9788,9 +9865,15 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Thursdays, Shared Table Community Lunch 11:30am to 1pm (the Darebin leaflet says 12pm with 40 meals, tickets from 11:30am) and Community Dinner 6:30pm, during school terms",
       "note": "The City of Darebin 2026 leaflet gives the cost as free; the house's own page does not state a cost. The leaflet adds that the dinner runs 6:30pm to 7:30pm and once a month on a Saturday 6pm to 7pm. Phone 8488 6655. The coordinate is the point shared by 2A and 2C Cuthbert Road, because Vicmap has no point for 2B; the point for number 2 is 190 m west.",
+      "notices": [
+        {
+          "text": "Does not run in the school holidays, so expect a break over December and January. Its page gives no dates: check before you go.",
+          "until": "2027-01-31"
+        }
+      ],
       "sourceId": "reservoir-nh-programs",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "empower-australia-food-relief-lower-plenty",
@@ -9915,7 +9998,7 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "access": "open",
       "verification": "primary",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "id": "slowfood-spotswood-market",
       "name": "Slow Food Spotswood Farmers Market",
       "lat": -37.8306104,
@@ -9926,8 +10009,14 @@ export const placeData: PlaceData = {
         "fresh",
         "packaged"
       ],
-      "hours": "Fourth Saturday of the month 9am to 1pm, next 28 November 2026, then 23 January and 27 February 2027",
+      "hours": "Fourth Saturday of the month 9am to 1pm, next 23 January and 27 February 2027",
       "note": "Entry by gold coin donation. Product prices not stated. Pin is the council listing's own, about 63 m from the nearest Vicmap point (599 Melbourne Road). Cash is recommended, most stallholders take cards.",
+      "notices": [
+        {
+          "text": "No December market is listed on its page; the next one listed is Saturday 23 January 2027.",
+          "until": "2027-01-22"
+        }
+      ],
       "sourceId": "slowfood-spotswood"
     },
     {
@@ -9963,7 +10052,7 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "access": "open",
       "verification": "primary",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "id": "slowfood-edgewater-market",
       "name": "Slow Food Edgewater Farmers Market",
       "lat": -37.7829639,
@@ -9974,8 +10063,14 @@ export const placeData: PlaceData = {
         "fresh",
         "packaged"
       ],
-      "hours": "First Saturday of the month 9am to 1pm, next 5 December 2026, then 6 February and 6 March 2027",
+      "hours": "First Saturday of the month 9am to 1pm, next 6 February and 6 March 2027",
       "note": "Entry by gold coin donation. Product prices not stated. Pin is the council listing's own, 53 m from the Vicmap point for 337 Gordon Street.",
+      "notices": [
+        {
+          "text": "No January market is listed on its page; the next one listed is Saturday 6 February 2027.",
+          "until": "2027-02-05"
+        }
+      ],
       "sourceId": "slowfood-edgewater"
     },
     {
@@ -9984,7 +10079,7 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "access": "open",
       "verification": "primary",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "id": "yarraville-farmers-market-bassett",
       "name": "Yarraville Farmers Market, Bassett Reserve",
       "lat": -37.8099,
@@ -9995,7 +10090,7 @@ export const placeData: PlaceData = {
         "fresh",
         "packaged"
       ],
-      "hours": "Fourth Sunday of the month 8am to 1pm, next 22 November 2026, then 24 January and 28 February 2027",
+      "hours": "Fourth Sunday of the month 8am to 1pm, next 24 January and 28 February 2027",
       "note": "Free entry. Product prices not stated. Sold by the farmers and makers themselves, the page says. Pin is the page's own map link, 53 m from the Vicmap range point 416-420 Geelong Road.",
       "notices": [
         {
@@ -10011,7 +10106,7 @@ export const placeData: PlaceData = {
       "priceBasis": "typical",
       "access": "open",
       "verification": "primary",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "id": "hill-ridge-community-market",
       "name": "Hill & Ridge Community Market",
       "lat": -38.3699189,
@@ -10021,7 +10116,7 @@ export const placeData: PlaceData = {
       "fit": [
         "fresh"
       ],
-      "hours": "First Saturday of the month 9am to 2pm, September to May, next 5 December 2026, then 2 January, 6 February, 3 April and 1 May 2027 (Twilight Easter Saturday market 27 March 2027, no hours on its page)",
+      "hours": "First Saturday of the month 9am to 2pm, September to May, next 2 January, 6 February, 3 April and 1 May 2027 (Twilight Easter Saturday market 27 March 2027, no hours on its page)",
       "note": "A community market with local produce, gourmet food and crafts. Entry cost is not on the market's page: the Mornington Peninsula Shire listing says free entry and $5 parking. Product prices not stated.",
       "sourceId": "hill-ridge-market"
     },
@@ -10638,7 +10733,13 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Wednesdays 12pm to 1pm during the school term, free soup and bread",
       "note": "Combined Churches Caring Melton's own page (edited April 2026) says free soup and bread, friendship and a short Bible reading, and that anyone is welcome. It is held at St Mark's Lutheran Church in the same complex as the CCCM foodbank. Term dates are not on the page, so check over Christmas and January. Phone 03 9747 6811 (CCCM). The pin is the Vicmap range point 98-100 Coburns Road.",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
+      "notices": [
+        {
+          "text": "Does not run in the school holidays, so expect a break over December and January. Its page gives no dates: check before you go.",
+          "until": "2027-01-31"
+        }
+      ],
       "sourceId": "cccm-soul-food-melton-south-src",
       "verification": "primary"
     },
@@ -23210,7 +23311,7 @@ export const placeData: PlaceData = {
       "priceBasis": "stated",
       "fit": [],
       "access": "referral",
-      "hours": "Monday to Thursday 10am to 2:30pm, for people who live in Merri-bek",
+      "hours": "By appointment: Monday to Thursday 10am to 2:30pm, for people who live in Merri-bek",
       "note": "The service says it provides free and confidential information and support to people who live in Merri-bek. Its Emergency Relief can include food, food vouchers, personal care items, medical costs and travel help. Phone 03 9350 3737.",
       "checked": "2026-12-08",
       "sourceId": "cis-merri-bek-emergency-relief-coburg",
@@ -27139,8 +27240,8 @@ export const placeData: PlaceData = {
       "note": "Cost not stated. Second and fourth Fridays have a 7:30am to 8:30am breakfast with the tax office; other Fridays toasties from 9am. The City of Greater Dandenong list says anyone in need and closed on public holidays. No 2026-27 Christmas dates were found, so check first. Phone 0481 186 323.",
       "notices": [
         {
-          "text": "The City of Greater Dandenong list says it closes on public holidays, which include Christmas Day and New Year's Day. No other 2026-27 dates were found.",
-          "until": "2027-01-01"
+          "text": "May be closed from 22 December 2026: no 2026-27 dates were found. Last summer (2025-26) it was shut from 22 December to 2 February, per the City of Greater Dandenong list read 8 December. The list also says it shuts on public holidays. Phone 0481 186 323 first.",
+          "until": "2027-02-01"
         }
       ],
       "sourceId": "cornerstone-contact-centre-dandenong",
@@ -27183,6 +27284,12 @@ export const placeData: PlaceData = {
       "access": "referral",
       "hours": "For ASRC members (people seeking asylum). Centre hours Monday, Tuesday and Thursday 10am to 4pm",
       "note": "Cost not stated. The hours are for the centre; separate Foodbank times are not given. Phone 03 8772 1380.",
+      "notices": [
+        {
+          "text": "May be closed from 24 December 2026: no 2026-27 dates were found. Last summer (2025-26) it was shut from 24 December to 2 January, per the City of Greater Dandenong list read 8 December. Phone 03 8772 1380 first.",
+          "until": "2027-01-02"
+        }
+      ],
       "sourceId": "asrc-dandenong-foodbank",
       "verification": "primary",
       "checked": "2026-12-08"
@@ -27302,6 +27409,12 @@ export const placeData: PlaceData = {
       "access": "referral",
       "hours": "For health care card holders, asylum seekers and refugees. Monday to Friday 10am to 4:30pm",
       "note": "Cost not stated. Hours and eligibility are from the City of Greater Dandenong list; the operator page confirms food relief at this shop. Christmas dates are not given. Phone 03 9793 3736.",
+      "notices": [
+        {
+          "text": "May be closed from 19 December 2026: no 2026-27 dates were found. Last summer (2025-26) it was shut from 19 December to 12 January, per the City of Greater Dandenong list read 8 December. Phone 03 9793 3736 first.",
+          "until": "2027-01-11"
+        }
+      ],
       "sourceId": "cocos-food-relief-dandenong",
       "verification": "secondary",
       "checked": "2026-12-08"
@@ -27488,6 +27601,56 @@ export const placeData: PlaceData = {
       "sourceId": "whittlesea-community-house-pantry",
       "verification": "secondary",
       "checked": "2026-12-08"
+    },
+    {
+      "id": "vittle-feast-thomastown",
+      "name": "Vittle Feast food hampers, Thomastown",
+      "kind": "food-relief",
+      "lat": -37.682791,
+      "lng": 145.012597,
+      "address": "1 Spring Street, Thomastown VIC 3074",
+      "suburb": "Thomastown",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [],
+      "access": "referral",
+      "hours": "By appointment only, Monday to Friday 9am to 5pm; the calendar also lists the 2nd and 4th Sunday of the month at the Spring Street community hall",
+      "note": "Cost not stated. Hampers depend on supply. Book first: 0420 821 646 or vittlefeastproject@gmail.com.",
+      "notices": [
+        {
+          "text": "Closed from 21 December 2026; re-opens Monday 18 January 2027, per the Whittlesea Community Connections closures page read 8 December.",
+          "until": "2027-01-17"
+        }
+      ],
+      "sourceId": "vittle-feast-thomastown",
+      "verification": "secondary",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "tin-shed-st-albans-parcels",
+      "name": "Tin Shed food parcels, St Albans",
+      "kind": "food-relief",
+      "lat": -37.744838,
+      "lng": 144.803542,
+      "address": "309A Main Road East, St Albans VIC 3021",
+      "suburb": "St Albans",
+      "priceBand": "free",
+      "priceBasis": "typical",
+      "fit": [
+        "packaged"
+      ],
+      "access": "referral",
+      "hours": "Tuesdays 10am to 12pm, by appointment only. For Brimbank residents",
+      "note": "Cost not stated. Listed by Brimbank City Council. Call on Monday to book Tuesday collection: phone 03 9366 4302 and leave your name and number. 25 places each week.",
+      "notices": [
+        {
+          "text": "No December or January dates were found for these parcels: phone 03 9366 4302 before you go.",
+          "until": "2027-01-31"
+        }
+      ],
+      "sourceId": "tin-shed-st-albans-parcels",
+      "verification": "secondary",
+      "checked": "2026-12-08"
     }
   ],
   "notFound": [
@@ -27617,6 +27780,7 @@ export const placeData: PlaceData = {
     "Pass 61 (read 2026-12-08), diet evidence and faith community food support: left out for want of a Vicmap Address point within 50 m: Halal Food Bank Melbourne (own pages: monthly halal food parcels, request by email or SMS, Unit 1/26 Amcor Way Campbellfield, warehouse unattended and open by appointment only), Vegie Bar (380 Brunswick Street Fitzroy, vegetarian and vegan; nearest point found 66 m), Smith + Daughters (107 Cambridge Street Collingwood, vegan) and Glick's Caulfield South (447 Hawthorn Road, kosher bakery).",
     "Pass 61 diet pages read with no usable statement, so no tag: halal shown only as a dish name, a search-link or one section heading (Souvlaki GR, Layali, Marmaris, Captain Kitchen); vegetarian, vegan or gluten free offered only as options (Chew Burger, Tandoori Den, Tara's, Shiraaz, Marhaba Biryani). Shri Shiva Vishnu Temple cafe and Shirdi Sai temple (no open free meal stated for Melbourne on the pages read); no gurdwara page with public langar times was found.",
     "Pass 62 (read 2026-12-08), food support left out because no coordinate could be sourced (the Vicmap Address service returned no match or timed out, and the pages publish no map point): CAN Community Support, Carlton (rear of 180 Palmerston Street; free Wednesday lunch, all halal, and Thursday free fresh food market, February to December); Dallas Neighbourhood House parcels (180-182 Widford Street; $10, Tuesday 9:30-11am, closed 16 December to 18 January); Muslim Women's Council parcels (220 Moreland Road); VincentCare Ozanam House (179-191 Flemington Road); Frankston Brekky Club (16-18 High Street), Salvation Army Carrum Downs, Salt Foundation, Turningpoint and Pantry Plus from the September 2026 Frankston list; Tin Shed Neighbourhood House and the Anglicare St Albans and Sydenham sites from the Brimbank list; Donnybrook Community Pantry (183 Olivine Boulevard). Retry when Vicmap answers.",
-    "Pass 62: also not added from the Whittlesea 2026 calendar: Salvation Army Mill Park (corner address; closed 4 December to 12 January), Hope Centre (closed 26 November to 3 February), Turbans 4 Australia and Vittle Feast (no coordinate looked up)."
+    "Pass 62: also not added from the Whittlesea 2026 calendar: Salvation Army Mill Park (corner address; closed 4 December to 12 January), Hope Centre (closed 26 November to 3 February), Turbans 4 Australia and Vittle Feast (no coordinate looked up).",
+    "Pass 63 (2026-12-08), coordinate retry for the places named in the pass 59, 61 and 62 entries: Tin Shed Neighbourhood House and Vittle Feast added. Still no Vicmap Address point for the stated street number: CAN Community Support (180 Palmerston Street Carlton), Dallas Neighbourhood House (180-182 Widford Street), Muslim Women's Council (220 Moreland Road), VincentCare Ozanam House (Flemington Road), Albert Street Community Cupboard (331), West Melbourne Baptist pantry (4 Miller Street), Rosanna Fire Station Neighbourhood House (232 Lower Plenty Road; 230 and 236 only), Emerald Hill Mission (377 Dorcas Street), Halal Food Bank (26 Amcor Way; 24A and 24B only), Frankston Brekky Club, Salt Foundation, Salvation Army Carrum Downs, Turningpoint, Pantry Plus (252 Frankston-Flinders Road), Project Fresh Start fridges, Hope Centre (5/17 Enterprise Drive), Donnybrook Community Pantry (183; only 183W, not used), and the LinC sites. Corner addresses with no number (Anglicare St Albans and Sydenham, Salvation Army Mill Park) were not looked up."
   ]
 };
