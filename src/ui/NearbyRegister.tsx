@@ -12,17 +12,20 @@ import { registerText, type RegisterTier } from './registerTiers';
 
 const PAGE = 12;
 
-function RegisterRow({ item, credit, reportContact }: { item: RankedRegister; credit: string; reportContact: string }) {
+/** One register place. When the parent passes `showDetails`, it owns the toggle for every row (as for a bulk row). */
+export function RegisterRow({ item, credit, reportContact = REPORT_PROBLEM_CONTACT, level = 3, showDetails }: { item: RankedRegister; credit?: string; reportContact?: string; level?: 3 | 4; showDetails?: boolean }) {
   const t = useT();
   const { place: p, distanceM } = item;
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOpen] = useState(false);
+  const controlled = showDetails !== undefined;
+  const open = controlled ? showDetails : ownOpen;
   const detailsId = useId();
   const report = reportProblemHref(p, reportContact);
   return (
     <li className="grid gap-1">
       <div className="flex items-start justify-between gap-3">
         <div className="grid min-w-0 gap-0.5">
-          {createElement('h3', { className: 'line-clamp-2 text-base font-semibold text-pretty break-words' }, p.name)}
+          {createElement(`h${level}`, { className: 'line-clamp-2 text-base font-semibold text-pretty break-words' }, p.name)}
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <BulkKindGlyph kind={p.kind} />
             <span className="sr-only">{t(keyOf('place.kind', p.kind))}. </span>
@@ -33,7 +36,7 @@ function RegisterRow({ item, credit, reportContact }: { item: RankedRegister; cr
       </div>
       <PriceLine info={priceGroupOf(p)} tier="register" />
       <DietNamed tags={dietNamedIn(p.name)} />
-      <button
+      {!controlled && <button
         type="button"
         aria-expanded={open}
         aria-controls={detailsId}
@@ -43,11 +46,11 @@ function RegisterRow({ item, credit, reportContact }: { item: RankedRegister; cr
       >
         {t('place.details')}
         <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface"><Chevron open={open} /></span>
-      </button>
+      </button>}
       <div id={detailsId} hidden={!open}>
         <div className="grid justify-items-start gap-1 pb-2 text-sm text-pretty">
           <p>{p.address} · {p.postcode}</p>
-          <p className="text-muted">{credit}</p>
+          {credit && <p className="text-muted">{credit}</p>}
           {report && (
             <a href={report} className="focus-ring motion-colors inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4">
               {t('bulk.report')}

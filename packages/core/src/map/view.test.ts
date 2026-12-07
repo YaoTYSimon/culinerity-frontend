@@ -5,7 +5,7 @@ import type { BulkPlace } from '../places/tier';
 import type { Place } from '../places/types';
 import { MAP_VIEWBOX, projectPoint, viewBoxAround } from './project';
 import type { RankedRegister } from '../places/register';
-import { LOCAL_MIN_WIDTH, MAX_RING_WIDTH, MIN_ZOOM_WIDTH, MAX_REGISTER_DOTS, buildMapDots, countInView, fanOut, dotRadius, localViewBox, panViewBox, ringsVisible, zoomViewBox } from './view';
+import { LOCAL_MIN_WIDTH, MAX_RING_WIDTH, MIN_ZOOM_WIDTH, buildMapDots, countInView, fanOut, dotRadius, localViewBox, panViewBox, ringsVisible, zoomViewBox } from './view';
 
 const checked = (id: string, metres: number, lat = -37.81, lng = 144.96): RankedPlace => ({
   place: { id, name: id, kind: 'market', lat, lng, address: '1 A St' } as Place,
@@ -22,15 +22,12 @@ describe('buildMapDots', () => {
     expect(dots.map((d) => d.id)).toEqual(['near', 'far', 'u']);
     expect(dots.map((d) => d.checked)).toEqual([true, true, false]);
   });
-  it('caps unchecked dots to the nearest but never caps checked ones', () => {
-    const c = Array.from({ length: 5 }, (_, i) => checked(`c${i}`, i));
-    const u = Array.from({ length: 10 }, (_, i) => bulk(`u${9 - i}`, 9 - i));
-    const dots = buildMapDots(c, u, 3);
-    expect(dots.filter((d) => d.checked)).toHaveLength(5);
-    expect(dots.filter((d) => !d.checked).map((d) => d.id)).toEqual(['u0', 'u1', 'u2']);
+  it('draws every place, however many, so the map total matches the lists', () => {
+    const u = Array.from({ length: 2500 }, (_, i) => bulk(`u${i}`, i));
+    expect(buildMapDots([checked('c', 1)], u)).toHaveLength(2501);
   });
-  it('drops places off the map without spending the cap', () => {
-    const dots = buildMapDots([checked('sydney', 1, -33.87, 151.2)], [bulk('off', 1, -33, 151), bulk('on', 2)], 1);
+  it('drops places off the map', () => {
+    const dots = buildMapDots([checked('sydney', 1, -33.87, 151.2)], [bulk('off', 1, -33, 151), bulk('on', 2)]);
     expect(dots.map((d) => d.id)).toEqual(['on']);
   });
 });
@@ -42,7 +39,7 @@ const reg = (id: string, distanceM: number, lat = -37.81, lng = 144.96): RankedR
 
 describe('buildMapDots with the council register', () => {
   it('adds register dots after the other two tiers, nearest first, marked as register and not checked', () => {
-    const dots = buildMapDots([checked('c', 500)], [bulk('u', 50)], 300, [reg('r2', 90), reg('r1', 10)]);
+    const dots = buildMapDots([checked('c', 500)], [bulk('u', 50)], [reg('r2', 90), reg('r1', 10)]);
     expect(dots.map((d) => d.id)).toEqual(['c', 'u', 'r1', 'r2']);
     expect(dots.map((d) => d.tier)).toEqual(['checked', 'unchecked', 'register', 'register']);
     const r = dots[2];
@@ -50,10 +47,10 @@ describe('buildMapDots with the council register', () => {
     expect(r.kind).toBe('takeaway');
     expect(r.address).toBe('3 C St MELBOURNE 3000');
   });
-  it('caps register dots on their own and drops those off the map without spending the cap', () => {
-    const many = Array.from({ length: MAX_REGISTER_DOTS + 20 }, (_, i) => reg(`r${i}`, i));
-    expect(buildMapDots([], [], 300, many).filter((d) => d.tier === 'register')).toHaveLength(MAX_REGISTER_DOTS);
-    expect(buildMapDots([], [], 300, [reg('off', 1, -33, 151), reg('on', 2)], 1).map((d) => d.id)).toEqual(['on']);
+  it('draws every register place and drops those off the map', () => {
+    const many = Array.from({ length: 1200 }, (_, i) => reg(`r${i}`, i));
+    expect(buildMapDots([], [], many)).toHaveLength(1200);
+    expect(buildMapDots([], [], [reg('off', 1, -33, 151), reg('on', 2)]).map((d) => d.id)).toEqual(['on']);
   });
   it('is unchanged when no register is passed', () => {
     expect(buildMapDots([checked('c', 5)], []).map((d) => d.tier)).toEqual(['checked']);
@@ -180,7 +177,7 @@ describe('ringsVisible and countInView', () => {
 
 describe('buildMapDots price groups', () => {
   it('gives every dot its price group, from the one function', () => {
-    const dots = buildMapDots([checked('c', 1)], [bulk('KFC', 2)], 300, [reg('r', 3)]);
+    const dots = buildMapDots([checked('c', 1)], [bulk('KFC', 2)], [reg('r', 3)]);
     expect(dots.map((d) => d.price.group)).toEqual(['unknown', 'unknown', 'budget']);
   });
 });

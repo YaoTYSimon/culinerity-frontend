@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { type RankedSwap, type RecipeCredit, healthLabel } from '@culinerity/core';
+import { type RankedSwap, type RecipeCredit, healthLabel, type DietRule } from '@culinerity/core';
 import { dateLocale } from '../i18n/dateLocale';
 import { useFoodName, useT } from '../i18n/I18nProvider';
 import { savingVsCraving } from './savings';
@@ -47,6 +47,8 @@ interface Props {
   onCook?: (recipeId: string) => void;
   /** The craving these swaps replace. With it, a collapsed "Where to get it" section shows under the list. */
   cravingId?: string;
+  /** The person's food rules from My food; "Where to get it" can fill its diet filter from them. */
+  foodRules?: readonly DietRule[];
   /** The suburb saved in the profile, offered as the starting text of the suburb box. */
   profileSuburb?: string;
   /** Called when a person taps "Add to my week" on a row with a positive saving. */
@@ -59,7 +61,7 @@ function formatDate(iso: string): string | null {
   return noBreak(new Intl.DateTimeFormat(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d));
 }
 
-export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies = [], nutritionNote = false, cravingHealth = null, cravingCost = null, recipes, cookable, onCook, cravingId, profileSuburb, onAddToWeek }: Props) {
+export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies = [], nutritionNote = false, cravingHealth = null, cravingCost = null, recipes, cookable, onCook, cravingId, profileSuburb, foodRules, onAddToWeek }: Props) {
   const t = useT();
   const foodName = useFoodName();
   const [added, setAdded] = useState<Record<string, number>>({});
@@ -137,7 +139,7 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
           );
         })}
       </ul>
-      {cravingId && <WhereToGet cravingId={cravingId} profileSuburb={profileSuburb} />}
+      {cravingId && <WhereToGet cravingId={cravingId} profileSuburb={profileSuburb} foodRules={foodRules} />}
       {nutritionNote && <p className="text-xs text-muted">{t('swaps.nutritionNote')}</p>}
       {anySample && (
         <p className="text-xs text-muted">

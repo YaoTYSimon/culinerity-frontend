@@ -35,7 +35,7 @@ function renderNearby(provider: LocationProvider, props: { score?: number; profi
   const services = { ...createServices(), places: source };
   return render(
     <ServicesProvider services={services}>
-      <LocationProviderContext.Provider value={provider}><Nearby {...props} /></LocationProviderContext.Provider>
+      <LocationProviderContext.Provider value={provider}><Nearby register={[]} {...props} /></LocationProviderContext.Provider>
     </ServicesProvider>,
   );
 }
@@ -220,7 +220,7 @@ describe('Nearby', () => {
     const free = screen.getByRole('checkbox', { name: 'Food support' });
     free.focus();
     fireEvent.click(free);
-    expect(screen.getByText(/^2 places/)).toBeInTheDocument();
+    expect(screen.getByText('2 of 3 places')).toBeInTheDocument();
     expect(names()).not.toContain('Test Market');
     expect(free).toHaveFocus();
     expect(free).toBeChecked();
@@ -319,7 +319,7 @@ describe('Nearby', () => {
     free.focus();
     await user.keyboard(' ');
     expect(free).toBeChecked();
-    expect(screen.getByText(/^2 places/)).toBeInTheDocument();
+    expect(screen.getByText('2 of 3 places')).toBeInTheDocument();
     await user.keyboard(' ');
     expect(free).not.toBeChecked();
     expect(screen.getByText(/^3 places/)).toBeInTheDocument();
@@ -356,8 +356,8 @@ describe('Nearby', () => {
       for (const m of muts) {
         m.addedNodes.forEach((n) => {
           if (!(n instanceof HTMLElement)) return;
-          const el = n.matches('[aria-live="polite"]') ? n : n.querySelector('.text-base.font-semibold[aria-live="polite"]');
-          if (el && el.className === 'text-base font-semibold') mounted = el;
+          const el = n.matches('[data-testid="place-count"]') ? n : n.querySelector('[data-testid="place-count"]');
+          if (el) mounted = el;
         });
         // Text added into an already-mounted region (a childList change on it) is what screen readers announce.
         if (mounted && m.target === mounted && m.addedNodes.length > 0) filledLater = true;

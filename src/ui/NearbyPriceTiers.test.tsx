@@ -50,6 +50,7 @@ async function open(foodRules?: DietRule[]) {
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
   await screen.findByText('Western Halal Meats');
 }
+const countLine = () => screen.getByTestId('place-count').textContent;
 const checkedList = () => screen.getByRole('list', { name: 'Places near you' });
 const names = () => within(checkedList()).getAllByRole('heading').map((h) => h.textContent);
 const row = (name: string) => screen.getByRole('heading', { name }).closest('li') as HTMLElement;
@@ -115,13 +116,13 @@ describe('price pills above the map and list', () => {
   const row6 = () => screen.getByRole('group', { name: 'Filter by price' });
   const pill = (name: RegExp) => within(row6()).getByRole('button', { name });
 
-  it('count the places of each group, in cheapest-first order, with All and N shown of M', async () => {
+  it('count the places of each group, in cheapest-first order, with All and the total in one count', async () => {
     await open();
     expect(within(row6()).getAllByRole('button').map((b) => b.getAttribute('aria-label') ?? b.textContent)).toEqual([
       'All', 'Food support, 2 places', 'Budget, 1 place', 'Chain, 2 places', 'Mid-range, 2 places', 'High-end, 1 place', 'Price not known, 1 place',
     ]);
     within(row6()).getAllByRole('button').forEach((b, i) => expect(b).toHaveAttribute('aria-pressed', String(i === 0)));
-    expect(screen.getByText('9 shown of 9')).toBeVisible();
+    expect(countLine()).toBe('9 places');
   });
 
   const pressed = () => within(row6()).getAllByRole('button').filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => (x.getAttribute('aria-label') ?? x.textContent)!.split(',')[0]);
@@ -135,22 +136,28 @@ describe('price pills above the map and list', () => {
     expect(screen.getByText('Subway')).toBeInTheDocument();
     expect(screen.queryByText('Western Halal Meats')).toBeNull();
     expect(screen.queryByText('Shakahari Vegetarian Restaurant')).toBeNull();
-    expect(screen.getByText('2 shown of 9')).toBeVisible();
+    expect(countLine()).toBe('2 of 9 places');
     expect(pill(/^Chain/)).toHaveAccessibleName('Chain, 2 places');
     fireEvent.click(pill(/^Mid/));
     expect(pressed()).toEqual(['Chain', 'Mid-range']);
     expect(names()).toEqual(['Corner Eatery', 'KFC Testville']);
     expect(screen.getByText('Shakahari Vegetarian Restaurant')).toBeInTheDocument();
-    expect(screen.getByText('4 shown of 9')).toBeVisible();
+    expect(countLine()).toBe('4 of 9 places');
     fireEvent.click(pill(/^Chain/));
     expect(pressed()).toEqual(['Mid-range']);
     fireEvent.click(pill(/^Mid/));
     expect(pressed()).toEqual(['All']);
-    expect(screen.getByText('9 shown of 9')).toBeVisible();
+    expect(countLine()).toBe('9 places');
     fireEvent.click(pill(/^Budget/));
     fireEvent.click(pill(/^All$/));
     expect(pressed()).toEqual(['All']);
-    expect(screen.getByText('9 shown of 9')).toBeVisible();
+    expect(countLine()).toBe('9 places');
+  });
+
+  it('are one row that scrolls on a narrow screen, wraps on a wide one, and leaves room for the focus ring', async () => {
+    await open();
+    expect(row6()).toHaveClass('overflow-x-auto', 'sm:flex-wrap', 'p-1');
+    within(row6()).getAllByRole('button').forEach((b) => expect(b).toHaveClass('shrink-0', 'whitespace-nowrap'));
   });
 
   it('says how the pills work to a screen reader, and draws a hidden group struck through', async () => {
@@ -167,7 +174,7 @@ describe('price pills above the map and list', () => {
     fireEvent.click(within(screen.getByRole('group', { name: 'Diet' })).getByRole('checkbox', { name: 'Halal' }));
     expect(pill(/^Price not known/)).toHaveAccessibleName('Price not known, 1 place');
     expect(pill(/^Chain/)).toHaveAccessibleName('Chain, 0 places');
-    expect(screen.getByText('1 shown of 1')).toBeVisible();
+    expect(countLine()).toBe('1 place');
   });
 
   it('shares one state with the Price pills inside Filters', async () => {
@@ -180,7 +187,7 @@ describe('price pills above the map and list', () => {
     expect(within(price).getByRole('checkbox', { name: 'Chain' })).toBeChecked();
     fireEvent.click(within(price).getByRole('checkbox', { name: 'Mid-range' }));
     expect(pill(/^Mid/)).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText('4 shown of 9')).toBeVisible();
+    expect(countLine()).toBe('4 of 9 places');
     // The row itself shows price, so it adds no number or removable pill to Filters; Clear still resets it.
     expect(screen.getByRole('button', { name: /^Filters/ })).toHaveAccessibleName('Filters');
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));

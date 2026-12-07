@@ -57,7 +57,8 @@ describe('Nearby liquor licence tier', () => {
     expect(within(t).getByText('Chain')).toBeInTheDocument();
     expect(within(t).getByText('Says halal in its name, not checked')).toBeInTheDocument();
     expect(screen.getByTestId('register-tier').compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByText(/3 in the liquor licence register, may have closed/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'By source' }));
+    expect(screen.getByText('3 in the liquor licence register, may have closed')).toBeInTheDocument();
   });
 
   it('puts the address and the credit behind Details', async () => {

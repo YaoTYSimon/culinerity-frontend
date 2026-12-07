@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { cravingTypeOf, recipeById, type FoodItem, type Profile, type ProfiledSwap, type RecipeCredit, cravingsForTraditions, swapService, traditions, shownForTraditions, traditionsWithFoods } from '@culinerity/core';
+import { cravingTypeOf, recipeById, type FoodItem, type Profile, type ProfiledSwap, type RecipeCredit, cravingsForTraditions, swapService, traditions, shownForTraditions, traditionsWithFoods, type DietRule } from '@culinerity/core';
 import { keyOf, useFoodName, useT } from '../i18n/I18nProvider';
 import { useCatalogueStatus, useServices } from '../services/ServicesContext';
 import { hasFoodRules } from './foodCopy';
@@ -54,7 +54,7 @@ function SkeletonRows() {
 
 type SwapsOutcomeData = Extract<Outcome, { kind: 'swaps' }>;
 
-function SwapsOutcome({ outcome, rulesOn, profileSuburb, onAddToWeek, onChangeFoodRules, onCook }: { outcome: SwapsOutcomeData; rulesOn: boolean; profileSuburb?: string; onAddToWeek: (swap: WeekSwapInput) => void; onChangeFoodRules?: () => void; onCook?: (recipeId: string) => void }) {
+function SwapsOutcome({ outcome, rulesOn, profileSuburb, foodRules, onAddToWeek, onChangeFoodRules, onCook }: { outcome: SwapsOutcomeData; rulesOn: boolean; profileSuburb?: string; foodRules?: readonly DietRule[]; onAddToWeek: (swap: WeekSwapInput) => void; onChangeFoodRules?: () => void; onCook?: (recipeId: string) => void }) {
   const { craving, profiled, hidden } = outcome;
   const t = useT();
   const foodName = useFoodName();
@@ -97,7 +97,7 @@ function SwapsOutcome({ outcome, rulesOn, profileSuburb, onAddToWeek, onChangeFo
       {swaps.length > 0 && (
         <SwapResults
           swaps={swaps} notes={notes} rulesOn={rulesOn} unmatchedAllergies={outcome.unmatchedAllergies} nutritionNote={outcome.cultural}
-          cravingHealth={outcome.cravingHealth} cravingCost={outcome.cravingCost} recipes={recipes} cookable={cookable} onCook={onCook} cravingId={craving.id} profileSuburb={profileSuburb} onAddToWeek={onAddToWeek}
+          cravingHealth={outcome.cravingHealth} cravingCost={outcome.cravingCost} recipes={recipes} cookable={cookable} onCook={onCook} cravingId={craving.id} profileSuburb={profileSuburb} foodRules={foodRules} onAddToWeek={onAddToWeek}
         />
       )}
     </>
@@ -283,7 +283,7 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
             </div>
           </div>
         )}
-        {!loading && outcome.kind === 'swaps' && <SwapsOutcome outcome={outcome} rulesOn={rulesOn} profileSuburb={profile.suburb} onAddToWeek={onAddToWeek} onChangeFoodRules={onChangeFoodRules} onCook={onCook} />}
+        {!loading && outcome.kind === 'swaps' && <SwapsOutcome outcome={outcome} rulesOn={rulesOn} profileSuburb={profile.suburb} foodRules={profile.foodProfile?.rules} onAddToWeek={onAddToWeek} onChangeFoodRules={onChangeFoodRules} onCook={onCook} />}
       </div>
     </div>
   );

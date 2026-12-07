@@ -18,6 +18,14 @@ function withSupport(findSupport: (s?: string) => Promise<SupportPlace[]>, subur
 }
 
 describe('SupportPanel', () => {
+  it('marks each place as food support, as Nearby does, with no price or diet filters', async () => {
+    const { container } = withSupport(() => Promise.resolve([place('a', 'Carlton Pantry'), place('b', 'Second Pantry')]), 'Carlton');
+    await screen.findByText('Carlton Pantry');
+    expect(container.querySelectorAll('svg[data-price="support"][data-tier="unchecked"]')).toHaveLength(2);
+    expect(screen.getAllByText('Food support')).toHaveLength(2);
+    expect(screen.queryByRole('group', { name: 'Filter by price' })).toBeNull();
+  });
+
   it('drops the old list while a new suburb loads, and after a failure', async () => {
     let reject!: (e: Error) => void;
     const findSupport = (s?: string) =>
