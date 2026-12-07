@@ -1157,4 +1157,7 @@ export const el: Language['messages'] = {
   'diet.stated': 'Η σελίδα τους λέει:',
   'diet.ask': 'Ρωτήστε το κατάστημα για την πιστοποίηση.',
   'diet.myRules': 'Χρήση των διατροφικών μου κανόνων',
+  'diet.mode': 'Ταίριασμα διατροφών',
+  'diet.any': 'Οποιαδήποτε',
+  'diet.allOf': 'Όλες',
 };

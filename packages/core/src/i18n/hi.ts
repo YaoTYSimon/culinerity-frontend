@@ -1175,4 +1175,7 @@ export const hi: Language['messages'] = {
   'diet.stated': 'उनका पेज कहता है:',
   'diet.ask': 'प्रमाणन के बारे में वहीं पूछें।',
   'diet.myRules': 'मेरे खाने के नियम लगाएँ',
+  'diet.mode': 'आहार का मिलान',
+  'diet.any': 'कोई भी',
+  'diet.allOf': 'सभी',
 };

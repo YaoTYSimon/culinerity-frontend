@@ -1159,4 +1159,7 @@ export const ur: Language['messages'] = {
   'diet.stated': 'ان کا صفحہ کہتا ہے:',
   'diet.ask': 'سرٹیفیکیشن کے بارے میں وہیں پوچھیں۔',
   'diet.myRules': 'میرے کھانے کے اصول لگائیں',
+  'diet.mode': 'غذاؤں کا ملاپ',
+  'diet.any': 'کوئی بھی',
+  'diet.allOf': 'سب',
 };

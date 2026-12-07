@@ -1167,4 +1167,7 @@ export const pa: Language['messages'] = {
   'diet.stated': 'ਉਨ੍ਹਾਂ ਦਾ ਪੰਨਾ ਕਹਿੰਦਾ ਹੈ:',
   'diet.ask': 'ਸਰਟੀਫਿਕੇਸ਼ਨ ਬਾਰੇ ਥਾਂ ਵਾਲਿਆਂ ਨੂੰ ਪੁੱਛੋ।',
   'diet.myRules': 'ਮੇਰੇ ਭੋਜਨ ਨਿਯਮ ਵਰਤੋ',
+  'diet.mode': 'ਖੁਰਾਕਾਂ ਦਾ ਮੇਲ',
+  'diet.any': 'ਕੋਈ ਵੀ',
+  'diet.allOf': 'ਸਾਰੀਆਂ',
 };

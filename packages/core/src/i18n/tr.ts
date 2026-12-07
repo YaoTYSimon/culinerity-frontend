@@ -1159,4 +1159,7 @@ export const tr: Language['messages'] = {
   'diet.stated': 'Sayfalarında yazan:',
   'diet.ask': 'Sertifikayı mekâna sorun.',
   'diet.myRules': 'Yemek kurallarımı kullan',
+  'diet.mode': 'Beslenme eşleştirme',
+  'diet.any': 'Herhangi biri',
+  'diet.allOf': 'Tümü',
 };

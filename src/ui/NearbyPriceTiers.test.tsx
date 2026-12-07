@@ -178,3 +178,35 @@ describe('map', () => {
     expect(screen.getAllByText('Typical, not checked').length).toBeGreaterThan(0);
   });
 });
+
+describe('diet Any / All', () => {
+  const pick = (name: string) => fireEvent.click(within(screen.getByRole('group', { name: 'Diet' })).getByRole('checkbox', { name }));
+  it('appears only with two diets, defaults to Any, and All narrows the list', async () => {
+    await open();
+    openFilters();
+    pick('Halal');
+    expect(screen.queryByRole('radiogroup', { name: 'Match diets' })).toBeNull();
+    pick('Vegetarian');
+    const mode = screen.getByRole('radiogroup', { name: 'Match diets' });
+    expect(within(mode).getByRole('radio', { name: 'Any' })).toBeChecked();
+    expect(screen.getByText('Western Halal Meats')).toBeInTheDocument();
+    expect(screen.getByText('Shakahari Vegetarian Restaurant')).toBeInTheDocument();
+    fireEvent.click(within(mode).getByRole('radio', { name: 'All' }));
+    expect(screen.queryByText('Western Halal Meats')).toBeNull();
+    expect(screen.queryByText('Shakahari Vegetarian Restaurant')).toBeNull();
+    expect(localStorage.length + sessionStorage.length).toBe(0);
+  });
+  it('stays reachable with Filters closed, and Clear returns to Any', async () => {
+    await open();
+    openFilters();
+    pick('Halal');
+    pick('Vegan');
+    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+    fireEvent.click(within(screen.getByRole('radiogroup', { name: 'Match diets' })).getByRole('radio', { name: 'All' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    openFilters();
+    pick('Halal');
+    pick('Vegan');
+    expect(screen.getByRole('radio', { name: 'Any' })).toBeChecked();
+  });
+});

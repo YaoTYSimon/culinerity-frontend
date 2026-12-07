@@ -1159,4 +1159,7 @@ export const vi: Language['messages'] = {
   'diet.stated': 'Trang của họ ghi:',
   'diet.ask': 'Hãy hỏi quán về chứng nhận.',
   'diet.myRules': 'Dùng quy tắc ăn uống của tôi',
+  'diet.mode': 'Cách khớp chế độ ăn',
+  'diet.any': 'Bất kỳ',
+  'diet.allOf': 'Tất cả',
 };

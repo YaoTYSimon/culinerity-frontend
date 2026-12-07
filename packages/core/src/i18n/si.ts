@@ -1159,4 +1159,7 @@ export const si: Language['messages'] = {
   'diet.stated': 'ඔවුන්ගේ පිටුව කියන්නේ:',
   'diet.ask': 'සහතිකය ගැන ස්ථානයෙන් අසන්න.',
   'diet.myRules': 'මගේ ආහාර නීති යොදන්න',
+  'diet.mode': 'ආහාර රටා ගැළපීම',
+  'diet.any': 'ඕනෑම එකක්',
+  'diet.allOf': 'සියල්ලම',
 };

@@ -1165,4 +1165,7 @@ export const zhHans: Language['messages'] = {
   'diet.stated': '其网页称：',
   'diet.ask': '认证情况请向店家询问。',
   'diet.myRules': '使用我的饮食规定',
+  'diet.mode': '饮食条件匹配方式',
+  'diet.any': '任一',
+  'diet.allOf': '全部',
 };

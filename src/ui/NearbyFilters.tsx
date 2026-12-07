@@ -2,6 +2,7 @@ import { useId, useRef, useState, type ReactNode } from 'react';
 import { FILTER_GROUPS, hasActiveFilters, toggleFilter, type DietTag, type FilterGroupId, type PlaceFilters, type PlaceKind, type PriceGroup } from '@culinerity/core';
 import { keyOf, useT } from '../i18n/I18nProvider';
 import { PillButton } from './PillButton';
+import { DietModeSwitch } from './NearbyViewSwitch';
 import { KindGlyph } from './placeIcons';
 import { PriceMarkIcon } from './priceMarks';
 
@@ -43,6 +44,7 @@ export function NearbyFilters({ value, onChange, onClear, status, myDiet = [] }:
   const [open, setOpen] = useState(false);
   const active = hasActiveFilters(value);
   const on = FILTER_GROUPS.flatMap((g) => g.options.filter((o) => isOn(value, g.id, o.value)).map((o) => ({ group: g.id, ...o })));
+  const dietMode = value.diet.length > 1 && <DietModeSwitch all={value.dietAll} onChange={(dietAll) => onChange({ ...value, dietAll })} />;
   const clear = () => {
     onClear();
     queueMicrotask(() => (open ? root.current?.querySelector<HTMLElement>('input') : trigger.current)?.focus());
@@ -101,6 +103,7 @@ export function NearbyFilters({ value, onChange, onClear, status, myDiet = [] }:
           ))}
         </div>
       )}
+      {!open && dietMode}
       {open && (
         <div id={panelId} className="grid gap-3">
           {FILTER_GROUPS.map((g) => (
@@ -154,6 +157,7 @@ export function NearbyFilters({ value, onChange, onClear, status, myDiet = [] }:
                   <PillButton variant="text" onClick={() => onChange({ ...value, diet: [...myDiet] })}>{t('diet.myRules')}</PillButton>
                 )}
               </div>
+              {g.id === 'diet' && dietMode && <div className="mt-1">{dietMode}</div>}
             </fieldset>
           ))}
         </div>

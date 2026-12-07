@@ -1190,6 +1190,9 @@ export const en = {
   'diet.stated': 'Their page says:',
   'diet.ask': 'Ask the venue about certification.',
   'diet.myRules': 'Use my food rules',
+  'diet.mode': 'Match diets',
+  'diet.any': 'Any',
+  'diet.allOf': 'All',
 } as const satisfies Record<string, string>;
 
 export type MessageKey = keyof typeof en;

@@ -1159,4 +1159,7 @@ export const yue: Language['messages'] = {
   'diet.stated': '佢哋網頁話：',
   'diet.ask': '認證情況請問返店舖。',
   'diet.myRules': '用我嘅飲食規則',
+  'diet.mode': '飲食條件配對方式',
+  'diet.any': '任何一個',
+  'diet.allOf': '全部',
 };

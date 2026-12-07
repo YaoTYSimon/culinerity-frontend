@@ -5,7 +5,7 @@ import { BULK_KINDS } from './tier';
 import { DIET_TAGS, type DietTag, type Place, type PlaceAccess, type PlaceFit, type PlaceKind } from './types';
 
 /*
- * Nearby filters. Several pills can be on at once: within one group a place needs to match any of the picks (OR),
+ * Nearby filters. Several pills can be on at once: within one group a place needs to match any of the picks (OR; diets can ask for all),
  * and it needs to match every group that has a pick (AND). A group with nothing picked puts no limit on the list.
  * Only fields that exist in the data are used. Platform-free and pure; nothing here is stored.
  */
@@ -21,10 +21,12 @@ export interface PlaceFilters {
   food: FoodFilter[];
   access: AccessFilter[];
   diet: DietFilter[];
+  /** With several diets: true needs every one of them, false (default) any one. */
+  dietAll: boolean;
   checkedOnly: boolean;
 }
 
-export const NO_FILTERS: PlaceFilters = { type: [], price: [], food: [], access: [], diet: [], checkedOnly: false };
+export const NO_FILTERS: PlaceFilters = { type: [], price: [], food: [], access: [], diet: [], dietAll: false, checkedOnly: false };
 
 export type FilterGroupId = 'type' | 'price' | 'food' | 'access' | 'diet' | 'checked';
 
@@ -90,13 +92,14 @@ const FRESH_BULK: ReadonlySet<BulkKind> = new Set(['greengrocer', 'butcher', 'fi
 
 /**
  * The Price and Diet pills, the same for every tier. Price matches the place's group (typical bands included; the row
- * says so). Diet matches what the place's own page states or what its name says; "not stated" never matches.
+ * says so). Diet matches what the place's own page states or what its name says; "not stated" never matches. With `dietAll` every picked diet is needed.
  */
 export function priceAndDietMatch(p: PriceGroupInput & Pick<Place, 'diet'>, f: PlaceFilters): boolean {
   if (f.price.length > 0 && !f.price.includes(priceGroupOf(p).group)) return false;
   if (f.diet.length === 0) return true;
   const { stated, named } = dietEvidence(p);
-  return f.diet.some((d) => stated.includes(d) || named.includes(d));
+  const has = (d: DietTag) => stated.includes(d) || named.includes(d);
+  return f.dietAll ? f.diet.every(has) : f.diet.some(has);
 }
 
 export function placeMatches(p: Place, f: PlaceFilters): boolean {

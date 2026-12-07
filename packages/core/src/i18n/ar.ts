@@ -1166,4 +1166,7 @@ export const ar: Language['messages'] = {
   'diet.stated': 'تقول صفحتهم:',
   'diet.ask': 'اسأل المكان عن الشهادة.',
   'diet.myRules': 'استخدم قواعد طعامي',
+  'diet.mode': 'مطابقة الأنظمة الغذائية',
+  'diet.any': 'أي منها',
+  'diet.allOf': 'جميعها',
 };

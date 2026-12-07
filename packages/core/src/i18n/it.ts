@@ -1159,4 +1159,7 @@ export const it: Language['messages'] = {
   'diet.stated': 'La loro pagina dice:',
   'diet.ask': 'Chiedi al locale la certificazione.',
   'diet.myRules': 'Usa le mie regole alimentari',
+  'diet.mode': 'Abbina le diete',
+  'diet.any': 'Almeno una',
+  'diet.allOf': 'Tutte',
 };
