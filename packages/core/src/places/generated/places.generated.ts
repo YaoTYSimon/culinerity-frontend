@@ -88,7 +88,7 @@ export const placeData: PlaceData = {
     {
       "id": "citylife-open-pantry",
       "publisher": "CityLife Community Care",
-      "title": "Open Food Pantry (appointment only, Knox residents, Tue-Fri 10am-2:30pm; address 1248 High Street Road, Wantirna South VIC 3152). Coordinates from the operator's own Google Maps link on that page (goo.gl/maps/5TqxRHihX2EDezBC8 redirects to @-37.877758,145.2150573). The page does not state a cost.",
+      "title": "Open Food Pantry (appointment only, Knox residents, Tue-Fri 10am-2:30pm; address 1248 High Street Road, Wantirna South VIC 3152). Coordinates from the operator's own Google Maps link on that page (goo.gl/maps/5TqxRHihX2EDezBC8 redirects to @-37.877758,145.2150573). The page does not state a cost. Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 18/12/2026 Re-opening 04/01/2027'.",
       "url": "https://www.citylife.care/community-support/open-food-pantry/",
       "licence": "Operator page of CityLife Community Care, rights not stated; facts only (name, address, eligibility, schedule) and the coordinates in the operator's own map link",
       "accessed": "2026-11-04"
@@ -136,7 +136,7 @@ export const placeData: PlaceData = {
     {
       "id": "knox-infolink-home",
       "publisher": "Knox InfoLink",
-      "title": "Home (emergency relief including food parcels; drop-in at 136 Boronia Road, Boronia 3155, Monday, Tuesday, Thursday and Friday 10am to 3pm; breakfast program at 134 Boronia Road 8:30am to 10am same days). Coordinates from the embedded map on the same site's contact page https://www.knoxinfolink.org.au/about-us/contact-us (pin labelled 136 Boronia Rd, !2d145.2811014805686!3d-37.86329576624581). The page does not state a cost for food parcels.",
+      "title": "Home (emergency relief including food parcels; drop-in at 136 Boronia Road, Boronia 3155, Monday, Tuesday, Thursday and Friday 10am to 3pm; breakfast program at 134 Boronia Road 8:30am to 10am same days). Coordinates from the embedded map on the same site's contact page https://www.knoxinfolink.org.au/about-us/contact-us (pin labelled 136 Boronia Rd, !2d145.2811014805686!3d-37.86329576624581). The page does not state a cost for food parcels. Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 22/12/2026 Re-opening 14/01/2026'.",
       "url": "https://www.knoxinfolink.org.au/",
       "licence": "Operator page of Knox InfoLink, rights not stated; facts only (name, address, schedule) and the coordinates in the operator's own map embed",
       "accessed": "2026-11-04"
@@ -296,10 +296,10 @@ export const placeData: PlaceData = {
     {
       "id": "westgate-baptist-cooking",
       "publisher": "Westgate Baptist Community",
-      "title": "Cooking for Community page (weekly nutritious dinners for anyone in the wider community, 6.00pm every Monday except public holidays and the summer school holidays; frozen meals given to people who would appreciate a free meal at home). Address from the Contact page https://westgatebaptist.org.au/contact/ (16 High Street Yarraville 3013; the Cooking page footer gives 3012). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 16 HIGH STREET YARRAVILLE 3013, read 2026-11-21; the page's map link is an address search with no coordinates",
+      "title": "Cooking for Community page (weekly nutritious dinners for anyone in the wider community, 6.00pm every Monday except public holidays and the summer school holidays; frozen meals given to people who would appreciate a free meal at home). Address from the Contact page https://westgatebaptist.org.au/contact/ (16 High Street Yarraville 3013; the Cooking page footer gives 3012). Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 16 HIGH STREET YARRAVILLE 3013, read 2026-11-21; the page's map link is an address search with no coordinates Re-read 2026-12-08: 'every Monday except for public holidays and the summer school holidays'.",
       "url": "https://westgatebaptist.org.au/cooking-for-community/",
       "licence": "Operator page (Westgate Baptist Community, Cooking for Community page), rights not stated; facts only (name, address, day, time, what is offered). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "cheaper-buy-miles-footscray",
@@ -328,18 +328,18 @@ export const placeData: PlaceData = {
     {
       "id": "olive-way-brunswick",
       "publisher": "Brunswick Uniting Church",
-      "title": "Olive Way page (current operating hours: Tuesday 10am-1:30pm, hot lunch served at 12pm; Wednesday 10am-1:30pm, sandwiches served from 10:30am; Thursday 9am-11:30am, coffee, tea, chat morning; page dated 2026-08-31). Address and coordinates from the Getting here page https://brunswick.unitingchurch.org.au/getting-here/ (212 Sydney Road, Brunswick, corner of Merri St; the page's own location data -37.7726304, 144.9613806), read 2026-11-21. Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): 212 SYDNEY ROAD BRUNSWICK 3056 is at -37.7726189, 144.9613859, about 1 m away",
+      "title": "Olive Way page (current operating hours: Tuesday 10am-1:30pm, hot lunch served at 12pm; Wednesday 10am-1:30pm, sandwiches served from 10:30am; Thursday 9am-11:30am, coffee, tea, chat morning; page dated 2026-08-31). Address and coordinates from the Getting here page https://brunswick.unitingchurch.org.au/getting-here/ (212 Sydney Road, Brunswick, corner of Merri St; the page's own location data -37.7726304, 144.9613806), read 2026-11-21. Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): 212 SYDNEY ROAD BRUNSWICK 3056 is at -37.7726189, 144.9613859, about 1 m away Re-read 2026-12-08: hours unchanged; the page states no cost. CIS Merri-bek 'Merri-bek Community Meals' flyer (council PDF, 'Last updated: 12/05/2026'), read 2026-12-08: The Olive Way 'FREE - hot meal at 12.00pm' (Tuesday), 'FREE - Open sandwich bar from 10.30am' (Wednesday).",
       "url": "https://brunswick.unitingchurch.org.au/olive-way/",
       "licence": "Operator page (Brunswick Uniting Church Olive Way page and Getting here page), rights not stated; facts only (name, address, days, hours) and the coordinate the operator publishes in its own page data",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "croydon-north-uc-lunch",
       "publisher": "Croydon North Uniting Church",
-      "title": "Croydon North Community Meals page (Free Community Lunch every Tuesday from 12 noon at Croydon North Uniting Church, 387A Maroondah Hwy, Croydon North, within Gifford Village; phone 0481 338 738; newest post on the page is from 2024). Coordinates: the page's own map data (-37.77262119857609, 145.29295581574843), read 2026-11-21. Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): 387A MAROONDAH HIGHWAY CROYDON NORTH 3136 is at -37.7727009, 145.2929451, about 9 m away. The City of Maroondah community meals page (read 2026-11-21) still lists a Tuesday 12pm lunch at Gifford Village Community Centre, 387A Maroondah Highway",
+      "title": "Croydon North Community Meals page (Free Community Lunch every Tuesday from 12 noon at Croydon North Uniting Church, 387A Maroondah Hwy, Croydon North, within Gifford Village; phone 0481 338 738; newest post on the page is from 2024). Coordinates: the page's own map data (-37.77262119857609, 145.29295581574843), read 2026-11-21. Cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): 387A MAROONDAH HIGHWAY CROYDON NORTH 3136 is at -37.7727009, 145.2929451, about 9 m away. The City of Maroondah community meals page (read 2026-11-21) still lists a Tuesday 12pm lunch at Gifford Village Community Centre, 387A Maroondah Highway Re-read 2026-12-08: 'Free Community Lunch Every Tuesday From 12 noon'; the February to mid December season recorded earlier was not found on this page or the Programs page.",
       "url": "https://croydonnorth.unitingchurch.org.au/category/news/croydon-north-village-community-meals",
       "licence": "Operator page (Croydon North Uniting Church community meals category page), rights not stated; facts only (name, address, day, time, free) and the coordinate the operator publishes in its own page data",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "maroondah-meals-mbc",
@@ -480,7 +480,7 @@ export const placeData: PlaceData = {
     {
       "id": "share-space-rowville",
       "publisher": "Share Space Inc.",
-      "title": "Home page (Share Space Inc. offers 24/7 access to food, personal hygiene and essential items on a regular basis to local families and individuals, as well as emergency food packs; all are welcome; based in Rowville and servicing Rowville/Lysterfield and the Knox community; 'Share Space (tubs & packs) 15 Goulburn Drive Rowville'; mobile 0435 330 732). Page read 2026-11-21; the City of Knox Need help flyer (Spring Edition 2025) also lists an external pantry accessible 24/7 at 15 Goulburn Drive, Rowville. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 15 GOULBURN DRIVE ROWVILLE 3178, read 2026-11-21; the page gives no map",
+      "title": "Home page (Share Space Inc. offers 24/7 access to food, personal hygiene and essential items on a regular basis to local families and individuals, as well as emergency food packs; all are welcome; based in Rowville and servicing Rowville/Lysterfield and the Knox community; 'Share Space (tubs & packs) 15 Goulburn Drive Rowville'; mobile 0435 330 732). Page read 2026-11-21; the City of Knox Need help flyer (Spring Edition 2025) also lists an external pantry accessible 24/7 at 15 Goulburn Drive, Rowville. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 15 GOULBURN DRIVE ROWVILLE 3178, read 2026-11-21; the page gives no map Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 08/12/2026 Re-opening 08/02/2027'.",
       "url": "https://sharespace.org.au/",
       "licence": "Operator page (Share Space Inc. home page), rights not stated; facts only (name, address, access, area served). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-11-21"
@@ -488,10 +488,10 @@ export const placeData: PlaceData = {
     {
       "id": "salvos-camberwell-lunch",
       "publisher": "The Salvation Army Camberwell Corps",
-      "title": "Home page and Join our activities page (Free community lunches, Friday 12-1pm and Sunday 12.30-1.30pm, 'Lunch does not operate on public holidays', 'Open to all'; 7-11 Bowen Street, Camberwell). Pages read 2026-11-21. Coordinates: the corps page's own Google Maps link (maps.app.goo.gl/3jqnRgMKwiMgSHyW9), resolved to -37.8390826, 145.0636339; cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): 7-11 BOWEN STREET CAMBERWELL 3124 is at -37.8391819, 145.0636016, about 11 m away",
+      "title": "Home page and Join our activities page (Free community lunches, Friday 12-1pm and Sunday 12.30-1.30pm, 'Lunch does not operate on public holidays', 'Open to all'; 7-11 Bowen Street, Camberwell). Pages read 2026-11-21. Coordinates: the corps page's own Google Maps link (maps.app.goo.gl/3jqnRgMKwiMgSHyW9), resolved to -37.8390826, 145.0636339; cross-checked on 2026-11-21 against Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address): 7-11 BOWEN STREET CAMBERWELL 3124 is at -37.8391819, 145.0636016, about 11 m away Re-read 2026-12-08: 'Lunch does not operate on public holidays.' Its linked 'Christmas and New Year operating hours' page (https://www.salvationarmy.org.au/link/e2149c2c336b4b2ab383a14f3f6dd6ce.aspx): Friday meals 'Closed from 1pm on Friday, December 18, 2026 Reopening 12noon on Friday, January 29, 2027'; Sunday meals 'Closed from 1:30pm on Sunday, December 13, 2026 Reopening 12:30pm on Sunday, December 31, 2027'.",
       "url": "https://www.salvationarmy.org.au/camberwell/",
       "licence": "Operator page (Salvation Army Camberwell Corps home page and activities page, free community lunches entry), rights not stated; facts only (name, address, days, times, cost, holiday closure) and the coordinate in the page's own map link",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "camcare-camberwell",
@@ -664,7 +664,7 @@ export const placeData: PlaceData = {
     {
       "id": "adra-wantirna",
       "publisher": "ADRA Australia (Adventist Development and Relief Agency)",
-      "title": "ADRA Community Care Centre - Wantirna project page ('The Wantirna ADRA Community Care Centre is run by volunteers from the local Adventist church and the community. We work in partnership with the council's emergency relief network to provide timely food provisions for families and individuals in crisis'; 'Locations and Times: Thursdays 1-4pm - 119 Mountain Highway, Wantirna'; ADRA phone 1800 242 372 shown in the page footer). Page read 2026-11-21. The page gives no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 119 MOUNTAIN HIGHWAY WANTIRNA 3152, read 2026-11-21. The City of Knox help list (read 2026-11-21) shows the same address with Tuesday to Thursday 10am to 6pm and bookings required, which the ADRA page does not say",
+      "title": "ADRA Community Care Centre - Wantirna project page ('The Wantirna ADRA Community Care Centre is run by volunteers from the local Adventist church and the community. We work in partnership with the council's emergency relief network to provide timely food provisions for families and individuals in crisis'; 'Locations and Times: Thursdays 1-4pm - 119 Mountain Highway, Wantirna'; ADRA phone 1800 242 372 shown in the page footer). Page read 2026-11-21. The page gives no map. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 119 MOUNTAIN HIGHWAY WANTIRNA 3152, read 2026-11-21. The City of Knox help list (read 2026-11-21) shows the same address with Tuesday to Thursday 10am to 6pm and bookings required, which the ADRA page does not say Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): ADRACARE 119 Mountain Hwy, 'Closing 16/12/2026 Re-opening 01/02/2027'.",
       "url": "https://adra.org.au/project/adra-community-pantry-wantirna/",
       "licence": "Operator page (ADRA Australia, ADRA Community Care Centre Wantirna project page), rights not stated; facts only (name, address, day, hours, what is offered). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-11-21"
@@ -672,7 +672,7 @@ export const placeData: PlaceData = {
     {
       "id": "restore-cc-rowville",
       "publisher": "Restore Community Care (Restore Community Church)",
-      "title": "Community Care page ('Visits are available Tuesday to Thursday, 11am to 2:30pm, and are by appointment only to ensure personalized support'; Food Rooms: 'Access to food from our well-stocked food rooms for those in need'; Find Us: 24 Laser Drive Rowville VIC 3178; phone (03) 8736 7053) and Support Services page ('Residents of the City of Knox and surrounding suburbs identifying themselves in crisis are able to access food from our well-stocked food rooms'). Pages read 2026-11-21. The page's map link is an address search with no coordinates. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 24 LASER DRIVE ROWVILLE 3178, read 2026-11-21. The City of Knox help list shows Monday to Thursday; the operator's own days are used",
+      "title": "Community Care page ('Visits are available Tuesday to Thursday, 11am to 2:30pm, and are by appointment only to ensure personalized support'; Food Rooms: 'Access to food from our well-stocked food rooms for those in need'; Find Us: 24 Laser Drive Rowville VIC 3178; phone (03) 8736 7053) and Support Services page ('Residents of the City of Knox and surrounding suburbs identifying themselves in crisis are able to access food from our well-stocked food rooms'). Pages read 2026-11-21. The page's map link is an address search with no coordinates. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 24 LASER DRIVE ROWVILLE 3178, read 2026-11-21. The City of Knox help list shows Monday to Thursday; the operator's own days are used Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 22/12/2026 Re-opening 19/01/2027'.",
       "url": "https://www.restorecc.com.au/community-care",
       "licence": "Operator pages (Restore Community Care Community Care page and Support Services page, Rowville), rights not stated; facts only (name, address, days, hours, appointment rule, area served). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-11-21"
@@ -752,10 +752,10 @@ export const placeData: PlaceData = {
     {
       "id": "sikh-volunteers-australia-home",
       "publisher": "Sikh Volunteers Australia",
-      "title": "Home page food van schedule ('Tuesday, Rosebud: Rosebud Memorial Hall Parking Lot, 1.00pm to 2.00pm'; no cost stated, no map). The street address, 980 Point Nepean Road, Rosebud, is from the Mornington Peninsula Shire 'Food systems and food security' page (community meals list, Rosebud Memorial Hall Car Park, every Tuesday 1pm to 2pm). Pages read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 980 POINT NEPEAN ROAD ROSEBUD 3939, read 2026-11-21",
+      "title": "Home page food van schedule ('Tuesday, Rosebud: Rosebud Memorial Hall Parking Lot, 1.00pm to 2.00pm'; no cost stated, no map). The street address, 980 Point Nepean Road, Rosebud, is from the Mornington Peninsula Shire 'Food systems and food security' page (community meals list, Rosebud Memorial Hall Car Park, every Tuesday 1pm to 2pm). Pages read 2026-11-21. Coordinates: Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), exact match for 980 POINT NEPEAN ROAD ROSEBUD 3939, read 2026-11-21 Re-read 2026-12-08: 'Sikh Volunteers Australia provides free, nutritious meals and essential items to those in need through their food van service'; 'TUESDAYS (ROSEBUD,VIC.) Rosebud Memorial Hall Parking Lot. (1.00pm to 2.00pm)'.",
       "url": "https://www.sikhvolunteersaustralia.org/",
       "licence": "Operator page (Sikh Volunteers Australia), rights not stated; facts only (day, hours, place). Council page used for the address. Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "mornpen-dromana-hutch",
@@ -920,7 +920,7 @@ export const placeData: PlaceData = {
     {
       "id": "champion-bayswater",
       "publisher": "CHAMPION, Temple Society Australia",
-      "title": "CHAMPION home page (champion.org.au; 51 Elizabeth Street Bayswater VIC 3153, phone 0468 375 808; opening hours Monday 10AM to 12.30PM and Wednesday 12.30PM to 3PM, closed public holidays; \"food relief and community support\", \"Access to groceries, pantry staples and fresh produce\"; page carries Term 4 2026 and a Christmas food drive 26 October to 4 December, read 2026-11-21). Page is JavaScript-rendered, read in a browser. Coordinates: the point 36/51 ELIZABETH STREET BAYSWATER 3153 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (Vicmap has only unit points 35/51, 36/51 and 37/51, within 40 m of each other, and no base point for 51; the Temple Society Bayswater Hall page gives the same address and no map)",
+      "title": "CHAMPION home page (champion.org.au; 51 Elizabeth Street Bayswater VIC 3153, phone 0468 375 808; opening hours Monday 10AM to 12.30PM and Wednesday 12.30PM to 3PM, closed public holidays; \"food relief and community support\", \"Access to groceries, pantry staples and fresh produce\"; page carries Term 4 2026 and a Christmas food drive 26 October to 4 December, read 2026-11-21). Page is JavaScript-rendered, read in a browser. Coordinates: the point 36/51 ELIZABETH STREET BAYSWATER 3153 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21 (Vicmap has only unit points 35/51, 36/51 and 37/51, within 40 m of each other, and no base point for 51; the Temple Society Bayswater Hall page gives the same address and no map) Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closed 16/12/2026 Re-opens 11/01/2027'.",
       "url": "https://champion.org.au/",
       "licence": "Operator page (CHAMPION, Temple Society Australia), rights not stated; facts only (name, address, days, hours, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-11-21"
@@ -1200,7 +1200,7 @@ export const placeData: PlaceData = {
     {
       "id": "boronia-road-uniting-church-food-parcels-operator",
       "publisher": "Boronia Road Uniting Church",
-      "title": "Boronia Road Uniting Church home page (boroniaroad.ucavictas.org.au, page last modified 2026-11-12 per the site's public WordPress REST API: 'Emergency Food Relief. We are a member of the Knox Emergency Relief Network and provide food parcels of non-perishable goods for those who live in the Knox area. Our opening hours are Tuesday and Friday from 10am - 12 noon', address '209 BORONIA ROAD, BORONIA'). Coordinates: exact match for 209 BORONIA ROAD BORONIA 3155 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "Boronia Road Uniting Church home page (boroniaroad.ucavictas.org.au, page last modified 2026-11-12 per the site's public WordPress REST API: 'Emergency Food Relief. We are a member of the Knox Emergency Relief Network and provide food parcels of non-perishable goods for those who live in the Knox area. Our opening hours are Tuesday and Friday from 10am - 12 noon', address '209 BORONIA ROAD, BORONIA'). Coordinates: exact match for 209 BORONIA ROAD BORONIA 3155 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 18/12/2026 Re-opening 12/01/2027'.",
       "url": "https://boroniaroad.ucavictas.org.au/",
       "licence": "Boronia Road Uniting Church web page (Community Outreach), rights not stated; facts only (address, days, hours, eligibility). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-11-21"
@@ -1208,18 +1208,18 @@ export const placeData: PlaceData = {
     {
       "id": "saint-pauls-boronia-thursday-dinner-src",
       "publisher": "City of Knox",
-      "title": "City of Knox 'Community and welfare relief service providers' page (Saint Pauls Church, 273 Dorset Road, Boronia: Thu 5:30 pm-7:30 pm (dinner 6:30 pm), dine-in community meals, 9761 1797; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 273 DORSET ROAD BORONIA 3155 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "City of Knox 'Community and welfare relief service providers' page (Saint Pauls Church, 273 Dorset Road, Boronia: Thu 5:30 pm-7:30 pm (dinner 6:30 pm), dine-in community meals, 9761 1797; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 273 DORSET ROAD BORONIA 3155 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Re-read 2026-12-08: the council page still lists this service and links the holiday flyer. Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Continues throughout Christmas period'. Church Ministries page https://www.stpaulsboronia.com/our-ministries, read 2026-12-08: 'Every Thursday evening we host a free Community Meal between 6.00pm – 7.00pm in the Atrium.'",
       "url": "https://www.knox.vic.gov.au/relief-providers",
       "licence": "City of Knox community and welfare relief providers list, Saint Pauls Church Boronia entry (council page), rights not stated; facts only (name, address, day, times, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "orchard-church-of-christ-friday-dinner-boronia-src",
       "publisher": "City of Knox",
-      "title": "City of Knox 'Community and welfare relief service providers' page (The Orchard Church of Christ, 59 Boronia Road, Boronia: Fri 5:30 pm-6:30 pm, dinner, no bookings, 9762 1277; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 59 BORONIA ROAD BORONIA 3155 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "City of Knox 'Community and welfare relief service providers' page (The Orchard Church of Christ, 59 Boronia Road, Boronia: Fri 5:30 pm-6:30 pm, dinner, no bookings, 9762 1277; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 59 BORONIA ROAD BORONIA 3155 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Re-read 2026-12-08: the council page still lists this service and links the holiday flyer. Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 18/12/2026 Re-opening 29/01/2027'. Church page https://www.orchardchurch.org.au/ministries/community-meals, read 2026-12-08: 'Fridays at 5.30pm', 'Meals are free and no booking is required.'",
       "url": "https://www.knox.vic.gov.au/relief-providers",
       "licence": "City of Knox community and welfare relief providers list, The Orchard Church of Christ entry (council page), rights not stated; facts only (name, address, day, times, booking, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "salvation-army-boronia-food-market-src",
@@ -1232,23 +1232,23 @@ export const placeData: PlaceData = {
     {
       "id": "salvation-army-ferntree-gully-mini-market-src",
       "publisher": "City of Knox",
-      "title": "City of Knox 'Community and welfare relief service providers' page (The Salvation Army Ferntree Gully, 37 Wattletree Road, Ferntree Gully: Mini Market Wed 9:30 am-11:30 am, Cuppa & chat Tue 9:30 am-11:30 am, 8873 5288; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 37 WATTLETREE ROAD FERNTREE GULLY 3156 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "City of Knox 'Community and welfare relief service providers' page (The Salvation Army Ferntree Gully, 37 Wattletree Road, Ferntree Gully: Mini Market Wed 9:30 am-11:30 am, Cuppa & chat Tue 9:30 am-11:30 am, 8873 5288; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 37 WATTLETREE ROAD FERNTREE GULLY 3156 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Re-read 2026-12-08: the council page still lists this service and links the holiday flyer. Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 18/11/2026 Re-opening 13/01/2027'.",
       "url": "https://www.knox.vic.gov.au/relief-providers",
       "licence": "City of Knox community and welfare relief providers list, Salvation Army Ferntree Gully entry (council page), rights not stated; facts only (name, address, days, hours, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "scoresby-uniting-church-emergency-food-src",
       "publisher": "City of Knox",
-      "title": "City of Knox 'Community and welfare relief service providers' page (Scoresby Uniting Church, 17 Darryl Street, Scoresby: Mon and Thu 11 am-2 pm, emergency food relief, 0488 999 623; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 17 DARRYL STREET SCORESBY 3179 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "City of Knox 'Community and welfare relief service providers' page (Scoresby Uniting Church, 17 Darryl Street, Scoresby: Mon and Thu 11 am-2 pm, emergency food relief, 0488 999 623; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 17 DARRYL STREET SCORESBY 3179 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Re-read 2026-12-08: the council page still lists this service and links the holiday flyer. Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 15/12/2026 Re-opening 18/01/2027.'",
       "url": "https://www.knox.vic.gov.au/relief-providers",
       "licence": "City of Knox community and welfare relief providers list, Scoresby Uniting Church entry (council page), rights not stated; facts only (name, address, days, hours, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "one-hope-community-church-scoresby-meals-operator",
       "publisher": "One Hope Community Church",
-      "title": "One Hope Community Church 'Community' page (ohcc.com.au/community-cavell; the same site lists sermons dated up to 15 November 2026 and a 30 November 2026 date on its About page: 'Most Tuesday evenings from 6-7pm, during school terms, our volunteers provide a delicious free 2-course meal and friendly conversation', 'Everyone is welcome', 'We meet at our community hub, Community@Cavell, located at 15 Cavell St, Scoresby', 'call us at 03 9759 9155'). Coordinates: the exact point for 15 CAVELL STREET SCORESBY 3179 (17 is 3 m away) in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "One Hope Community Church 'Community' page (ohcc.com.au/community-cavell; the same site lists sermons dated up to 15 November 2026 and a 30 November 2026 date on its About page: 'Most Tuesday evenings from 6-7pm, during school terms, our volunteers provide a delicious free 2-course meal and friendly conversation', 'Everyone is welcome', 'We meet at our community hub, Community@Cavell, located at 15 Cavell St, Scoresby', 'call us at 03 9759 9155'). Coordinates: the exact point for 15 CAVELL STREET SCORESBY 3179 (17 is 3 m away) in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Tuesday: 6:00pm - 7:00pm - Community meal Closing 08/12/2026'.",
       "url": "https://www.ohcc.com.au/community-cavell",
       "licence": "One Hope Community Church web page (Community Focus, Cavell Kitchen), rights not stated; facts only (address, day, hours, cost, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
       "accessed": "2026-11-21"
@@ -1264,18 +1264,18 @@ export const placeData: PlaceData = {
     {
       "id": "raft-anglican-church-rowville-food-pantry-src",
       "publisher": "City of Knox",
-      "title": "City of Knox 'Community and welfare relief service providers' page (RAFT Anglican Church (Rowville), 131 Taylors Lane, Rowville: Mon-Wed 1 pm-3 pm, Fri 10 am-2 pm, non-perishable items, 7 items per visit, one visit per month, no bookings, 9764 2573; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 131 TAYLORS LANE ROWVILLE 3178 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "City of Knox 'Community and welfare relief service providers' page (RAFT Anglican Church (Rowville), 131 Taylors Lane, Rowville: Mon-Wed 1 pm-3 pm, Fri 10 am-2 pm, non-perishable items, 7 items per visit, one visit per month, no bookings, 9764 2573; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 131 TAYLORS LANE ROWVILLE 3178 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Re-read 2026-12-08: the council page still lists this service and links the holiday flyer. Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Friday 1-3pm Cuppa& Drop-In', 'Closing 18/12/2026 Re- opening 15/01/2027'.",
       "url": "https://www.knox.vic.gov.au/relief-providers",
       "licence": "City of Knox community and welfare relief providers list, RAFT Anglican Church Rowville entry (council page), rights not stated; facts only (name, address, days, hours, limits, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "australia-for-christ-community-care-rowville-src",
       "publisher": "City of Knox",
-      "title": "City of Knox 'Community and welfare relief service providers' page (Australia For Christ Community Care (Rowville), 1070 Stud Road, Rowville: 1st and 3rd Thu monthly 5:30 pm, community meals and food pantry, bring own bags, 9764 8330 or 0438 039 391; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 1070 STUD ROAD ROWVILLE 3178 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map",
+      "title": "City of Knox 'Community and welfare relief service providers' page (Australia For Christ Community Care (Rowville), 1070 Stud Road, Rowville: 1st and 3rd Thu monthly 5:30 pm, community meals and food pantry, bring own bags, 9764 8330 or 0438 039 391; page shows no update date, footer 'Copyright © Knox City Council 2026'). Coordinates: exact match for 1070 STUD ROAD ROWVILLE 3178 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the page gives no map Re-read 2026-12-08: the council page still lists this service and links the holiday flyer. Knox holiday flyer 'Knox Emergency Relief Support Services, Christmas / Summer 2026', read 2026-12-08 (https://www.knox.vic.gov.au/sites/default/files/2026-11/2026%20%20Christmas%20-%20%20January%20%202026-2027%20%20%20%20Upda_Amy%20Moore.pdf): 'Closing 17/12/2026 Re-opening 04/02/2027'.",
       "url": "https://www.knox.vic.gov.au/relief-providers",
       "licence": "City of Knox community and welfare relief providers list, Australia For Christ Community Care entry (council page), rights not stated; facts only (name, address, days, time, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "helping-hand-croydon-uniting-food-pantry-operator",
@@ -1352,10 +1352,10 @@ export const placeData: PlaceData = {
     {
       "id": "combined-churches-caring-melton-food-relief-operator",
       "publisher": "Combined Churches Caring Melton Inc",
-      "title": "Combined Churches Caring Melton Contact page (cccmelton.org.au/contact-combined-churches-caring-melton, HTTP Last-Modified 14 April 2026; 'Services provided by CCCM are free-of-charge ... You do not need a referral', 'Foodbank opening hours Monday - Friday: 10am - 12:30pm', 'closed on Public Holidays', 'The foodbank and Op Shop are co-located at 100 Coburns Road, Melton South VIC 3338. The foodbank is located at the rear', 'Call us on 03 9747 6811') and Get help page (Last-Modified 14 April 2026: 'two forms of ID - one of which is your healthcare or pension card. Both ID documents must state your City of Melton address', 'usually twice a year, with at least six weeks between each visit'). The site's Support page (also 14 April 2026) gives longer hours (Monday to Thursday 10am to 2:30pm, Friday 10am to 12:30pm), which conflicts with the Contact page. Coordinates: the range point 98-100 COBURNS ROAD MELTON SOUTH 3338 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the pages give no map",
+      "title": "Combined Churches Caring Melton Contact page (cccmelton.org.au/contact-combined-churches-caring-melton, HTTP Last-Modified 14 April 2026; 'Services provided by CCCM are free-of-charge ... You do not need a referral', 'Foodbank opening hours Monday - Friday: 10am - 12:30pm', 'closed on Public Holidays', 'The foodbank and Op Shop are co-located at 100 Coburns Road, Melton South VIC 3338. The foodbank is located at the rear', 'Call us on 03 9747 6811') and Get help page (Last-Modified 14 April 2026: 'two forms of ID - one of which is your healthcare or pension card. Both ID documents must state your City of Melton address', 'usually twice a year, with at least six weeks between each visit'). The site's Support page (also 14 April 2026) gives longer hours (Monday to Thursday 10am to 2:30pm, Friday 10am to 12:30pm), which conflicts with the Contact page. Coordinates: the range point 98-100 COBURNS ROAD MELTON SOUTH 3338 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-11-21; the pages give no map Re-read 2026-12-08: 'CCCM foodbank and Op Shop are both closed on Public Holidays as published by the Victorian Government.'",
       "url": "https://cccmelton.org.au/contact-combined-churches-caring-melton",
       "licence": "Combined Churches Caring Melton web pages (Contact, Get help), rights not stated; facts only (address, days, hours, eligibility, cost, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-11-21"
+      "accessed": "2026-12-08"
     },
     {
       "id": "cccm-soul-food-melton-south-src",
@@ -4904,10 +4904,10 @@ export const placeData: PlaceData = {
     {
       "id": "casey-north-ciss-emergency-relief-narre-warren",
       "publisher": "Casey North Community Information and Support Service (CNCISS)",
-      "title": "Emergency Relief page ('CNCISS can sometimes assist with providing food, petrol, chemist prescriptions, baby goods, Travel Passes', 'Clients must live in Narre Warren, Doveton, Harkaway, Berwick, Eumemmerring, Hallam and some parts of Beaconsfield', 'show current identification with your name and local address', 'Please phone us on 9705 6699') and home page ('All services at Casey North CISS are provided free of charge'; 'Casey North CISS 52-54 Webb Street Narre Warren, VIC 3805'; 'Opening Hour Mon to Fri 9.30am to 4.30pm Wed 12.30pm to 6:00pm'; footer copyright 2025). Pages read 2026-12-05. Coordinates: the point 52 WEBB STREET NARRE WARREN 3805 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no map",
+      "title": "Emergency Relief page ('CNCISS can sometimes assist with providing food, petrol, chemist prescriptions, baby goods, Travel Passes', 'Clients must live in Narre Warren, Doveton, Harkaway, Berwick, Eumemmerring, Hallam and some parts of Beaconsfield', 'show current identification with your name and local address', 'Please phone us on 9705 6699') and home page ('All services at Casey North CISS are provided free of charge'; 'Casey North CISS 52-54 Webb Street Narre Warren, VIC 3805'; 'Opening Hour Mon to Fri 9.30am to 4.30pm Wed 12.30pm to 6:00pm'; footer copyright 2025). Pages read 2026-12-05. Coordinates: the point 52 WEBB STREET NARRE WARREN 3805 in Vicmap Address (State of Victoria, CC BY 4.0, open ArcGIS service Vicmap_Address), read 2026-12-05; the pages give no map Re-read 2026-12-08: 'We will ask you to show current identification with your name and local address (usually a Centrelink Card or Driver’s Licence).'",
       "url": "https://www.caseynorthciss.com.au/emergency-relief",
       "licence": "Operator pages (Casey North CISS Emergency Relief and home pages), rights not stated; facts only (name, address, hours, eligibility, services, phone). Coordinates: Vicmap Address, CC BY 4.0 (State of Victoria)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-08"
     },
     {
       "id": "cis-merri-bek-emergency-relief-coburg",
@@ -6458,7 +6458,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page; ask when you call. For residents of the Knox municipality; a short intake interview is needed on the first visit and a Centrelink or income statement may be requested. Staple food, toiletries, fruit and vegetables.",
       "sourceId": "citylife-open-pantry",
       "verification": "primary",
-      "checked": "2026-11-04"
+      "checked": "2026-11-04",
+      "notices": [
+        {
+          "text": "Christmas break: closes 18 December 2026 and re-opens 4 January 2027, per the City of Knox holiday flyer read 8 December.",
+          "until": "2027-01-03"
+        }
+      ]
     },
     {
       "id": "banksia-gardens-pantry",
@@ -6582,7 +6588,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page for food parcels. Phone (03) 9761 1325.",
       "sourceId": "knox-infolink-home",
       "verification": "primary",
-      "checked": "2026-11-04"
+      "checked": "2026-11-04",
+      "notices": [
+        {
+          "text": "Christmas break: closes 22 December 2026 and re-opens 14 January, per the City of Knox holiday flyer read 8 December. The flyer prints the re-opening year as 2026.",
+          "until": "2027-01-13"
+        }
+      ]
     },
     {
       "id": "csf-frankston",
@@ -7042,7 +7054,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page. A weekly dinner for anyone in the wider community, made from food that would otherwise be thrown out. The church also freezes meals to give to people who would like a free meal to eat at home. Phone 03 9314 7626.",
       "sourceId": "westgate-baptist-cooking",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08",
+      "notices": [
+        {
+          "text": "No dinner on public holidays or in the summer school holidays. The page does not give the holiday dates.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "cheaper-buy-miles-footscray",
@@ -7109,16 +7127,16 @@ export const placeData: PlaceData = {
       "address": "212 Sydney Road (corner of Merri Street), Brunswick VIC 3056",
       "suburb": "Brunswick",
       "priceBand": "free",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [
         "meals"
       ],
       "access": "open",
       "hours": "Tuesday 10am to 1:30pm (hot lunch at 12pm); Wednesday 10am to 1:30pm (sandwiches from 10:30am); Thursday 9am to 11:30am (coffee, tea and a chat)",
-      "note": "Cost not stated on the page. The page describes Olive Way as a place of welcome and hospitality run by Brunswick Uniting Church. The Olive Way entrance has street-level access from Sydney Road.",
+      "note": "The CIS Merri-bek Community Meals flyer (last updated 12 May 2026) lists the Tuesday hot meal and Wednesday sandwiches as free; the church's own page states no cost. The page describes Olive Way as a place of welcome and hospitality run by Brunswick Uniting Church. The Olive Way entrance has street-level access from Sydney Road.",
       "sourceId": "olive-way-brunswick",
       "verification": "primary",
-      "checked": "2026-12-05",
+      "checked": "2026-12-08",
       "notices": [
         {
           "text": "Closed from Wednesday 16 December 2026 to Monday 1 February 2027 (Tuesday and Wednesday meals), per the CIS Merri-bek Community Meals flyer last updated 2 December 2026 (cismerri-bek.org.au/other-community-resources). The church's own Olive Way page (dated 2026-08-31) gives no closure dates.",
@@ -7141,10 +7159,16 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Tuesdays from 12 noon, February to mid December (except public holidays)",
-      "note": "The church page calls it a free community lunch. The newest post on that page is from 2024 and an older post (2022) said sit-down from 11:30am or takeaway from 12 noon, so confirm the times. The City of Maroondah list (read 21 November 2026) shows a Tuesday 12pm lunch at Gifford Village Community Centre at the same address, with a different phone number (0419 260 158). Church page phone 0481 338 738. The church page says the lunch runs from February to mid December, so it may be paused over summer.",
+      "note": "The church page calls it a free community lunch. The newest post on that page is from 2024 and an older post (2022) said sit-down from 11:30am or takeaway from 12 noon, so confirm the times. The City of Maroondah list (read 21 November 2026) shows a Tuesday 12pm lunch at Gifford Village Community Centre at the same address, with a different phone number (0419 260 158). Church page phone 0481 338 738.",
       "sourceId": "croydon-north-uc-lunch",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08",
+      "notices": [
+        {
+          "text": "May be paused over summer: when read in November the church page said February to mid December. That wording was not found on 8 December, so call 0481 338 738.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "mooroolbark-baptist-croydon-dinner",
@@ -7569,7 +7593,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page. It says the charity offers 24/7 access to food, personal hygiene and essential items to local families and individuals, serving Rowville, Lysterfield and the Knox community, and that all are welcome. The page does not say what is available at the 15 Goulburn Drive tubs and packs address at any hour, or that food is always there. It says weekly food parcels are assembled and to reach out through the charity’s social media pages for details and a confidential discussion, so do that or phone 0435 330 732 before you go.",
       "sourceId": "share-space-rowville",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "The City of Knox holiday flyer, read 8 December, lists Share Space as closing 8 December 2026 and re-opening 8 February 2027. It does not say whether the 24/7 food tubs stop too: call 0435 330 732 first.",
+          "until": "2027-02-07"
+        }
+      ]
     },
     {
       "id": "salvos-camberwell-free-lunch",
@@ -7586,10 +7616,16 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Fridays 12pm to 1pm and Sundays 12:30pm to 1:30pm. Does not run on public holidays",
-      "note": "The page calls these free community lunches, open to all, to share good food and conversation. It publishes no Christmas or New Year change yet; the corps has a separate Advent and Christmas page. Phone 03 9518 2100.",
-      "checked": "2026-11-21",
+      "note": "The page calls these free community lunches, open to all, to share good food and conversation. Phone 03 9518 2100.",
+      "checked": "2026-12-08",
       "sourceId": "salvos-camberwell-lunch",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "Christmas break: lunches are closed from 19 December 2026; Friday lunch returns 29 January 2027, and the last Sunday lunch before the break is 13 December. The page prints the Sunday return as 'Sunday, December 31, 2027', which is not a Sunday: call 03 9518 2100.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "camcare-camberwell-emergency-relief",
@@ -8072,7 +8108,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page. It describes a food parcel and/or meal for families and individuals in crisis, run by volunteers from the local Adventist church, with food intolerances and cultural preferences catered for. The City of Knox help list shows Tuesday to Thursday with bookings required, so phone ADRA on 1800 242 372 before you go.",
       "sourceId": "adra-wantirna",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Christmas break: closes 16 December 2026 and re-opens 1 February 2027, per the City of Knox holiday flyer read 8 December.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "restore-community-care-food-rooms-rowville",
@@ -8090,7 +8132,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated on the page. The pages describe access to food from the centre’s food rooms, run by a church. Phone (03) 8736 7053 or email restore@restorecc.com.au to book.",
       "sourceId": "restore-cc-rowville",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Christmas break: closes 22 December 2026 and re-opens 19 January 2027, per the City of Knox holiday flyer read 8 December.",
+          "until": "2027-01-18"
+        }
+      ]
     },
     {
       "id": "livingstone-community-centre-food-support-ivanhoe",
@@ -8291,14 +8339,14 @@ export const placeData: PlaceData = {
       "address": "Rosebud Memorial Hall car park, 980 Point Nepean Road, Rosebud VIC 3939",
       "suburb": "Rosebud",
       "priceBand": "free",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [],
       "access": "open",
       "hours": "Tuesdays 1pm to 2pm",
-      "note": "Cost not stated on the page, and it does not say what is served. The street address comes from the Shire's community meals list; the map pin is the property point, so the car park may be a short walk from it. The group's page gives 0452 601 734 for general information.",
+      "note": "The group says it provides free meals and essential items through its food van; the page does not say what is served at this stop. The street address comes from the Shire's community meals list; the map pin is the property point, so the car park may be a short walk from it. The group's page gives 0452 601 734 for general information.",
       "sourceId": "sikh-volunteers-australia-home",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-12-08"
     },
     {
       "id": "dromana-community-house-hutch",
@@ -8763,7 +8811,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated. The page says it offers access to groceries, pantry staples and fresh produce, plus information and referral. It gives no eligibility. Phone 0468 375 808. The page lists a Christmas food drive (drop-offs 26 October to 4 December) and Term 4 2026 garden events, but no Christmas closure dates for the pantry, so confirm before visiting.",
       "sourceId": "champion-bayswater",
       "verification": "primary",
-      "checked": "2026-11-21"
+      "checked": "2026-11-21",
+      "notices": [
+        {
+          "text": "Christmas break: closes 16 December 2026 and re-opens 11 January 2027, per the City of Knox holiday flyer read 8 December.",
+          "until": "2027-01-10"
+        }
+      ]
     },
     {
       "id": "dnlc-emergency-food-relief-doveton",
@@ -9519,7 +9573,13 @@ export const placeData: PlaceData = {
       "note": "Cost not stated. The church's own page (last edited 12 November 2026) says it is a member of the Knox Emergency Relief Network and gives food parcels of non-perishable goods to people who live in the Knox area. The City of Knox page (footer 2026) lists the same days and says no bookings. Phone 03 9762 6732 (from the council page). Check before you go, especially over Christmas.",
       "checked": "2026-11-21",
       "sourceId": "boronia-road-uniting-church-food-parcels-operator",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "Christmas break: closes 18 December 2026 and re-opens 12 January 2027, per the City of Knox holiday flyer read 8 December.",
+          "until": "2027-01-11"
+        }
+      ]
     },
     {
       "id": "saint-pauls-boronia-thursday-dinner",
@@ -9530,16 +9590,22 @@ export const placeData: PlaceData = {
       "address": "273 Dorset Road, Boronia VIC 3155",
       "suburb": "Boronia",
       "priceBand": "free",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [
         "meals"
       ],
       "access": "open",
       "hours": "Thursdays 5:30pm to 7:30pm, dinner at 6:30pm",
-      "note": "Cost not stated. The City of Knox page lists dine-in community meals. Phone 03 9761 1797. The church's own Ministries page (undated) says a free Community Meal every Thursday evening 6pm to 7pm in the Atrium, which differs from the council's 5:30pm to 7:30pm, so check the time before you go.",
-      "checked": "2026-11-21",
+      "note": "The church's own page says a free community meal; the City of Knox page lists dine-in community meals. Phone 03 9761 1797. The church's Ministries page (undated) gives 6pm to 7pm in the Atrium, which differs from the council's 5:30pm to 7:30pm, so check the time before you go.",
+      "checked": "2026-12-08",
       "sourceId": "saint-pauls-boronia-thursday-dinner-src",
-      "verification": "secondary"
+      "verification": "secondary",
+      "notices": [
+        {
+          "text": "The City of Knox holiday flyer, read 8 December, says the Thursday dinner continues throughout the Christmas period.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "orchard-church-of-christ-friday-dinner-boronia",
@@ -9550,16 +9616,22 @@ export const placeData: PlaceData = {
       "address": "59 Boronia Road, Boronia VIC 3155",
       "suburb": "Boronia",
       "priceBand": "free",
-      "priceBasis": "typical",
+      "priceBasis": "stated",
       "fit": [
         "meals"
       ],
       "access": "open",
       "hours": "Fridays 5:30pm to 6:30pm",
-      "note": "Cost not stated. The City of Knox page lists a dinner with no bookings. Phone 03 9762 1277. The church's own Community Meals page (undated) lists a Friday dinner at 5:30pm at 59 Boronia Road, meals free, no booking needed, with no end time, so check before you go.",
-      "checked": "2026-11-21",
+      "note": "Free per the church's own page; no booking needed. Phone 03 9762 1277. The church's Community Meals page gives a 5:30pm start and no end time, so check before you go.",
+      "checked": "2026-12-08",
       "sourceId": "orchard-church-of-christ-friday-dinner-boronia-src",
-      "verification": "secondary"
+      "verification": "secondary",
+      "notices": [
+        {
+          "text": "Christmas break: closes 18 December 2026 and re-opens 29 January 2027, per the City of Knox holiday flyer read 8 December. Ask whether the 18 December dinner runs.",
+          "until": "2027-01-28"
+        }
+      ]
     },
     {
       "id": "salvation-army-boronia-food-market",
@@ -9593,9 +9665,15 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Mini Market Wednesdays 9:30am to 11:30am, Cuppa and chat Tuesdays 9:30am to 11:30am",
       "note": "Cost not stated. The City of Knox page lists a Mini Market and a cuppa and chat, and gives no eligibility or what is stocked. Phone 03 8873 5288. The page is the only source read, so check before you go.",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "sourceId": "salvation-army-ferntree-gully-mini-market-src",
-      "verification": "secondary"
+      "verification": "secondary",
+      "notices": [
+        {
+          "text": "The City of Knox holiday flyer, read 8 December, prints that it closes 18 November 2026 and re-opens 13 January 2027. The first date had already passed, so call 03 8873 5288 before you go.",
+          "until": "2027-01-12"
+        }
+      ]
     },
     {
       "id": "scoresby-uniting-church-emergency-food",
@@ -9611,9 +9689,15 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Mondays and Thursdays 11am to 2pm",
       "note": "Cost not stated. The City of Knox page lists emergency food relief and gives no eligibility. Phone 0488 999 623. The page is the only source read (no operator page found), so check before you go.",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "sourceId": "scoresby-uniting-church-emergency-food-src",
-      "verification": "secondary"
+      "verification": "secondary",
+      "notices": [
+        {
+          "text": "Christmas break: closes 15 December 2026 and re-opens 18 January 2027, per the City of Knox holiday flyer read 8 December.",
+          "until": "2027-01-17"
+        }
+      ]
     },
     {
       "id": "one-hope-community-church-scoresby-meals",
@@ -9633,7 +9717,13 @@ export const placeData: PlaceData = {
       "note": "The church's own page (Cavell Kitchen) says most Tuesday evenings during school terms a free two-course meal with conversation, everyone welcome, and does not give term dates, so check over Christmas and January. The City of Knox page (footer 2026) lists the same Tuesday 6pm to 7pm meal and also a breakfast club on Tuesdays and Thursdays 8am to 8:30am at Scoresby Secondary College, 20 Cavell Street. Phone 03 9759 9155.",
       "checked": "2026-11-21",
       "sourceId": "one-hope-community-church-scoresby-meals-operator",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "The City of Knox holiday flyer, read 8 December, lists the Tuesday community meal as closing 8 December 2026 and gives no re-opening date. Call 03 9759 9155.",
+          "until": "2027-01-31"
+        }
+      ]
     },
     {
       "id": "rbcares-the-well-rowville",
@@ -9677,10 +9767,16 @@ export const placeData: PlaceData = {
       ],
       "access": "open",
       "hours": "Mondays to Wednesdays 1pm to 3pm, Fridays 10am to 2pm, 7 items per visit, one visit per month",
-      "note": "Cost not stated. The City of Knox page lists non-perishable items with no bookings, limited to 7 items a visit and one visit a month. Phone 03 9764 2573. The page is the only source read (no operator page found), so check before you go.",
-      "checked": "2026-11-21",
+      "note": "Cost not stated. The City of Knox page lists non-perishable items with no bookings, limited to 7 items a visit and one visit a month. Phone 03 9764 2573. The page is the only source read (no operator page found), so check before you go. The council's holiday flyer lists Friday as 1pm to 3pm, so check the Friday time.",
+      "checked": "2026-12-08",
       "sourceId": "raft-anglican-church-rowville-food-pantry-src",
-      "verification": "secondary"
+      "verification": "secondary",
+      "notices": [
+        {
+          "text": "Christmas break: closes 18 December 2026 and re-opens 15 January 2027, per the City of Knox holiday flyer read 8 December.",
+          "until": "2027-01-14"
+        }
+      ]
     },
     {
       "id": "australia-for-christ-community-care-rowville",
@@ -9698,9 +9794,15 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "First and third Thursday of the month, 5:30pm",
       "note": "Cost not stated. The City of Knox page lists community meals and a food pantry, and says to bring your own bags. Phone 03 9764 8330 or 0438 039 391. The page does not say how long the meal or pantry runs. The page is the only source read, so check before you go.",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "sourceId": "australia-for-christ-community-care-rowville-src",
-      "verification": "secondary"
+      "verification": "secondary",
+      "notices": [
+        {
+          "text": "Christmas break: closes 17 December 2026 and re-opens 4 February 2027, per the City of Knox holiday flyer read 8 December.",
+          "until": "2027-02-03"
+        }
+      ]
     },
     {
       "id": "helping-hand-croydon-uniting-food-pantry",
@@ -9892,13 +9994,19 @@ export const placeData: PlaceData = {
       "access": "open",
       "hours": "Monday to Friday 10am to 12:30pm, closed on public holidays, City of Melton residents only, two forms of ID including a healthcare or pension card with a City of Melton address, usually twice a year",
       "note": "CCCM's own site (pages edited April 2026) says its services are free of charge and that no referral is needed, but you must be a City of Melton resident and show two forms of ID, and visits are usually limited to twice a year at least six weeks apart. It also offers budget assistance. Hours: the Contact page and the City of Melton page both say Monday to Friday 10am to 12:30pm, which is used here, but the site's Support page says Monday to Thursday 10am to 2:30pm and Friday 10am to 12:30pm, so check before you go. The foodbank is at the rear of 100 Coburns Road. Phone 03 9747 6811. The pin is the Vicmap range point 98-100 Coburns Road.",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "idNeeded": {
         "sourceId": "combined-churches-caring-melton-food-relief-operator",
         "checked": "2026-11-21"
       },
       "sourceId": "combined-churches-caring-melton-food-relief-operator",
-      "verification": "primary"
+      "verification": "primary",
+      "notices": [
+        {
+          "text": "Closed on public holidays, which include Christmas Day and New Year's Day. Its page gives no other Christmas dates.",
+          "until": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "cccm-soul-food-melton-south",
@@ -21235,9 +21343,9 @@ export const placeData: PlaceData = {
       "priceBasis": "stated",
       "fit": [],
       "access": "referral",
-      "hours": "Monday to Friday 9.30am to 4.30pm and Wednesday 12.30pm to 6:00pm, as printed on its site. For people living in Narre Warren, Doveton, Harkaway, Berwick, Eumemmerring, Hallam and parts of Beaconsfield; bring photo identification with a local address",
+      "hours": "Monday to Friday 9.30am to 4.30pm and Wednesday 12.30pm to 6:00pm, as printed on its site. For people living in Narre Warren, Doveton, Harkaway, Berwick, Eumemmerring, Hallam and parts of Beaconsfield; bring current identification with your name and local address",
       "note": "Sources undated: its own page only (footer copyright 2025, no modified date). The service says all its services are free of charge and that it can sometimes help with food, petrol, chemist prescriptions, baby goods and travel passes; restrictions apply. Phone 9705 6699 to see if it can assist. Its page also lists other free meal and food places in the area.",
-      "checked": "2026-12-05",
+      "checked": "2026-12-08",
       "sourceId": "casey-north-ciss-emergency-relief-narre-warren",
       "verification": "secondary"
     },

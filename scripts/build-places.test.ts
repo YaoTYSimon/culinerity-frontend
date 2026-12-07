@@ -135,9 +135,9 @@ describe('melbourneToday', () => {
   });
   it('is the default basis for the future-date check', () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-12-06T15:00:00Z'));
-    expect(errorsFor((d) => (d.places[0].checked = '2026-12-07'))).toBe('');
-    expect(errorsFor((d) => (d.places[0].checked = '2026-12-08'))).toMatch(/checked/);
+    vi.setSystemTime(new Date('2026-12-07T15:00:00Z'));
+    expect(errorsFor((d) => (d.places[0].checked = '2026-12-08'))).toBe('');
+    expect(errorsFor((d) => (d.places[0].checked = '2026-12-09'))).toMatch(/checked/);
   });
 });
 
