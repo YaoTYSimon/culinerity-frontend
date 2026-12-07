@@ -45,15 +45,6 @@ CREATE TABLE IF NOT EXISTS nutrition (
   sodium_modelled INTEGER NOT NULL DEFAULT 1
 );
 
-CREATE TABLE IF NOT EXISTS support_places (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  kind TEXT NOT NULL CHECK (kind IN ('pantry', 'community-fridge', 'meal')),
-  suburb TEXT NOT NULL,
-  notes TEXT NOT NULL,
-  is_sample INTEGER NOT NULL CHECK (is_sample IN (0, 1))
-);
-
 -- Traditions and rule flags per item, as JSON text (the same FoodInfo the app reads). Reference data only.
 CREATE TABLE IF NOT EXISTS food_info (
   item_id TEXT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,

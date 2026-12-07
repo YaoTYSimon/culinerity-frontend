@@ -1,6 +1,6 @@
 # Culinerity API
 
-A small Hono + SQLite (better-sqlite3) server for **reference data only**: the craving catalogue, swaps, prices, nutrition and food-support places. There are no accounts. Questionnaire answers, finances and the score stay on the user's device and are never sent here.
+A small Hono + SQLite (better-sqlite3) server for **reference data only**: the craving catalogue, swaps, prices and nutrition. There are no accounts. Questionnaire answers, finances and the score stay on the user's device and are never sent here.
 
 ## Run it
 
@@ -24,7 +24,6 @@ The web app uses the sample mocks by default. To use the server, start `VITE_USE
 | `GET /api/food-info/:itemId` | one `FoodInfo`, or `404 {"error": ...}` |
 | `GET /api/prices/:itemId` | `PricePoint[]` (live rows win over sample rows) |
 | `GET /api/nutrition/:itemId` | `Nutrition` or `null` |
-| `GET /api/support?suburb=` | `SupportPlace[]`, that suburb first (suburb max 80 chars) |
 
 No route reads a request body or a profile: a person's food traditions, rules, allergies and meals are matched on their device and are never sent here (a test checks that a profile-shaped body or header changes no response).
 
@@ -44,7 +43,7 @@ No CORS headers are sent; in development use the Vite proxy.
 
 ## Sample data and live prices
 
-The seeded prices, nutrition and support places are **invented sample data** (`is_sample = 1`). The `ingest` function and `ApifyScraperClient` exist but are not wired to any command, and the Apify client stays disabled unless `APIFY_TOKEN` is set. **A real scrape needs the user's explicit go-ahead and their own token** (check the actor's terms first); never commit a token. Tests use in-memory SQLite, `MockScraperClient` and fetch stubs only.
+The seeded prices and nutrition are **invented sample data** (`is_sample = 1`). The `ingest` function and `ApifyScraperClient` exist but are not wired to any command, and the Apify client stays disabled unless `APIFY_TOKEN` is set. **A real scrape needs the user's explicit go-ahead and their own token** (check the actor's terms first); never commit a token. Tests use in-memory SQLite, `MockScraperClient` and fetch stubs only.
 
 ## Layout
 

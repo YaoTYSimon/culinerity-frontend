@@ -14,7 +14,7 @@ export const tr: Language['messages'] = {
   'shell.skip': 'Ana içeriğe geç',
   'shell.menu': 'Menü',
   'shell.main': 'Ana bölüm',
-  'shell.footer': 'Tıbbi tavsiye değildir. Fiyatlar ve yerler örnektir.',
+  'shell.footer': 'Tıbbi tavsiye değildir. Fiyatlar örnektir.',
   'shell.credits': 'Veri kaynakları',
 
   // Menu groups
@@ -497,10 +497,14 @@ export const tr: Language['messages'] = {
   // Food support
   'support.title': 'Yakınınızda ücretsiz yemek.',
   'support.callAhead': 'Saatleri öğrenmek için önceden arayın.',
-  'support.loadFail': 'Liste şu an yüklenemiyor. Lütfen tekrar deneyin.',
-  'support.directions': 'Yol tarifi',
-  'support.directionsTo': '{name} için yol tarifi',
-  'support.loading': 'Yerler yükleniyor…',
+  'free.holidays': 'Bildiğimiz tatil kapanışları işaretli. Başka yerler de kapanabilir.',
+  'free.openToday': 'Bugün açık',
+  'free.openNote': 'Yalnızca belirtilen saatlere göre. Önce arayın.',
+  'free.idNote': 'Yalnızca bunu belirten yerler. Diğerleri de isteyebilir.',
+  'free.bySuburb': 'Semte göre. En yakınları önce görmek için bir başlangıç noktası ekleyin.',
+  'free.nearest': 'Önce en yakın, kuş uçuşu',
+  'free.listLabel': 'Ücretsiz yemek yerleri',
+  'free.quick': 'Hızlı filtreler',
 
   // Nearby, the rest
   'nearby.noneIn10': 'Listemizde 10 km içinde bir şey yok.',

@@ -72,7 +72,10 @@ export function CheckedMarks({ place: p, today, showDiet }: { place: Place; toda
 const NOTE_KINDS: ReadonlySet<PlaceKind> = new Set(['food-relief', 'community-meal', 'social-supermarket', 'co-op']);
 
 interface RowProps {
-  item: RankedPlace;
+  /** `metres` is left out when there is no starting point, and no distance is shown. */
+  item: { place: Place; metres?: RankedPlace['metres'] };
+  /** Show every active notice in full on the row, for a list where a closure decides whether to go. */
+  fullNotices?: boolean;
   today?: string;
   level?: 2 | 3;
   source?: PlaceSourceRecord;
@@ -84,7 +87,7 @@ interface RowProps {
   showDiet?: boolean;
 }
 
-export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesChange, newId, showDiet }: RowProps) {
+export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesChange, newId, showDiet, fullNotices }: RowProps) {
   const t = useT();
   const Heading = level === 3 ? 'h3' : 'h2';
   const { place: p, metres } = item;
@@ -93,7 +96,7 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
   const priceState = p.prices ? pricesState(p.prices, now) : 'hidden';
   const myNote = latestNoteFor(notes, p.id);
   const canNote = !!onNotesChange && NOTE_KINDS.has(p.kind);
-  const soon = notices.find((n) => endsSoon(n, now));
+  const soon = fullNotices ? undefined : notices.find((n) => endsSoon(n, now));
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   return (
@@ -103,7 +106,7 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
           <Heading className="line-clamp-2 text-base font-semibold text-pretty break-words">{p.name}</Heading>
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <KindGlyph kind={p.kind} />
-            <span><span className="sr-only">{t(keyOf('place.kind', p.kind))}, </span>{p.suburb} · {distanceText(t, metres)}</span>
+            <span><span className="sr-only">{t(keyOf('place.kind', p.kind))}, </span>{p.suburb}{metres !== undefined && ` · ${distanceText(t, metres)}`}</span>
           </p>
         </div>
         <NearbyMapsLink name={p.name} address={p.address} compact />
@@ -125,6 +128,12 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
           <span><span className="sr-only">{t('place.notice')} </span>{noticeHeadline(soon.text)}</span>
         </p>
       )}
+      {fullNotices && notices.map((n) => (
+        <p key={n.text} className="flex items-start gap-2 text-base font-bold text-pretty">
+          <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-accent-ink"><WarnGlyph /></span>
+          <span className="min-w-0 break-words"><span className="sr-only">{t('place.notice')} </span><span lang="en" dir="auto">{n.text}</span></span>
+        </p>
+      ))}
       <button
         type="button"
         aria-expanded={open}
@@ -146,7 +155,7 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
               <span className="text-muted">{t(priceState === 'old' ? 'place.menuOld' : 'place.menuChecked', { date: checkedOn(p.prices.checked) })}</span>
             </p>
           )}
-          {notices.map((n) => (
+          {!fullNotices && notices.map((n) => (
             <p key={n.text}>
               <span className="font-bold">{t('place.until', { date: checkedOn(n.until) })} </span>
               <span className="font-semibold">{n.text}</span>

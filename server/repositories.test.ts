@@ -6,7 +6,6 @@ import {
   SqliteCatalogueRepository,
   SqliteNutritionRepository,
   SqlitePriceRepository,
-  SqliteSupportRepository,
 } from './repositories';
 import { applySchema } from './db';
 import { seedDatabase } from './seed';
@@ -18,9 +17,9 @@ const tableCount = (db: ReturnType<typeof seededMemoryDb>, t: string) =>
 describe('seeding', () => {
   it('is idempotent: running twice leaves the same rows', () => {
     const db = seededMemoryDb();
-    const before = ['items', 'keywords', 'swaps', 'prices', 'nutrition', 'support_places', 'food_info'].map((t) => tableCount(db, t));
+    const before = ['items', 'keywords', 'swaps', 'prices', 'nutrition', 'food_info'].map((t) => tableCount(db, t));
     seedDatabase(db);
-    const after = ['items', 'keywords', 'swaps', 'prices', 'nutrition', 'support_places', 'food_info'].map((t) => tableCount(db, t));
+    const after = ['items', 'keywords', 'swaps', 'prices', 'nutrition', 'food_info'].map((t) => tableCount(db, t));
     expect(after).toEqual(before);
     expect(before.every((n) => n > 0)).toBe(true);
   });
@@ -137,23 +136,5 @@ describe('prices and nutrition', () => {
     const coles = got.filter((p) => p.store === 'Coles');
     expect(coles).toEqual([expect.objectContaining({ pricePerServe: 9.99, isSample: false })]);
     expect(got.filter((p) => p.store !== 'Coles').every((p) => p.isSample)).toBe(true);
-  });
-});
-
-describe('SqliteSupportRepository', () => {
-  const repo = new SqliteSupportRepository(seededMemoryDb());
-
-  it('returns all places when no suburb is given, matching the shared data', async () => {
-    expect(await repo.findSupport()).toEqual(SEED_DATA.supportPlaces);
-  });
-  it('lists places in the suburb first, case-insensitively', async () => {
-    const got = await repo.findSupport(' clayton ');
-    expect(got[0]!.suburb).toBe('Clayton');
-    expect(got).toHaveLength(SEED_DATA.supportPlaces.length);
-  });
-  it('is safe against injection-style suburbs', async () => {
-    const got = await repo.findSupport("'; DROP TABLE support_places;--");
-    expect(got).toHaveLength(SEED_DATA.supportPlaces.length);
-    expect(await repo.findSupport()).toHaveLength(SEED_DATA.supportPlaces.length);
   });
 });

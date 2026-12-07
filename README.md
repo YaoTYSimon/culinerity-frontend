@@ -8,7 +8,7 @@ Culinerity helps anyone in Melbourne find cheaper, healthier swaps for what they
 - **Check-in**: one question at a time, with a progress bar, Back and Skip.
 - **Your number**: the score on a dial whose rim fills once (static with reduced motion), what it means in plain words, and your earlier scores. A low score also shows a link to free food nearby.
 - **Swaps**: cheaper, healthier swaps for a craving, each with an "Add to my week" button, and an optional budget.
-- **Food support**: nearby places that give out free food, with directions.
+- **Food support**: the checked free food and meal places, nearest first once you give a starting point, with hours, closure notices and sources.
 - **Nearby**: markets, grocers and free-food places from a small starter list, nearest first, by your location (only if you press "Use my location") or a typed suburb or postcode. See Privacy. Under "Not checked by us", food relief listings come first. Two of them, both Foodbank Victoria (441-459 Kororoit Creek Rd; 4/2 Somerville Rd), have warehouse-like addresses and are to verify by a person before anyone relies on them; they are left in, unchanged.
 - **Budget**: a plate showing what is left of your weekly food budget (weeks run Monday to Sunday), a plain pace message, spending you add, remove or undo, past weeks, what swaps saved, and "How this compares" with cited figures. The budget is optional: the tracker works on spending alone.
 - **Data and policy**: a plain-language page of sourced figures on food insecurity in Australia and Victoria (cost of living, students, Melbourne areas by disadvantage, what helps), each with its source, year and how it was checked. Open it from the Menu or the footer link.
@@ -80,7 +80,7 @@ To reset: delete a profile from the header menu or sign-in screen, or clear this
 
 ## Sample data and benchmark data
 
-Prices, nutrition figures and support places are sample data, labelled "Sample data" in the app. They are not real quotes. Culinerity is not medical advice.
+Prices and nutrition figures are sample data, labelled "Sample data" in the app. They are not real quotes. Culinerity is not medical advice.
 
 The benchmark figures on the Budget and Data and policy views are different: they are real published figures (20 sources, 37 indicators, 12 Melbourne areas, 6 interventions), each linked to its source. The rule is **no invented numbers**: a figure is added or changed only after reading its source. Each carries a verification label shown in the app:
 

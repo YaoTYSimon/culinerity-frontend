@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  NO_FILTERS, buildMapDots, haversineMetres, centroidTable, coverage, dietTagsFromRules, hasActiveFilters, rankPlaces, rankRegister, registerMatches, runningPlaces, rankSentence,
-  withFreshPrices, PRICE_GROUPS, type DietRule, type Place, type PlaceFilters, type RegisterPlace, type PlaceNote, type PlaceSourceRecord,
+  NO_FILTERS, buildMapDots, haversineMetres, coverage, dietTagsFromRules, hasActiveFilters, rankPlaces, rankRegister, registerMatches, runningPlaces, rankSentence,
+  withFreshPrices, PRICE_GROUPS, type DietRule, type PlaceFilters, type RegisterPlace, type PlaceNote,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { useBulkSource } from '../location/BulkContext';
 import { useFollow } from '../location/useFollow';
-import { useServices } from '../services/ServicesContext';
 import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 import { NearbyBulk } from './NearbyBulk';
@@ -21,12 +20,15 @@ import { NearbyPlaceRow, melbourneToday, nearbyRowId } from './NearbyPlaceRow';
 import { NearbyPricePills } from './NearbyPricePills';
 import { NearbySortSwitch, NearbyViewSwitch, type NearbyMode, type NearbySort } from './NearbyViewSwitch';
 import { PageHeader } from './PageHeader';
+import { PlaceSources } from './PlaceSources';
+import { PlacesStatus } from './PlacesStatus';
 import { PillButton } from './PillButton';
 import { PlaceCount, counted } from './PlaceCount';
 import { PriceKey } from './priceMarks';
 import { bulkView } from './bulkView';
 import { cheapestFirst, countByGroup, inPills } from './nearbyRows';
 import { useBulkPlaces } from './useBulkPlaces';
+import { usePlaces } from './usePlaces';
 import type { View } from './views';
 
 const PAGE = 12;
@@ -54,33 +56,19 @@ interface Props {
 
 export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, onNotesChange, register: registerSource, foodRules }: Props) {
   const t = useT();
-  const { places: source } = useServices();
   const bulkSource = useBulkSource();
   const o = useOrigin(profileSuburb);
   const chosen = o.origin;
   const follow = useFollow(chosen);
   // Distances and "You" follow the device; what is loaded stays with the chosen starting point, so following asks for nothing.
   const origin = follow.here ?? chosen;
-  const [places, setPlaces] = useState<Place[] | null>(null);
-  const [sources, setSources] = useState<PlaceSourceRecord[]>([]);
-  const [loadFailed, setLoadFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const { places, sources, failed, retry } = usePlaces();
   // Filters (a diet can say a person's religion) and sort live in memory only: never stored, never in the URL.
   const [filter, setFilter] = useState<PlaceFilters>(NO_FILTERS);
   const [sort, setSort] = useState<NearbySort>('nearest');
   const [shown, setShown] = useState(PAGE);
   const [mode, setMode] = useState<NearbyMode>('list');
   const [focusRow, setFocusRow] = useState<string | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    setLoadFailed(false);
-    Promise.all([source.list(), source.sources()]).then(
-      ([p, s]) => { if (live) { setPlaces(p); setSources(s); } },
-      () => { if (live) setLoadFailed(true); },
-    );
-    return () => { live = false; };
-  }, [source, attempt]);
 
   useEffect(() => { setShown(PAGE); }, [chosen]);
 
@@ -201,13 +189,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
 
       <OriginControls state={o} idPrefix="nearby" profileSuburb={profileSuburb} />
 
-      {places === null && !loadFailed && <p role="status" className="text-base text-muted">{t('nearby.loading')}</p>}
-      {loadFailed && (
-        <div role="alert" className="grid justify-items-start gap-3">
-          <p className="text-base font-semibold text-pretty">{t('nearby.loadFail')}</p>
-          <PillButton onClick={() => setAttempt((n) => n + 1)}>{t('nearby.retry')}</PillButton>
-        </div>
-      )}
+      <PlacesStatus loading={places === null} failed={failed} onRetry={retry} />
 
       {places && !origin && (
         <p className="text-base text-pretty">{t('nearby.useLocation')}</p>
@@ -290,18 +272,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
         )}
       </div>
 
-      <Disclosure summary={t('nearby.whereFrom')}>
-        <ul className="grid gap-3 pb-2 text-sm text-pretty text-muted">
-          {sources.map((s) => (
-            <li key={s.id}>
-              <span className="font-semibold text-ink">{s.publisher}</span> · {t('nearby.checkedOn', { date: s.accessed })} <span>{s.licence}</span>
-            </li>
-          ))}
-          <li>
-            <span className="font-semibold text-ink">{centroidTable.source.publisher}</span> · {t('nearby.centroids', { date: centroidTable.source.accessed })} <span>{centroidTable.source.licence}</span>
-          </li>
-        </ul>
-      </Disclosure>
+      <PlaceSources sources={sources} />
     </section>
   );
 }

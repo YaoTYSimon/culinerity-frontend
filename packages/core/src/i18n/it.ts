@@ -14,7 +14,7 @@ export const it: Language['messages'] = {
   'shell.skip': 'Vai al contenuto principale',
   'shell.menu': 'Menu',
   'shell.main': 'Principale',
-  'shell.footer': 'Non è un consiglio medico. Prezzi e luoghi di esempio.',
+  'shell.footer': 'Non è un consiglio medico. Prezzi di esempio.',
   'shell.credits': 'Crediti dei dati',
 
   // Menu groups
@@ -497,10 +497,14 @@ export const it: Language['messages'] = {
   // Food support
   'support.title': 'Cibo gratuito vicino a te.',
   'support.callAhead': 'Chiama prima per controllare gli orari.',
-  'support.loadFail': 'Ora non riusciamo a caricare l\'elenco. Riprova.',
-  'support.directions': 'Indicazioni',
-  'support.directionsTo': 'Indicazioni per {name}',
-  'support.loading': 'Carico i luoghi…',
+  'free.holidays': 'Segniamo le chiusure festive che conosciamo. Anche altri potrebbero chiudere.',
+  'free.openToday': 'Aperto oggi',
+  'free.openNote': 'Solo dagli orari indicati. Chiama prima.',
+  'free.idNote': 'Solo i posti che lo dicono. Anche altri potrebbero chiederlo.',
+  'free.bySuburb': 'Per quartiere. Aggiungi un punto di partenza per vedere prima i più vicini.',
+  'free.nearest': 'Prima i più vicini, in linea d’aria',
+  'free.listLabel': 'Posti con cibo gratis',
+  'free.quick': 'Filtri rapidi',
 
   // Nearby, the rest
   'nearby.noneIn10': 'Niente nel nostro elenco entro 10 km.',

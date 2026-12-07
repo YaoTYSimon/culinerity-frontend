@@ -94,12 +94,3 @@ export interface SwapCandidate {
   alternative: FoodItem;
   note: string;
 }
-
-export interface SupportPlace {
-  id: string;
-  name: string;
-  kind: 'pantry' | 'community-fridge' | 'meal';
-  suburb: string;
-  notes: string;
-  isSample: boolean;
-}

@@ -9,7 +9,7 @@ export const zhHans: Language['messages'] = {
   'shell.skip': '跳到主要内容',
   'shell.menu': '菜单',
   'shell.main': '主导航',
-  'shell.footer': '不是医疗建议。价格和地点均为示例。',
+  'shell.footer': '不是医疗建议。价格仅为示例。',
   'shell.credits': '数据来源',
 
   'group.today': '今天',
@@ -493,10 +493,14 @@ export const zhHans: Language['messages'] = {
   // Support
   'support.title': '你附近的免费食物。',
   'support.callAhead': '去之前请先打电话确认时间。',
-  'support.loadFail': '暂时无法加载列表，请再试一次。',
-  'support.directions': '路线',
-  'support.directionsTo': '去 {name} 的路线',
-  'support.loading': '正在加载地点…',
+  'free.holidays': '已标出我们知道的假期停业。其他地点也可能休息。',
+  'free.openToday': '今天开放',
+  'free.openNote': '仅按列出的时间。请先打电话。',
+  'free.idNote': '仅限注明要求的地点。其他地点也可能要求。',
+  'free.bySuburb': '按地区排列。添加出发点即可先看最近的。',
+  'free.nearest': '由近到远，直线距离',
+  'free.listLabel': '免费食物地点',
+  'free.quick': '快速筛选',
 
   // Nearby
   'nearby.noneIn10': '10 公里内，我们的列表里没有。',

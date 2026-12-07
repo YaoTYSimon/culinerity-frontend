@@ -8,7 +8,6 @@ describe('SEED_DATA', () => {
     expect(SEED_DATA.swaps.length).toBeGreaterThanOrEqual(20);
     expect(SEED_DATA.prices.every((p) => p.isSample)).toBe(true);
     expect(SEED_DATA.nutrition).toHaveLength(SEED_DATA.items.length);
-    expect(SEED_DATA.supportPlaces.length).toBeGreaterThan(0);
   });
   it('carries FoodInfo, all craving ids and consistent swaps', () => {
     expect(SEED_DATA.allCravingIds.slice(0, 10)).toEqual(SEED_DATA.popularCravingIds);

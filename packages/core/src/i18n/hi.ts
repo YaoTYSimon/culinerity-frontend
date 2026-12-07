@@ -9,7 +9,7 @@ export const hi: Language['messages'] = {
   'shell.skip': 'मुख्य सामग्री पर जाएँ',
   'shell.menu': 'मेन्यू',
   'shell.main': 'मुख्य',
-  'shell.footer': 'चिकित्सा सलाह नहीं है। कीमतें और जगहें नमूने हैं।',
+  'shell.footer': 'चिकित्सा सलाह नहीं है। कीमतें नमूने हैं।',
   'shell.credits': 'डेटा के स्रोत',
 
   'group.today': 'आज',
@@ -497,10 +497,14 @@ export const hi: Language['messages'] = {
   // support
   'support.title': 'आपके पास मुफ़्त खाना।',
   'support.callAhead': 'समय जानने के लिए पहले फ़ोन करें।',
-  'support.loadFail': 'अभी सूची लोड नहीं हो पा रही। कृपया फिर कोशिश करें।',
-  'support.directions': 'रास्ता',
-  'support.directionsTo': '{name} का रास्ता',
-  'support.loading': 'जगहें लोड हो रही हैं…',
+  'free.holidays': 'जिन छुट्टी की बंदी के बारे में हमें पता है, वे अंकित हैं। दूसरी जगहें भी बंद हो सकती हैं।',
+  'free.openToday': 'आज खुला',
+  'free.openNote': 'केवल लिखे गए समय से। पहले फ़ोन करें।',
+  'free.idNote': 'केवल वे जगहें जो ऐसा बताती हैं। दूसरी जगहें भी माँग सकती हैं।',
+  'free.bySuburb': 'उपनगर के अनुसार। पास वाली जगहें पहले देखने के लिए शुरुआती स्थान दें।',
+  'free.nearest': 'सबसे पास वाली पहले, सीधी रेखा में',
+  'free.listLabel': 'मुफ़्त खाने की जगहें',
+  'free.quick': 'त्वरित फ़िल्टर',
 
   // nearby
   'nearby.noneIn10': 'हमारी सूची में 10 किमी के अंदर कुछ नहीं।',

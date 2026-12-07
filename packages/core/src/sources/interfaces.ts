@@ -1,5 +1,5 @@
 import type { FoodInfo } from '../food/types';
-import type { FoodItem, Nutrition, PricePoint, SupportPlace, SwapCandidate } from '../domain/types';
+import type { FoodItem, Nutrition, PricePoint, SwapCandidate } from '../domain/types';
 
 export interface PriceSource {
   getPrices(itemId: string): Promise<PricePoint[]>;
@@ -7,10 +7,6 @@ export interface PriceSource {
 
 export interface NutritionSource {
   getNutrition(itemId: string): Promise<Nutrition | null>;
-}
-
-export interface FoodSupportSource {
-  findSupport(suburb?: string): Promise<SupportPlace[]>;
 }
 
 export interface FoodCatalogue {
