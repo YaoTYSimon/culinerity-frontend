@@ -63,12 +63,14 @@ export function fanOut(count: number): Array<{ dx: number; dy: number }> {
 }
 
 const RATIO = MAP_VIEWBOX.w / MAP_VIEWBOX.h;
-/** Smallest frame, in map units (about 1 km across). At this zoom nothing is clustered. */
-export const MIN_ZOOM_WIDTH = 8;
+/** Smallest frame, in map units (about 300 m across), so neighbouring shops and short courts come apart. */
+export const MIN_ZOOM_WIDTH = 2.4;
+/** At this frame (about 1 km across) and closer, nothing is clustered. */
+export const CLUSTER_MIN_WIDTH = 8;
 
 function place(x: number, y: number, w: number): ViewBox {
   const h = w / RATIO;
-  const round = (n: number) => Math.round(n * 100) / 100;
+  const round = (n: number) => Math.round(n * 1000) / 1000;
   return {
     x: round(Math.min(Math.max(x, 0), MAP_VIEWBOX.w - w)),
     y: round(Math.min(Math.max(y, 0), MAP_VIEWBOX.h - h)),
@@ -77,11 +79,20 @@ function place(x: number, y: number, w: number): ViewBox {
   };
 }
 
-/** Scale the frame about its centre: factor under 1 zooms in, over 1 zooms out. Never leaves the map. */
-export function zoomViewBox(vb: ViewBox, factor: number): ViewBox {
+/**
+ * Scale the frame about a point in map units, which stays where it is on screen: factor under 1 zooms in, over 1 zooms
+ * out. Never leaves the map.
+ */
+export function zoomViewBoxAt(vb: ViewBox, factor: number, x: number, y: number): ViewBox {
   const w = Math.min(MAP_VIEWBOX.w, Math.max(MIN_ZOOM_WIDTH, vb.w * factor));
   if (w >= MAP_VIEWBOX.w) return { ...MAP_VIEWBOX };
-  return place(vb.x + vb.w / 2 - w / 2, vb.y + vb.h / 2 - w / RATIO / 2, w);
+  const f = w / vb.w;
+  return place(x - (x - vb.x) * f, y - (y - vb.y) * f, w);
+}
+
+/** Scale the frame about its centre. */
+export function zoomViewBox(vb: ViewBox, factor: number): ViewBox {
+  return zoomViewBoxAt(vb, factor, vb.x + vb.w / 2, vb.y + vb.h / 2);
 }
 
 /** The frame a tapped cluster opens: around its places, and at least twice as close as before. */
@@ -99,7 +110,7 @@ export function panViewBox(vb: ViewBox, dx: number, dy: number): ViewBox {
 export const dotRadius = (vb: ViewBox, fraction: number): number => vb.w * fraction;
 
 /** Map units in one kilometre (longitude is scaled by cos(mid-latitude), as in the projection). */
-const UNITS_PER_KM = MAP_VIEWBOX.w / ((MAP_BOUNDS.east - MAP_BOUNDS.west) * 111.32 * Math.cos((((MAP_BOUNDS.south + MAP_BOUNDS.north) / 2) * Math.PI) / 180));
+export const UNITS_PER_KM = MAP_VIEWBOX.w / ((MAP_BOUNDS.east - MAP_BOUNDS.west) * 111.32 * Math.cos((((MAP_BOUNDS.south + MAP_BOUNDS.north) / 2) * Math.PI) / 180));
 /** The local view is never narrower than about 8 km. */
 export const LOCAL_MIN_WIDTH = Math.round(8 * UNITS_PER_KM * 100) / 100;
 /** Hollow not-checked rings are drawn only when the frame is under about 40 km wide. */

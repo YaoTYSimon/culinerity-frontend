@@ -1192,5 +1192,6 @@ export const vi: Language['messages'] = {
   'follow.far': 'Các địa điểm chưa kiểm tra và sổ giấy phép bán rượu chưa được tải cho khu này. Bấm Dùng vị trí của tôi để tải.',
   'map.credits': 'Nguồn dữ liệu bản đồ',
   'map.creditOutline': 'Đường viền bản đồ: Vicmap Admin, Bang Victoria, CC BY 4.0, đã vẽ lại.',
+  'map.creditRoads': 'Đường sá: Vicmap Transport, Bang Victoria, CC BY 4.0, đã giản lược. Tên khu vực: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'Địa điểm chưa kiểm tra: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };

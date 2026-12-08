@@ -1192,5 +1192,6 @@ export const it: Language['messages'] = {
   'follow.far': 'I luoghi non controllati e il registro delle licenze per alcolici non sono caricati per questa zona. Premi Usa la mia posizione per caricarli.',
   'map.credits': 'Crediti dei dati della mappa',
   'map.creditOutline': 'Contorno della mappa: Vicmap Admin, Stato del Victoria, CC BY 4.0, ridisegnato.',
+  'map.creditRoads': 'Strade: Vicmap Transport, Stato del Victoria, CC BY 4.0, semplificate. Nomi dei sobborghi: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'Luoghi non controllati: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };

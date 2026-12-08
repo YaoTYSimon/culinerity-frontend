@@ -1192,5 +1192,6 @@ export const ta: Language['messages'] = {
   'follow.far': 'சரிபார்க்கப்படாத இடங்களும் மது உரிமப் பதிவேடும் இங்கு ஏற்றப்படவில்லை. ஏற்ற, என் இருப்பிடத்தைப் பயன்படுத்து என்பதை அழுத்தவும்.',
   'map.credits': 'வரைபடத் தரவு மூலங்கள்',
   'map.creditOutline': 'வரைபட வெளிக்கோடு: Vicmap Admin, State of Victoria, CC BY 4.0, மீண்டும் வரையப்பட்டது.',
+  'map.creditRoads': 'சாலைகள்: Vicmap Transport, State of Victoria, CC BY 4.0, எளிமையாக்கப்பட்டவை. புறநகர்ப் பெயர்கள்: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'சரிபார்க்கப்படாத இடங்கள்: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };
