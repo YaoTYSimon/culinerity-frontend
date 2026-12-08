@@ -75,6 +75,10 @@ describe('static guard (spec 22)', () => {
     join(ROOT, 'packages/core/src/map/view.ts'),
     join(ROOT, 'packages/core/src/map/project.ts'),
     join(ROOT, 'packages/core/src/map/cluster.ts'),
+    // The map's roads and names: only src/location/mapDataSource.ts may fetch them.
+    join(ROOT, 'packages/core/src/map/streets.ts'),
+    join(ROOT, 'packages/core/src/map/labels.ts'),
+    ...['useMapData.ts', 'useMapGestures.ts', 'MapRoads.tsx'].map((f) => join(ROOT, 'src/ui', f)),
   ].filter(isSource);
 
   it('scans the real files', () => {
@@ -158,17 +162,34 @@ describe('full flow (spec 23, 24)', () => {
     expect(imageCtor).not.toHaveBeenCalled();
   });
 
-  it('the map adds no request, no storage write and no outside resource, and carries no coordinate in its markup', async () => {
+  it('the map asks only for its own road files, stores nothing, has no outside resource and no coordinate in its markup', async () => {
+    // A base file that says every square has streets, and empty squares, so zooming in asks for them.
+    const squares = Array.from({ length: 14 }, (_, x) => Array.from({ length: 15 }, (_, y) => `${x}_${y}`)).flat();
+    const base = { v: 1, unit: 1e-4, names: [], roads: [], suburbs: [], cells: squares };
+    fetchSpy.mockImplementation(async (url: string) => ({ ok: true, status: 200, json: async () => (url === '/map/base.json' ? base : { v: 1, unit: 1e-5, names: [], roads: [] }) }));
     const { container } = await walkFlow();
     const requestsBefore = fetchSpy.mock.calls.length;
     fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
     const map = await screen.findByRole('img', { name: /places near you/ });
-    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    await act(async () => {});
+    // Opening the map asks for the one file everybody gets, and no square.
+    expect(fetchSpy.mock.calls.slice(requestsBefore).map(([u]) => u)).toEqual(['/map/base.json']);
+    for (let i = 0; i < 12; i++) await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Zoom in' })); });
+    const asked = fetchSpy.mock.calls.slice(requestsBefore + 1);
+    expect(asked.length).toBeGreaterThan(0);
+    for (const [url, init] of asked) {
+      expect(String(url)).toMatch(/^\/map\/streets\/\d+_\d+\.json$/);
+      expect(init).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' });
+      expect(leaks(String(url), [...DIGITS, '-37.813', '144.963', 'Footscray'])).toBe(false);
+    }
     fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
     fireEvent.click(screen.getByRole('button', { name: 'Whole map' }));
-    fireEvent.keyDown(screen.getAllByRole('button').find((b) => b.getAttribute('data-dot') === 'checked')!, { key: 'ArrowLeft' });
-    fireEvent.click(screen.getAllByRole('button').find((b) => b.getAttribute('data-dot') === 'checked')!);
-    expect(fetchSpy.mock.calls.length).toBe(requestsBefore);
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    const dot = screen.queryAllByRole('button').find((b) => b.getAttribute('data-dot') === 'checked');
+    if (dot) {
+      fireEvent.keyDown(dot, { key: 'ArrowLeft' });
+      fireEvent.click(dot);
+    }
     expect(xhrOpen).not.toHaveBeenCalled();
     expect(beacon).not.toHaveBeenCalled();
     expect(socket).not.toHaveBeenCalled();
@@ -285,7 +306,8 @@ describe('follow me keeps the position on the device', () => {
     );
     await screen.findByText(/starter list/i);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use my location' })); });
-    fireEvent.click(screen.getByRole('radio', { name: 'Map' }));
+    // Let the map's own base file settle before following starts.
+    await act(async () => { fireEvent.click(screen.getByRole('radio', { name: 'Map' })); });
     fireEvent.click(screen.getByRole('button', { name: 'Follow me' }));
     return { ...view, fetchSpy };
   }

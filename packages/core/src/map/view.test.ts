@@ -5,7 +5,7 @@ import type { BulkPlace } from '../places/tier';
 import type { Place } from '../places/types';
 import { MAP_VIEWBOX, projectPoint, viewBoxAround } from './project';
 import type { RankedRegister } from '../places/register';
-import { LOCAL_MIN_WIDTH, MAX_RING_WIDTH, MIN_ZOOM_WIDTH, buildMapDots, countInView, fanOut, dotRadius, localViewBox, panViewBox, ringsVisible, zoomViewBox } from './view';
+import { CLUSTER_MIN_WIDTH, LOCAL_MIN_WIDTH, MAX_RING_WIDTH, MIN_ZOOM_WIDTH, UNITS_PER_KM, buildMapDots, countInView, fanOut, dotRadius, localViewBox, panViewBox, ringsVisible, zoomToDots, zoomViewBox, zoomViewBoxAt } from './view';
 
 const checked = (id: string, metres: number, lat = -37.81, lng = 144.96): RankedPlace => ({
   place: { id, name: id, kind: 'market', lat, lng, address: '1 A St' } as Place,
@@ -87,7 +87,7 @@ describe('zoomViewBox', () => {
     expect(vb.w).toBeGreaterThan(0);
   });
   it('stops at the smallest window and at the whole map', () => {
-    expect(zoomViewBox({ x: 10, y: 10, w: 80, h: 87 }, 0.1).w).toBe(MIN_ZOOM_WIDTH);
+    expect(zoomViewBox({ x: 10, y: 10, w: 80, h: 87 }, 0.01).w).toBe(MIN_ZOOM_WIDTH);
     expect(zoomViewBox({ x: 100, y: 100, w: 600, h: 650 }, 5)).toEqual(MAP_VIEWBOX);
   });
   it('never leaves the map', () => {
@@ -179,5 +179,25 @@ describe('buildMapDots price groups', () => {
   it('gives every dot its price group, from the one function', () => {
     const dots = buildMapDots([checked('c', 1)], [bulk('KFC', 2)], [reg('r', 3)]);
     expect(dots.map((d) => d.price.group)).toEqual(['unknown', 'unknown', 'budget']);
+  });
+});
+
+describe('the closest zoom', () => {
+  it('is a few hundred metres across, past where clustering stops', () => {
+    expect(MIN_ZOOM_WIDTH / UNITS_PER_KM).toBeGreaterThan(0.2);
+    expect(MIN_ZOOM_WIDTH / UNITS_PER_KM).toBeLessThan(0.35);
+    expect(CLUSTER_MIN_WIDTH).toBeGreaterThan(MIN_ZOOM_WIDTH);
+  });
+  it('is reached by a cluster of places at one point', () => {
+    const at = { lat: -37.81, lng: 144.96 };
+    expect(zoomToDots({ x: 300, y: 500, w: 65, h: 70.6 }, [at, at, at]).w).toBe(MIN_ZOOM_WIDTH);
+  });
+  it('zooms about a point, which stays put on screen', () => {
+    const vb = { x: 100, y: 100, w: 80, h: 87 };
+    const next = zoomViewBoxAt(vb, 0.5, 120, 130);
+    expect((120 - next.x) / next.w).toBeCloseTo((120 - vb.x) / vb.w, 3);
+    expect((130 - next.y) / next.h).toBeCloseTo((130 - vb.y) / vb.h, 2);
+    expect(zoomViewBoxAt(vb, 0.001, 120, 130).w).toBe(MIN_ZOOM_WIDTH);
+    expect(zoomViewBoxAt(vb, 1000, 120, 130)).toEqual(MAP_VIEWBOX);
   });
 });

@@ -1200,5 +1200,6 @@ export const pa: Language['messages'] = {
   'follow.far': 'ਨਾ ਜਾਂਚੀਆਂ ਥਾਵਾਂ ਅਤੇ ਸ਼ਰਾਬ ਲਾਇਸੈਂਸ ਰਜਿਸਟਰ ਇੱਥੇ ਲਈ ਲੋਡ ਨਹੀਂ ਹੋਏ। ਲੋਡ ਕਰਨ ਲਈ ਮੇਰੀ ਲੋਕੇਸ਼ਨ ਵਰਤੋ ਦਬਾਓ।',
   'map.credits': 'ਨਕਸ਼ੇ ਦੇ ਡੇਟਾ ਦੇ ਸਰੋਤ',
   'map.creditOutline': 'ਨਕਸ਼ੇ ਦੀ ਰੂਪਰੇਖਾ: Vicmap Admin, State of Victoria, CC BY 4.0, ਮੁੜ ਬਣਾਈ ਗਈ।',
+  'map.creditRoads': 'ਸੜਕਾਂ: Vicmap Transport, State of Victoria, CC BY 4.0, ਸਰਲ ਕੀਤੀਆਂ। ਉਪਨਗਰਾਂ ਦੇ ਨਾਮ: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'ਨਾ ਜਾਂਚੀਆਂ ਥਾਵਾਂ: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };

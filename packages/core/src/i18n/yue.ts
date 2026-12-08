@@ -1192,5 +1192,6 @@ export const yue: Language['messages'] = {
   'follow.far': '呢度未核實嘅地方同酒牌登記冊仲未載入。撳「用我嘅位置」載入。',
   'map.credits': '地圖資料來源',
   'map.creditOutline': '地圖輪廓：Vicmap Admin，維多利亞州，CC BY 4.0，經重新繪製。',
+  'map.creditRoads': '道路：Vicmap Transport，維多利亞州，CC BY 4.0，經簡化。市郊名稱：Australian Bureau of Statistics，CC BY 4.0。',
   'map.creditBulk': '未核實地點：Overture Maps Foundation，CDLA-Permissive-2.0。',
 };

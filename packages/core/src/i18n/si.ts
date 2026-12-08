@@ -1192,5 +1192,6 @@ export const si: Language['messages'] = {
   'follow.far': 'පරීක්ෂා නොකළ ස්ථාන සහ මත්පැන් බලපත්‍ර ලේඛනය මෙහි සඳහා පූරණය කර නැත. පූරණයට මගේ ස්ථානය භාවිතා කරන්න ඔබන්න.',
   'map.credits': 'සිතියම් දත්ත මූලාශ්‍ර',
   'map.creditOutline': 'සිතියම් දළ රූපය: Vicmap Admin, State of Victoria, CC BY 4.0, නැවත අඳින ලදි.',
+  'map.creditRoads': 'මාර්ග: Vicmap Transport, State of Victoria, CC BY 4.0, සරල කරන ලදි. තදාසන්න නගර නාම: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'පරීක්ෂා නොකළ ස්ථාන: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };

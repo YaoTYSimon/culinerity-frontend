@@ -125,6 +125,14 @@ Context figures are never arithmetic defaults. Legal review of the What if notic
 - Postcode labels read "postcode 3011" (a postcode spans several suburbs, so no suburb name is claimed).
 - The national boundary files (about 160 MB) are never committed. To refresh, download `SAL_2021_AUST_GDA2020_SHP.zip` and `POA_2021_AUST_GDA2020_SHP.zip` from the ABS page into a scratch directory outside the repo, recompute centroids, update the JSON and its `source.accessed`, then run `npm run build:centroids` and commit both files. A test fails if the generated file is out of date.
 
+## Map roads and names
+
+`public/map/` is built by `npm run build:streets` (`scripts/build-map-streets.mjs`), accessed 2026-12-08.
+
+- Roads: Vicmap Transport, layer 1 "Road Network" (State of Victoria, Department of Transport and Planning), CC BY 4.0, from `https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/1`. Open roads of classes 0 to 5 (freeway to local) inside the map box; joined, simplified (15 m in the base file, 2 m in the street squares) and quantised (about 10 m and 1 m).
+- Suburb names: the ABS centroids above (CC BY 4.0), no new download.
+- The credit shows under the map (`map.creditRoads`). Raw pages (about 35 MB compressed) are never committed. Refresh a few times a year; update `accessed` in the script.
+
 ## Cultural food
 
 `2026-10-27-cultural-food.json` is the single source of the starter food traditions, the occasions and the occasions calendar (and, from Task 2, ingredient attributes, foods, cravings and swaps). `scripts/build-cultural.mjs` validates it and writes `packages/core/src/cultural/generated/cultural.generated.ts`.

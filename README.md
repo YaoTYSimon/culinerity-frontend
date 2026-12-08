@@ -52,7 +52,7 @@ node scripts/contrast.mjs   # WCAG contrast of the four themes
 
 ## Privacy
 
-Answers to the check-in, your score and its history, budget, suburb, My week and theme stay on your device and are never sent anywhere. The app makes no third-party requests (no analytics, CDNs or remote fonts). Nearby uses your location only if you press "Use my location": it is rounded, kept in memory while the view is open, and never stored or sent. Typed suburbs are matched on the device. The optional server only serves reference data.
+Answers to the check-in, your score and its history, budget, suburb, My week and theme stay on your device and are never sent anywhere. The app makes no third-party requests (no analytics, CDNs or remote fonts). Nearby uses your location only if you press "Use my location": it is rounded, kept in memory while the view is open, and never stored or sent. Typed suburbs are matched on the device. Nearby also reads this site's own files named by a square of the map (about 1.5 km for the not-checked list, about 9 km for street names once you zoom the map in), so the web host can see roughly which area was asked for, never your position. The optional server only serves reference data.
 
 ## Local profiles and the password lock
 

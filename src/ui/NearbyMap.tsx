@@ -1,14 +1,18 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import {
-  MAP_COUNCILS, MAP_VIEWBOX, MIN_ZOOM_WIDTH, clusterDots, countInView, dotRadius, fanOut, isInsideMap, localViewBox, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox, youLabelSpot,
+  CLUSTER_MIN_WIDTH, MAP_COUNCILS, MAP_VIEWBOX, clusterDots, countInView, dotRadius, fanOut, isInsideMap, layoutLabels, localViewBox, metresPerPixel, panViewBox, projectPoint, ringsVisible, zoomToDots, zoomViewBox, zoomViewBoxAt, youLabelSpot,
   type DotCluster, type MapDot, type PlacedDot, type PlaceKind, type PriceGroup, type RegisterId, type ViewBox, type BulkKind,
 } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
+import { MapNames, MapRoads } from './MapRoads';
+import { TONES } from './mapTones';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { PillButton } from './PillButton';
 import { BulkKindGlyph } from './placeIcons';
 import { PriceLine, priceShape, type MarkTier } from './priceMarks';
+import { useMapData } from './useMapData';
+import { useMapGestures } from './useMapGestures';
 
 interface Props {
   /** The tier name of each register on the page, for the key and a tapped dot. */
@@ -41,15 +45,6 @@ const CLUSTER_GAP_PX = 44;
 const DRAW_ALL = 1500;
 /** The map's width until it has been measured. */
 const DEFAULT_MAP_PX = 360;
-
-// Flat tones derived from the theme roles. Water is always the lighter, calmer tone and land the darker one:
-// on the dark themes water is the surface and land the background; on the light themes water is the background
-// and land a touch of ink. Marks (price group colours, accent) keep 3:1 or more against land and the inner councils.
-const TONES = {
-  '--map-water': 'light-dark(var(--bg), var(--surface))',
-  '--map-land': 'light-dark(color-mix(in srgb, var(--ink) 12%, var(--bg)), var(--bg))',
-  '--map-core': 'color-mix(in srgb, var(--ink) 20%, var(--bg))',
-} as CSSProperties;
 
 const ICON = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 
@@ -124,7 +119,18 @@ function MapButton({ label, onClick, active, zoomIn, children }: { label: string
   );
 }
 
-/** Greater Melbourne drawn on the device from a bundled outline: no tiles, no request to any host. */
+/** The corner the round buttons cover (bottom right, bottom left in right-to-left languages), in map units. */
+function buttonsBox(shown: ViewBox, px: number, buttons: number) {
+  const rtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+  const [wide, high] = [62 * px, (buttons * 52 + 8) * px];
+  const x0 = rtl ? shown.x : shown.x + shown.w - wide;
+  return { x0, y0: shown.y + shown.h - high, x1: x0 + wide, y1: shown.y + shown.h };
+}
+
+/**
+ * Greater Melbourne drawn on the device from a bundled outline, with roads and names from our own static files: no
+ * tiles, no request to any other host.
+ */
 export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, registerSources, follow }: Props) {
   const t = useT();
   const youOn = isInsideMap(origin.lat, origin.lng);
@@ -175,15 +181,8 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  const drag = useRef<{ x: number; y: number; vb: ViewBox; far: boolean } | null>(null);
-  const wasDrag = useRef(false);
-
-  const councils = useMemo(
-    () => MAP_COUNCILS.map((c, i) => <path key={i} d={c.d} style={{ fill: c.core ? 'var(--map-core)' : 'var(--map-land)' }} stroke="var(--bg)" strokeWidth={1} vectorEffect="non-scaling-stroke" />),
-    [],
-  );
-
   const set = (next: ViewBox) => setMoved({ key, vb: next });
+  const { wasDrag, handlers } = useMapGestures(mapBox, vb, set);
   const zoom = (f: number) => set(zoomViewBox(vb, f));
   const pan = (fx: number, fy: number) => set(panViewBox(vb, vb.w * fx, vb.h * fy));
 
@@ -199,25 +198,6 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
     act();
   };
 
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    wasDrag.current = false;
-    drag.current = { x: e.clientX, y: e.clientY, vb, far: false };
-  };
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d) return;
-    const dx = e.clientX - d.x;
-    const dy = e.clientY - d.y;
-    if (!d.far && Math.hypot(dx, dy) < 5) return;
-    d.far = true;
-    wasDrag.current = true;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = Math.min(rect.width, rect.height * (MAP_VIEWBOX.w / MAP_VIEWBOX.h)) || 1;
-    const k = d.vb.w / px;
-    set(panViewBox(d.vb, -dx * k, -dy * k));
-  };
-  const endDrag = () => { drag.current = null; };
-
   const inView = countInView(vb, dots);
   const places = inView === dots.length ? t('map.count', { n: dots.length }) : t('map.countOf', { n: inView, total: dots.length });
   const you = youOn ? `. ${origin.label ? t('map.youHereMiddle', { label: origin.label }) : t('map.youHere')}` : '';
@@ -231,7 +211,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
   const radius = { checked: dotRadius(vb, R_CHECKED), unchecked: dotRadius(vb, R_UNCHECKED), register: dotRadius(vb, R_REGISTER) };
   const rC = radius.checked;
   const px = vb.w / mapPx;
-  const clustering = vb.w > MIN_ZOOM_WIDTH;
+  const clustering = vb.w > CLUSTER_MIN_WIDTH;
   // Food support is drawn at every zoom; other not-checked places only once the frame is close enough to read them.
   const placed = useMemo(
     () => dots.filter((d) => d.checked || rings || d.price.group === 'support').map((d): PlacedDot => ({ ...projectPoint(d.lat, d.lng), dot: d })),
@@ -258,11 +238,40 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
 
   // The word is moved off the bubbles and marks. Its width is a generous guess from its length: SVG text is not measured.
   const youWord = t('map.you');
+  const youWidth = fs * (0.65 * [...youWord].length + 0.4);
   const youSpot = you2 && youLabelSpot(
-    you2, rY * 1.9, fs * (0.65 * [...youWord].length + 0.4), fs * 1.2,
+    you2, rY * 1.9, youWidth, fs * 1.2,
     [...clusters.map((c) => ({ x: c.x, y: c.y, r: bubbleRadius(c.dots.length) * px })), ...singles.map((s) => ({ ...spot(s.dot, s), r: radius[s.dot.tier] }))],
     vb,
   );
+
+  // What is on screen: wider or taller than the frame when the box is.
+  const shown = { x: vb.x - overX, y: vb.y - overY, w: vb.w + 2 * overX, h: vb.h + 2 * overY };
+  const mpp = metresPerPixel(px);
+  const { base, roads } = useMapData(shown, mpp);
+  const councils = useMemo(
+    () => MAP_COUNCILS.map((c, i) => {
+      const fill = c.core ? 'var(--map-core)' : 'var(--map-land)';
+      // Once roads are drawn, council edges would read as more roads.
+      return <path key={i} d={c.d} style={{ fill, stroke: base ? fill : 'var(--bg)' }} strokeWidth={1} vectorEffect="non-scaling-stroke" />;
+    }),
+    [base],
+  );
+  const labels = base
+    ? layoutLabels({
+      shown, px, suburbs: base.suburbs, roads,
+      marks: [
+        ...clusters.map((c) => ({ x: c.x, y: c.y, r: (bubbleRadius(c.dots.length) + 5) * px })),
+        ...singles.map((s) => ({ ...spot(s.dot, s), r: radius[s.dot.tier] + 2 * px })),
+        ...(picked ? [{ ...spot(picked, projectPoint(picked.lat, picked.lng)), r: rC * 2 }] : []),
+        ...(you2 ? [{ ...you2, r: rY * 2 }] : []),
+      ],
+      boxes: [
+        buttonsBox(shown, px, follow ? 4 : 3),
+        ...(youSpot ? [{ x0: youSpot.x - youWidth / 2, y0: youSpot.y - fs * 0.6, x1: youSpot.x + youWidth / 2, y1: youSpot.y + fs * 0.6 }] : []),
+      ],
+    })
+    : [];
 
   const openCluster = (c: DotCluster) => {
     if (wasDrag.current) return;
@@ -307,14 +316,12 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
           ref={mapBox}
           className="relative mx-auto max-h-[70vh] w-full touch-pan-y overflow-hidden rounded-[2rem] select-none"
           style={{ ...TONES, aspectRatio: `${MAP_VIEWBOX.w} / ${MAP_VIEWBOX.h}`, background: 'var(--map-water)', cursor: 'grab' }}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-          onPointerLeave={endDrag}
+          {...handlers}
         >
           <svg role="img" aria-label={places + you} viewBox={viewBox} className="absolute inset-0 size-full">
             {councils}
+            <MapRoads roads={roads} mpp={mpp} />
+            <MapNames labels={labels} px={px} />
             {below.filter((s) => !s.dot.checked).map(ringMark)}
             {picked && (() => {
               const { x, y } = spot(picked, projectPoint(picked.lat, picked.lng));
@@ -363,6 +370,7 @@ export function NearbyMap({ dots, origin, frame, onShowInList, registerNames, re
 
       <ul aria-label={t('map.credits')} className="grid gap-1 text-xs text-pretty text-muted">
         <li>{t('map.creditOutline')}</li>
+        {base && <li>{t('map.creditRoads')}</li>}
         {dots.some((d) => d.tier === 'unchecked') && <li>{t('map.creditBulk')}</li>}
         {registerIds.map((id) => <li key={id}>{registerSources[id]}</li>)}
       </ul>

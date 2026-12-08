@@ -1192,5 +1192,6 @@ export const ur: Language['messages'] = {
   'follow.far': 'غیر جانچی جگہیں اور شراب لائسنس رجسٹر یہاں کے لیے لوڈ نہیں ہوئے۔ لوڈ کرنے کے لیے میری لوکیشن استعمال کریں دبائیں۔',
   'map.credits': 'نقشے کے ڈیٹا کے ذرائع',
   'map.creditOutline': 'نقشے کا خاکہ: Vicmap Admin، State of Victoria، CC BY 4.0، دوبارہ بنایا گیا۔',
+  'map.creditRoads': 'سڑکیں: Vicmap Transport، State of Victoria، CC BY 4.0، سادہ کی گئیں۔ مضافات کے نام: Australian Bureau of Statistics، CC BY 4.0.',
   'map.creditBulk': 'غیر جانچی جگہیں: Overture Maps Foundation، CDLA-Permissive-2.0.',
 };

@@ -99,6 +99,8 @@ export * from './map/project';
 export * from './map/outline.generated';
 export * from './map/view';
 export * from './map/cluster';
+export * from './map/streets';
+export * from './map/labels';
 export * from './map/access';
 export * from './map/population.generated';
 export * from './map/seifa.generated';

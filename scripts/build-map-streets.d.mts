@@ -1,0 +1,13 @@
+export const OUT_DIR: string;
+export const SOURCE: Record<'roads' | 'suburbs', { publisher: string; title: string; url: string; licence: string; accessed: string }>;
+export const BOUNDS: { west: number; east: number; south: number; north: number };
+export const CELL: { lng: number; lat: number };
+export const BASE_UNIT: number;
+export const STREET_UNIT: number;
+export function roadName(label: string | null | undefined): string;
+export function joinLines(lines: number[][][]): number[][][];
+export function simplify(points: number[][], tolerance: number): number[][];
+export function splitByCell(line: number[][]): Map<string, number[][][]>;
+export function encodeLine(points: number[][], unit: number): number[] | null;
+export function suburbRows(centroids: { name: string; lat: number; lng: number }[], gazetteer: any): [string, number, number, number][];
+export function buildStreetData(features: any[], centroids: any[], gazetteer: any): { base: any; streets: Record<string, any> };

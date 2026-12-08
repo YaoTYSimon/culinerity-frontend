@@ -1192,5 +1192,6 @@ export const tr: Language['messages'] = {
   'follow.far': 'Kontrol edilmemiş yerler ve içki ruhsatı kaydı burası için yüklenmedi. Yüklemek için Konumumu kullan\'a basın.',
   'map.credits': 'Harita veri kaynakları',
   'map.creditOutline': 'Harita sınırları: Vicmap Admin, Victoria Eyaleti, CC BY 4.0, yeniden çizildi.',
+  'map.creditRoads': 'Yollar: Vicmap Transport, Victoria Eyaleti, CC BY 4.0, sadeleştirildi. Semt adları: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'Kontrol edilmemiş yerler: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };

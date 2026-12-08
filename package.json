@@ -31,7 +31,8 @@
     "export:translations": "node scripts/export-translation-review.mjs",
     "export:place-text": "node scripts/export-place-text.mjs",
     "import:place-text": "node scripts/import-place-text.mjs",
-    "dev:all": "node scripts/dev-all.mjs"
+    "dev:all": "node scripts/dev-all.mjs",
+    "build:streets": "node scripts/build-map-streets.mjs"
   },
   "dependencies": {
     "@culinerity/core": "*",

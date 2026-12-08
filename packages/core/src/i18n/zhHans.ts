@@ -1198,5 +1198,6 @@ export const zhHans: Language['messages'] = {
   'follow.far': '这里的未核实地点和酒牌登记册尚未载入。按“使用我的位置”载入。',
   'map.credits': '地图数据来源',
   'map.creditOutline': '地图轮廓：Vicmap Admin，维多利亚州，CC BY 4.0，经重新绘制。',
+  'map.creditRoads': '道路：Vicmap Transport，维多利亚州，CC BY 4.0，经简化。区名：Australian Bureau of Statistics，CC BY 4.0。',
   'map.creditBulk': '未核实地点：Overture Maps Foundation，CDLA-Permissive-2.0。',
 };
