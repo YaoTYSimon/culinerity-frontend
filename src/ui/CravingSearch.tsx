@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { cravingTypeOf, RECIPE_IDS, type FoodItem, type Profile, type ProfiledSwap, type RecipeCredit, cravingsForTraditions, swapService, traditions, shownForTraditions, traditionsWithFoods, type DietRule } from '@culinerity/core';
+import { MISC_TEXT } from '../content/uiText';
 import { keyOf, useFoodName, useT } from '../i18n/I18nProvider';
+import { Words } from './Words';
 import { useCatalogueStatus, useServices } from '../services/ServicesContext';
 import { hasFoodRules } from './foodCopy';
 import { SwapResults, type SwapNote, type WeekSwapInput } from './SwapResults';
@@ -27,7 +29,6 @@ type Outcome =
 /** At most this many cravings from the person's traditions lead the picklist. */
 const TRADITION_CRAVINGS = 6;
 export const NO_FIT_LINE = 'We do not have a swap that fits all your food rules yet.';
-const noTraditionFoods = (label: string) => `We do not have swaps for ${label} yet, but your food rules still apply.`;
 
 const tile =
   'group flex min-h-11 flex-col items-center gap-2 text-center text-sm font-semibold text-ink outline-none';
@@ -107,6 +108,7 @@ function SwapsOutcome({ outcome, rulesOn, profileSuburb, foodRules, onAddToWeek,
 export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook }: { profile: Profile; onAddToWeek: (swap: WeekSwapInput) => void; onChangeFoodRules?: () => void; onCook?: (recipeId: string) => void }) {
   const services = useServices();
   const t = useT();
+  const translate = t;
   const foodName = useFoodName();
   const catalogue = useCatalogueStatus();
   const [text, setText] = useState('');
@@ -255,7 +257,7 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
 
       <div aria-live="polite" className="grid grid-cols-[minmax(0,1fr)] content-start gap-3">
         {uncovered.map((t) => (
-          <p key={t.id} className="text-sm text-pretty text-muted">{noTraditionFoods(t.label)}</p>
+          <p key={t.id} className="text-sm text-pretty text-muted"><Words of={MISC_TEXT.noTraditionSwaps} values={{ name: translate(keyOf('tradition', t.id)) }} /></p>
         ))}
         {popularBlock}
         {loading && (
@@ -277,7 +279,7 @@ export function CravingSearch({ profile, onAddToWeek, onChangeFoodRules, onCook 
             <div className="flex flex-wrap gap-2">
               {categories.map((c) => (
                 <PillButton key={c.id} variant="surface" className="text-sm" onClick={() => pick(c)}>
-                  {c.category}: {foodName(c.id, c.name)}
+                  <Words of={c.category} />: {foodName(c.id, c.name)}
                 </PillButton>
               ))}
             </div>

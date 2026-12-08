@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  baselineFromProfile, DESCRIBE_NAME, explain, formatCents, removeWhatIf, renameWhatIf, restoreWhatIf, runWhatIf, sanitizeWhatIfs, saveWhatIf,
+  baselineFromProfile, DESCRIBE_NAME, explainPhrases, HELPLINES, formatCents, removeWhatIf, renameWhatIf, restoreWhatIf, runWhatIf, sanitizeWhatIfs, saveWhatIf,
   weekSummary, type Profile, type SavedWhatIf, type Scenario,
 } from '@culinerity/core';
 import { useI18n } from '../i18n/I18nProvider';
@@ -15,6 +15,8 @@ import { WhatIfNumbers } from './WhatIfNumbers';
 import { WhatIfResults } from './WhatIfResults';
 import { buildScenario, emptyValues, scenarioToDraft, type Errors, type FieldKey, type Kind, type StepKind } from './whatIfDraft';
 import { whatIfCopy, WHATIF_NOTICE } from './whatIfCopy';
+import { useContentText } from '../i18n/contentText';
+import { BothWords, WithEnglish } from './Words';
 
 interface Props {
   profile: Profile;
@@ -29,6 +31,15 @@ interface Props {
   onOpenNearby: () => void;
 }
 
+/** The notice carries a help line, so a translation shows its English too, and the number is the data's own. */
+function Notice() {
+  return (
+    <p className="text-base text-pretty">
+      <BothWords of={WHATIF_NOTICE} numbers={{ phone: HELPLINES['national-debt-helpline'].display }} />
+    </p>
+  );
+}
+
 /** Try a change on your own numbers. The draft lives in memory only; nothing is worked out until the button is pressed. */
 export function WhatIfView(props: Props) {
   return <Screen key={props.profileId ?? 'guest'} {...props} />;
@@ -39,6 +50,7 @@ type Undo = { kind: 'one'; item: SavedWhatIf; index: number } | { kind: 'all'; i
 
 function Screen({ profile, now, clock, onChange, onSeeSwaps, onOpenBudget, onOpenSupport, onOpenNearby }: Props) {
   const { t, language } = useI18n();
+  const { lookup, say } = useContentText();
   const WHATIF_COPY = useMemo(() => whatIfCopy(t, language.tag), [t, language.tag]);
   const [kind, setKind] = useState<Kind | null>(null);
   const [picked, setPicked] = useState<StepKind[]>([]);
@@ -82,7 +94,7 @@ function Screen({ profile, now, clock, onChange, onSeeSwaps, onOpenBudget, onOpe
 
   const baseline = useMemo(() => baselineFromProfile(profile), [profile]);
   const result = ran ? runWhatIf(baseline, ran, now) : null;
-  const explanation = ran && result?.status === 'ok' ? explain(result, ran, baseline) : null;
+  const explanation = ran && result?.status === 'ok' ? explainPhrases(result, ran, baseline) : null;
 
   const submit = () => {
     if (kind === null) return;
@@ -164,7 +176,7 @@ function Screen({ profile, now, clock, onChange, onSeeSwaps, onOpenBudget, onOpe
   const undoText = !lastUndo ? null
     : lastUndo.kind === 'one' ? WHATIF_COPY.removedStatus(lastUndo.item.name) : WHATIF_COPY.clearedStatus(lastUndo.items.length);
 
-  const draftName = ran ? DESCRIBE_NAME(ran) : '';
+  const draftName = ran ? DESCRIBE_NAME(ran, lookup) : '';
   const byKey = (k: string | null): SavedWhatIf | 'draft' | null => (k === 'draft' ? (ran ? 'draft' : null) : saved.find((x) => x.id === k) ?? null);
   const pickA = byKey(cmpA);
   const pickB = byKey(cmpB);
@@ -194,8 +206,9 @@ function Screen({ profile, now, clock, onChange, onSeeSwaps, onOpenBudget, onOpe
       <PageHeader photo="budget-harvest">
         <FocusHeading>{WHATIF_COPY.title}</FocusHeading>
       </PageHeader>
-      {language.code !== 'en' && <p className="text-sm text-pretty text-muted">{WHATIF_COPY.englishNote}</p>}
-      <p lang="en" dir="ltr" className="text-start text-base text-pretty">{WHATIF_NOTICE}</p>
+      <WithEnglish untranslated={<p className="text-sm text-pretty text-muted">{WHATIF_COPY.englishNote}</p>}>
+        <Notice />
+      </WithEnglish>
       <WhatIfNumbers profile={profile} onChange={onChange} onSaved={() => setStatus(WHATIF_COPY.numbersSaved)} />
       <div ref={form} className="grid gap-6">
         <WhatIfForm

@@ -1,5 +1,9 @@
 import { useId, type ReactNode } from 'react';
+import { useContentText } from '../i18n/contentText';
+import { formatCalendarDay } from '../i18n/dateLocale';
 import { useT } from '../i18n/I18nProvider';
+import { POLICY_TEXT as P } from '../content/uiText';
+import { WithEnglish, Words } from './Words';
 import {
   areasByDisadvantage,
   StaticBenchmarkSource,
@@ -7,7 +11,7 @@ import {
   type Indicator,
 } from '@culinerity/core';
 import { BarRows, type Bar } from './BarRows';
-import { figureParts, POVERTY_LINE_NOTE } from './BenchmarkRows';
+import { figureParts } from './BenchmarkRows';
 import { CompactRows } from './CompactRows';
 import { Disclosure } from './Disclosure';
 import { PillButton } from './PillButton';
@@ -40,14 +44,11 @@ const RELIEF = ['p-relief-ever-used', 'p-relief-past-year', 'p-relief-shame', 'p
 const COST_HEADLINE = ['b-cpi-food-melbourne', 'b-cpi-food-australia'];
 const COST_MORE = ['b-poverty-line-single', 'b-poverty-line-couple-2kids', 'b-jobseeker-shortfall', 'b-parenting-shortfall', 'p-poverty-jobseeker'];
 
-const EVIDENCE_WORD = { strong: 'Strong', moderate: 'Moderate', mixed: 'Mixed', weak: 'Weak' } as const;
+const EVIDENCE = { strong: P.evidenceStrong, moderate: P.evidenceModerate, mixed: P.evidenceMixed, weak: P.evidenceWeak } as const;
 
-const longDate = (iso: string): string => {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
-};
+const longDate = (iso: string): string => formatCalendarDay(iso, { day: 'numeric', month: 'long', year: 'numeric' });
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({ id, title, children }: { id: string; title: ReactNode; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="grid gap-3">
       <h2 id={id} className="font-display text-[24px]">{title}</h2>
@@ -56,7 +57,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-function Group({ title, caption, children }: { title: string; caption: ReactNode; children: ReactNode }) {
+function Group({ title, caption, children }: { title: ReactNode; caption: ReactNode; children: ReactNode }) {
   const id = useId();
   return (
     <div role="group" aria-labelledby={id} className="grid gap-2">
@@ -70,6 +71,7 @@ function Group({ title, caption, children }: { title: string; caption: ReactNode
 /** What the data says about food insecurity, where each figure comes from and what the evidence says helps. Read-only: no user data. */
 export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }: Props) {
   const t = useT();
+  const { tx } = useContentText();
   const sources = source.sources();
   // Only the groups this page shows; the what-if figures belong to that view and never appear here.
   const all = [...source.indicators('policy'), ...source.indicators('budget')];
@@ -87,8 +89,8 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
     const f = figureParts(i);
     return (
       <div className="grid justify-items-start gap-1">
-        <ShareDial value={i.value} text={f.main} label={`${f.main} ${f.unit}`} />
-        <p className="text-base font-semibold text-pretty">{f.unit}</p>
+        <ShareDial value={i.value} text={f.main} label={`${f.main} ${tx(f.unit)}`} />
+        <p className="text-base font-semibold text-pretty"><Words of={f.unit} /></p>
       </div>
     );
   };
@@ -97,10 +99,10 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
       shown.push(i);
       const f = figureParts(i);
       const details = [
-        ...(i.previous ? [`Earlier: ${figureParts({ ...i, value: i.previous.value, display: undefined }).main}, ${i.previous.period}.`] : []),
-        ...(i.note ? [i.note] : []),
+        ...(i.previous ? [<Words of={P.earlier} values={{ value: figureParts({ ...i, value: i.previous.value, display: undefined }).main, period: <Words of={i.previous.period} /> }} />] : []),
+        ...(i.note ? [<Words of={i.note} />] : []),
       ];
-      return { id: i.id, label: i.label, value: i.value ?? 0, text: f.main, of: f.unit, details };
+      return { id: i.id, label: <Words of={i.label} />, value: i.value ?? 0, text: f.main, of: tx(f.unit), details };
     });
   const barSource = (id: string) => {
     const s = sources.find((x) => x.id === byId(id)?.sourceId);
@@ -113,89 +115,83 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
 
   // The page body is built first so the source list can follow what was actually shown.
   const sectionHow = (
-    <Section id="how-many" title="How many go without">
-      <p className="text-base text-pretty">
-        Food insecurity: not enough food, or not sure of getting it, because of money.
-      </p>
+    <Section id="how-many" title={<Words of={P.howTitle} />}>
+      <p className="text-base text-pretty"><Words of={P.howDefinition} /></p>
       <Group
-        title="Foodbank Hunger Report 2025"
-        caption="Online household survey. Not comparable with the ABS measure."
+        title={<span lang="en">Foodbank Hunger Report 2025</span>}
+        caption={<Words of={P.foodbankCaption} />}
       >
         {dial(FOODBANK_HEADLINE)}
         {compact([FOODBANK_HEADLINE, ...FOODBANK_MORE], FOODBANK_HEADLINE)}
       </Group>
       <Group
-        title="Australian Bureau of Statistics, 2023"
-        caption="Household survey, 10-item module. Not comparable with Foodbank."
+        title={<span lang="en">Australian Bureau of Statistics, 2023</span>}
+        caption={<Words of={P.absCaption} />}
       >
         {dial(ABS_HEADLINE)}
         {compact([ABS_HEADLINE], ABS_HEADLINE)}
       </Group>
-      <Group title="Victoria" caption="Victorian Population Health Survey: ran out of food and could not afford more.">
+      <Group title={<span lang="en">Victoria</span>} caption={<Words of={P.vphsCaption} />}>
         {compact(VICTORIA)}
       </Group>
     </Section>
   );
 
   const sectionWho = (
-    <Section id="who" title="Who is most affected">
+    <Section id="who" title={<Words of={P.whoTitle} />}>
       <BarRows
         title="Foodbank Hunger Report 2025"
-        caption={<>Share of each group that were food insecure. <br />{barSource(FOODBANK_BARS[0])}</>}
+        caption={<><Words of={P.whoFoodbank} /> <br />{barSource(FOODBANK_BARS[0])}</>}
         bars={bars(FOODBANK_BARS)}
       />
       <BarRows
         title="Australian Bureau of Statistics, 2023"
-        caption={<>Share of each group that were food insecure. Not the same question as Foodbank's. <br />{barSource(ABS_BARS[0])}</>}
+        caption={<><Words of={P.whoAbs} /> <br />{barSource(ABS_BARS[0])}</>}
         bars={bars(ABS_BARS)}
       />
     </Section>
   );
 
   const sectionStudents = (
-    <Section id="students" title="Students and young people">
-      <p className="text-sm text-pretty text-muted">Not Melbourne-specific.</p>
+    <Section id="students" title={<Words of={P.studentsTitle} />}>
+      <p className="text-sm text-pretty text-muted"><Words of={P.notMelbourne} /></p>
       {compact(STUDENTS)}
     </Section>
   );
 
   const sectionAreas = (
-    <Section id="areas" title="Melbourne areas">
-      <p className="text-sm text-pretty text-muted">
-        A selection of areas, for illustration. This is not a ranking of Melbourne. Lower scores mean more disadvantage.
-      </p>
+    <Section id="areas" title={<Words of={P.areasTitle} />}>
+      <p className="text-sm text-pretty text-muted"><Words of={P.areasIntro} /></p>
       <ScaleRows areas={areas} />
-      <Disclosure summary="How to read this">
-        <p className="pt-1 text-sm text-pretty text-muted">
-          The ABS SEIFA Index of Relative Socio-economic Disadvantage (2021). These are ABS statistical areas (SA2), not suburbs. Decile 1 is the most disadvantaged tenth of Victoria. This measures disadvantage, not hunger.
-        </p>
+      <Disclosure summary={<Words of={P.howToRead} />}>
+        <p className="pt-1 text-sm text-pretty text-muted"><Words of={P.seifa} /></p>
       </Disclosure>
     </Section>
   );
 
   const sectionAccess = (
-    <Section id="access" title="Food access by council">
+    <Section id="access" title={<Words of={P.accessTitle} />}>
       <FoodAccessHeatmap now={now} />
     </Section>
   );
 
   const sectionHelps = (
-    <Section id="helps" title="What helps (evidence)">
+    <Section id="helps" title={<Words of={P.helpsTitle} />}>
       <p className="text-sm text-pretty text-muted">
-        The evidence is thin.
-        {noCosts && ' Cost per person: not found.'}
+        <Words of={P.thin} />
+        {noCosts && <> <Words of={P.noCosts} /></>}
       </p>
       <ul className="grid gap-4">
         {interventions.map((i) => {
           const s = sources.find((x) => x.id === i.sourceId);
           return (
             <li key={i.id} className="grid gap-1">
-              <h3 className="text-lg font-semibold text-balance">{i.label}</h3>
-              <p className="text-base font-semibold">Evidence: {EVIDENCE_WORD[i.evidence]}</p>
-              <Disclosure summary="Details">
+              <h3 className="text-lg font-semibold text-balance"><Words of={i.label} /></h3>
+              <p className="text-base font-semibold"><Words of={EVIDENCE[i.evidence]} /></p>
+              <Disclosure summary={<Words of={P.details} />}>
                 <div className="grid gap-1 pb-2">
-                  <p className="text-base text-pretty">{i.summary}</p>
-                  {s && <p className="text-sm text-muted">Source: {s.publisher}</p>}
+                  <p className="text-base text-pretty"><Words of={i.summary} /></p>
+                  {s && <p className="text-sm text-muted"><Words of={P.source} values={{ publisher: s.publisher }} /></p>}
                 </div>
               </Disclosure>
             </li>
@@ -203,26 +199,26 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
         })}
       </ul>
       <div className="grid gap-0">
-        <p className="text-sm text-muted">Sources for this evidence</p>
+        <p className="text-sm text-muted"><Words of={P.evidenceSources} /></p>
         <div className="flex flex-wrap gap-x-4">
           {[...new Set(interventions.map((i) => i.sourceId))].flatMap((id) => sources.find((x) => x.id === id) ?? []).map((x) => (
             <ExternalLink key={x.id} href={x.url}>{x.publisher}</ExternalLink>
           ))}
         </div>
       </div>
-      <h3 className="text-lg font-semibold">Food relief</h3>
+      <h3 className="text-lg font-semibold"><Words of={P.reliefTitle} /></h3>
       {compact(RELIEF)}
     </Section>
   );
 
   const sectionCost = (
-    <Section id="cost" title="Cost of living">
-      <p className="text-sm text-pretty text-muted">Same figures as the budget page.</p>
+    <Section id="cost" title={<Words of={P.costTitle} />}>
+      <p className="text-sm text-pretty text-muted"><Words of={P.sameAsBudget} /></p>
       {compact(COST_HEADLINE)}
-      <Disclosure summary="More cost figures">
+      <Disclosure summary={<Words of={P.moreCost} />}>
         <div className="grid gap-1 pt-1">
           {compact(COST_MORE)}
-          <p className="text-sm text-pretty">{POVERTY_LINE_NOTE}</p>
+          <p className="text-sm text-pretty">{t('bench.povertyNote')}</p>
         </div>
       </Disclosure>
     </Section>
@@ -231,21 +227,21 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
   const usedIds = new Set([...shown.map((i) => i.sourceId), ...areas.map((a) => a.sourceId), ...interventions.map((i) => i.sourceId)]);
   const used = sources.filter((s) => usedIds.has(s.id));
   const sectionAbout = (
-    <Section id="about" title="About this data">
-      <h3 className="text-lg font-semibold">Sources</h3>
-      <Disclosure summary={`Show all ${used.length} sources`}>
-      <ul aria-label="Sources" className="grid gap-3 pt-2">
+    <Section id="about" title={<Words of={P.aboutTitle} />}>
+      <h3 className="text-lg font-semibold"><Words of={P.sources} /></h3>
+      <Disclosure summary={<Words of={P.showSources} values={{ n: used.length }} />}>
+      <ul aria-label={tx(P.sources)} className="grid gap-3 pt-2">
         {used.map((s) => (
           <li key={s.id} className="grid gap-0.5">
             <p className="text-base font-semibold text-pretty">{s.publisher}</p>
             <ExternalLink href={s.url}>{s.title}</ExternalLink>
-            <p className="text-sm text-pretty text-muted">Published: {s.published}. Licence: {s.licence}. Accessed {longDate(s.accessed)}.</p>
+            <p className="text-sm text-pretty text-muted"><Words of={P.published} values={{ published: s.published, licence: s.licence, date: longDate(s.accessed) }} /></p>
           </li>
         ))}
       </ul>
       </Disclosure>
-      <Disclosure summary="Places data credits">
-        <ul aria-label="Places data credits" className="grid gap-3 pt-2 text-sm text-pretty">
+      <Disclosure summary={<Words of={P.placeCredits} />}>
+        <ul aria-label={tx(P.placeCredits)} lang="en" dir="ltr" className="grid gap-3 pt-2 text-start text-sm text-pretty">
           {buildDataLicences(null).filter((l) => l.id === 'overture' || l.id === 'cdla-permissive-2.0' || l.id === 'vicmap-lga' || l.id === 'clue-register' || l.id === 'liquor-register' || l.id === 'casey-food-relief').map((l) => (
             <li key={l.id} className="grid justify-items-start">
               <p><span className="font-semibold">{l.label}.</span> {l.text}</p>
@@ -254,32 +250,30 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
           ))}
         </ul>
       </Disclosure>
-      <Disclosure summary="Things to keep in mind">
-        <ul aria-label="Things to keep in mind" className="grid list-disc gap-2 pl-5 pt-1 text-sm text-pretty">
-          {source.caveats().map((c) => <li key={c}>{c}</li>)}
+      <Disclosure summary={<Words of={P.caveats} />}>
+        <ul aria-label={tx(P.caveats)} className="grid list-disc gap-2 ps-5 pt-1 text-sm text-pretty">
+          {source.caveats().map((c) => <li key={c}><Words of={c} /></li>)}
         </ul>
       </Disclosure>
-      <Disclosure summary="Not found">
-        <p className="pt-1 text-sm text-pretty text-muted">No number is shown for these.</p>
-        <ul aria-label="Not found" className="grid list-disc gap-2 pl-5 pt-1 text-sm text-pretty">
-          {source.notFound().map((g) => <li key={g}>{g}</li>)}
+      <Disclosure summary={<Words of={P.notFound} />}>
+        <p className="pt-1 text-sm text-pretty text-muted"><Words of={P.noNumber} /></p>
+        <ul aria-label={tx(P.notFound)} className="grid list-disc gap-2 ps-5 pt-1 text-sm text-pretty">
+          {source.notFound().map((g) => <li key={g}><Words of={g} /></li>)}
         </ul>
       </Disclosure>
-      <p className="text-sm text-muted">Last updated {longDate(source.updated())}</p>
-      <p className="text-sm text-muted">General information, not advice. Nothing on this page uses your data.</p>
+      <p className="text-sm text-muted"><Words of={P.updated} values={{ date: longDate(source.updated()) }} /></p>
+      <p className="text-sm text-muted"><Words of={P.general} /></p>
     </Section>
   );
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
+      <WithEnglish untranslated={<EnglishPageNote heading="official.policy" />}>
       <div className="grid gap-4">
         <PageHeader photo="policy-shared-meal" size={80}>
-          <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none max-[359px]:text-[26px]">What we know about food insecurity.</h1>
+          <h1 tabIndex={-1} className="font-display text-[30px] text-balance outline-none max-[359px]:text-[26px]"><Words of={P.title} /></h1>
         </PageHeader>
-        <EnglishPageNote heading="official.policy" />
-        <p className="text-base text-pretty text-muted">
-          Published figures and their sources. Different surveys, so never added together.
-        </p>
+        <p className="text-base text-pretty text-muted"><Words of={P.intro} /></p>
       </div>
       {sectionHow}
       {sectionWho}
@@ -289,6 +283,7 @@ export function PolicyView({ now, source = DEFAULT_SOURCE, onOpenAccessibility }
       {sectionHelps}
       {sectionCost}
       {sectionAbout}
+      </WithEnglish>
       {onOpenAccessibility && (
         <PillButton variant="text" onClick={onOpenAccessibility} className="-ms-3 justify-self-start">
           {t('a11y.link')}

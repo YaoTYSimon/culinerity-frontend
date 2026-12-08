@@ -1,48 +1,47 @@
-import type { ReactNode } from 'react';
 import { FOODBANK_FIND_FOOD, HELPLINES, supportFor, type Helpline, type Support, type TradeoffCategory } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 import { PillButton } from './PillButton';
-import {
-  DEBT_HOURS, DEBT_LEAD, KIDS_LEAD, KIDS_LEAD_PARENT, LIFELINE_LEAD, LIFELINE_TAIL, SAFE_STEPS_LEAD, SAFE_STEPS_TAIL,
-} from './tradeoffCopy';
+import { HELP_TEXT as H } from '../content/uiText';
+import { BothWords, WithEnglish } from './Words';
 
 /** Inside a sentence the link stays inline, so the lines keep their rhythm. */
 const linkClass = 'focus-ring rounded-sm font-semibold text-ink underline underline-offset-4';
 
 /** A phone number that dials when tapped. */
 export function TelLink({ tel, children }: { tel: string; children: string }) {
-  return <a href={`tel:${tel}`} className={linkClass}>{children}</a>;
+  return <a href={`tel:${tel}`} dir="ltr" className={`${linkClass} whitespace-nowrap`}>{children}</a>;
 }
 
-/** Helpline names and numbers stay English (official services, not machine translated); the lang attribute keeps screen readers right. */
-const Line = ({ children }: { children: ReactNode }) => <p lang="en" dir="ltr" className="text-base leading-7 text-pretty text-start">{children}</p>;
-const call = (id: Helpline['id']) => <TelLink tel={HELPLINES[id].tel}>{HELPLINES[id].display}</TelLink>;
-
-const debtLine = <Line>{DEBT_LEAD} {call('national-debt-helpline')} {DEBT_HOURS}</Line>;
-const lifelineLine = (
-  <Line>{LIFELINE_LEAD} {call('lifeline')}{LIFELINE_TAIL} <TelLink tel="000">000</TelLink>.</Line>
-);
+/** One help line: translated with the English under it. Every number is filled from the data, never from a translation. */
+function Line({ of, id, emergency = false }: { of: string; id: Helpline['id']; emergency?: boolean }) {
+  const { tel, display } = HELPLINES[id];
+  return (
+    <p className="text-base leading-7 text-pretty">
+      <BothWords
+        of={of}
+        values={{ phone: <TelLink tel={tel}>{display}</TelLink>, ...(emergency ? { emergency: <TelLink tel="000">000</TelLink> } : {}) }}
+        plain={{ phone: display, emergency: '000' }}
+      />
+    </p>
+  );
+}
 
 /** The help lines for a support set, in the card's order. `parent` words the Kids Helpline line for a parent. */
 function HelpLines({ support: s, onOpenSupport, parent = false }: { support: Support; onOpenSupport?: () => void; parent?: boolean }) {
   const t = useT();
   return (
-    <>
+    <WithEnglish>
       {s.findFood && <div><ExternalLink href={FOODBANK_FIND_FOOD}>{t('tradeoff.findFood')}</ExternalLink></div>}
       {s.foodSupportView && onOpenSupport && (
         <div><PillButton variant="text" className="-ms-3" onClick={onOpenSupport}>{t('tradeoff.foodSupportBtn')}</PillButton></div>
       )}
-      {s.helplines.includes('national-debt-helpline') && debtLine}
-      {s.helplines.includes('lifeline') && lifelineLine}
-      {s.helplines.includes('safe-steps') && (
-        <Line>{SAFE_STEPS_LEAD} {call('safe-steps')}{SAFE_STEPS_TAIL} <TelLink tel="000">000</TelLink>.</Line>
-      )}
-      {s.helplines.includes('kids-helpline') && (
-        <Line>{parent ? KIDS_LEAD_PARENT : KIDS_LEAD} {call('kids-helpline')}{parent ? '' : '.'}</Line>
-      )}
-    </>
+      {s.helplines.includes('national-debt-helpline') && <Line of={H.debt} id="national-debt-helpline" />}
+      {s.helplines.includes('lifeline') && <Line of={H.lifeline} id="lifeline" emergency />}
+      {s.helplines.includes('safe-steps') && <Line of={H.safeSteps} id="safe-steps" emergency />}
+      {s.helplines.includes('kids-helpline') && <Line of={parent ? H.kidsParent : H.kids} id="kids-helpline" />}
+    </WithEnglish>
   );
 }
 

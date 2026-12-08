@@ -1,6 +1,8 @@
 import { isOlderData, verificationLabel, type Indicator, type Source } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
-import { figureParts, previousText, periodText } from './BenchmarkRows';
+import { useContentText } from '../i18n/contentText';
+import { Coverage, figureParts, previousText } from './BenchmarkRows';
+import { Words } from './Words';
 import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
 
@@ -18,6 +20,7 @@ interface Props {
  */
 export function CompactRows({ indicators, sources, now, hideFigure }: Props) {
   const t = useT();
+  const { tx } = useContentText();
   const used = sources.filter((s) => indicators.some((i) => i.sourceId === s.id));
   // Two sources from one publisher would read as a repeat, so they are told apart by title.
   const samePublisher = new Set(used.map((s) => s.publisher)).size < used.length;
@@ -26,26 +29,24 @@ export function CompactRows({ indicators, sources, now, hideFigure }: Props) {
       <ul className="grid">
         {indicators.map((i) => {
           const f = figureParts(i);
-          const earlier = previousText(i);
-          const flags = [i.verification === 'press' ? verificationLabel('press') : null, isOlderData(i, now) ? t('bench.older') : null].filter(Boolean);
+          const earlier = previousText(i, tx);
+          const flags = [i.verification === 'press' ? tx(verificationLabel('press')) : null, isOlderData(i, now) ? t('bench.older') : null].filter(Boolean);
           return (
             <li key={i.id} className="grid gap-0.5 py-2">
-              <p className="text-base font-semibold text-pretty">{i.label}</p>
+              <p className="text-base font-semibold text-pretty"><Words of={i.label} /></p>
               {i.id !== hideFigure && (
                 <p className="break-words" data-figure>
-                  <span className="font-display text-[28px]">{f.main}</span>
-                  {f.unit && <span className="text-base font-semibold text-pretty"> {f.unit}</span>}
+                  <span className="font-display text-[28px]">{i.display ? <Words of={f.main} /> : f.main}</span>
+                  {f.unit && <span className="text-base font-semibold text-pretty"> <Words of={f.unit} /></span>}
                 </p>
               )}
               {flags.length > 0 && <p className="text-sm font-semibold text-pretty">{flags.join(' · ')}</p>}
               <Disclosure summary={t('bench.about')}>
                 <div className="grid gap-1 pb-2 text-sm text-pretty text-muted">
-                  <p>
-                    {i.scope}. {periodText(i)}.{i.measure ? ` ${i.measure}.` : ''}
-                  </p>
+                  <Coverage indicator={i} />
                   {earlier && <p>{t('bench.earlier', { text: earlier })}</p>}
-                  {i.note && <p>{i.note}</p>}
-                  {i.verification !== 'press' && <p>{verificationLabel(i.verification)}</p>}
+                  {i.note && <p><Words of={i.note} /></p>}
+                  {i.verification !== 'press' && <p><Words of={verificationLabel(i.verification)} /></p>}
                 </div>
               </Disclosure>
             </li>

@@ -1,3 +1,4 @@
+import { useContentText } from '../i18n/contentText';
 import { useState } from 'react';
 import { shareText, weekSummary, type Aud, type WeekSwap } from '@culinerity/core';
 import { useFoodName, useT } from '../i18n/I18nProvider';
@@ -36,6 +37,7 @@ type Notice = { kind: 'copied' | 'failed'; forText: string } | null;
 export function WeekCard({ week, now, onRemoveOne, onClear, onSeeSwaps, onOpenMeals }: Props) {
   const t = useT();
   const foodName = useFoodName();
+  const { lookup } = useContentText();
   const mealsLink = onOpenMeals && (
     <div>
       <PillButton variant="text" className="-ms-3" onClick={onOpenMeals}>{t('dest.meals')}</PillButton>
@@ -43,7 +45,7 @@ export function WeekCard({ week, now, onRemoveOne, onClear, onSeeSwaps, onOpenMe
   );
   const summary = weekSummary(week, now);
   const [stored, setNotice] = useState<Notice>(null);
-  const text = shareText(summary);
+  const text = shareText(summary, lookup, foodName);
   const notice = stored?.forText === text ? stored : null;
 
   const share = async () => {

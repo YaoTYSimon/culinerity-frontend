@@ -1,3 +1,4 @@
+import { useStoreName } from './useStoreName';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { isDay, MAX_ITEM, MAX_PRICE_CENTS, parseMoney, PRICE_STORES, type PriceEntry, type PriceStore } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
@@ -24,6 +25,7 @@ export function PriceAdd({ today, known, item: initial = '', onSave, onCancel }:
   const priceRef = useRef<HTMLInputElement>(null);
   const [item, setItem] = useState(initial);
   const [price, setPrice] = useState('');
+  const storeName = useStoreName();
   const [store, setStore] = useState<PriceStore>('Coles');
   const [day, setDay] = useState(today);
   const [errors, setErrors] = useState<{ item?: string; price?: string; day?: string }>({});
@@ -73,7 +75,7 @@ export function PriceAdd({ today, known, item: initial = '', onSave, onCancel }:
       <div role="group" aria-label={t('prices.store')} className="flex flex-wrap gap-2">
         {PRICE_STORES.map((s) => (
           <PillButton key={s} variant={s === store ? 'primary' : 'surface'} aria-pressed={s === store} className="py-2" onClick={() => setStore(s)}>
-            {s}
+            {storeName(s)}
           </PillButton>
         ))}
       </div>

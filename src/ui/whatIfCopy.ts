@@ -1,4 +1,5 @@
 import { translate, type BaselineField, type MessageKey } from '@culinerity/core';
+import { WHATIF_NOTICE } from '../content/uiText';
 import type { TFunction } from '../i18n/I18nProvider';
 import { listNames } from '../i18n/labels';
 
@@ -7,12 +8,8 @@ export { BANNED_WORDS } from '@culinerity/core';
 
 const englishT: TFunction = (key, params) => translate('en', key, params);
 
-/**
- * The notice stays in English in every language: it is the lawyer-facing wording and carries a phone number, so it is
- * not machine translated. A translated one-line note says so (`wi.englishNote`).
- */
-export const WHATIF_NOTICE =
-  "General information, not financial advice. Simple sums on your numbers. Free help: National Debt Helpline 1800 007 007.";
+/** The lawyer-facing notice. In another language it shows with its English, and its number comes from the data. */
+export { WHATIF_NOTICE };
 
 /** "To work this out we need your weekly rent. Add it above, or choose a change in dollars instead." */
 export function needsSentence(missing: BaselineField[], offerDollars: boolean, t: TFunction = englishT, lang = 'en'): string {

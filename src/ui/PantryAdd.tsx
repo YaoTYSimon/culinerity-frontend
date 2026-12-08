@@ -1,5 +1,6 @@
 import { useId, useState, type KeyboardEvent } from 'react';
 import { cleanName, searchIngredients, type IngredientRow } from '@culinerity/core';
+import { useContentText } from '../i18n/contentText';
 import { useT } from '../i18n/I18nProvider';
 import { INPUT_CLASS } from './formParts';
 import { PillButton } from './PillButton';
@@ -43,6 +44,7 @@ export function PantryAdd({ ingredients, starters, isOn, onAdd, onToggleStarter 
       setActive(-1);
     }
   };
+  const { tx } = useContentText();
   const ingredientName = (id: string) => ingredients.find((i) => i.id === id)?.name ?? id;
 
   return (
@@ -63,7 +65,9 @@ export function PantryAdd({ ingredients, starters, isOn, onAdd, onToggleStarter 
               onMouseDown={(e) => e.preventDefault()} onClick={() => pick(row)}
               className="motion-colors flex min-h-11 cursor-pointer items-center rounded-full bg-surface px-5 text-base aria-selected:bg-accent aria-selected:text-accent-ink"
             >
-              {row.name}
+              {tx(row.name)}
+              {/* The search matches the English names, so a translated option still shows its own. */}
+              {tx(row.name) !== row.name && <span lang="en" className="ms-2 text-sm opacity-80">{row.name}</span>}
             </div>
           ))}
         </div>
@@ -80,7 +84,7 @@ export function PantryAdd({ ingredients, starters, isOn, onAdd, onToggleStarter 
             const on = isOn(sid);
             return (
               <PillButton key={sid} variant={on ? 'primary' : 'surface'} aria-pressed={on} onClick={() => onToggleStarter(sid, ingredientName(sid), !on)}>
-                {ingredientName(sid)}
+                {tx(ingredientName(sid))}
               </PillButton>
             );
           })}

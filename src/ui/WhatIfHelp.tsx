@@ -3,6 +3,7 @@ import { useT } from '../i18n/I18nProvider';
 import { ExternalLink } from './ExternalLink';
 import { PillButton } from './PillButton';
 import { TelLink } from './SupportCard';
+import { BothWords } from './Words';
 
 interface Props {
   /** One sentence of the person's own swap arithmetic, or null. */
@@ -16,13 +17,13 @@ interface Props {
 const telOf = (phone: string): string => phone.replace(/\s/g, '');
 const hostOf = (url: string): string => new URL(url).host;
 
-/** Official contact names and hours stay English (not machine translated); lang keeps screen readers right. */
+/** A help service: its words translated with the English under them; the number and address come from the data. */
 function Contact({ line }: { line: HelpLine }) {
   return (
-    <li lang="en" dir="ltr" className="grid justify-items-start gap-0.5 py-1 text-start">
-      {line.phone && <p className="text-base font-semibold text-pretty">{line.label}</p>}
-      {line.phone && <p className="text-base"><TelLink tel={telOf(line.phone)}>{line.phone}</TelLink>{line.hours ? `, ${line.hours}` : ''}</p>}
-      <ExternalLink href={line.url}>{line.phone ? hostOf(line.url) : line.label}</ExternalLink>
+    <li className="grid justify-items-start gap-0.5 py-1">
+      {line.phone && <p className="text-base font-semibold text-pretty"><BothWords of={line.label} /></p>}
+      {line.phone && <p className="text-base"><TelLink tel={telOf(line.phone)}>{line.phone}</TelLink>{line.hours && <>, <BothWords of={line.hours} /></>}</p>}
+      <ExternalLink href={line.url}><span lang="en">{line.phone ? hostOf(line.url) : line.label}</span></ExternalLink>
     </li>
   );
 }

@@ -1,0 +1,126 @@
+/**
+ * Every sentence the What if explanations can say, in English. Fixed templates only; `{name}` places are filled with
+ * the person's own numbers. Each variant is a whole sentence (up and down, less and more) so a translator never has
+ * to build one from single words.
+ */
+export const WHATIF_TEXT = {
+  // Names for a saved change.
+  nameShift: 'Lose {count} shift {every}',
+  nameShifts: 'Lose {count} shifts {every}',
+  nameHour: 'Lose {count} hour {every}',
+  nameHours: 'Lose {count} hours {every}',
+  namePayUp: 'Pay up {pct}',
+  namePayDown: 'Pay down {pct}',
+  namePaymentUp: 'Payment up {amount} {per}',
+  namePaymentDown: 'Payment down {amount} {per}',
+  nameBill: 'One-off {amount} bill, week {week}',
+  nameRentUp: 'Rent up {amount}',
+  nameRentDown: 'Rent down {amount}',
+  nameRentPerUp: 'Rent up {amount} {per}',
+  nameRentPerDown: 'Rent down {amount} {per}',
+  nameFoodUp: 'Food prices up {pct}',
+  nameFoodDown: 'Food prices down {pct}',
+  nameCombined: '{count} changes together',
+
+  // How often, as the end of a sentence.
+  aWeek: 'a week',
+  aFortnight: 'a fortnight',
+  aMonth: 'a month',
+  everySecondWeek: 'every second week',
+  everyFourthWeek: 'every fourth week',
+  everyNWeeks: 'every {n} weeks',
+  inWeek: 'in week {week}',
+  eachWeek: 'each week',
+  inThoseWeeks: 'in each of those weeks',
+  inFirstTouched: 'in the first week each change touches',
+
+  // What one change does.
+  incomeUp: 'Income would go up {amount} {when}.',
+  incomeDown: 'Income would go down {amount} {when}.',
+  incomeUpTotal: 'Income would go up {amount} {when}, {total} over four weeks.',
+  incomeDownTotal: 'Income would go down {amount} {when}, {total} over four weeks.',
+  rentUp: 'Rent would go up {amount} {when}.',
+  rentDown: 'Rent would go down {amount} {when}.',
+  rentUpTotal: 'Rent would go up {amount} {when}, {total} over four weeks.',
+  rentDownTotal: 'Rent would go down {amount} {when}, {total} over four weeks.',
+  foodMore: 'The same food shopping would cost {amount} more {when}.',
+  foodLess: 'The same food shopping would cost {amount} less {when}.',
+  foodMoreTotal: 'The same food shopping would cost {amount} more {when}, {total} over four weeks.',
+  foodLessTotal: 'The same food shopping would cost {amount} less {when}, {total} over four weeks.',
+  billLands: 'A one-off bill of {amount} would land in week {week}.',
+
+  // How it was worked out.
+  toldShift: "You told us you'd lose {count} shift {every} and that a shift pays you {pay}. {count} x {pay} = {lost} less income {where}.",
+  toldShifts: "You told us you'd lose {count} shifts {every} and that a shift pays you {pay}. {count} x {pay} = {lost} less income {where}.",
+  toldHour: "You told us you'd lose {count} hour {every} and that an hour pays you {pay}. {count} x {pay} = {lost} less income {where}.",
+  toldHours: "You told us you'd lose {count} hours {every} and that an hour pays you {pay}. {count} x {pay} = {lost} less income {where}.",
+  toldPayUp: 'You told us pay would go up {pct}. {pct} of your income of {base} is {delta}, so income would be {next}.',
+  toldPayDown: 'You told us pay would go down {pct}. {pct} of your income of {base} is {delta}, so income would be {next}.',
+  toldPaymentUp: 'You told us a payment would go up by {amount} {per}.',
+  toldPaymentDown: 'You told us a payment would go down by {amount} {per}.',
+  weeklyIs: 'That is {weekly} a week.',
+  weeklyIsSoIncome: 'That is {weekly} a week, so income would be {next}.',
+  soIncome: 'So income would be {next}.',
+  toldBill: "You told us a one-off bill of {amount} would arrive in week {week}. It's counted in that week only.",
+  toldRentPct: 'You told us rent is {base} a week. {pct} of {base} is {delta}, so rent would be {next}.',
+  toldRentUp: 'You told us rent would go up by {amount} {per}.',
+  toldRentDown: 'You told us rent would go down by {amount} {per}.',
+  yourRentWouldBe: 'Your rent of {rent} a week would be {next}.',
+  toldFoodUp: 'You told us food prices would go up {pct}. {pct} of your food budget of {base} is {delta}, so the same shopping would cost {next}.',
+  toldFoodDown: 'You told us food prices would go down {pct}. {pct} of your food budget of {base} is {delta}, so the same shopping would cost {next}.',
+
+  // The headline.
+  shortBy: 'short by {amount}',
+  noMove: "This change doesn't move any of the numbers you gave us.",
+  stillOver: 'The costs you told us about are {amount} more than your income {when}, before and after this change. The change makes no difference to that.',
+  stillAll: 'The costs you told us about use up all of your income {when}, before and after this change. The change makes no difference to that.',
+  wouldOver: 'With this change the costs you told us about would be {amount} more than your income {when}.',
+  wouldAll: 'With this change the costs you told us about would use up all of your income {when}.',
+  haveLess: "With this change you'd have {amount} less {when} after the costs you told us about: {after} left instead of {before}.",
+  haveMore: "With this change you'd have {amount} more {when} after the costs you told us about: {after} left instead of {before}.",
+  haveLessFood: "With this change you'd have {amount} less {when} after food: {after} left instead of {before}.",
+  haveMoreFood: "With this change you'd have {amount} more {when} after food: {after} left instead of {before}.",
+  noMoveLeft: "This change doesn't move any of the numbers you gave us: {amount} left, same as now.",
+  sameLeft: 'This change leaves the same amount after the costs you told us about: {amount} left.',
+
+  // The working.
+  rentFloor: "Your rent can't go below $0 in these sums.",
+  foodFloor: "Your food budget can't go below $0 in these sums.",
+  incomeFloor: "Your income can't go below $0 in these sums.",
+  formula: 'Left after costs = income - rent - other costs.',
+  formulaBills: 'Left after costs = income - rent - other costs - one-off bills.',
+  fourShort: 'Over four weeks you stay short by {amount} after costs.',
+  fourSame: 'Over four weeks the amount left after costs stays at {amount}.',
+  fourLess: 'Over four weeks that is {amount} less left after costs ({after} instead of {before}).',
+  fourMore: 'Over four weeks that is {amount} more left after costs ({after} instead of {before}).',
+  foodDays: 'The money left after your other costs would cover about {days} of 7 days of your food budget. Other costs are counted first, which is how the sum is written, not a suggestion.',
+
+  // What was assumed.
+  elseSame: 'Everything else stays the same.',
+  lostPaid: 'Lost shifts or hours are paid what you told us.',
+  pctFromToday: "Percentages are taken from today's numbers, not added on top of each other.",
+  weeksRun: 'Weeks run Monday to Sunday, starting this week.',
+  paidFirst: 'Rent and other costs are paid first in these sums (this is how the arithmetic is written, not a suggestion).',
+
+  // What it cannot know.
+  unknownOther: "Other income, bills we weren't told about, changes to your payments, or what you'll actually decide.",
+  noIncome: "You didn't tell us your weekly income, so we can only show the change, not what's left.",
+  noRentChange: "You didn't tell us your rent, so we only know the change.",
+  noHousingZero: "You didn't tell us your rent or housing cost, so it counts as $0 in these sums.",
+  noHousing: "You didn't tell us your rent or housing cost.",
+  noOtherZero: "You didn't tell us your other regular costs, so they count as $0 in these sums.",
+  noOther: "You didn't tell us your other regular costs.",
+  noFood: "You didn't tell us your food budget, so there's no food line.",
+
+  // Comparing two.
+  bothSame: 'Both leave the same.',
+  needIncome: "Add your weekly income to compare what's left.",
+  secondWeekLess: 'Second leaves {amount} a week less than first.',
+  secondWeekMore: 'Second leaves {amount} a week more than first.',
+  secondWeekLessFood: 'Second leaves {amount} a week less after food than first.',
+  secondWeekMoreFood: 'Second leaves {amount} a week more after food than first.',
+  secondLess: 'Second leaves {amount} less {where} than first.',
+  secondMore: 'Second leaves {amount} more {where} than first.',
+  secondLessFood: 'Second leaves {amount} less after food {where} than first.',
+  secondMoreFood: 'Second leaves {amount} more after food {where} than first.',
+} as const;

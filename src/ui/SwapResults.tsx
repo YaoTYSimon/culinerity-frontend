@@ -3,6 +3,8 @@ import { type RankedSwap, type RecipeCredit, healthLabel, type DietRule } from '
 import { dateLocale } from '../i18n/dateLocale';
 import { useFoodName, useT } from '../i18n/I18nProvider';
 import { savingVsCraving } from './savings';
+import { MISC_TEXT } from '../content/uiText';
+import { Words } from './Words';
 import { noBreak } from './noBreak';
 import { FoodFitNotes } from './FoodFitNotes';
 import { PillButton } from './PillButton';
@@ -55,6 +57,8 @@ interface Props {
   onAddToWeek?: (swap: WeekSwapInput) => void;
 }
 
+const HEALTH = { Healthier: MISC_TEXT.healthier, 'Less healthy': MISC_TEXT.lessHealthy, Similar: MISC_TEXT.similar } as const;
+
 function formatDate(iso: string): string | null {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
@@ -90,11 +94,11 @@ export function SwapResults({ swaps, notes, rulesOn = false, unmatchedAllergies 
               <RoundPhoto itemId={alternative.id} size={58} />
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-semibold leading-snug text-balance">{shown}</p>
-                <p className="text-xs text-muted">{s.price ? t('swaps.perServe', { store: s.price.store }) : note}</p>
+                <p className="text-xs text-muted">{s.price ? t('swaps.perServe', { store: s.price.store }) : <span lang="en">{note}</span>}</p>
                 {food && <FoodFitNotes note={food} />}
                 {saving !== null && <p className="mt-1.5 text-sm font-semibold">{t('swaps.saves', { amount: saving.toFixed(2) })}</p>}
                 <p className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted empty:hidden">
-                  {health && <span>{health}</span>}
+                  {health && <span><Words of={HEALTH[health]} /></span>}
                   {s.withinBudget !== null && <span>{s.withinBudget ? t('swaps.within') : t('swaps.over')}</span>}
                 </p>
                 {date && <p className="text-xs text-muted">{t('swaps.priceSeen', { date })}</p>}

@@ -1,3 +1,4 @@
+import { phrase, sayPhrase, type TextLookup } from '../i18n/phrase';
 import { isInWeek, weekBounds } from '../budget/week';
 import { isIsoDate } from './history';
 import type { Aud, WeekSwap } from './types';
@@ -63,12 +64,19 @@ export function savedThisWeek(week: WeekSwap[] | undefined, now: Date): Aud {
 
 const money = (n: Aud): string => `$${n.toFixed(2)}`;
 
+export const SHARE_TEXT = {
+  more: '+{n} more',
+  total: 'Saved in the last 7 days: {amount}',
+  made: 'Made with Culinerity',
+} as const;
+
 /** Shareable text: swap names, savings and total only. */
-export function shareText(summary: WeekSummary): string {
+export function shareText(summary: WeekSummary, lookup?: TextLookup, nameOf: (itemId: string, name: string) => string = (_, name) => name): string {
+  const say = (en: string, values?: Record<string, string | number>) => sayPhrase(phrase(en, values), lookup);
   const shown = summary.items.slice(0, SHARE_MAX_ITEMS);
-  const lines = shown.map((i) => `${i.name}${i.count > 1 ? ` ×${i.count}` : ''}: ${money(i.saving)}`);
+  const lines = shown.map((i) => `${nameOf(i.itemId, i.name)}${i.count > 1 ? ` ×${i.count}` : ''}: ${money(i.saving)}`);
   const more = summary.items.length - shown.length;
-  if (more > 0) lines.push(`+${more} more`);
-  lines.push(`Saved in the last 7 days: ${money(summary.total)}`, 'Made with Culinerity');
+  if (more > 0) lines.push(say(SHARE_TEXT.more, { n: more }));
+  lines.push(say(SHARE_TEXT.total, { amount: money(summary.total) }), say(SHARE_TEXT.made));
   return lines.join('\n');
 }

@@ -4,6 +4,7 @@ import {
   withFreshPrices, PRICE_GROUPS, type DietRule, type PlaceFilters, type RegisterPlace, type PlaceNote,
 } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
+import { Words } from './Words';
 import { useBulkSource } from '../location/BulkContext';
 import { useFollow } from '../location/useFollow';
 import { Disclosure } from './Disclosure';
@@ -262,7 +263,7 @@ export function Nearby({ score, profileSuburb, onNavigate, today, placeNotes, on
         <Disclosure summary={t('nearby.aboutList')}>
           <div className="grid gap-1 pb-2 text-sm text-pretty text-muted">
             <p>{t('nearby.aboutCount', { n: stats.count })}</p>
-            <p>{cheapest ? t('key.order') : rankSentence(score)}</p>
+            <p>{cheapest ? t('key.order') : <Words of={rankSentence(score)} />}</p>
           </div>
         </Disclosure>
       )}

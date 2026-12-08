@@ -1,10 +1,12 @@
 import { useId, useState, type FormEvent } from 'react';
-import { dateStatus, parseGrams, type AddItemError, type DateKind, type DateStatus, type ItemEdit, type PantryItem } from '@culinerity/core';
+import { dateStatus, dateStatusPhrase, parseGrams, type AddItemError, type DateKind, type DateStatus, type ItemEdit, type PantryItem, type Phrase } from '@culinerity/core';
 import { useT } from '../i18n/I18nProvider';
 import { Disclosure } from './Disclosure';
 import { INPUT_CLASS } from './formParts';
 import { SHOW_FIRST } from './pantryCopy';
 import { PillButton } from './PillButton';
+import { BothWords } from './Words';
+import { useContentText } from '../i18n/contentText';
 
 interface Props {
   items: PantryItem[];
@@ -18,7 +20,7 @@ interface Props {
 
 type Group = 'soon' | 'have' | 'aside';
 const GROUPS: { key: Group }[] = [{ key: 'soon' }, { key: 'have' }, { key: 'aside' }];
-interface Row { item: PantryItem; status: DateStatus }
+interface Row { item: PantryItem; status: DateStatus; say: Phrase | null }
 
 const groupOf = (s: DateStatus): Group => (!s.usable ? 'aside' : s.status === 'soon' || s.status === 'today' ? 'soon' : 'have');
 
@@ -69,18 +71,25 @@ function EditForm({ item, onEdit }: { item: PantryItem; onEdit: Props['onEdit'] 
 function ItemRow({ row, neighbour, onRemove, onEdit }: { row: Row; neighbour: string | null; onRemove: Props['onRemove']; onEdit: Props['onEdit'] }) {
   const t = useT();
   const { item, status } = row;
-  const note = [item.grams ? formatGrams(item.grams) : '', status.label].filter(Boolean).join(' · ');
+  const { tx } = useContentText();
+  const name = item.ingredientId ? tx(item.name) : item.name;
   return (
     <li className="grid py-1">
       <div className="flex min-h-11 items-center gap-2">
         <span className="min-w-0 flex-1">
-          <span className="block break-words text-base font-semibold [overflow-wrap:anywhere]">{item.name}</span>
-          {note && <span className="block text-sm text-pretty text-muted">{note}</span>}
+          <span className="block break-words text-base font-semibold [overflow-wrap:anywhere]">{name}</span>
+          {(item.grams || row.say) && (
+            <span className="block text-sm text-pretty text-muted">
+              {item.grams ? formatGrams(item.grams) : ''}
+              {item.grams && row.say ? ' · ' : ''}
+              {row.say && <BothWords of={row.say} />}
+            </span>
+          )}
           {item.ingredientId === undefined && <span className="block text-sm text-pretty text-muted">{t('pantry.noDetails')}</span>}
         </span>
-        <PillButton variant="text" data-remove-id={item.id} className="shrink-0 text-sm" aria-label={t('pantry.removeName', { name: item.name })} onClick={() => onRemove(item, neighbour)}>{t('common.remove')}</PillButton>
+        <PillButton variant="text" data-remove-id={item.id} className="shrink-0 text-sm" aria-label={t('pantry.removeName', { name })} onClick={() => onRemove(item, neighbour)}>{t('common.remove')}</PillButton>
       </div>
-      <Disclosure printOpen={false} summary={<>{t('pantry.edit')}<span className="sr-only"> {item.name}</span></>}>
+      <Disclosure printOpen={false} summary={<>{t('pantry.edit')}<span className="sr-only"> {name}</span></>}>
         <EditForm item={item} onEdit={onEdit} />
       </Disclosure>
     </li>
@@ -91,7 +100,10 @@ function ItemRow({ row, neighbour, onRemove, onEdit }: { row: Row; neighbour: st
 export function PantryList({ items, now, highRisk, onRemove, onEdit }: Props) {
   const t = useT();
   const [all, setAll] = useState(false);
-  const rows: Row[] = items.map((item) => ({ item, status: dateStatus(item, now, item.ingredientId !== undefined && highRisk.has(item.ingredientId)) }));
+  const rows: Row[] = items.map((item) => {
+    const risky = item.ingredientId !== undefined && highRisk.has(item.ingredientId);
+    return { item, status: dateStatus(item, now, risky), say: dateStatusPhrase(item, now, risky) };
+  });
   const ordered = GROUPS.flatMap((g) => rows.filter((r) => groupOf(r.status) === g.key));
   const shown = all ? ordered : ordered.slice(0, SHOW_FIRST);
   return (

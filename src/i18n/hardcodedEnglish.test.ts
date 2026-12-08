@@ -10,16 +10,14 @@ import { describe, expect, it } from 'vitest';
  * with the reason.
  */
 const ROOTS = ['src/ui', 'src/auth', 'src'];
-/** Pages that stay in English by design (long official or legal text, with a translated note), and data-sourced text. */
+/** Files whose English is deliberate. */
 const ENGLISH_BY_DESIGN = new Set([
-  'src/ui/PolicyView.tsx', // data and policy: English page, one-line translated note
-  'src/ui/FoodSafetyView.tsx', // food safety: English by design
   'src/ui/LazyErrorBoundary.tsx', // shown when the app code itself failed to load
   'src/main.tsx',
 ]);
 const ATTRS = new Set(['aria-label', 'placeholder', 'title', 'alt', 'summary', 'label', 'aria-description']);
 /** Exact strings that are not translatable copy: brand names, symbols, units, the one-letter or numeric glyphs. */
-const ALLOWED = new Set(['Food Standards Australia New Zealand, Australian Food Composition Database Release 3', 'Culinerity', 'Hebcal.com', 'CC BY 4.0', 'AUD', 'kg', 'g', 'min', 'Wikimedia Commons', 'Pixabay']);
+const ALLOWED = new Set(['Food Standards Australia New Zealand, Australian Food Composition Database Release 3', 'Culinerity', 'Hebcal.com', 'CC BY 4.0', 'AUD', 'kg', 'g', 'min', 'Wikimedia Commons', 'Pixabay', 'Foodbank Hunger Report 2025', 'Australian Bureau of Statistics, 2023']);
 
 function files(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>

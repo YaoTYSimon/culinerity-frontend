@@ -3,6 +3,7 @@ import { useI18n, type TFunction } from '../i18n/I18nProvider';
 import { PillRadio, type Option } from './WhatIfFields';
 import { WhatIfTable } from './WhatIfTable';
 import { needsSentence, whatIfCopy } from './whatIfCopy';
+import { WithEnglish, Words } from './Words';
 
 type Pick = SavedWhatIf | 'draft';
 
@@ -56,7 +57,9 @@ export function WhatIfCompare({ a, b, baseline, now, draft }: Props) {
   return (
     <section aria-labelledby="whatif-compare" className="grid gap-3">
       <h3 id="whatif-compare" className="text-lg font-semibold">{WHATIF_COPY.compareResultHeading}</h3>
-      <p lang="en" dir="ltr" className="text-start text-lg font-semibold text-pretty">{c.sentence}</p>
+      <WithEnglish>
+        <p className="text-lg font-semibold text-pretty"><Words of={c.say} /></p>
+      </WithEnglish>
       <p className="text-base text-pretty break-words">{t('wi.compareNames', { a: x.name, b: y.name })}</p>
       <WhatIfTable
         caption={WHATIF_COPY.compareCaption}
