@@ -29,7 +29,8 @@
     "build:centroids": "node scripts/build-centroids.mjs",
     "build:addresses": "node scripts/build-addresses.mjs",
     "export:translations": "node scripts/export-translation-review.mjs",
-    "dev:all": "node scripts/dev-all.mjs"
+    "dev:all": "node scripts/dev-all.mjs",
+    "build:streets": "node scripts/build-map-streets.mjs"
   },
   "dependencies": {
     "@culinerity/core": "*",

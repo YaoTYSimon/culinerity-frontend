@@ -1192,5 +1192,6 @@ export const es: Language['messages'] = {
   'follow.far': 'Los lugares sin verificar y el registro de licencias de alcohol no están cargados para esta zona. Pulsa Usar mi ubicación para cargarlos.',
   'map.credits': 'Créditos de datos del mapa',
   'map.creditOutline': 'Contorno del mapa: Vicmap Admin, Estado de Victoria, CC BY 4.0, redibujado.',
+  'map.creditRoads': 'Calles: Vicmap Transport, Estado de Victoria, CC BY 4.0, simplificadas. Nombres de barrios: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'Lugares sin verificar: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };

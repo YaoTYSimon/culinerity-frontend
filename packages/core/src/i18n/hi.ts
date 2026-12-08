@@ -1208,5 +1208,6 @@ export const hi: Language['messages'] = {
   'follow.far': 'बिना जाँची जगहें और शराब लाइसेंस रजिस्टर यहाँ के लिए लोड नहीं हुए हैं। लोड करने के लिए मेरी लोकेशन इस्तेमाल करें दबाएँ।',
   'map.credits': 'नक्शे के डेटा के स्रोत',
   'map.creditOutline': 'नक्शे की रूपरेखा: Vicmap Admin, State of Victoria, CC BY 4.0, दोबारा बनाई गई।',
+  'map.creditRoads': 'सड़कें: Vicmap Transport, State of Victoria, CC BY 4.0, सरल की गईं। उपनगरों के नाम: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'बिना जाँची जगहें: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };

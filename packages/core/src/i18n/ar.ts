@@ -1199,5 +1199,6 @@ export const ar: Language['messages'] = {
   'follow.far': 'الأماكن غير المتحقق منها وسجل رخص الكحول لم تُحمّل لهذه المنطقة. اضغط «استخدم موقعي» لتحميلها.',
   'map.credits': 'مصادر بيانات الخريطة',
   'map.creditOutline': 'حدود الخريطة: Vicmap Admin، ولاية فيكتوريا، CC BY 4.0، أُعيد رسمها.',
+  'map.creditRoads': 'الطرق: Vicmap Transport، ولاية فيكتوريا، CC BY 4.0، مبسّطة. أسماء الضواحي: Australian Bureau of Statistics، CC BY 4.0.',
   'map.creditBulk': 'الأماكن غير المتحقق منها: Overture Maps Foundation، CDLA-Permissive-2.0.',
 };

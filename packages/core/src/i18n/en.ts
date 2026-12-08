@@ -1223,6 +1223,7 @@ export const en = {
   'follow.far': 'The not-checked places and the liquor register are not loaded for here. Press Use my location to load them.',
   'map.credits': 'Map data credits',
   'map.creditOutline': 'Map outline: Vicmap Admin, State of Victoria, CC BY 4.0, redrawn.',
+  'map.creditRoads': 'Roads: Vicmap Transport, State of Victoria, CC BY 4.0, simplified. Suburb names: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'Not checked places: Overture Maps Foundation, CDLA-Permissive-2.0.',
 } as const satisfies Record<string, string>;
 

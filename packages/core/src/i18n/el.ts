@@ -1190,5 +1190,6 @@ export const el: Language['messages'] = {
   'follow.far': 'Τα μη ελεγμένα μέρη και το μητρώο αδειών αλκοόλ δεν έχουν φορτωθεί για εδώ. Πατήστε «Χρήση της τοποθεσίας μου» για να φορτωθούν.',
   'map.credits': 'Πηγές δεδομένων χάρτη',
   'map.creditOutline': 'Περίγραμμα χάρτη: Vicmap Admin, Πολιτεία της Βικτόρια, CC BY 4.0, ξανασχεδιασμένο.',
+  'map.creditRoads': 'Δρόμοι: Vicmap Transport, Πολιτεία της Βικτόρια, CC BY 4.0, απλοποιημένοι. Ονόματα προαστίων: Australian Bureau of Statistics, CC BY 4.0.',
   'map.creditBulk': 'Μη ελεγμένα μέρη: Overture Maps Foundation, CDLA-Permissive-2.0.',
 };
