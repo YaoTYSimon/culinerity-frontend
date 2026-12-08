@@ -33,6 +33,7 @@ export * from './benchmarks/areas';
 export * from './places/types';
 export * from './places/tier';
 export * from './places/rowSummary';
+export * from './places/text';
 export * from './places/bulk';
 export * from './places/register';
 export * from './places/liquor';

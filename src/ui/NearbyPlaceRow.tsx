@@ -1,12 +1,14 @@
 import { useId, useState } from 'react';
-import { activeNotices, dietEvidence, latestNoteFor, priceGroupOf, withFreshPrices, endsSoon, hoursSummary, noticeHeadline, pricesState, pricesText, statedCost, type Place, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
+import { activeNotices, dietEvidence, hasWords, hourLines, latestNoteFor, priceGroupOf, withFreshPrices, endsSoon, hoursSummary, noticeHeadline, placeStrings, pricesState, pricesText, statedCost, type Place, type PlaceFit, type PlaceKind, type PlaceNote, type PlaceSourceRecord, type RankedPlace } from '@culinerity/core';
 import { distanceText, shortDate } from '../i18n/format';
 import { keyOf, useT } from '../i18n/I18nProvider';
+import { usePlaceText } from '../i18n/placeText';
 import { ExternalLink } from './ExternalLink';
 import { NearbyMapsLink } from './NearbyMapsLink';
 import { DietNamed, PriceLine } from './priceMarks';
 import { DietList, IdNeeded, LatestNote, NoteControl } from './NearbyRelief';
 import { AccessGlyph, Chevron, ClockGlyph, FitGlyph, KindGlyph, WarnGlyph } from './placeIcons';
+import { PlaceWords } from './PlaceWords';
 
 export const KIND: Record<PlaceKind, string> = {
   market: 'Market',
@@ -29,23 +31,6 @@ export function melbourneToday(now = new Date()): string {
 
 const checkedOn = shortDate;
 
-/** English text from the dataset, in its own direction: in a right-to-left page its dots and full stops stay at its end. */
-const En = ({ children }: { children: string }) => <span lang="en" dir="auto">{children}</span>;
-
-/** Splits dense hours text at top-level semicolons (not those inside brackets) so each pattern gets its own short line. */
-export function hourLines(hours: string): string[] {
-  const out: string[] = [];
-  let depth = 0;
-  let cur = '';
-  for (const ch of hours) {
-    if (ch === '(') depth++;
-    if (ch === ')') depth = Math.max(0, depth - 1);
-    if (ch === ';' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
-  }
-  out.push(cur.trim());
-  return out.filter(Boolean);
-}
-
 /**
  * A checked place's price group and diet words, the same on every list that has one. `showDiet`: a diet filter is on,
  * so it also says what the place's own page states.
@@ -55,7 +40,10 @@ export function CheckedMarks({ place: p, today, showDiet }: { place: Place; toda
   const price = priceGroupOf(withFreshPrices(p, today));
   const diet = dietEvidence(p);
   const says = statedCost(p, today);
-  const charged = p.charge ? (p.charge.donation ? t('price.donation', { amount: p.charge.amount }) : p.charge.amount) : t('price.lowCost');
+  // Most amounts are bare figures ("$4"), which need no translation file.
+  const lookup = usePlaceText(!!p.charge && hasWords(p.charge.amount));
+  const amount = p.charge && (lookup(p.charge.amount) ?? p.charge.amount);
+  const charged = p.charge ? (p.charge.donation ? t('price.donation', { amount: amount! }) : amount) : t('price.lowCost');
   const cost = price.group !== 'support' ? undefined : says === 'free' ? t('price.free') : says === 'charge' ? charged : t('price.notStated');
   return (
     <>
@@ -68,9 +56,14 @@ export function CheckedMarks({ place: p, today, showDiet }: { place: Place; toda
   );
 }
 
+/** A translated notice may put "closed" at its end, so its one-line version keeps more words than the English one. */
+const TRANSLATED_HEADLINE_WORDS = 16;
+
 /**
  * One place, short by default: name, one meta line, price, food and access as icon plus one word, one hours line,
  * and a round Maps button. Details opens the note, full hours, notices, the check date and the source.
+ * The place's own words show in the chosen language where there is a translation. Those are unchecked drafts of
+ * things people act on, so Details says so and can put the whole row back into English.
  * The Maps link names the place only, never the person.
  */
 /** Kinds where a visit note (empty, fresh produce, closed) makes sense. */
@@ -104,6 +97,15 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
   const soon = fullNotices ? undefined : notices.find((n) => endsSoon(n, now));
   const [open, setOpen] = useState(false);
   const detailsId = useId();
+  const lookup = usePlaceText();
+  const [original, setOriginal] = useState(false);
+  const translationOf = (english: string) => (original ? undefined : lookup(english));
+  const translated = placeStrings(p).some((s) => lookup(s) !== undefined);
+  const words = (english: string) => <PlaceWords english={english} translated={translationOf(english)} />;
+  const headline = (english: string) => {
+    const full = translationOf(english);
+    return <PlaceWords english={noticeHeadline(english)} translated={full === undefined ? undefined : noticeHeadline(full, TRANSLATED_HEADLINE_WORDS)} />;
+  };
   return (
     <li id={nearbyRowId(p.id)} tabIndex={-1} className="grid gap-1.5 outline-none">
       <div className="flex items-start justify-between gap-3">
@@ -124,19 +126,19 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
       </p>
       <p className="flex items-center gap-1.5 text-sm">
         <ClockGlyph />
-        {p.hours ? <span><span className="sr-only">{t('place.hoursSr')} </span><En>{hoursSummary(p.hours)}</En></span> : <span className="text-muted">{t('place.noHours')}</span>}
+        {p.hours ? <span><span className="sr-only">{t('place.hoursSr')} </span>{words(hoursSummary(p.hours))}</span> : <span className="text-muted">{t('place.noHours')}</span>}
       </p>
       {myNote && <LatestNote note={myNote} />}
       {soon && (
         <p className="flex items-center gap-1.5 text-sm font-semibold">
           <WarnGlyph />
-          <span><span className="sr-only">{t('place.notice')} </span><En>{noticeHeadline(soon.text)}</En></span>
+          <span><span className="sr-only">{t('place.notice')} </span>{headline(soon.text)}</span>
         </p>
       )}
       {fullNotices && notices.map((n) => (
         <p key={n.text} className="flex items-start gap-2 text-base font-bold text-pretty">
           <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-accent-ink"><WarnGlyph /></span>
-          <span className="min-w-0 break-words"><span className="sr-only">{t('place.notice')} </span><En>{n.text}</En></span>
+          <span className="min-w-0 break-words"><span className="sr-only">{t('place.notice')} </span>{words(n.text)}</span>
         </p>
       ))}
       <button
@@ -152,24 +154,38 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
       </button>
       <div id={detailsId} hidden={!open}>
         <div className="grid justify-items-start gap-2 pb-2 text-sm text-pretty">
-          {p.note && <p><En>{p.note}</En></p>}
+          {translated && (
+            <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
+              <span>{t('lang.draft')}</span>
+              <button
+                type="button"
+                lang="en"
+                aria-pressed={original}
+                onClick={() => setOriginal((v) => !v)}
+                className={`focus-ring motion-colors inline-flex min-h-11 items-center rounded-full px-4 font-semibold ${original ? 'bg-accent text-accent-ink' : 'bg-surface text-ink'}`}
+              >
+                English
+              </button>
+            </p>
+          )}
+          {p.note && <p>{words(p.note)}</p>}
           {p.diet && <DietList tags={p.diet.tags} checked={p.diet.checked} />}
           {p.prices && priceState !== 'hidden' && (
             <p>
-              <span className="font-semibold">{t('place.menu')} </span><En>{pricesText(p.prices)}</En>{' '}
+              <span className="font-semibold">{t('place.menu')} </span>{words(pricesText(p.prices))}{' '}
               <span className="text-muted">{t(priceState === 'old' ? 'place.menuOld' : 'place.menuChecked', { date: checkedOn(p.prices.checked) })}</span>
             </p>
           )}
           {!fullNotices && notices.map((n) => (
             <p key={n.text}>
               <span className="font-bold">{t('place.until', { date: checkedOn(n.until) })} </span>
-              <span className="font-semibold"><En>{n.text}</En></span>
+              <span className="font-semibold">{words(n.text)}</span>
             </p>
           ))}
           {p.hours && (
             <div className="grid gap-0.5">
               <p className="font-semibold">{t('place.hours')} <span className="font-normal text-muted">{t('place.hoursCheck')}</span></p>
-              {hourLines(p.hours).map((line) => <p key={line}><En>{line}</En></p>)}
+              {hourLines(p.hours).map((line) => <p key={line}>{words(line)}</p>)}
             </div>
           )}
           {canNote && <NoteControl placeId={p.id} name={p.name} notes={notes ?? []} onChange={onNotesChange} today={now} newId={newId} />}
