@@ -23,10 +23,41 @@ export function hoursSummary(hours: string, max = 60): string {
   return `${(at > max / 2 ? cut.slice(0, at) : cut).replace(/[\s,;:(-]+$/, '')}…`;
 }
 
-/** The first `words` words of a notice, with an ellipsis when it was longer. */
+/** Splits dense hours text at top-level semicolons (not those inside brackets) so each pattern gets its own short line. */
+export function hourLines(hours: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of hours) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth = Math.max(0, depth - 1);
+    if (ch === ';' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out.filter(Boolean);
+}
+
+/** Chinese writing, which puts no spaces between words. */
+const HAN = /\p{Script=Han}/u;
+/** A run that must not be cut in half (a number, price, time or Latin word), else one character. */
+const UNBREAKABLE = /[$A-Za-z0-9]+(?:[.,:'’/-][A-Za-z0-9]+)*|./gu;
+const HAN_PER_WORD = 3;
+
+/** The first `words` words of a notice, with an ellipsis when it was longer. Chinese is cut by characters. */
 export function noticeHeadline(text: string, words = 6): string {
-  const all = text.trim().split(/\s+/).filter(Boolean);
-  return all.length <= words ? all.join(' ') : `${all.slice(0, words).join(' ')}…`;
+  const flat = text.trim().replace(/\s+/g, ' ');
+  if (!HAN.test(flat)) {
+    const all = flat.split(' ');
+    return all.length <= words ? flat : `${all.slice(0, words).join(' ')}…`;
+  }
+  const max = words * HAN_PER_WORD;
+  if (flat.length <= max) return flat;
+  let cut = '';
+  for (const piece of flat.match(UNBREAKABLE) ?? []) {
+    if (cut.length + piece.length > max) break;
+    cut += piece;
+  }
+  return `${cut.replace(/[\s,;:(，；：（、-]+$/u, '')}…`;
 }
 
 const DAY_MS = 86_400_000;

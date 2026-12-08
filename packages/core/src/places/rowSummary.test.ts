@@ -40,3 +40,18 @@ describe('endsSoon', () => {
     expect(endsSoon(n, '2026-12-11')).toBe(false);
   });
 });
+
+describe('noticeHeadline in Chinese, which has no spaces', () => {
+  it('cuts by characters and never inside a number, price or time', () => {
+    const text = '圣诞节和新年期间关闭，12月25日至1月31日暂停服务，请先致电确认。';
+    const head = noticeHeadline(text);
+    expect(head.endsWith('…')).toBe(true);
+    expect(head.length).toBeLessThanOrEqual(19);
+    expect(text.startsWith(head.slice(0, -1))).toBe(true);
+    expect(noticeHeadline('周一至周五开放时间为上午至2027年底', 5)).toBe('周一至周五开放时间为上午至…');
+  });
+
+  it('leaves a short one whole', () => {
+    expect(noticeHeadline('今天关闭。')).toBe('今天关闭。');
+  });
+});
