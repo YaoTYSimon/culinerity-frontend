@@ -9,6 +9,7 @@ import { DietNamed, PriceLine } from './priceMarks';
 import { DietList, IdNeeded, LatestNote, NoteControl } from './NearbyRelief';
 import { AccessGlyph, Chevron, ClockGlyph, FitGlyph, KindGlyph, WarnGlyph } from './placeIcons';
 import { PlaceWords } from './PlaceWords';
+import { DraftLine } from './Words';
 
 export const KIND: Record<PlaceKind, string> = {
   market: 'Market',
@@ -154,20 +155,7 @@ export function NearbyPlaceRow({ item, today, level = 2, source, notes, onNotesC
       </button>
       <div id={detailsId} hidden={!open}>
         <div className="grid justify-items-start gap-2 pb-2 text-sm text-pretty">
-          {translated && (
-            <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
-              <span>{t('lang.draft')}</span>
-              <button
-                type="button"
-                lang="en"
-                aria-pressed={original}
-                onClick={() => setOriginal((v) => !v)}
-                className={`focus-ring motion-colors inline-flex min-h-11 items-center rounded-full px-4 font-semibold ${original ? 'bg-accent text-accent-ink' : 'bg-surface text-ink'}`}
-              >
-                English
-              </button>
-            </p>
-          )}
+          {translated && <DraftLine pressed={original} onToggle={() => setOriginal((v) => !v)} />}
           {p.note && <p>{words(p.note)}</p>}
           {p.diet && <DietList tags={p.diet.tags} checked={p.diet.checked} />}
           {p.prices && priceState !== 'hidden' && (

@@ -1,3 +1,4 @@
+import { useStoreName } from './useStoreName';
 import { useEffect, useRef, useState } from 'react';
 import {
   addPrice, basketTotal, cpiFoodTrend, isPriceEntry, itemKey, itemSummaries, PRICE_STORES, removePrice, restorePrice,
@@ -41,6 +42,7 @@ function DownIcon() {
 
 function Item({ item, rows, onAgain, onRemove }: { item: ItemSummary; rows: PriceEntry[]; onAgain: (name: string) => void; onRemove: (e: PriceEntry) => void }) {
   const t = useT();
+  const storeName = useStoreName();
   const cents = item.series.map((p) => p.cents);
   const first = item.series[0];
   const last = item.series[item.series.length - 1];
@@ -60,7 +62,7 @@ function Item({ item, rows, onAgain, onRemove }: { item: ItemSummary; rows: Pric
           return (
             <li key={e.store} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-base font-semibold ${cheapest ? 'bg-accent text-accent-ink' : 'bg-surface text-ink'}`}>
               {cheapest && <DownIcon />}
-              <span>{e.store}</span>
+              <span>{storeName(e.store)}</span>
               <span>{dollars(e.cents)}</span>
               {cheapest && <span className="sr-only">{t('prices.cheapest')}</span>}
               <span className="sr-only">{`, ${dayLabel(e.day)}`}</span>
@@ -84,10 +86,10 @@ function Item({ item, rows, onAgain, onRemove }: { item: ItemSummary; rows: Pric
           {rows.map((e) => (
             <li key={e.id} className="flex min-h-11 items-center gap-2 py-1">
               <span className="min-w-0 flex-1 text-base">
-                <span className="font-semibold">{`${e.store} ${dollars(e.cents)}`}</span>
+                <span className="font-semibold">{`${storeName(e.store)} ${dollars(e.cents)}`}</span>
                 <span className="text-muted">{` · `}{noBreak(dayLabel(e.day))}</span>
               </span>
-              <PillButton variant="text" className="shrink-0 text-sm" aria-label={t('prices.removeLabel', { name: e.item, store: e.store, price: dollars(e.cents), day: dayLabel(e.day) })} onClick={() => onRemove(e)}>
+              <PillButton variant="text" className="shrink-0 text-sm" aria-label={t('prices.removeLabel', { name: e.item, store: storeName(e.store), price: dollars(e.cents), day: dayLabel(e.day) })} onClick={() => onRemove(e)}>
                 {t('common.remove')}
               </PillButton>
             </li>
@@ -139,6 +141,7 @@ function Cpi() {
 /** My prices: what the person logged, the cheapest store from those entries only, and the official food CPI for context. */
 export function PricesView({ entries, now, onChange, clock, newId = defaultId }: Props) {
   const t = useT();
+  const storeName = useStoreName();
   const all = (entries ?? []).filter(isPriceEntry);
   const items = itemSummaries(all);
   const basket = basketTotal(items);
@@ -159,7 +162,7 @@ export function PricesView({ entries, now, onChange, clock, newId = defaultId }:
     onChange(next);
     setUndo(null);
     setAgain('');
-    setStatus(t('prices.saved', { item: entry.item, price: dollars(entry.cents), store: entry.store }));
+    setStatus(t('prices.saved', { item: entry.item, price: dollars(entry.cents), store: storeName(entry.store) }));
   };
   const remove = (e: PriceEntry) => {
     const { entries: next } = removePrice(entries, e.id);
@@ -213,7 +216,7 @@ export function PricesView({ entries, now, onChange, clock, newId = defaultId }:
             {lowest.length > 0 && (
               <ul aria-label={t('prices.basketOne')} className="flex flex-wrap gap-2">
                 {lowest.map(([store, cents]) => (
-                  <li key={store} className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-base font-semibold">{t('prices.allAt', { store, price: dollars(cents) })}</li>
+                  <li key={store} className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-base font-semibold">{t('prices.allAt', { store: storeName(store), price: dollars(cents) })}</li>
                 ))}
               </ul>
             )}

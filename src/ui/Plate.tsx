@@ -1,4 +1,6 @@
 import { scoreBand } from '@culinerity/core';
+import { SCORE_TEXT } from '../content/uiText';
+import { useContentText } from '../i18n/contentText';
 import { useT } from '../i18n/I18nProvider';
 import { PLATE_CENTRE, PlateRim } from './PlateRim';
 
@@ -19,9 +21,9 @@ export function Plate({ score, band, animate = true, className = '' }: Props) {
   const known = score !== null && Number.isFinite(score);
   const value = known ? Math.min(100, Math.max(0, Math.round(score))) : 0;
   const bandLabel = known ? (band ?? scoreBand(value)) : '';
-  const label = known
-    ? `Food security score ${value} out of 100, ${bandLabel}; 100 is secure, 0 is critical`
-    : 'No food security score yet; it is out of 100, where 100 is secure and 0 is critical';
+  const { tx } = useContentText();
+  const shownBand = bandLabel && tx(bandLabel);
+  const label = known ? tx(SCORE_TEXT.dial, { value, band: shownBand }) : tx(SCORE_TEXT.noScore);
 
   return (
     <svg
@@ -36,7 +38,7 @@ export function Plate({ score, band, animate = true, className = '' }: Props) {
         {known ? value : '?'}
       </text>
       <text x={PLATE_CENTRE} y="186" textAnchor="middle" fontSize="14" className="fill-muted">
-        {known ? `${t('plate.outOf')} · ${bandLabel}` : t('plate.outOf')}
+        {known ? `${t('plate.outOf')} · ${shownBand}` : t('plate.outOf')}
       </text>
     </svg>
   );

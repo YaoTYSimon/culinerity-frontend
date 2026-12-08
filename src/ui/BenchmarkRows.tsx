@@ -1,8 +1,10 @@
 import { dateLocale } from '../i18n/dateLocale';
+import { useContentText } from '../i18n/contentText';
 import { useT } from '../i18n/I18nProvider';
 import { Disclosure } from './Disclosure';
 import { ExternalLink } from './ExternalLink';
-import { isOlderData, StaticBenchmarkSource, verificationLabel, type BenchmarkSource, type Indicator, type Source } from '@culinerity/core';
+import { isOlderData, periodText, StaticBenchmarkSource, unitText, verificationLabel, type BenchmarkSource, type Indicator, type Source } from '@culinerity/core';
+import { Words } from './Words';
 
 interface Props {
   now: Date;
@@ -12,56 +14,57 @@ interface Props {
 const DEFAULT_SOURCE = new StaticBenchmarkSource();
 
 /** The rows shown by default, in this order, chosen by id; every other budget figure sits under "More figures". */
-/** Said wherever poverty lines are shown. */
-export const POVERTY_LINE_NOTE = 'These are lines for total income, not food budgets.';
-
 export const HEADLINE_IDS = ['b-cpi-food-melbourne', 'b-cpi-food-australia', 'b-hes-food-share-low-income', 'b-poverty-line-single'];
 
 /** The figure exactly as sourced, split so the number can be large and its unit small. */
 export function figureParts(i: Indicator): { main: string; unit: string } {
-  if (i.display) return { main: i.display, unit: i.unit.replace(/^%\s*/, '') };
+  const unit = unitText(i);
+  if (i.display) return { main: i.display, unit };
   const v = typeof i.value === 'number' ? i.value.toLocaleString(dateLocale(), { minimumFractionDigits: i.decimals ?? 0, maximumFractionDigits: Math.max(i.decimals ?? 0, 20) }) : String(i.value);
-  if (i.unit.startsWith('AUD')) return { main: `$${v}`, unit: i.unit.slice('AUD'.length).trim() };
-  if (i.unit.startsWith('%')) return { main: `${v}%`, unit: i.unit.slice(1).trim() };
-  return { main: v, unit: i.unit };
+  if (i.unit.startsWith('AUD')) return { main: `$${v}`, unit };
+  return { main: i.unit.startsWith('%') ? `${v}%` : v, unit };
 }
 
-/** The period as a sentence: capitalised, and "Period not stated" when the source gives none. */
-export function periodText(i: Indicator): string {
-  return /^not stated/i.test(i.period) ? 'Period not stated' : i.period.charAt(0).toUpperCase() + i.period.slice(1);
-}
 
-/** The earlier figure as sourced, for example "4%, 2020". */
-export function previousText(i: Indicator): string | null {
+/** The earlier figure as sourced, for example "4%, 2020". `tx` translates the period's words. */
+export function previousText(i: Indicator, tx: (english: string) => string = (s) => s): string | null {
   if (!i.previous) return null;
   const { main } = figureParts({ ...i, value: i.previous.value, display: undefined });
-  return `${main}, ${i.previous.period}`;
+  return `${main}, ${tx(i.previous.period)}`;
+}
+
+/** What a figure covers, when, and how it was measured: each as the source words it. */
+export function Coverage({ indicator: i }: { indicator: Indicator }) {
+  return (
+    <p>
+      <Words of={i.scope} />. <Words of={periodText(i)} />.
+      {i.measure && <> <Words of={i.measure} />.</>}
+    </p>
+  );
 }
 
 /** One sourced figure: label, number, scope, notes, how it was read and a link. `figure={false}` leaves the number to a dial. */
 export function BenchmarkRow({ indicator, source, now, figure: showFigure = true }: { indicator: Indicator; source?: Source; now: Date; figure?: boolean }) {
   const figure = figureParts(indicator);
-  const earlier = previousText(indicator);
+  const { tx } = useContentText();
+  const earlier = previousText(indicator, tx);
   const t = useT();
   return (
     <li className="grid gap-1 py-3">
-      <p className="text-base font-semibold text-pretty">{indicator.label}</p>
+      <p className="text-base font-semibold text-pretty"><Words of={indicator.label} /></p>
       {showFigure && (
         <p className="break-words" data-figure>
-          <span className="font-display text-[34px]">{figure.main}</span>
-          {figure.unit && <span className="block text-base font-semibold text-pretty">{figure.unit}</span>}
+          <span className="font-display text-[34px]">{indicator.display ? <Words of={figure.main} /> : figure.main}</span>
+          {figure.unit && <span className="block text-base font-semibold text-pretty"><Words of={figure.unit} /></span>}
         </p>
       )}
       {isOlderData(indicator, now) && <p className="text-sm font-semibold text-pretty">{t('bench.older')}</p>}
       <Disclosure summary={t('bench.about')}>
         <div className="grid gap-1 pb-2 text-sm text-pretty text-muted">
           {earlier && <p>{t('bench.earlier', { text: earlier })}</p>}
-          <p>
-            {indicator.scope}. {periodText(indicator)}.
-            {indicator.measure ? ` ${indicator.measure}.` : ''}
-          </p>
-          {indicator.note && <p>{indicator.note}</p>}
-          <p>{verificationLabel(indicator.verification)}</p>
+          <Coverage indicator={indicator} />
+          {indicator.note && <p><Words of={indicator.note} /></p>}
+          <p><Words of={verificationLabel(indicator.verification)} /></p>
         </div>
       </Disclosure>
       {source && <ExternalLink href={source.url}>{source.publisher}</ExternalLink>}
@@ -102,7 +105,7 @@ export function BenchmarkRows({ now, source = DEFAULT_SOURCE }: Props) {
           <div className="grid gap-1">
             <p className="text-sm text-muted">{t('bench.noNumber')}</p>
             <ul className="grid list-disc gap-1 pl-5 text-sm text-pretty text-muted">
-              {gaps.map((g) => <li key={g}>{g}</li>)}
+              {gaps.map((g) => <li key={g}><Words of={g} /></li>)}
             </ul>
           </div>
         </Disclosure>

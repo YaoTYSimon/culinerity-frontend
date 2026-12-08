@@ -50,12 +50,14 @@ describe('production build budget', () => {
   });
 
   // Nothing to look for until the translations have been imported.
-  const placeText = (code: string) => Object.values(JSON.parse(readFileSync(join(ROOT, `packages/core/src/i18n/placeText/${code}.json`), 'utf8')) as Record<string, string>);
-  it.skipIf(placeText('vi').length === 0)('leaves the translated place text out of the first load', () => {
-    const marker = placeText('vi').find((v) => v.length > 30 && !/["'\\\n]/.test(v))!;
-    const js = readdirSync(join(out, 'assets')).filter((f) => f.endsWith('.js')).map((f) => `assets/${f}`);
-    expect(js.some((f) => text(f).includes(marker)), 'the marker is in the build, so this check can fail').toBe(true);
-    expect(first.filter((f) => f.endsWith('.js') && text(f).includes(marker))).toEqual([]);
+  const translations = (folder: string, code: string) => Object.values(JSON.parse(readFileSync(join(ROOT, `packages/core/src/i18n/${folder}/${code}.json`), 'utf8')) as Record<string, string>);
+  describe.each(['placeText', 'contentText'])('%s', (folder) => {
+    it.skipIf(translations(folder, 'vi').length === 0)('stays out of the first load', () => {
+      const marker = translations(folder, 'vi').find((v) => v.length > 30 && !/["'\\\n]/.test(v))!;
+      const js = readdirSync(join(out, 'assets')).filter((f) => f.endsWith('.js')).map((f) => `assets/${f}`);
+      expect(js.some((f) => text(f).includes(marker)), 'the marker is in the build, so this check can fail').toBe(true);
+      expect(first.filter((f) => f.endsWith('.js') && text(f).includes(marker))).toEqual([]);
+    });
   });
 
   const source = (p: string) => readFileSync(join(ROOT, 'packages/core/src', p), 'utf8');

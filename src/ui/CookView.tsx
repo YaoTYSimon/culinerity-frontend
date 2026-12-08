@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { addMissingToList, allRecipes, allSubstitutions, DEFAULT_SERVES, ingredientName, matchRecipes, pantryIngredients, priceTable, suggestAdditions, type EquipmentId, type PantryState, type Profile, type MessageKey, type RecipeMatch } from '@culinerity/core';
+import { KITCHEN_TEXT } from '../content/uiText';
+import { useContentText } from '../i18n/contentText';
 import { useI18n } from '../i18n/I18nProvider';
 import { listNames } from '../i18n/labels';
 import { defaultId } from './AddSpend';
@@ -49,6 +51,7 @@ function Nothing({ text, linkLabel, icon, onLink }: { text: string; linkLabel: s
 /** Cook with what you have: recipes ranked by what the pantry covers, and the recipe page. All matching happens on this device. */
 export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = null, onOpened, newId = defaultId }: Props) {
   const { t, language } = useI18n();
+  const { tx } = useContentText();
   const pantry = profile.pantry ?? EMPTY;
   const shopping = profile.shoppingList ?? [];
   const food = profile.foodProfile;
@@ -62,7 +65,7 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
     [recipes, pantry, food, now, prices, highRisk, openId],
   );
 
-  const [message, setMessage] = useState<{ text: string; restore: (() => void) | null } | null>(null);
+  const [message, setMessage] = useState<{ text: () => string; n?: number; restore: (() => void) | null } | null>(null);
   const focusRow = useRef<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
@@ -76,7 +79,7 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
   const setServes = (serves: number) => onProfile(withPantry(profile, { ...pantry, serves }));
   const stepper = <ServesStepper serves={pantry.serves} onChange={setServes} />;
   const byId = new Map(recipes.map((r) => [r.id, r]));
-  const notesFor = (m: RecipeMatch) => noteLines(m, pantry.items);
+  const notesFor = (m: RecipeMatch) => noteLines(m, pantry.items, t, tx);
 
   const open = openId ? [...result.matches, ...result.blocked].find((m) => m.recipeId === openId) : undefined;
   const openRecipe = open ? byId.get(open.recipeId) : undefined;
@@ -84,13 +87,14 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
     const addMissing = () => {
       const before = shopping;
       const r = addMissingToList(shopping, open.missing, openRecipe.id, now, newId);
-      if (r.added === 0) return setMessage({ text: 'Already on your list.', restore: null });
+      if (r.added === 0) return setMessage({ text: () => KITCHEN_TEXT.alreadyListed, restore: null });
       onProfile(withShopping(profile, r.list));
       setMessage({
-        text: `Added ${r.added} ${r.added === 1 ? 'thing' : 'things'} to your shopping list.`,
+        text: () => (r.added === 1 ? KITCHEN_TEXT.addedOne : KITCHEN_TEXT.addedMany),
+        n: r.added,
         restore: () => {
           onProfile(withShopping(profile, before));
-          setMessage({ text: 'Put back.', restore: null });
+          setMessage({ text: () => t('common.putBack'), restore: null });
         },
       });
     };
@@ -110,7 +114,7 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
           }}
           status={
             <div className="grid justify-items-start gap-1">
-              <UndoStatus text={message?.text ?? null} onUndo={message?.restore ?? null} />
+              <UndoStatus text={message ? tx(message.text(), message.n === undefined ? undefined : { n: message.n }) : null} onUndo={message?.restore ?? null} />
               {shopping.length > 0 && <PillButton variant="text" className="-ms-3" onClick={() => onNavigate('pantry')}>{t('shopping.title')}</PillButton>}
             </div>
           }
@@ -122,7 +126,7 @@ export function CookView({ profile, onProfile, now, onNavigate, openRecipeId = n
   const noPantry = pantry.items.length === 0 && pantry.staples.length === 0;
   const freeTextOnly = !noPantry && pantry.staples.length === 0 && pantry.items.every((i) => i.ingredientId === undefined);
   const hasNow = result.matches.some((m) => m.tier === 'now');
-  const suggestions = suggestAdditions(result.matches).map((id) => ingredientName(id));
+  const suggestions = suggestAdditions(result.matches).map((id) => tx(ingredientName(id)));
   const goPantry = () => onNavigate('pantry');
   const setEquipment = (equipment: EquipmentId[]) => onProfile(withPantry(profile, { ...pantry, equipment }));
   const blocked = result.blocked.length > 0 && (

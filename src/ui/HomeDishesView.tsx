@@ -8,6 +8,7 @@ import { PageHeader } from './PageHeader';
 import { PillButton } from './PillButton';
 import { RecipeImage } from './RecipeImage';
 import { RecipePage } from './RecipePage';
+import { Words } from './Words';
 
 interface Props {
   profile: Profile;
@@ -92,7 +93,7 @@ export function HomeDishesView({ profile }: Props) {
                     <PillButton variant="text" data-home-id={r.id} className="-ms-3 justify-start text-start [overflow-wrap:anywhere]" onClick={() => setDishId(r.id)}>
                       {foodName(r.id, r.name)}
                     </PillButton>
-                    <p className="text-sm text-pretty text-muted">{r.blurb}</p>
+                    <p className="text-sm text-pretty text-muted"><Words of={r.blurb} /></p>
                     <p className="text-sm text-muted">{timeAndServes(r, r.serves, t)}</p>
                     {cents !== null && <p className="text-base font-semibold">{t('recipe.cost', { amount: dollars(cents) })}</p>}
                     {r.info.flags.vegetarian === 'yes' && <p className="text-sm text-muted">{t('rule.vegetarian.label')}</p>}

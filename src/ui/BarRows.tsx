@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react';
 
 export interface Bar {
   id: string;
-  label: string;
+  label: ReactNode;
   /** 0 to 100: the bar's length as a share of the whole. */
   value: number;
   /** The figure as written, shown at the end of the bar. */
@@ -10,7 +10,7 @@ export interface Bar {
   /** What the figure is a share of, for the text alternative. */
   of: string;
   /** Small remarks shown under the bar. */
-  details?: string[];
+  details?: ReactNode[];
 }
 
 interface Props {
@@ -44,7 +44,7 @@ export function BarRows({ title, caption, bars }: Props) {
                 <span>{b.text}</span>
               </span>
             </div>
-            {b.details?.map((d) => <p key={d} className="text-sm text-pretty text-muted">{d}</p>)}
+            {b.details?.map((d, i) => <p key={i} className="text-sm text-pretty text-muted">{d}</p>)}
           </li>
         ))}
       </ul>

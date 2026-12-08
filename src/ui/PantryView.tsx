@@ -3,6 +3,7 @@ import {
   addItem, pantryIngredients, removeItem, setStaple, STARTER_IDS, updateItem,
   type ItemEdit, type PantryItem, type PantryState, type Profile, type ShoppingEntry, clearPantry, DEFAULT_SERVES,
 } from '@culinerity/core';
+import { useContentText } from '../i18n/contentText';
 import { useT } from '../i18n/I18nProvider';
 import { defaultId } from './AddSpend';
 import { FocusHeading } from './FocusHeading';
@@ -39,7 +40,10 @@ export function PantryView({ profile, onProfile, now, onNavigate, newId = defaul
   const highRisk = useMemo(() => new Set(ingredients.filter((i) => i.highRisk).map((i) => i.id)), [ingredients]);
   const starters = STARTER_IDS.filter((id) => known.has(id));
   const staples = STAPLE_IDS.filter((id) => known.has(id));
+  const { tx } = useContentText();
   const nameOf = (id: string) => ingredients.find((i) => i.id === id)?.name ?? id;
+  /** A listed ingredient in the chosen language; the person's own words stay as typed. */
+  const shownName = (e: { ingredientId?: string; name: string }) => (e.ingredientId ? tx(e.name) : e.name);
 
   const [message, setMessage] = useState<Message | null>(null);
   const listHeading = useRef<HTMLHeadingElement>(null);
@@ -76,21 +80,22 @@ export function PantryView({ profile, onProfile, now, onNavigate, newId = defaul
       say(t(`pantry.err.${r.error}`));
       return false;
     }
-    changePantry(r.state, t('pantry.added', { name: entry.name }));
+    changePantry(r.state, t('pantry.added', { name: shownName(entry) }));
     return true;
   };
   const toggleStarter = (ingredientId: string, name: string, on: boolean) => {
     if (on) return void add({ ingredientId, name });
-    changePantry({ ...pantry, items: pantry.items.filter((i) => i.ingredientId !== ingredientId || i.date !== undefined) }, t('pantry.removed', { name }));
+    changePantry({ ...pantry, items: pantry.items.filter((i) => i.ingredientId !== ingredientId || i.date !== undefined) }, t('pantry.removed', { name: tx(name) }));
   };
   const remove = (item: PantryItem, neighbour: string | null) => {
     focusAfter.current = { id: neighbour };
-    changePantry(removeItem(pantry, item.id).state, t('pantry.removed', { name: item.name }));
+    changePantry(removeItem(pantry, item.id).state, t('pantry.removed', { name: shownName(item) }));
   };
   const edit = (id: string, change: ItemEdit) => {
     const r = updateItem(pantry, id, change, now);
     if (r.error) return r.error;
-    const name = pantry.items.find((i) => i.id === id)?.name ?? '';
+    const item = pantry.items.find((i) => i.id === id);
+    const name = item ? shownName(item) : '';
     changePantry(r.state, t('pantry.savedItem', { name }));
     return undefined;
   };
@@ -138,7 +143,7 @@ export function PantryView({ profile, onProfile, now, onNavigate, newId = defaul
             const on = pantry.staples.includes(id);
             return (
               <PillButton key={id} variant={on ? 'primary' : 'surface'} aria-pressed={on} onClick={() => onProfile(withPantry(profile, setStaple(pantry, id, !on)))}>
-                {nameOf(id)}
+                {tx(nameOf(id))}
               </PillButton>
             );
           })}

@@ -9,6 +9,20 @@ const VERIFICATION_LABELS: Record<Verification, string> = {
   press: 'Press report only (not checked against the study)',
 };
 
+/** The unit as shown beside the figure: the "$" or "%" is written on the number itself. */
+export function unitText(i: Indicator): string {
+  if (i.display) return i.unit.replace(/^%\s*/, '');
+  if (i.unit.startsWith('AUD')) return i.unit.slice('AUD'.length).trim();
+  return i.unit.startsWith('%') ? i.unit.slice(1).trim() : i.unit;
+}
+
+export const PERIOD_NOT_STATED = 'Period not stated';
+
+/** The period as a sentence: capitalised, and "Period not stated" when the source gives none. */
+export function periodText(i: Indicator): string {
+  return /^not stated/i.test(i.period) ? PERIOD_NOT_STATED : i.period.charAt(0).toUpperCase() + i.period.slice(1);
+}
+
 export function verificationLabel(v: Verification): string {
   return VERIFICATION_LABELS[v];
 }

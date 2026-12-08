@@ -225,7 +225,7 @@ export function FoodAccessHeatmap({ now, places = placeData.places, population =
           <p>{t('heat.aboutTotal', { n: total })}</p>
           {hasPopulation && <p>{t('heat.aboutResidents', { period: POPULATION_PERIOD })}</p>}
           {hasNeed && <p>{t('heat.needAbout')}</p>}
-          {licences.map((l) => <p key={l.id}>{l.text}</p>)}
+          {licences.map((l) => <p key={l.id} lang="en" dir="auto">{l.text}</p>)}
         </div>
       </Disclosure>
     </div>

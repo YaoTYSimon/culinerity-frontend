@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exportPlaceText, type PlaceCore } from './export-place-text.mjs';
 import { importPlaceText } from './import-place-text.mjs';
-import { loadPlaceCore } from './lib/placeText.mjs';
+import { loadContentCore, loadPlaceCore } from './lib/placeText.mjs';
 import { lostFacts, placeTextKey } from '../packages/core/src/places/text';
 
 const core = (strings: string[]): PlaceCore => ({ strings, codes: ['xx'], placeTextKey, lostFacts });
@@ -50,5 +50,20 @@ describe('export and import of place text', () => {
     const real = await loadPlaceCore();
     expect(real.codes).toHaveLength(13);
     expect(real.strings.length).toBeGreaterThan(1000);
+  });
+});
+
+describe('export and import of the screens’ own text', () => {
+  it('lists it with the safety wording last, and refuses a lost place, number, phone or official name', async () => {
+    const real = await loadContentCore();
+    expect(real.strings.length).toBeGreaterThan(900);
+    const first = real.strings.findIndex((s) => real.apart!.has(s));
+    expect(real.strings.slice(first).every((s) => real.apart!.has(s))).toBe(true);
+    const lost = real.lostFacts;
+    expect(lost('Eat by {day}', 'Comer antes del {día}')).toEqual(['{day}', '{día}']);
+    expect(lost('{pct} of {pct} is {delta}', '{pct} es {delta}')).toEqual(['{pct}']);
+    expect(lost('Lifeline {phone}, any time.', 'Línea de vida {phone}')).toEqual(['Lifeline']);
+    expect(lost('Helpline 1800 007 007.', 'Línea 007 007 1800')).toContain('1800 007 007');
+    expect(lost('Chicken needs 74°C.', 'El pollo necesita 74°C.')).toEqual([]);
   });
 });

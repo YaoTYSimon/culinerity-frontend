@@ -1,6 +1,7 @@
 import { createElement, useId, useState } from 'react';
 import { bulkKindLabel, dietNamedIn, priceGroupOf, type RankedBulk } from '@culinerity/core';
 import { distanceText } from '../i18n/format';
+import { useContentText } from '../i18n/contentText';
 import { useT } from '../i18n/I18nProvider';
 import { REPORT_PROBLEM_CONTACT, reportProblemHref } from '../content/reportProblem';
 import { ExternalLink } from './ExternalLink';
@@ -25,6 +26,7 @@ function siteHost(url: string | undefined): { href: string; host: string } | nul
  */
 export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, level = 3, showDetails, showPrice }: { item: RankedBulk; reportContact?: string; level?: 3 | 4; showDetails?: boolean; showPrice?: boolean }) {
   const t = useT();
+  const { tx } = useContentText();
   const { place: p, distanceM } = item;
   const report = reportProblemHref(p, reportContact);
   const site = siteHost(p.website);
@@ -34,7 +36,7 @@ export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, le
   const open = controlled ? showDetails : ownOpen;
   const detailsId = useId();
   const hasDetails = Boolean(p.address || site || report);
-  const kind = p.kind === 'food-relief' ? t('bulk.relief') : bulkKindLabel(p.kind);
+  const kind = p.kind === 'food-relief' ? t('bulk.relief') : tx(bulkKindLabel(p.kind));
   return (
     <li className="grid gap-1">
       <div className="flex items-start justify-between gap-3">
@@ -64,7 +66,7 @@ export function NearbyBulkRow({ item, reportContact = REPORT_PROBLEM_CONTACT, le
           </button>}
           <div id={detailsId} hidden={!open}>
             <div className="grid justify-items-start gap-1 pb-2 text-sm text-pretty">
-              <p>{[bulkKindLabel(p.kind), p.address, p.postcode].filter(Boolean).join(' · ')}</p>
+              <p>{[tx(bulkKindLabel(p.kind)), p.address, p.postcode].filter(Boolean).join(' · ')}</p>
               {site && <ExternalLink href={site.href}>{site.host}</ExternalLink>}
               {report && (
                 <a href={report} className="focus-ring motion-colors inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4">
