@@ -60,6 +60,12 @@ describe('place text in another language', () => {
     marked('أحضر كيسا.', 'ar', 'rtl');
   });
 
+  it('keeps a phone number and a price in reading order inside right-to-left text', async () => {
+    const { container } = show('ar', async () => table({ 'Bring a bag.': 'الهاتف (03) 9347 7077. السعر $4.50.' }));
+    await waitFor(() => expect(container.querySelector('bdi')).not.toBeNull());
+    expect([...container.querySelectorAll('bdi[dir="ltr"]')].map((b) => b.textContent)).toEqual(['(03) 9347 7077', '$4.50']);
+  });
+
   it('shows English where one string has no translation, such as after its wording changed', async () => {
     show('ar', async () => table({ 'Bring a bag': 'قديم', 'Mondays 9am to 1pm': 'الاثنين 9 إلى 1' }));
     await screen.findAllByText('الاثنين 9 إلى 1');
